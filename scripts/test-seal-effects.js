@@ -5970,3 +5970,31 @@ test("a signed DEAL, FAVOR and a spin's queued DAMAGE survive Continue after a r
     assert.equal(state.slotPendingDamage.length, 1);
   `);
 });
+
+test("READY animation: damage-multiplier SEALS cast last, and a SEAL that cast stays lit until the animation ends", () => {
+  game()(`
+    globalThis.performance = globalThis.performance || { now: () => 0 };
+    fixture([["p78"], ["p112"], ["p74"]], [45, 50, 55]);
+    const before = captureRoundRevealSnapshot();
+    // trigger order: a multiplier first
+    ["p78", "p112", "p74"].forEach(id => state.roundState.triggeredPassiveIds.add(id));
+    const sequence = buildRoundRevealSequence(before);
+    assert.deepEqual(sequence.map(step => step.id), ["p112", "p78", "p74"]);
+    assert.equal(isDamageMultiplierSealStep("p80"), true);
+    assert.equal(isDamageMultiplierSealStep("p112"), false);
+
+    const lit = () => renderPassives()
+      .split('<article class="passive-slot')
+      .slice(1)
+      .filter(chunk => /\\btriggered\\b/.test(chunk.slice(0, chunk.indexOf('"'))))
+      .map(chunk => ["p78", "p112", "p74"].find(id => chunk.includes(escapeAttr(ITEMS[id].name))))
+      .sort();
+    state.roundRevealAnimation = { active: true, phase: "seal", stepIndex: 0, sequence, before };
+    assert.deepEqual(lit(), ["p112"]);
+    state.roundRevealAnimation.stepIndex = 1;
+    assert.deepEqual(lit(), ["p112", "p78"].sort());
+    state.roundRevealAnimation.stepIndex = 2;
+    state.roundRevealAnimation.phase = "effect";
+    assert.deepEqual(lit(), ["p112", "p74", "p78"].sort());
+  `);
+});

@@ -570,8 +570,8 @@ function renderRecordsMenu() {
       runPlaque("mostEliminations", "Most KOs", "in one run", { size: "hero" }),
       runPlaque("mostPentakills", "Most MASSACRES"),
       runPlaque("mostRoundEliminations", "KOs in one round"),
-      runPlaque("mostOverallDamage", "Most damage"),
-      runPlaque("mostSingleRoundDamage", "Damage in one round"),
+      runPlaque("mostOverallDamage", "Total damage", "in one run"),
+      runPlaque("mostSingleRoundDamage", "Total damage", "in one round"),
       lifetimePlaque("DAMNED eliminated", progress.stats.eliminations || 0, "all time"),
       lifetimePlaque("Demons slain", progress.stats.goeticKills || 0, "all time"),
       lifetimePlaque("MASSACRES in a row", progress.best.pentakillStreak || 0, "in one run"),
@@ -991,6 +991,21 @@ function currentRoundRevealStep() {
 
 function roundRevealEffectActive() {
   return state.roundRevealAnimation?.active && state.roundRevealAnimation.phase === "effect";
+}
+
+// SEALS whose cast has already played: earlier steps of this animation, and SEALS
+// animated in an earlier pass this round (the reveal-time Dev SEALS)
+function roundRevealCastSealIds() {
+  const animation = state.roundRevealAnimation;
+  if (!animation?.active) return new Set();
+  const sequence = animation.sequence || [];
+  const cast = new Set(sequence.slice(0, Math.max(0, animation.stepIndex)).map((step) => step.id));
+  const inThisPass = new Set(sequence.map((step) => step.id));
+  const round = state.roundState;
+  (round?.animatedPassiveIds || new Set()).forEach((id) => {
+    if (!inThisPass.has(id) && round?.triggeredPassiveIds?.has(id)) cast.add(id);
+  });
+  return cast;
 }
 
 function roundRevealVisibleSealIds() {
@@ -3130,9 +3145,11 @@ function renderPassives() {
       pieceIds.includes(revealStep?.id) ? (roundRevealEffectActive() ? "round-reveal-effect" : "round-reveal-active") : "";
     // a SEAL lights up only once its trigger has been shown, which is after READY
     // (or in the reveal-time Dev SEAL animation); after READY anything new lights up straight away
+    // during the animation a SEAL stays lit once its step has played (or it cast in an earlier pass)
     const round = state.roundState;
+    const castSealIds = roundRevealCastSealIds();
     const triggeredClass = roundRevealAnimationActive()
-      ? pieceIds.includes(revealStep?.id)
+      ? pieceIds.includes(revealStep?.id) || pieceIds.some((id) => castSealIds.has(id))
         ? "triggered"
         : ""
       : pieceIds.some((id) => round?.triggeredPassiveIds?.has(id) && (round?.penaltiesApplied || round?.animatedPassiveIds?.has(id)))

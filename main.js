@@ -652,7 +652,6 @@ LOCALES["el"] = {
   "DAMNED with {n1} or more MEMORY pay {n2}x BOUNTY SIN when eliminated.": "Οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ με {n1} ή περισσότερη ΜΝΗΜΗ πληρώνουν {n2}x ΑΜΑΡΤΙΑ ΦΟΡΤΙΟΥ όταν εξοντώνονται.",
   "DEV": "DEV",
   "Damage dealt": "Ζημιά που έκανες",
-  "Damage in one round": "Ζημιά σε έναν γύρο",
   "Dare.": "Τόλμα.",
   "Dark Talisman": "Σκοτεινό Φυλαχτό",
   "Darling, I already own that.": "Αγάπη μου, αυτό το έχω ήδη.",
@@ -1097,7 +1096,6 @@ LOCALES["el"] = {
   "Most KOs": "Περισσότερα KO",
   "Most MASSACRES": "Περισσότερα ΜΑΚΕΛΕΙΑ",
   "Most SIN held": "Περισσότερη ΑΜΑΡΤΙΑ στην κατοχή σου",
-  "Most damage": "Περισσότερη ζημιά",
   "Most played ARTIFACT": "Πιο συχνό ΚΕΙΜΗΛΙΟ",
   "Most played SEAL": "Πιο συχνή ΣΦΡΑΓΙΔΑ",
   "Most played build": "Πιο συχνό build",
@@ -1493,6 +1491,9 @@ LOCALES["el"] = {
   "Three tricks in one breath?": "Τρία κόλπα με μία ανάσα;",
   "To go back all you have to do is defeat all other Damned in the game I've devised for all you heedless.": "Για να γυρίσεις πίσω, το μόνο που έχεις να κάνεις είναι να νικήσεις όλους τους άλλους Καταδικασμένους στο παιχνίδι που έχω επινοήσει για όλους εσάς τους απερίσκεπτους.",
   "Total ARTIFACTS used": "Σύνολο ΚΕΙΜΗΛΙΩΝ που χρησιμοποιήθηκαν",
+  "Total damage": "Συνολική ζημιά",
+  "Total damage in one run": "Συνολική ζημιά σε ένα run",
+  "Total damage in one round": "Συνολική ζημιά σε έναν γύρο",
   "Touch it and He comes.": "Άγγιξέ το και έρχεται Εκείνος.",
   "Trees don't have souls, ol' capital G said so.": "Τα δέντρα δεν έχουν ψυχή, το 'πε ο Μεγάλος με κεφαλαίο Θ.",
   "Tricky · placeholder for the playtest": "Tricky · προσωρινό για το playtest",
@@ -1668,6 +1669,7 @@ LOCALES["el"] = {
   "he wrote the cover.": "έγραψε το εξώφυλλο.",
   "in a row": "στη σειρά",
   "in one run": "σε ένα run",
+  "in one round": "σε έναν γύρο",
   "in the Devil's Offerings": "στις Προσφορές του Διαβόλου",
   "its BOSS BOUNTY in my pocket": "το ΦΟΡΤΙΟ BOSS του στην τσέπη μου",
   "its BOSS BOUNTY": "το ΦΟΡΤΙΟ BOSS του",
@@ -2363,7 +2365,6 @@ LOCALES["de"] = {
   "DAMNED with {n1} or more MEMORY pay {n2}x BOUNTY SIN when eliminated.": "VERURTEILTE mit {n1} oder mehr GEDÄCHTNIS zahlen beim Ausscheiden {n2}x LADUNGS-SÜNDE.",
   "DEV": "DEV",
   "Damage dealt": "Verursachter Schaden",
-  "Damage in one round": "Schaden in einer Runde",
   "Dare.": "Trau dich.",
   "Dark Talisman": "Dunkler Talisman",
   "Darling, I already own that.": "Schätzchen, das gehört mir schon.",
@@ -2808,7 +2809,6 @@ LOCALES["de"] = {
   "Most KOs": "Meiste KOs",
   "Most MASSACRES": "Meiste MASSAKER",
   "Most SIN held": "Meiste SÜNDE im Besitz",
-  "Most damage": "Meister Schaden",
   "Most played ARTIFACT": "Meistgespieltes ARTEFAKT",
   "Most played SEAL": "Meistgespieltes SIEGEL",
   "Most played build": "Meistgespielter Build",
@@ -3204,6 +3204,9 @@ LOCALES["de"] = {
   "Three tricks in one breath?": "Drei Tricks in einem Atemzug?",
   "To go back all you have to do is defeat all other Damned in the game I've devised for all you heedless.": "Um zurückzukehren, musst du nur alle anderen Verurteilten in dem Spiel besiegen, das ich mir für euch Achtlose ausgedacht habe.",
   "Total ARTIFACTS used": "Benutzte ARTEFAKTE insgesamt",
+  "Total damage": "Gesamtschaden",
+  "Total damage in one run": "Gesamtschaden in einem Run",
+  "Total damage in one round": "Gesamtschaden in einer Runde",
   "Touch it and He comes.": "Berühr es und Er kommt.",
   "Trees don't have souls, ol' capital G said so.": "Bäume haben keine Seelen, der gute alte Große G hat's gesagt.",
   "Tricky · placeholder for the playtest": "Tricky · Platzhalter für den Playtest",
@@ -3379,6 +3382,7 @@ LOCALES["de"] = {
   "he wrote the cover.": "er hat den Einband geschrieben.",
   "in a row": "in Folge",
   "in one run": "in einem Run",
+  "in one round": "in einer Runde",
   "in the Devil's Offerings": "in den Teufelsgaben",
   "its BOSS BOUNTY in my pocket": "seine BOSS-LADUNG in meiner Tasche",
   "its BOSS BOUNTY": "seine BOSS-LADUNG",
@@ -4075,7 +4079,6 @@ LOCALES["es"] = {
   "DAMNED with {n1} or more MEMORY pay {n2}x BOUNTY SIN when eliminated.": "Los CONDENADOS con {n1} o más de MEMORIA pagan {n2}x PECADO de CARGA al ser eliminados.",
   "DEV": "DEV",
   "Damage dealt": "Daño infligido",
-  "Damage in one round": "Daño en una ronda",
   "Dare.": "Atrévete.",
   "Dark Talisman": "Talismán Oscuro",
   "Darling, I already own that.": "Cariño, eso ya es mío.",
@@ -4520,7 +4523,6 @@ LOCALES["es"] = {
   "Most KOs": "Más KOs",
   "Most MASSACRES": "Más MASACRES",
   "Most SIN held": "Más PECADO acumulado",
-  "Most damage": "Más daño",
   "Most played ARTIFACT": "ARTEFACTO más usado",
   "Most played SEAL": "SELLO más usado",
   "Most played build": "Build más usada",
@@ -4916,6 +4918,9 @@ LOCALES["es"] = {
   "Three tricks in one breath?": "¿Tres trucos de un tirón?",
   "To go back all you have to do is defeat all other Damned in the game I've devised for all you heedless.": "Para volver, lo único que tienes que hacer es derrotar a todos los demás Condenados en el juego que he ideado para todos vosotros, insensatos.",
   "Total ARTIFACTS used": "ARTEFACTOS usados en total",
+  "Total damage": "Daño total",
+  "Total damage in one run": "Daño total en una partida",
+  "Total damage in one round": "Daño total en una ronda",
   "Touch it and He comes.": "Tócalo y Él viene.",
   "Trees don't have souls, ol' capital G said so.": "Los árboles no tienen alma, lo dijo el viejo de la D mayúscula.",
   "Tricky · placeholder for the playtest": "Tricky · provisional para el playtest",
@@ -5091,6 +5096,7 @@ LOCALES["es"] = {
   "he wrote the cover.": "él escribió la portada.",
   "in a row": "seguidos",
   "in one run": "en una partida",
+  "in one round": "en una ronda",
   "in the Devil's Offerings": "en las Ofrendas del Diablo",
   "its BOSS BOUNTY in my pocket": "su CARGA de BOSS en mi bolsillo",
   "its BOSS BOUNTY": "su CARGA de BOSS",
@@ -5879,7 +5885,6 @@ LOCALES["zh-Hans"] = {
   "DAMNED with {n1} or more MEMORY pay {n2}x BOUNTY SIN when eliminated.": "记忆达到{n1}或以上的罪人被淘汰时支付{n2}倍负担罪孽。",
   "DEV": "DEV",
   "Damage dealt": "造成的伤害",
-  "Damage in one round": "单回合伤害",
   "Dare.": "有种你就来。",
   "Dark Talisman": "黑暗护符",
   "Darling, I already own that.": "亲爱的，那个我已经有了。",
@@ -6324,7 +6329,6 @@ LOCALES["zh-Hans"] = {
   "Most KOs": "最多KO",
   "Most MASSACRES": "最多屠杀",
   "Most SIN held": "最多持有罪孽",
-  "Most damage": "最高伤害",
   "Most played ARTIFACT": "最常用法器",
   "Most played SEAL": "最常用印记",
   "Most played build": "最常用构筑",
@@ -6720,6 +6724,9 @@ LOCALES["zh-Hans"] = {
   "Three tricks in one breath?": "一口气三个花招？",
   "To go back all you have to do is defeat all other Damned in the game I've devised for all you heedless.": "要回去，你只需在我为你们这些冒失鬼设计的游戏里打败所有其他罪人。",
   "Total ARTIFACTS used": "已使用法器总数",
+  "Total damage": "总伤害",
+  "Total damage in one run": "单局总伤害",
+  "Total damage in one round": "单回合总伤害",
   "Touch it and He comes.": "碰它，祂就会来。",
   "Trees don't have souls, ol' capital G said so.": "树没有灵魂，大写的那位老兄说的。",
   "Tricky · placeholder for the playtest": "Tricky · 试玩临时占位",
@@ -6895,6 +6902,7 @@ LOCALES["zh-Hans"] = {
   "he wrote the cover.": "封面是他写的。",
   "in a row": "连续",
   "in one run": "单局",
+  "in one round": "单回合",
   "in the Devil's Offerings": "在恶魔献礼中",
   "its BOSS BOUNTY in my pocket": "它的BOSS负担进我的口袋",
   "its BOSS BOUNTY": "它的BOSS负担",
@@ -13628,8 +13636,8 @@ const NEW_RECORD_LABELS = {
   mostCriticals: "Most CRITICALS",
   mostEliminations: "Most KOs",
   mostBossEliminations: "Most BOSS kills",
-  mostOverallDamage: "Most damage dealt",
-  mostSingleRoundDamage: "Most damage in one round",
+  mostOverallDamage: "Total damage in one run",
+  mostSingleRoundDamage: "Total damage in one round",
   mostPentakills: "Most MASSACRES",
   mostRoundEliminations: "Most KOs in one round",
   mostOverallSealDamage: "Most damage by one SEAL",
@@ -20318,20 +20326,40 @@ function roundRevealEventMatchesSeal(id, event) {
   );
 }
 
+// SEALS that multiply the damage the DAMNED take: they cast last in the READY animation,
+// since they multiply what every other SEAL dealt (owner's rule, Nov 2026)
+const DAMAGE_MULTIPLIER_SEAL_IDS = new Set(["p74", "p75", "p76", "p77", "p78", "p79", "p80"]);
+
+function isDamageMultiplierSealStep(id) {
+  if (DAMAGE_MULTIPLIER_SEAL_IDS.has(id)) return true;
+  // Seal of the Father only multiplies with its "double damage" blessing
+  if (id === "p131") return trinityFatherBlessing() === "double";
+  // Seal of Amy's step is the SEAL it copied this round
+  if (id === AMY_SEAL_ID) {
+    const copiedId = amyCopyThisRound();
+    return Boolean(copiedId && copiedId !== AMY_SEAL_ID && isDamageMultiplierSealStep(copiedId));
+  }
+  return false;
+}
+
 // every SEAL that triggered this round and has not been animated yet, including ones whose
 // condition was met before READY (they wait for it). onlyIds limits it (the reveal-time Dev SEALS).
+// Damage multipliers go after all the others, each group in trigger order.
 function buildRoundRevealSequence(beforeSnapshot, onlyIds = null) {
   const round = state.roundState;
   if (!round) return [];
   const animated = round.animatedPassiveIds || new Set();
   const finalEvents = (round.roundEvents || []).slice();
-  return Array.from(round.triggeredPassiveIds || [])
-    .filter((id) => PASSIVE_IDS.includes(id) && !animated.has(id) && (!onlyIds || onlyIds.has(id)))
-    .map((id) => ({
+  const ids = Array.from(round.triggeredPassiveIds || []).filter(
+    (id) => PASSIVE_IDS.includes(id) && !animated.has(id) && (!onlyIds || onlyIds.has(id))
+  );
+  return [...ids.filter((id) => !isDamageMultiplierSealStep(id)), ...ids.filter((id) => isDamageMultiplierSealStep(id))].map(
+    (id) => ({
       id,
       name: roundRevealSealName(id),
       events: finalEvents.filter((event) => roundRevealEventMatchesSeal(id, event))
-    }));
+    })
+  );
 }
 
 // a SEAL that acted before the snapshot is already counted in the snapshot's SOUL and SIN;
@@ -25662,8 +25690,8 @@ function renderRecordsMenu() {
       runPlaque("mostEliminations", "Most KOs", "in one run", { size: "hero" }),
       runPlaque("mostPentakills", "Most MASSACRES"),
       runPlaque("mostRoundEliminations", "KOs in one round"),
-      runPlaque("mostOverallDamage", "Most damage"),
-      runPlaque("mostSingleRoundDamage", "Damage in one round"),
+      runPlaque("mostOverallDamage", "Total damage", "in one run"),
+      runPlaque("mostSingleRoundDamage", "Total damage", "in one round"),
       lifetimePlaque("DAMNED eliminated", progress.stats.eliminations || 0, "all time"),
       lifetimePlaque("Demons slain", progress.stats.goeticKills || 0, "all time"),
       lifetimePlaque("MASSACRES in a row", progress.best.pentakillStreak || 0, "in one run"),
@@ -26083,6 +26111,21 @@ function currentRoundRevealStep() {
 
 function roundRevealEffectActive() {
   return state.roundRevealAnimation?.active && state.roundRevealAnimation.phase === "effect";
+}
+
+// SEALS whose cast has already played: earlier steps of this animation, and SEALS
+// animated in an earlier pass this round (the reveal-time Dev SEALS)
+function roundRevealCastSealIds() {
+  const animation = state.roundRevealAnimation;
+  if (!animation?.active) return new Set();
+  const sequence = animation.sequence || [];
+  const cast = new Set(sequence.slice(0, Math.max(0, animation.stepIndex)).map((step) => step.id));
+  const inThisPass = new Set(sequence.map((step) => step.id));
+  const round = state.roundState;
+  (round?.animatedPassiveIds || new Set()).forEach((id) => {
+    if (!inThisPass.has(id) && round?.triggeredPassiveIds?.has(id)) cast.add(id);
+  });
+  return cast;
 }
 
 function roundRevealVisibleSealIds() {
@@ -28222,9 +28265,11 @@ function renderPassives() {
       pieceIds.includes(revealStep?.id) ? (roundRevealEffectActive() ? "round-reveal-effect" : "round-reveal-active") : "";
     // a SEAL lights up only once its trigger has been shown, which is after READY
     // (or in the reveal-time Dev SEAL animation); after READY anything new lights up straight away
+    // during the animation a SEAL stays lit once its step has played (or it cast in an earlier pass)
     const round = state.roundState;
+    const castSealIds = roundRevealCastSealIds();
     const triggeredClass = roundRevealAnimationActive()
-      ? pieceIds.includes(revealStep?.id)
+      ? pieceIds.includes(revealStep?.id) || pieceIds.some((id) => castSealIds.has(id))
         ? "triggered"
         : ""
       : pieceIds.some((id) => round?.triggeredPassiveIds?.has(id) && (round?.penaltiesApplied || round?.animatedPassiveIds?.has(id)))

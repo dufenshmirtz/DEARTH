@@ -2170,20 +2170,40 @@ function roundRevealEventMatchesSeal(id, event) {
   );
 }
 
+// SEALS that multiply the damage the DAMNED take: they cast last in the READY animation,
+// since they multiply what every other SEAL dealt (owner's rule, Nov 2026)
+const DAMAGE_MULTIPLIER_SEAL_IDS = new Set(["p74", "p75", "p76", "p77", "p78", "p79", "p80"]);
+
+function isDamageMultiplierSealStep(id) {
+  if (DAMAGE_MULTIPLIER_SEAL_IDS.has(id)) return true;
+  // Seal of the Father only multiplies with its "double damage" blessing
+  if (id === "p131") return trinityFatherBlessing() === "double";
+  // Seal of Amy's step is the SEAL it copied this round
+  if (id === AMY_SEAL_ID) {
+    const copiedId = amyCopyThisRound();
+    return Boolean(copiedId && copiedId !== AMY_SEAL_ID && isDamageMultiplierSealStep(copiedId));
+  }
+  return false;
+}
+
 // every SEAL that triggered this round and has not been animated yet, including ones whose
 // condition was met before READY (they wait for it). onlyIds limits it (the reveal-time Dev SEALS).
+// Damage multipliers go after all the others, each group in trigger order.
 function buildRoundRevealSequence(beforeSnapshot, onlyIds = null) {
   const round = state.roundState;
   if (!round) return [];
   const animated = round.animatedPassiveIds || new Set();
   const finalEvents = (round.roundEvents || []).slice();
-  return Array.from(round.triggeredPassiveIds || [])
-    .filter((id) => PASSIVE_IDS.includes(id) && !animated.has(id) && (!onlyIds || onlyIds.has(id)))
-    .map((id) => ({
+  const ids = Array.from(round.triggeredPassiveIds || []).filter(
+    (id) => PASSIVE_IDS.includes(id) && !animated.has(id) && (!onlyIds || onlyIds.has(id))
+  );
+  return [...ids.filter((id) => !isDamageMultiplierSealStep(id)), ...ids.filter((id) => isDamageMultiplierSealStep(id))].map(
+    (id) => ({
       id,
       name: roundRevealSealName(id),
       events: finalEvents.filter((event) => roundRevealEventMatchesSeal(id, event))
-    }));
+    })
+  );
 }
 
 // a SEAL that acted before the snapshot is already counted in the snapshot's SOUL and SIN;
