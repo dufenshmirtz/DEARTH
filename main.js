@@ -9645,7 +9645,7 @@ const AUDIO_LOUDNESS = {
   "assets/audio/music/hell-is-round-the-corner-placeholder.mp3": { m: -11.1, i: -15 },
   "assets/audio/nextroundSound.mp3": { m: -5.1, i: -7.2 },
   "assets/audio/sfx/artifact-buy.mp3": { m: -17, i: -19.9 },
-  "assets/audio/sfx/artifact-fizzle.mp3": { m: -18.6, i: -21 },
+  "assets/audio/sfx/artifact-fail-808.mp3": { m: -8.8, i: -12.9 },
   "assets/audio/sfx/boss-arrive.mp3": { m: -15.7, i: -18.1 },
   "assets/audio/sfx/bounty-down.mp3": { m: -21, i: -24.1 },
   "assets/audio/sfx/bounty-up.mp3": { m: -21, i: -23.5 },
@@ -9820,9 +9820,10 @@ const GAME_SFX = {
   codexPage: { srcs: [1, 2, 3, 4, 5].map((n) => `assets/audio/intro/intro-pencil-${n}.mp3`), tier: "ui", pitch: 0.1 },
   codexNewPage: { srcs: ["assets/audio/intro/intro-burn.mp3"], tier: "accent" },
   menuSatanOpen: { srcs: [SEAL_PURCHASE_SFX_SRC], tier: "quiet", rate: 0.8 },
-  // PvP (08-pvp.js): an ARTIFACT that failed to cast fizzles out (a soft, short falling tone; synthesised
-  // placeholder, Nov 27 2026); the winner gets the pact sound, deeper
-  pvpFizzle: { srcs: ["assets/audio/sfx/artifact-fizzle.mp3"], tier: "effect", pitch: 0.04 },
+  // PvP (08-pvp.js): an ARTIFACT that failed to cast gets a short 808 bass drum (the owner's pick, Nov 28 2026:
+  // Pixabay "808 bass drum" by mrstokes302, id 421219; leading silence cut, faded out at 1.2 s);
+  // the winner gets the pact sound, deeper
+  pvpFizzle: { srcs: ["assets/audio/sfx/artifact-fail-808.mp3"], tier: "effect" },
   pvpWinner: { srcs: ["assets/audio/intro/intro-evil.mp3"], tier: "stinger", rate: 0.92, duck: 3000 }
 };
 
