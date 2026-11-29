@@ -2177,6 +2177,8 @@ function watchMoments() {
   });
 
   if (now.hp > before.hp && !now.gameOver) momentSfx("heal", beat);
+  // the shown SOUL reaches 0: the SOUL box turns red (soul-gone) and the bell rings, right then
+  if (state.mode === "arcade" && before.hp > 0 && now.hp <= 0) ringDeathBell();
   if (now.credits > before.credits) momentSfx("sinGain", tier || newDowns.length ? beat + 380 : beat);
 
   if (!before.pentakill && now.pentakill) {
@@ -2211,13 +2213,12 @@ function watchMoments() {
 
 // ==========================================================================
 // Last breath (owner's design, Nov 2026): the death round plays out like any other round.
-// When its animations are over your SOUL drains to 0, the SOUL box turns red with a bell,
-// then the screen falls into black in small stutters, a little awry, and the death card
-// comes in. A click, Enter, Space or Esc skips straight to the card.
+// The SOUL box turns red with a bell the moment the shown SOUL reaches 0 (.soul-gone).
+// When the round's animations are over the screen falls into black in small stutters
+// (the board itself stays still), and the death card comes in. A click, Enter, Space or Esc skips straight to the card.
 // ==========================================================================
 const LAST_BREATH_TIMING = {
-  red: HEALTH_GHOST_DELAY_MS + HEALTH_GHOST_DRAIN_MS + 120, // the SOUL bar has drained to 0
-  hold: 1500, // the red box and the bell, before the fall
+  hold: 2000, // the red SOUL box and the bell, before the fall
   fall: 3400, // the stuttering fade to black
   cardIn: 900 // the death card's own fade-in (game-over-in), over the black
 };
@@ -2242,7 +2243,7 @@ function startLastBreath() {
   clearLastBreath();
   // no page to draw on (the test harness): straight to the death card
   if (!document.body?.insertAdjacentHTML) return;
-  lastBreath = { phase: "drain", timer: null, rang: false };
+  lastBreath = { phase: "red", timer: null };
   // outside #app, so renders never touch it; it also catches the clicks meant to skip
   document.body.insertAdjacentHTML("beforeend", `<div class="last-breath" aria-hidden="true"><div class="last-breath-black"></div></div>`);
   document.querySelector(".last-breath")?.addEventListener("pointerdown", (event) => {
@@ -2251,7 +2252,8 @@ function startLastBreath() {
     skipLastBreath();
   });
   document.addEventListener("keydown", lastBreathKeydown, true);
-  lastBreath.timer = setTimeout(lastBreathRed, lastBreathMs(LAST_BREATH_TIMING.red));
+  ringDeathBell();
+  lastBreath.timer = setTimeout(lastBreathFall, lastBreathMs(LAST_BREATH_TIMING.hold));
 }
 
 function lastBreathKeydown(event) {
@@ -2261,18 +2263,12 @@ function lastBreathKeydown(event) {
   if (!event.repeat) skipLastBreath();
 }
 
-function lastBreathRing() {
-  if (!lastBreath || lastBreath.rang) return;
-  lastBreath.rang = true;
+// once per death: when the shown SOUL reaches 0 (watchMoments), or when the last breath starts
+function ringDeathBell() {
+  const round = state.roundState;
+  if (!round || round.deathBellRung) return;
+  round.deathBellRung = true;
   momentSfx("deathBell");
-}
-
-function lastBreathRed() {
-  if (!lastBreath) return;
-  lastBreath.phase = "red";
-  document.body.classList.add("last-breath-red");
-  lastBreathRing();
-  lastBreath.timer = setTimeout(lastBreathFall, lastBreathMs(LAST_BREATH_TIMING.hold));
 }
 
 function lastBreathFall() {
@@ -2292,7 +2288,7 @@ function lastBreathFall() {
 function lastBreathCard() {
   if (!lastBreath || lastBreath.phase === "card") return;
   clearTimeout(lastBreath.timer);
-  lastBreathRing();
+  ringDeathBell();
   lastBreath.phase = "card";
   document.removeEventListener("keydown", lastBreathKeydown, true);
   // the board stands straight again behind full black while the card fades in over it
@@ -2318,7 +2314,7 @@ function clearLastBreath() {
   if (!document.body?.classList) return;
   document.removeEventListener("keydown", lastBreathKeydown, true);
   document.querySelectorAll(".last-breath").forEach((element) => element.remove());
-  document.body.classList.remove("last-breath-red", "last-breath-fall", "last-breath-dark");
+  document.body.classList.remove("last-breath-fall", "last-breath-dark");
   document.body.style.removeProperty("--last-breath-ms");
 }
 
@@ -2404,7 +2400,7 @@ function renderTopbar() {
   return `
     <section class="topbar" aria-label="${t("Run status")}">
       ${renderTargetPanel()}
-      <div class="stat-card health-wrap">
+      <div class="stat-card health-wrap${state.mode === "arcade" && playerDisplay.hp <= 0 ? " soul-gone" : ""}">
         ${playerDamageBadge}
         ${playerHealBadge}
         <div class="health-row">
