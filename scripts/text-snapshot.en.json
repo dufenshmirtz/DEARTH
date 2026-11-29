@@ -29718,13 +29718,15 @@
       "Tiago-89 took 16 damage.",
       "Zilon took 16 damage.",
       "Wei-97 took 41 damage.",
-      "Antek-49 took 26 damage."
+      "Antek-49 took 26 damage.",
+      "SEAL of Murmur dealt 2 damage to Lucia-11.",
+      "SEAL of Murmur dealt 2 damage to Zilon."
      ]
     }
    ],
    "sealStats": {
     "p31": {
-     "damage": 108,
+     "damage": 112,
      "healing": 0,
      "credits": 0,
      "saved": 0,
@@ -29733,7 +29735,7 @@
      "bountyRemoved": 0,
      "personality": 0,
      "poisonDamage": 0,
-     "triggers": 13
+     "triggers": 14
     },
     "p19": {
      "damage": 285,
@@ -29802,8 +29804,8 @@
      "63",
      "Memory",
      "No memory",
-     "-7",
-     "SOUL 54/61",
+     "-9",
+     "SOUL 52/61",
      "Tiago-89",
      "8",
      "+6",
@@ -29821,8 +29823,8 @@
      "86",
      "Memory",
      "17 rounds",
-     "-16",
-     "SOUL 12/130",
+     "-18",
+     "SOUL 10/130",
      "Wei-97",
      "11",
      "+6",
@@ -29859,7 +29861,7 @@
      "Massacres",
      "3",
      "Damage dealt",
-     "1724",
+     "1728",
      "Best round damage",
      "179",
      "Strongest SEAL",
@@ -29927,7 +29929,7 @@
      "[title] SIN",
      "[aria-label] SIN",
      "[title] Anchor",
-     "[data-tooltip] -7 SOUL from Target difference",
+     "[data-tooltip] -7 SOUL from Target difference\n-2 SOUL from Seal of Murmur",
      "[title] Tiago-89 (Portugal)",
      "[title] SIN",
      "[aria-label] SIN",
@@ -29938,7 +29940,7 @@
      "[title] SIN",
      "[aria-label] SIN",
      "[title] Boss",
-     "[data-tooltip] -16 SOUL from Target difference",
+     "[data-tooltip] -16 SOUL from Target difference\n-2 SOUL from Seal of Murmur",
      "[title] Wei-97 (China)",
      "[title] SIN",
      "[aria-label] SIN",
@@ -30019,8 +30021,8 @@
      "63",
      "Memory",
      "No memory",
-     "-7",
-     "SOUL 54/61",
+     "-9",
+     "SOUL 52/61",
      "Tiago-89",
      "8",
      "+6",
@@ -30038,8 +30040,8 @@
      "86",
      "Memory",
      "17 rounds",
-     "-16",
-     "SOUL 12/130",
+     "-18",
+     "SOUL 10/130",
      "Wei-97",
      "11",
      "+6",
@@ -30076,7 +30078,7 @@
      "Massacres",
      "3",
      "Damage dealt",
-     "1724",
+     "1728",
      "Best round damage",
      "179",
      "Strongest SEAL",
@@ -30155,7 +30157,7 @@
      "[title] SIN",
      "[aria-label] SIN",
      "[title] Anchor",
-     "[data-tooltip] -7 SOUL from Target difference",
+     "[data-tooltip] -7 SOUL from Target difference\n-2 SOUL from Seal of Murmur",
      "[title] Tiago-89 (Portugal)",
      "[title] SIN",
      "[aria-label] SIN",
@@ -30166,7 +30168,7 @@
      "[title] SIN",
      "[aria-label] SIN",
      "[title] Boss",
-     "[data-tooltip] -16 SOUL from Target difference",
+     "[data-tooltip] -16 SOUL from Target difference\n-2 SOUL from Seal of Murmur",
      "[title] Wei-97 (China)",
      "[title] SIN",
      "[aria-label] SIN",
@@ -30249,8 +30251,8 @@
      "63",
      "Memory",
      "No memory",
-     "-7",
-     "SOUL 54/61",
+     "-9",
+     "SOUL 52/61",
      "Tiago-89",
      "8",
      "+6",
@@ -30268,8 +30270,8 @@
      "86",
      "Memory",
      "17 rounds",
-     "-16",
-     "SOUL 12/130",
+     "-18",
+     "SOUL 10/130",
      "Wei-97",
      "11",
      "+6",
@@ -30306,7 +30308,7 @@
      "Massacres",
      "3",
      "Damage dealt",
-     "1724",
+     "1728",
      "Best round damage",
      "179",
      "Strongest SEAL",
@@ -30422,7 +30424,7 @@
      "[title] SIN",
      "[aria-label] SIN",
      "[title] Anchor",
-     "[data-tooltip] -7 SOUL from Target difference",
+     "[data-tooltip] -7 SOUL from Target difference\n-2 SOUL from Seal of Murmur",
      "[title] Tiago-89 (Portugal)",
      "[title] SIN",
      "[aria-label] SIN",
@@ -30433,7 +30435,7 @@
      "[title] SIN",
      "[aria-label] SIN",
      "[title] Boss",
-     "[data-tooltip] -16 SOUL from Target difference",
+     "[data-tooltip] -16 SOUL from Target difference\n-2 SOUL from Seal of Murmur",
      "[title] Wei-97 (China)",
      "[title] SIN",
      "[aria-label] SIN",
@@ -30529,8 +30531,8 @@
      "63",
      "Memory",
      "No memory",
-     "-7",
-     "SOUL 54/61",
+     "-9",
+     "SOUL 52/61",
      "Tiago-89",
      "8",
      "+6",
@@ -30548,8 +30550,8 @@
      "86",
      "Memory",
      "17 rounds",
-     "-16",
-     "SOUL 12/130",
+     "-18",
+     "SOUL 10/130",
      "Wei-97",
      "11",
      "+6",
@@ -30586,7 +30588,7 @@
      "Massacres",
      "3",
      "Damage dealt",
-     "1724",
+     "1728",
      "Best round damage",
      "179",
      "Strongest SEAL",
@@ -30668,7 +30670,7 @@
      "[title] SIN",
      "[aria-label] SIN",
      "[title] Anchor",
-     "[data-tooltip] -7 SOUL from Target difference",
+     "[data-tooltip] -7 SOUL from Target difference\n-2 SOUL from Seal of Murmur",
      "[title] Tiago-89 (Portugal)",
      "[title] SIN",
      "[aria-label] SIN",
@@ -30679,7 +30681,7 @@
      "[title] SIN",
      "[aria-label] SIN",
      "[title] Boss",
-     "[data-tooltip] -16 SOUL from Target difference",
+     "[data-tooltip] -16 SOUL from Target difference\n-2 SOUL from Seal of Murmur",
      "[title] Wei-97 (China)",
      "[title] SIN",
      "[aria-label] SIN",
@@ -30760,8 +30762,8 @@
      "63",
      "Memory",
      "No memory",
-     "-7",
-     "SOUL 54/61",
+     "-9",
+     "SOUL 52/61",
      "Tiago-89",
      "8",
      "+6",
@@ -30779,8 +30781,8 @@
      "86",
      "Memory",
      "17 rounds",
-     "-16",
-     "SOUL 12/130",
+     "-18",
+     "SOUL 10/130",
      "Wei-97",
      "11",
      "+6",
@@ -30817,7 +30819,7 @@
      "Massacres",
      "3",
      "Damage dealt",
-     "1724",
+     "1728",
      "Best round damage",
      "179",
      "Strongest SEAL",
@@ -30923,7 +30925,7 @@
      "[title] SIN",
      "[aria-label] SIN",
      "[title] Anchor",
-     "[data-tooltip] -7 SOUL from Target difference",
+     "[data-tooltip] -7 SOUL from Target difference\n-2 SOUL from Seal of Murmur",
      "[title] Tiago-89 (Portugal)",
      "[title] SIN",
      "[aria-label] SIN",
@@ -30934,7 +30936,7 @@
      "[title] SIN",
      "[aria-label] SIN",
      "[title] Boss",
-     "[data-tooltip] -16 SOUL from Target difference",
+     "[data-tooltip] -16 SOUL from Target difference\n-2 SOUL from Seal of Murmur",
      "[title] Wei-97 (China)",
      "[title] SIN",
      "[aria-label] SIN",
@@ -31031,8 +31033,8 @@
      "63",
      "Memory",
      "No memory",
-     "-7",
-     "SOUL 54/61",
+     "-9",
+     "SOUL 52/61",
      "Tiago-89",
      "8",
      "+6",
@@ -31050,8 +31052,8 @@
      "86",
      "Memory",
      "17 rounds",
-     "-16",
-     "SOUL 12/130",
+     "-18",
+     "SOUL 10/130",
      "Wei-97",
      "11",
      "+6",
@@ -31088,7 +31090,7 @@
      "Massacres",
      "3",
      "Damage dealt",
-     "1724",
+     "1728",
      "Best round damage",
      "179",
      "Strongest SEAL",
@@ -31179,7 +31181,7 @@
      "[title] SIN",
      "[aria-label] SIN",
      "[title] Anchor",
-     "[data-tooltip] -7 SOUL from Target difference",
+     "[data-tooltip] -7 SOUL from Target difference\n-2 SOUL from Seal of Murmur",
      "[title] Tiago-89 (Portugal)",
      "[title] SIN",
      "[aria-label] SIN",
@@ -31190,7 +31192,7 @@
      "[title] SIN",
      "[aria-label] SIN",
      "[title] Boss",
-     "[data-tooltip] -16 SOUL from Target difference",
+     "[data-tooltip] -16 SOUL from Target difference\n-2 SOUL from Seal of Murmur",
      "[title] Wei-97 (China)",
      "[title] SIN",
      "[aria-label] SIN",
@@ -32831,7 +32833,23 @@
       "Ravi-17 took 4 damage.",
       "Amelie-91 took 13 damage.",
       "Ana-54 took 10 damage.",
-      "Kalha took 18 damage."
+      "Kalha took 18 damage.",
+      "Seal of Andromalius gave Haruto-98's 2 SIN to Kalha.",
+      "Seal of Andromalius eliminated Haruto-98 for having 2 SIN.",
+      "Seal of Andromalius gave Ravi-17's 1 SIN to Kalha.",
+      "Seal of Andromalius eliminated Ravi-17 for having 1 SIN.",
+      "Seal of Andromalius gave Amelie-91's 1 SIN to Kalha.",
+      "Seal of Andromalius eliminated Amelie-91 for having 1 SIN.",
+      "Seal of Andromalius gave Ana-54's 1 SIN to Kalha.",
+      "Seal of Andromalius eliminated Ana-54 for having 1 SIN.",
+      "Haruto-98 was eliminated. No SIN paid.",
+      "DAMNED kill tried to heal you, but no SOUL was recovered.",
+      "Ravi-17 was eliminated. No SIN paid.",
+      "DAMNED kill tried to heal you, but no SOUL was recovered.",
+      "Amelie-91 was eliminated. No SIN paid.",
+      "DAMNED kill tried to heal you, but no SOUL was recovered.",
+      "Ana-54 was eliminated. No SIN paid.",
+      "DAMNED kill tried to heal you, but no SOUL was recovered."
      ]
     }
    ],
@@ -32854,11 +32872,11 @@
      "credits": 0,
      "saved": 0,
      "memory": 0,
-     "bounty": 16,
+     "bounty": 21,
      "bountyRemoved": 0,
      "personality": 0,
      "poisonDamage": 0,
-     "triggers": 10
+     "triggers": 11
     },
     "p48": {
      "damage": 0,
@@ -33511,7 +33529,10 @@
       "Freja-38 took 7 damage.",
       "Luiza-50 was eliminated. +2 SIN.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Samigina paid 4 memory SIN from Luiza-50."
+      "Seal of Samigina paid 4 memory SIN from Luiza-50.",
+      "SEAL of Decarabia dealt 3 MEMORY damage to Dewi-40.",
+      "SEAL of Decarabia dealt 18 MEMORY damage to Kalha.",
+      "SEAL of Decarabia dealt 3 MEMORY damage to Freja-38."
      ]
     }
    ],
@@ -33565,7 +33586,7 @@
      "triggers": 24
     },
     "p52": {
-     "damage": 179,
+     "damage": 203,
      "healing": 0,
      "credits": 0,
      "saved": 0,
@@ -33574,7 +33595,7 @@
      "bountyRemoved": 0,
      "personality": 0,
      "poisonDamage": 0,
-     "triggers": 15
+     "triggers": 16
     }
    },
    "screens": {}
@@ -37803,7 +37824,13 @@
       "Sari-19 took 11 damage.",
       "Lukas-83 took 12 damage.",
       "Marco-42 took 10 damage.",
-      "Marco-92 took 3 damage."
+      "Marco-92 took 3 damage.",
+      "SEAL of Satan dealt 16 damage to Kalha by dividing 666 by 44.",
+      "SEAL of Satan dealt 16 damage to Sari-19 by dividing 666 by 44.",
+      "SEAL of Satan dealt 16 damage to Lukas-83 by dividing 666 by 44.",
+      "SEAL of Satan dealt 16 damage to Marco-42 by dividing 666 by 44.",
+      "SEAL of Satan dealt 16 damage to Marco-92 by dividing 666 by 44.",
+      "Seal of Satan current divisor: 44. Damage: 16."
      ]
     }
    ],
@@ -37821,7 +37848,7 @@
      "triggers": 1
     },
     "p111": {
-     "damage": 2692,
+     "damage": 2772,
      "healing": 0,
      "credits": 0,
      "saved": 0,
@@ -37830,7 +37857,7 @@
      "bountyRemoved": 0,
      "personality": 0,
      "poisonDamage": 0,
-     "triggers": 21
+     "triggers": 22
     },
     "p110": {
      "damage": 438,
@@ -40498,7 +40525,9 @@
       "Pyros took 2 damage.",
       "Giulia-69 took 8 damage.",
       "Haruto-11 took 24 damage.",
-      "Jun-92 took 3 damage."
+      "Jun-92 took 3 damage.",
+      "Seal of Sitri gave Giulia-69 +2 MEMORY.",
+      "Pyros's Pyros Gift: Vitriol removed 1 SIN."
      ]
     }
    ],
@@ -40520,12 +40549,12 @@
      "healing": 0,
      "credits": 0,
      "saved": 0,
-     "memory": 11,
+     "memory": 13,
      "bounty": 0,
      "bountyRemoved": 0,
      "personality": 0,
      "poisonDamage": 0,
-     "triggers": 11
+     "triggers": 12
     },
     "p119": {
      "damage": 0,
@@ -42157,7 +42186,8 @@
       "Wei-81 was eliminated. +3 SIN.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
       "Budi-77 was eliminated. +2 SIN.",
-      "DAMNED kill tried to heal you, but no SOUL was recovered."
+      "DAMNED kill tried to heal you, but no SOUL was recovered.",
+      "POISON dealt 5 damage to Selin-66 (1 x 5)."
      ]
     }
    ],
@@ -42171,7 +42201,7 @@
      "bounty": 0,
      "bountyRemoved": 0,
      "personality": 0,
-     "poisonDamage": 35,
+     "poisonDamage": 40,
      "triggers": 9
     },
     "p142": {
@@ -42690,7 +42720,8 @@
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
       "Kalha was eliminated. +26 SIN.",
       "BOSS kill tried to heal you, but no SOUL was recovered.",
-      "Boss kill 2: 1 Seal slot unlocked."
+      "Boss kill 2: 1 Seal slot unlocked.",
+      "POISON dealt 10 damage to Emre-22 (2 x 5)."
      ]
     }
    ],
@@ -42728,7 +42759,7 @@
      "bounty": 0,
      "bountyRemoved": 0,
      "personality": 0,
-     "poisonDamage": 160,
+     "poisonDamage": 170,
      "triggers": 17
     }
    },

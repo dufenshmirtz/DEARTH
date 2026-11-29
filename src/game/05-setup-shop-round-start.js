@@ -2410,6 +2410,11 @@ function performMainAction() {
     finishRoundRevealAnimation();
     return;
   }
+  // the last breath before the death card: skip to the card, never into a new run
+  if (lastBreathHoldsCard()) {
+    skipLastBreath();
+    return;
+  }
   if (state.stage === "guess") submitGuess();
   else if (state.stage === "active") readyRound();
   else if (state.stage === "summary") {

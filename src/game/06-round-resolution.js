@@ -518,42 +518,24 @@ function applyPenalties() {
   applyPendingBotDamageBatch(reactionBotDamages, reactionBotDamageSources, state.bots);
   resolvePlayerDamageMemoryConversions(memoryConversion.conversions);
 
-  if (state.player.hp <= 0) {
-    finishGameOverRound();
-    return;
-  }
-
   queuedPlayerHeals.forEach((entry) => {
     healPlayer(entry.amount, entry.reason, entry.source);
   });
 
   applyEndOfRoundPassives();
 
-  if (state.player.hp <= 0) {
-    finishGameOverRound();
-    return;
-  }
-
   applyRoundEndBossPassiveDamage();
-
-  if (state.player.hp <= 0) {
-    finishGameOverRound();
-    return;
-  }
 
   // the slot machine's DAMAGE from a spin last round lands now (before the PENTAKILL count)
   slotApplyPendingDamage();
-  if (state.player.hp <= 0) {
-    finishGameOverRound();
-    return;
-  }
-
   applyRoundEliminationBonus();
   applyAgaresEarnedSinSpread();
   // Seal of Silence in Heaven: the very last damage of the round, so it multiplies everything taken this round
   applySilenceInHeaven();
   clearTemporaryBotSinBonuses();
 
+  // the death round plays out in full (every damage, SEAL, kill, KARMA drop); at 0 SOUL nothing heals you
+  // any more (healPlayer), and only now does the run end
   if (state.player.hp <= 0) {
     finishGameOverRound();
     return;
@@ -594,6 +576,8 @@ function finishGameOverRound() {
   updateArcadeRecordsFromCurrentRun({ final: true });
   removeArcadeRunSlot(state.currentRunSlotId);
   state.gameOver = true;
+  // the last breath (09-rendering.js) plays before the death card
+  if (state.mode === "arcade" && typeof markLastBreathDue === "function") markLastBreathDue();
   recordRunEnded();
   state.inspectingGameOver = false;
   state.stage = "ended";

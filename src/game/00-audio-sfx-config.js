@@ -105,6 +105,8 @@ const GAME_SFX = {
   finalBosses: { srcs: ["assets/audio/sfx/final-bosses.mp3"], tier: "stinger", duck: 3600 },
   shopSealed: { srcs: ["assets/audio/sfx/shop-sealed.mp3"], tier: "accent" },
   gameOver: { srcs: ["assets/audio/sfx/game-over.mp3"], tier: "stinger", duck: 4500 },
+  // the last breath: the SOUL box turns red (the story's judgement bell, already measured)
+  deathBell: { srcs: ["assets/audio/intro/intro-bell.mp3"], tier: "stinger", duck: 6000 },
   uiHover: { srcs: ["assets/audio/sfx/ui-hover.mp3"], tier: "ui", pitch: 0.1 },
   // what SEALs do to a DAMNED, during the seal animation
   bountyUp: { srcs: ["assets/audio/sfx/bounty-up.mp3"], tier: "effect", pitch: 0.04 },

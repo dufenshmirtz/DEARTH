@@ -275,9 +275,9 @@ function screenTextsOn(game, layout) {
   // the slot machine, Satan's bet and the DEAL button, as after the first win and the first BOSS
   game.run("unlockSlotMachine(); unlockSatanDeal(); advanceAfterSummary();");
   Object.assign(out, tableScenes(game, `${layout}.round2.slots`));
-  // the death card
+  // the death card (the last breath before it skipped)
   game.io.guess = "40";
-  game.run("submitGuess(); readyRound(); finishRoundRevealAnimation(); state.player.hp = 0; advanceAfterSummary();");
+  game.run("submitGuess(); readyRound(); finishRoundRevealAnimation(); state.player.hp = 0; advanceAfterSummary(); skipLastBreath();");
   out[`${layout}.gameover`] = pageText(game, "renderArcadeApp()");
   return out;
 }
@@ -310,7 +310,8 @@ function simulatedRun(seed, sealIds, withScreens) {
       );
       game.run("submitGuess()");
     } else if (stage === "active") {
-      game.run("readyRound(); finishRoundRevealAnimation();");
+      // a death round: the last breath before the death card is skipped
+      game.run("readyRound(); finishRoundRevealAnimation(); if (state.gameOver) skipLastBreath();");
       rounds.push({
         round: game.run("state.round"),
         events: JSON.parse(game.run("JSON.stringify((state.roundState && state.roundState.roundEvents) || [])"))

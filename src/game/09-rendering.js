@@ -2205,7 +2205,121 @@ function watchMoments() {
     }
   }
 
-  if (!before.gameOver && now.gameOver) momentSfx("gameOver");
+  // arcade deaths ring the last breath's bell instead (renderOverlay starts it)
+  if (!before.gameOver && now.gameOver && state.mode !== "arcade") momentSfx("gameOver");
+}
+
+// ==========================================================================
+// Last breath (owner's design, Nov 2026): the death round plays out like any other round.
+// When its animations are over your SOUL drains to 0, the SOUL box turns red with a bell,
+// then the screen falls into black in small stutters, a little awry, and the death card
+// comes in. A click, Enter, Space or Esc skips straight to the card.
+// ==========================================================================
+const LAST_BREATH_TIMING = {
+  red: HEALTH_GHOST_DELAY_MS + HEALTH_GHOST_DRAIN_MS + 120, // the SOUL bar has drained to 0
+  hold: 1500, // the red box and the bell, before the fall
+  fall: 3400, // the stuttering fade to black
+  cardIn: 900 // the death card's own fade-in (game-over-in), over the black
+};
+let lastBreath = null;
+// set by the death itself (finishGameOverRound), so the very first render after it already holds the card back
+let lastBreathDue = false;
+
+function markLastBreathDue() {
+  lastBreathDue = true;
+}
+
+// like the big moments: faster with the animation speed, but at most x2
+function lastBreathMs(ms) {
+  return Math.round(ms / Math.min(animSpeed(), 2));
+}
+
+function lastBreathHoldsCard() {
+  return Boolean(lastBreath && lastBreath.phase !== "card");
+}
+
+function startLastBreath() {
+  clearLastBreath();
+  // no page to draw on (the test harness): straight to the death card
+  if (!document.body?.insertAdjacentHTML) return;
+  lastBreath = { phase: "drain", timer: null, rang: false };
+  // outside #app, so renders never touch it; it also catches the clicks meant to skip
+  document.body.insertAdjacentHTML("beforeend", `<div class="last-breath" aria-hidden="true"><div class="last-breath-black"></div></div>`);
+  document.querySelector(".last-breath")?.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    skipLastBreath();
+  });
+  document.addEventListener("keydown", lastBreathKeydown, true);
+  lastBreath.timer = setTimeout(lastBreathRed, lastBreathMs(LAST_BREATH_TIMING.red));
+}
+
+function lastBreathKeydown(event) {
+  if (!["Enter", " ", "Escape"].includes(event.key)) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if (!event.repeat) skipLastBreath();
+}
+
+function lastBreathRing() {
+  if (!lastBreath || lastBreath.rang) return;
+  lastBreath.rang = true;
+  momentSfx("deathBell");
+}
+
+function lastBreathRed() {
+  if (!lastBreath) return;
+  lastBreath.phase = "red";
+  document.body.classList.add("last-breath-red");
+  lastBreathRing();
+  lastBreath.timer = setTimeout(lastBreathFall, lastBreathMs(LAST_BREATH_TIMING.hold));
+}
+
+function lastBreathFall() {
+  if (!lastBreath) return;
+  // a MASSACRE or BOSS card from the death round is read to the end first
+  if (activeMoment && activeMoment.until > performance.now()) {
+    lastBreath.timer = setTimeout(lastBreathFall, 120);
+    return;
+  }
+  lastBreath.phase = "fall";
+  const duration = lastBreathMs(LAST_BREATH_TIMING.fall);
+  document.body.style.setProperty("--last-breath-ms", `${duration}ms`);
+  document.body.classList.add("last-breath-fall");
+  lastBreath.timer = setTimeout(lastBreathCard, duration);
+}
+
+function lastBreathCard() {
+  if (!lastBreath || lastBreath.phase === "card") return;
+  clearTimeout(lastBreath.timer);
+  lastBreathRing();
+  lastBreath.phase = "card";
+  document.removeEventListener("keydown", lastBreathKeydown, true);
+  // the board stands straight again behind full black while the card fades in over it
+  document.body.classList.remove("last-breath-fall");
+  document.body.classList.add("last-breath-dark");
+  render();
+  lastBreath.timer = setTimeout(clearLastBreath, LAST_BREATH_TIMING.cardIn);
+}
+
+function skipLastBreath() {
+  // not started yet (the round's animations still running): the card comes without it
+  if (!lastBreath) {
+    lastBreathDue = false;
+    return;
+  }
+  lastBreathCard();
+}
+
+function clearLastBreath() {
+  if (lastBreath) clearTimeout(lastBreath.timer);
+  lastBreath = null;
+  lastBreathDue = false;
+  if (!document.body?.classList) return;
+  document.removeEventListener("keydown", lastBreathKeydown, true);
+  document.querySelectorAll(".last-breath").forEach((element) => element.remove());
+  document.body.classList.remove("last-breath-red", "last-breath-fall", "last-breath-dark");
+  document.body.style.removeProperty("--last-breath-ms");
 }
 
 // ==========================================================================
@@ -3188,6 +3302,14 @@ function renderPassives() {
 
 function renderOverlay() {
   if (roundRevealAnimationActive()) return `<div class="overlay"></div>`;
+  // a new run, or Inspect after the card: the last breath is over
+  if (lastBreath && (!state.gameOver || state.inspectingGameOver)) clearLastBreath();
+  // the death round's animations are over: the last breath starts, and the card waits for it
+  if (lastBreathDue && state.gameOver && !state.inspectingGameOver) {
+    lastBreathDue = false;
+    startLastBreath();
+  }
+  if (lastBreathHoldsCard()) return `<div class="overlay"></div>`;
   if (!state.gameOver || state.inspectingGameOver) return `<div class="overlay"></div>`;
   const stats = ensureRunStats();
   // the SEAL that dealt the most damage over the whole run (state.sealStats, as the Records' "Most damage by one SEAL")

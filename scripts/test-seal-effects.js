@@ -3516,6 +3516,26 @@ function poisonRound(passives, guesses = [50, 50, 50, 50, 50]) {
   `;
 }
 
+test("The death round plays out in full: end-of-round damage still lands and kills, then the run ends", () => {
+  game()(`
+    ${poisonRound("[]")}
+    state.stage = "active";
+    state.player.hp = 5;
+    state.bots[0].hp = 10;
+    state.bots[0].poisonCounters = 3;
+    state.slotPendingDamage = [{ round: state.round, percent: 50 }];
+    const before = state.eliminations;
+    applyPenalties();
+    assert.equal(state.player.hp, 0, "the TARGET difference (10) kills you");
+    assert.equal(state.bots[0].eliminated, true, "POISON at the end of the round still kills the DAMNED");
+    assert.equal(state.eliminations, before + 1, "and the kill counts");
+    assert.equal(state.bots[1].lastDamage >= 500, true, "the slot machine's DAMAGE still lands");
+    assert.equal(healPlayer(20, "Test"), 0, "nothing heals you at 0 SOUL");
+    assert.equal(state.gameOver, true);
+    assert.equal(state.stage, "ended");
+  `);
+});
+
 test("POISON deals 5 damage per stack at the end of every round, and ELITE 4th/5th/6th Pentacles of Mars raise it", () => {
   for (const [passives, perStack] of [["[]", 5], ['[["p143", 2]]', 7], ['[["p143", 3], ["p144", 2], ["p145", 3]]', 12]]) {
     game()(`
