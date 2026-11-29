@@ -94,6 +94,7 @@ const GAME_SFX = {
   sealSlam: { srcs: ["assets/audio/sfx/seal-slam.mp3"], tier: "stinger", pitch: 0.04 },
   critical: { srcs: ["assets/audio/sfx/critical.mp3"], tier: "stinger", duck: 900 },
   criticalBell: { srcs: ["assets/audio/sfx/critical-bell.mp3"], tier: "stinger" }, // plays together with `critical` when YOU score a CRITICAL
+  jackpot: { srcs: ["assets/audio/sfx/jackpot-cash.mp3"], tier: "stinger", duck: 1200 }, // three of a kind on the slot machine: a cash register (synthesised placeholder)
   targetLand: { srcs: ["assets/audio/sfx/target-land.mp3"], tier: "accent" },
   sinGain: { srcs: ["assets/audio/sfx/sin-gain-1.mp3", "assets/audio/sfx/sin-gain-2.mp3"], tier: "feedback", pitch: 0.04 },
   heal: { srcs: ["assets/audio/sfx/heal.mp3"], tier: "feedback" },

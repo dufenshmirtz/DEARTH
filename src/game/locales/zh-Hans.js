@@ -34,6 +34,7 @@ LOCALES["zh-Hans"] = {
   "MASSACRE": "屠杀",
   "Massacre": "屠杀",
   "Massacres": "屠杀",
+  "Jackpot": "头奖",
   "Devil's Offerings": "恶魔献礼",
   "Satan's bet": "撒旦的赌约",
   "Jesus' Gifts": "耶稣的恩赐",

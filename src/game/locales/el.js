@@ -34,6 +34,7 @@ LOCALES["el"] = {
   "MASSACRE": "ΜΑΚΕΛΕΙΟ",
   "Massacre": "Μακελειό",
   "Massacres": "Μακελειά",
+  "Jackpot": "Τζάκποτ",
   "Devil's Offerings": "Προσφορές του Διαβόλου",
   "Satan's bet": "Το στοίχημα του Σατανά",
   "Jesus' Gifts": "Τα Δώρα του Ιησού",

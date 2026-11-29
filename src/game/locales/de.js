@@ -34,6 +34,7 @@ LOCALES["de"] = {
   "MASSACRE": "MASSAKER",
   "Massacre": "Massaker",
   "Massacres": "Massaker",
+  "Jackpot": "Jackpot",
   "Devil's Offerings": "Teufelsgaben",
   "Satan's bet": "Satans Wette",
   "Jesus' Gifts": "Jesu Gaben",

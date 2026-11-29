@@ -1970,7 +1970,7 @@ function syncSealRings() {
 // player actually sees, including the step-by-step reveal) and the matching
 // sound, title card, hit-stop and screen shake are fired once.
 // ==========================================================================
-const MOMENT_DURATIONS_MS = { critical: 1500, boss: 2000, finals: 3400, pentakill: 1900 };
+const MOMENT_DURATIONS_MS = { critical: 1500, boss: 2000, finals: 3400, pentakill: 1900, jackpot: 1700 };
 let momentWatch = null;
 let activeMoment = null;
 let momentSeq = 0;

@@ -842,7 +842,7 @@ function slotResolve() {
   const parts = [];
   if (reward.triple) {
     missions.triples += 1;
-    slotSfx("criticalBell");
+    slotJackpotMoment();
   }
   if (reward.sin > 0) {
     const gained = gainCredits(reward.sin, false, SLOT_SOURCE);
@@ -892,6 +892,15 @@ function slotResolve() {
   if (state.player.hp <= 0) finishGameOverRound();
   // a spin can finish a mission (SIN earned, DAMNED eliminated, ...)
   missionsCheck("event");
+}
+
+// three of a kind: the JACKPOT card, a big moment like CRITICAL (startMoment in 09-rendering.js), with a cash register
+function slotJackpotMoment() {
+  slotSfx("jackpot");
+  if (typeof document === "undefined" || typeof document.querySelector !== "function" || typeof startMoment !== "function") return;
+  startMoment("jackpot", t("Jackpot"));
+  hitStop(80);
+  screenShake(7, 420);
 }
 
 // SOUL from the slot machine: nothing blocks it (no BOSS ability, no Padma), it only stops at max SOUL

@@ -320,6 +320,7 @@ LOCALES["el"] = {
   "MASSACRE": "ΜΑΚΕΛΕΙΟ",
   "Massacre": "Μακελειό",
   "Massacres": "Μακελειά",
+  "Jackpot": "Τζάκποτ",
   "Devil's Offerings": "Προσφορές του Διαβόλου",
   "Satan's bet": "Το στοίχημα του Σατανά",
   "Jesus' Gifts": "Τα Δώρα του Ιησού",
@@ -2126,6 +2127,7 @@ LOCALES["de"] = {
   "MASSACRE": "MASSAKER",
   "Massacre": "Massaker",
   "Massacres": "Massaker",
+  "Jackpot": "Jackpot",
   "Devil's Offerings": "Teufelsgaben",
   "Satan's bet": "Satans Wette",
   "Jesus' Gifts": "Jesu Gaben",
@@ -3839,6 +3841,7 @@ LOCALES["es"] = {
   "MASSACRE": "MASACRE",
   "Massacre": "Masacre",
   "Massacres": "Masacres",
+  "Jackpot": "Jackpot",
   "Devil's Offerings": "Ofrendas del Diablo",
   "Satan's bet": "La apuesta de Satanás",
   "Jesus' Gifts": "Dones de Jesús",
@@ -5553,6 +5556,7 @@ LOCALES["zh-Hans"] = {
   "MASSACRE": "屠杀",
   "Massacre": "屠杀",
   "Massacres": "屠杀",
+  "Jackpot": "头奖",
   "Devil's Offerings": "恶魔献礼",
   "Satan's bet": "撒旦的赌约",
   "Jesus' Gifts": "耶稣的恩赐",
@@ -9668,6 +9672,7 @@ const AUDIO_LOUDNESS = {
   "assets/audio/sfx/hit-mid-2.mp3": { m: -16.7, i: -19.6 },
   "assets/audio/sfx/hit-small-1.mp3": { m: -20.1, i: -20.1 },
   "assets/audio/sfx/hit-small-2.mp3": { m: -20.5, i: -20.5 },
+  "assets/audio/sfx/jackpot-cash.mp3": { m: -10.8, i: -14.6 },
   "assets/audio/sfx/karma-gain.mp3": { m: -15, i: -19.1 },
   "assets/audio/sfx/ko.mp3": { m: -13.3, i: -19.3 },
   "assets/audio/sfx/memory-down.mp3": { m: -21, i: -22.7 },
@@ -9783,6 +9788,7 @@ const GAME_SFX = {
   sealSlam: { srcs: ["assets/audio/sfx/seal-slam.mp3"], tier: "stinger", pitch: 0.04 },
   critical: { srcs: ["assets/audio/sfx/critical.mp3"], tier: "stinger", duck: 900 },
   criticalBell: { srcs: ["assets/audio/sfx/critical-bell.mp3"], tier: "stinger" }, // plays together with `critical` when YOU score a CRITICAL
+  jackpot: { srcs: ["assets/audio/sfx/jackpot-cash.mp3"], tier: "stinger", duck: 1200 }, // three of a kind on the slot machine: a cash register (synthesised placeholder)
   targetLand: { srcs: ["assets/audio/sfx/target-land.mp3"], tier: "accent" },
   sinGain: { srcs: ["assets/audio/sfx/sin-gain-1.mp3", "assets/audio/sfx/sin-gain-2.mp3"], tier: "feedback", pitch: 0.04 },
   heal: { srcs: ["assets/audio/sfx/heal.mp3"], tier: "feedback" },
@@ -27090,7 +27096,7 @@ function syncSealRings() {
 // player actually sees, including the step-by-step reveal) and the matching
 // sound, title card, hit-stop and screen shake are fired once.
 // ==========================================================================
-const MOMENT_DURATIONS_MS = { critical: 1500, boss: 2000, finals: 3400, pentakill: 1900 };
+const MOMENT_DURATIONS_MS = { critical: 1500, boss: 2000, finals: 3400, pentakill: 1900, jackpot: 1700 };
 let momentWatch = null;
 let activeMoment = null;
 let momentSeq = 0;
@@ -36062,7 +36068,7 @@ function slotResolve() {
   const parts = [];
   if (reward.triple) {
     missions.triples += 1;
-    slotSfx("criticalBell");
+    slotJackpotMoment();
   }
   if (reward.sin > 0) {
     const gained = gainCredits(reward.sin, false, SLOT_SOURCE);
@@ -36112,6 +36118,15 @@ function slotResolve() {
   if (state.player.hp <= 0) finishGameOverRound();
   // a spin can finish a mission (SIN earned, DAMNED eliminated, ...)
   missionsCheck("event");
+}
+
+// three of a kind: the JACKPOT card, a big moment like CRITICAL (startMoment in 09-rendering.js), with a cash register
+function slotJackpotMoment() {
+  slotSfx("jackpot");
+  if (typeof document === "undefined" || typeof document.querySelector !== "function" || typeof startMoment !== "function") return;
+  startMoment("jackpot", t("Jackpot"));
+  hitStop(80);
+  screenShake(7, 420);
 }
 
 // SOUL from the slot machine: nothing blocks it (no BOSS ability, no Padma), it only stops at max SOUL
