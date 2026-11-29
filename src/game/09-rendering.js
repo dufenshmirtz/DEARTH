@@ -3190,7 +3190,9 @@ function renderOverlay() {
   if (roundRevealAnimationActive()) return `<div class="overlay"></div>`;
   if (!state.gameOver || state.inspectingGameOver) return `<div class="overlay"></div>`;
   const stats = ensureRunStats();
-  const bestSeal = stats.maxSealRoundDamage?.value > 0 ? `${t(stats.maxSealRoundDamage.name)} (${formatNumber(stats.maxSealRoundDamage.value)})` : t("None");
+  // the SEAL that dealt the most damage over the whole run (state.sealStats, as the Records' "Most damage by one SEAL")
+  const runSeal = bestOverallSealDamageEntry();
+  const bestSeal = runSeal.value > 0 ? `${t(runSeal.name)} (${formatNumber(runSeal.value)})` : t("None");
   const statRow = (label, value) => `<div class="end-stat"><span>${escapeHtml(t(label))}</span><strong>${escapeHtml(String(value))}</strong></div>`;
   return `
     <div class="overlay visible game-over-overlay">
@@ -3209,7 +3211,7 @@ function renderOverlay() {
           ${statRow("Massacres", formatNumber(stats.pentakills || 0))}
           ${statRow("Damage dealt", formatNumber(stats.overallDamage || 0))}
           ${statRow("Best round damage", formatNumber(stats.singleRoundDamage || 0))}
-          <div class="end-stat end-stat-wide"><span>${t("Strongest SEAL in one round")}</span><strong>${escapeHtml(bestSeal)}</strong></div>
+          <div class="end-stat end-stat-wide"><span>${t("Strongest SEAL")}</span><strong>${escapeHtml(bestSeal)}</strong></div>
           ${state.collectionRun?.karma > 0 ? `<div class="end-stat end-stat-wide end-stat-karma"><span>${t(state.collectionRun?.honorableDeath ? "Karma earned · Honorable Death" : "Karma earned")}</span><strong>+${escapeHtml(String(state.collectionRun.karma))}${KARMA_MARK}</strong></div>` : ""}
           ${state.pact?.outcome === "signed" ? `<div class="end-stat end-stat-wide end-stat-pact"><span>${t("Pact signed")}</span><strong>${escapeHtml(t(state.pact.request || "Yes"))}</strong></div>` : ""}
         </div>

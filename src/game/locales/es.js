@@ -1031,7 +1031,7 @@ LOCALES["es"] = {
   "Spirit Board": "Tablero Ouija",
   "Start each round by marking a DAMNED.": "Empieza cada ronda marcando a un CONDENADO.",
   "Sticks to their instinct, no matter what.": "Se fía de su instinto, pase lo que pase.",
-  "Strongest SEAL in one round": "SELLO más fuerte en una ronda",
+  "Strongest SEAL": "SELLO más fuerte",
   "Submit quality": "Calidad del envío",
   "Summon an Archangel (testing)": "Invocar a un Arcángel (pruebas)",
   "Sun": "Sol",

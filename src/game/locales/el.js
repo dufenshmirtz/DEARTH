@@ -1123,7 +1123,7 @@ LOCALES["el"] = {
   "Spirit Board": "Πίνακας Πνευμάτων",
   "Start each round by marking a DAMNED.": "Ξεκίνα κάθε γύρο σημαδεύοντας έναν ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
   "Sticks to their instinct, no matter what.": "Μένει στο ένστικτό του, ό,τι κι αν γίνει.",
-  "Strongest SEAL in one round": "Η πιο δυνατή ΣΦΡΑΓΙΔΑ σε έναν γύρο",
+  "Strongest SEAL": "Η πιο δυνατή ΣΦΡΑΓΙΔΑ",
   "Submit quality": "Ποιότητα τελικής μαντεψιάς",
   "Summon an Archangel (testing)": "Κάλεσε έναν Αρχάγγελο (δοκιμή)",
   "Sun": "Ήλιος",

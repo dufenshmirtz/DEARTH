@@ -1123,7 +1123,7 @@ LOCALES["zh-Hans"] = {
   "Spirit Board": "通灵板",
   "Start each round by marking a DAMNED.": "每回合开始时标记一名罪人。",
   "Sticks to their instinct, no matter what.": "无论如何都坚持自己的直觉。",
-  "Strongest SEAL in one round": "单回合最强印记",
+  "Strongest SEAL": "最强印记",
   "Submit quality": "提交质量",
   "Summon an Archangel (testing)": "召唤一位天使长（测试）",
   "Sun": "太阳",

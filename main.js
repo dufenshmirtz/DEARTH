@@ -1409,7 +1409,7 @@ LOCALES["el"] = {
   "Spirit Board": "Πίνακας Πνευμάτων",
   "Start each round by marking a DAMNED.": "Ξεκίνα κάθε γύρο σημαδεύοντας έναν ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
   "Sticks to their instinct, no matter what.": "Μένει στο ένστικτό του, ό,τι κι αν γίνει.",
-  "Strongest SEAL in one round": "Η πιο δυνατή ΣΦΡΑΓΙΔΑ σε έναν γύρο",
+  "Strongest SEAL": "Η πιο δυνατή ΣΦΡΑΓΙΔΑ",
   "Submit quality": "Ποιότητα τελικής μαντεψιάς",
   "Summon an Archangel (testing)": "Κάλεσε έναν Αρχάγγελο (δοκιμή)",
   "Sun": "Ήλιος",
@@ -3123,7 +3123,7 @@ LOCALES["de"] = {
   "Spirit Board": "Hexenbrett",
   "Start each round by marking a DAMNED.": "Beginne jede Runde, indem du einen VERURTEILTEN markierst.",
   "Sticks to their instinct, no matter what.": "Bleibt bei seinem Instinkt, egal was passiert.",
-  "Strongest SEAL in one round": "Stärkstes SIEGEL in einer Runde",
+  "Strongest SEAL": "Stärkstes SIEGEL",
   "Submit quality": "Abgabequalität",
   "Summon an Archangel (testing)": "Einen Erzengel beschwören (Test)",
   "Sun": "Sonne",
@@ -4838,7 +4838,7 @@ LOCALES["es"] = {
   "Spirit Board": "Tablero Ouija",
   "Start each round by marking a DAMNED.": "Empieza cada ronda marcando a un CONDENADO.",
   "Sticks to their instinct, no matter what.": "Se fía de su instinto, pase lo que pase.",
-  "Strongest SEAL in one round": "SELLO más fuerte en una ronda",
+  "Strongest SEAL": "SELLO más fuerte",
   "Submit quality": "Calidad del envío",
   "Summon an Archangel (testing)": "Invocar a un Arcángel (pruebas)",
   "Sun": "Sol",
@@ -6645,7 +6645,7 @@ LOCALES["zh-Hans"] = {
   "Spirit Board": "通灵板",
   "Start each round by marking a DAMNED.": "每回合开始时标记一名罪人。",
   "Sticks to their instinct, no matter what.": "无论如何都坚持自己的直觉。",
-  "Strongest SEAL in one round": "单回合最强印记",
+  "Strongest SEAL": "最强印记",
   "Submit quality": "提交质量",
   "Summon an Archangel (testing)": "召唤一位天使长（测试）",
   "Sun": "太阳",
@@ -28316,7 +28316,9 @@ function renderOverlay() {
   if (roundRevealAnimationActive()) return `<div class="overlay"></div>`;
   if (!state.gameOver || state.inspectingGameOver) return `<div class="overlay"></div>`;
   const stats = ensureRunStats();
-  const bestSeal = stats.maxSealRoundDamage?.value > 0 ? `${t(stats.maxSealRoundDamage.name)} (${formatNumber(stats.maxSealRoundDamage.value)})` : t("None");
+  // the SEAL that dealt the most damage over the whole run (state.sealStats, as the Records' "Most damage by one SEAL")
+  const runSeal = bestOverallSealDamageEntry();
+  const bestSeal = runSeal.value > 0 ? `${t(runSeal.name)} (${formatNumber(runSeal.value)})` : t("None");
   const statRow = (label, value) => `<div class="end-stat"><span>${escapeHtml(t(label))}</span><strong>${escapeHtml(String(value))}</strong></div>`;
   return `
     <div class="overlay visible game-over-overlay">
@@ -28335,7 +28337,7 @@ function renderOverlay() {
           ${statRow("Massacres", formatNumber(stats.pentakills || 0))}
           ${statRow("Damage dealt", formatNumber(stats.overallDamage || 0))}
           ${statRow("Best round damage", formatNumber(stats.singleRoundDamage || 0))}
-          <div class="end-stat end-stat-wide"><span>${t("Strongest SEAL in one round")}</span><strong>${escapeHtml(bestSeal)}</strong></div>
+          <div class="end-stat end-stat-wide"><span>${t("Strongest SEAL")}</span><strong>${escapeHtml(bestSeal)}</strong></div>
           ${state.collectionRun?.karma > 0 ? `<div class="end-stat end-stat-wide end-stat-karma"><span>${t(state.collectionRun?.honorableDeath ? "Karma earned · Honorable Death" : "Karma earned")}</span><strong>+${escapeHtml(String(state.collectionRun.karma))}${KARMA_MARK}</strong></div>` : ""}
           ${state.pact?.outcome === "signed" ? `<div class="end-stat end-stat-wide end-stat-pact"><span>${t("Pact signed")}</span><strong>${escapeHtml(t(state.pact.request || "Yes"))}</strong></div>` : ""}
         </div>

@@ -1030,7 +1030,7 @@ LOCALES["de"] = {
   "Spirit Board": "Hexenbrett",
   "Start each round by marking a DAMNED.": "Beginne jede Runde, indem du einen VERURTEILTEN markierst.",
   "Sticks to their instinct, no matter what.": "Bleibt bei seinem Instinkt, egal was passiert.",
-  "Strongest SEAL in one round": "Stärkstes SIEGEL in einer Runde",
+  "Strongest SEAL": "Stärkstes SIEGEL",
   "Submit quality": "Abgabequalität",
   "Summon an Archangel (testing)": "Einen Erzengel beschwören (Test)",
   "Sun": "Sonne",
