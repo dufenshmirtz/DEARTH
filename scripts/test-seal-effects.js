@@ -4010,10 +4010,10 @@ test("Seal of Barbatos: DAMNED that share a guess, with each other or with you, 
   assert.ok(run(`itemDescription({ ...ITEMS.p46, stack: 2 })`).includes("each of them takes 30 damage. A DAMNED with the same guess as you takes it too."));
 });
 
-test("Seal of Orias: +1 CRITICAL range (+1 per ELITE level) only after a round without your CRITICAL", () => {
+test("Seal of Orias: +2 CRITICAL range (+1 per ELITE level) only after a round without your CRITICAL", () => {
   game()(`
     fixture([["p6"]], [10, 20, 30, 40, 50]);
-    assert.equal(getParticipants()[0].window, 1);
+    assert.equal(getParticipants()[0].window, 2);
     // you hit CRITICAL: Orias goes quiet next round
     state.roundState.targetModifier = 1;
     state.roundState.playerEffectiveGuess = 31;
@@ -4025,11 +4025,11 @@ test("Seal of Orias: +1 CRITICAL range (+1 per ELITE level) only after a round w
     // a round with no CRITICAL of yours turns it back on
     state.playerCritLastRound = false;
     beginRound();
-    assert.equal(getParticipants()[0].window, 1);
+    assert.equal(getParticipants()[0].window, 2);
   `);
   game()(`
     fixture([["p6", 3]], [10, 20, 30, 40, 50]);
-    assert.equal(getParticipants()[0].window, 3);
+    assert.equal(getParticipants()[0].window, 4);
     assert.equal(itemDescription({ ...ITEMS.p6, description: "Old Orias text", stack: 1 }), ITEMS.p6.description);
   `);
 });

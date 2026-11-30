@@ -1040,8 +1040,10 @@ function spiteCircuitDamage(playerDamage) {
   return flatDamageValue("p5", playerDamage);
 }
 
+// Seal of Orias: +/-2 CRITICAL range, +1 per ELITE level
 function criticalCalipersWindow(idOrItem) {
-  return simpleStackCount(idOrItem);
+  const stack = simpleStackCount(idOrItem);
+  return stack > 0 ? stack + 1 : 0;
 }
 
 function pressureSpikeDamage(idOrItem) {

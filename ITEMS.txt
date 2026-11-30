@@ -149,7 +149,7 @@ Seal of Naberius (12 SIN)
 At end of round, each revealed DAMNED with a guess lower than yours takes 15 damage, and each with a guess higher than yours gives you 2 SIN. ELITE multiplies only the damage by x1.5 each level, rounded up.
 
 Seal of Orias (13 SIN)
-If you did not hit CRITICAL last round, your CRITICAL hit triggers when your guess is within 1 of the right integer. Hitting CRITICAL turns this off for the next round. ELITE widens the CRITICAL range by +1 each level.
+If you did not hit CRITICAL last round, your CRITICAL hit triggers when your guess is within 2 of the right integer. Hitting CRITICAL turns this off for the next round. ELITE widens the CRITICAL range by +1 each level.
 
 Seal of Orobas (14 SIN)
 When a STUBBORN DAMNED dies, all BOSSES take 30 damage. ELITE multiplies the damage by x1.5 each level, rounded up.

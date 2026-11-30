@@ -10041,7 +10041,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Orias",
     price: 13,
-    description: "If you did not hit CRITICAL last round, your CRITICAL hit triggers when your guess is within 1 of the right integer. Hitting CRITICAL turns this off for the next round. ELITE widens the CRITICAL range by +1 each level."
+    description: "If you did not hit CRITICAL last round, your CRITICAL hit triggers when your guess is within 2 of the right integer. Hitting CRITICAL turns this off for the next round. ELITE widens the CRITICAL range by +1 each level."
   },
   p7: {
     id: "p7",
@@ -15019,8 +15019,10 @@ function spiteCircuitDamage(playerDamage) {
   return flatDamageValue("p5", playerDamage);
 }
 
+// Seal of Orias: +/-2 CRITICAL range, +1 per ELITE level
 function criticalCalipersWindow(idOrItem) {
-  return simpleStackCount(idOrItem);
+  const stack = simpleStackCount(idOrItem);
+  return stack > 0 ? stack + 1 : 0;
 }
 
 function pressureSpikeDamage(idOrItem) {
