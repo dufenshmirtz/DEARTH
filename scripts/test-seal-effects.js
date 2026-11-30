@@ -963,7 +963,7 @@ test("Shax: in a round you hit CRITICAL, every DAMNED that dies pays 2 extra SIN
   `);
 });
 
-test("Malphas: 2 damage per round alive, counting the current round", () => {
+test("Malphas: 3 damage per round alive, counting the current round", () => {
   game()(`
     fixture([["p118"]], [11, 13, 17]);
     state.round = 3;
@@ -971,7 +971,8 @@ test("Malphas: 2 damage per round alive, counting the current round", () => {
     state.bots[1].spawnRound = 3;
     state.bots[2].spawnRound = 2;
     applyEndOfRoundPassiveDamageInOrder();
-    assertDamage([6, 2, 4]);
+    assertDamage([9, 3, 6]);
+    assert.equal(itemDescription({ ...ITEMS.p118, description: "Old Malphas text", stack: 1 }), ITEMS.p118.description);
   `);
   game()(`
     fixture([["p118", 2]], [11, 13]);
@@ -979,7 +980,7 @@ test("Malphas: 2 damage per round alive, counting the current round", () => {
     state.bots[0].spawnRound = 1;
     state.bots[1].spawnRound = 3;
     applyEndOfRoundPassiveDamageInOrder();
-    assertDamage([9, 3]);
+    assertDamage([15, 5]);
   `);
 });
 

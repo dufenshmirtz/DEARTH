@@ -1186,7 +1186,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Malphas",
     price: 13,
-    description: "At end of round, each DAMNED takes 2 damage for every round it has been alive: 2 in its first round, 4 in its second, and so on. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, each DAMNED takes 3 damage for every round it has been alive. ELITE multiplies the damage by x1.5 each level, rounded up."
   },
   p119: {
     id: "p119",

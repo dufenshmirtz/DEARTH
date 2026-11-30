@@ -131,7 +131,7 @@ Seal of Leraje (12 SIN)
 At the start of each round, change a random DAMNED's personality to STUBBORN. When you press READY, deal 20 damage to that DAMNED. If that damage eliminates them, gain 8 SIN. ELITE multiplies the damage by x1.5 each level, rounded up, and increases the SIN payout by +20%.
 
 Seal of Malphas (13 SIN)
-At end of round, each DAMNED takes 2 damage for every round it has been alive: 2 in its first round, 4 in its second, and so on. ELITE multiplies the damage by x1.5 each level, rounded up.
+At end of round, each DAMNED takes 3 damage for every round it has been alive. ELITE multiplies the damage by x1.5 each level, rounded up.
 
 Seal of Marax (16 SIN)
 DAMNED can only have two personalities: ANALYST or STUBBORN. At end of round, a DAMNED takes 5 damage if both adjacent DAMNED have the same personality. ELITE multiplies the damage by x1.5 each level, rounded up.

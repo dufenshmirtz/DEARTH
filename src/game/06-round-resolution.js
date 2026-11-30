@@ -1577,7 +1577,7 @@ function applyEndOfRoundPassiveDamageInOrder() {
       markPassiveEntryTriggered(entry);
       damageBots(
         targets,
-        (bot) => botRoundsAlive(bot) * passiveEntryFlatDamage(entry, 2),
+        (bot) => botRoundsAlive(bot) * passiveEntryFlatDamage(entry, 3),
         (bot, dealt) => `${name} dealt ${dealt} damage to ${bot.name} (round ${botRoundsAlive(bot)} alive).`,
         name
       );
