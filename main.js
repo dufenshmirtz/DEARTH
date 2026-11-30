@@ -1585,6 +1585,7 @@ LOCALES["el"] = {
   "Whenever a DAMNED gains BOUNTY, it gets {n1} POISON, and every POISON deals +{n2} damage.": "Κάθε φορά που ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει ΦΟΡΤΙΟ, παίρνει και {n1} ΔΗΛΗΤΗΡΙΟ, και κάθε ΔΗΛΗΤΗΡΙΟ κάνει +{n2} ζημιά.",
   "Whenever a DAMNED gains BOUNTY, it gets {n1} POISON.": "Κάθε φορά που ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει ΦΟΡΤΙΟ, παίρνει και {n1} ΔΗΛΗΤΗΡΙΟ.",
   "Whenever a DAMNED hits CRITICAL, gain {n1} SIN.": "Κάθε φορά που ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ κάνει CRITICAL, κέρδισε {n1} ΑΜΑΡΤΙΑ.",
+  "Whenever a DAMNED hits CRITICAL, gain {n1} SIN and that DAMNED takes {n2} damage.": "Κάθε φορά που ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ κάνει CRITICAL, κέρδισε {n1} ΑΜΑΡΤΙΑ και αυτός ο ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται {n2} ζημιά.",
   "Whenever a DAMNED loses SIN, it takes {n1} damage.": "Κάθε φορά που ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ χάνει ΑΜΑΡΤΙΑ, δέχεται {n1} ζημιά.",
   "Whenever a DAMNED with {n1} or more BOUNTY dies, deal {n2} damage to the highest-SOUL enemy and give it +{n3} BOUNTY.": "Κάθε φορά που πεθαίνει ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ με {n1} ή περισσότερο ΦΟΡΤΙΟ, κάνε {n2} ζημιά στον εχθρό με την περισσότερη ΨΥΧΗ και δώσ' του +{n3} ΦΟΡΤΙΟ.",
   "Whenever a DAMNED's personality is altered by a SEAL or ARTIFACT, they take {n1} damage.": "Κάθε φορά που η προσωπικότητα ενός ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ αλλάζει από ΣΦΡΑΓΙΔΑ ή ΚΕΙΜΗΛΙΟ, δέχεται {n1} ζημιά.",
@@ -3299,6 +3300,7 @@ LOCALES["de"] = {
   "Whenever a DAMNED gains BOUNTY, it gets {n1} POISON, and every POISON deals +{n2} damage.": "Wann immer ein VERURTEILTER LADUNG erhält, bekommt er {n1} GIFT, und jedes GIFT verursacht +{n2} Schaden.",
   "Whenever a DAMNED gains BOUNTY, it gets {n1} POISON.": "Wann immer ein VERURTEILTER LADUNG erhält, bekommt er {n1} GIFT.",
   "Whenever a DAMNED hits CRITICAL, gain {n1} SIN.": "Wann immer ein VERURTEILTER ein CRITICAL erzielt, erhältst du {n1} SÜNDE.",
+  "Whenever a DAMNED hits CRITICAL, gain {n1} SIN and that DAMNED takes {n2} damage.": "Wann immer ein VERURTEILTER ein CRITICAL erzielt, erhältst du {n1} SÜNDE und dieser VERURTEILTE erleidet {n2} Schaden.",
   "Whenever a DAMNED loses SIN, it takes {n1} damage.": "Wann immer ein VERURTEILTER SÜNDE verliert, erleidet er {n1} Schaden.",
   "Whenever a DAMNED with {n1} or more BOUNTY dies, deal {n2} damage to the highest-SOUL enemy and give it +{n3} BOUNTY.": "Wann immer ein VERURTEILTER mit {n1} oder mehr LADUNG stirbt, füge dem Gegner mit der höchsten SEELE {n2} Schaden zu und gib ihm +{n3} LADUNG.",
   "Whenever a DAMNED's personality is altered by a SEAL or ARTIFACT, they take {n1} damage.": "Wann immer die Persönlichkeit eines VERURTEILTEN durch ein SIEGEL oder ARTEFAKT geändert wird, erleidet er {n1} Schaden.",
@@ -5014,6 +5016,7 @@ LOCALES["es"] = {
   "Whenever a DAMNED gains BOUNTY, it gets {n1} POISON, and every POISON deals +{n2} damage.": "Cada vez que un CONDENADO gana CARGA, recibe {n1} de VENENO, y cada VENENO inflige +{n2} de daño.",
   "Whenever a DAMNED gains BOUNTY, it gets {n1} POISON.": "Cada vez que un CONDENADO gana CARGA, recibe {n1} de VENENO.",
   "Whenever a DAMNED hits CRITICAL, gain {n1} SIN.": "Cada vez que un CONDENADO hace CRITICAL, gana {n1} de PECADO.",
+  "Whenever a DAMNED hits CRITICAL, gain {n1} SIN and that DAMNED takes {n2} damage.": "Cada vez que un CONDENADO hace CRITICAL, gana {n1} de PECADO y ese CONDENADO recibe {n2} de daño.",
   "Whenever a DAMNED loses SIN, it takes {n1} damage.": "Cada vez que un CONDENADO pierde PECADO, recibe {n1} de daño.",
   "Whenever a DAMNED with {n1} or more BOUNTY dies, deal {n2} damage to the highest-SOUL enemy and give it +{n3} BOUNTY.": "Cada vez que muere un CONDENADO con {n1} o más de CARGA, inflige {n2} de daño al enemigo con más ALMA y dale +{n3} de CARGA.",
   "Whenever a DAMNED's personality is altered by a SEAL or ARTIFACT, they take {n1} damage.": "Cada vez que un SELLO o ARTEFACTO altera la personalidad de un CONDENADO, este recibe {n1} de daño.",
@@ -6821,6 +6824,7 @@ LOCALES["zh-Hans"] = {
   "Whenever a DAMNED gains BOUNTY, it gets {n1} POISON, and every POISON deals +{n2} damage.": "每当罪人获得负担，他获得{n1}毒素，且每层毒素造成+{n2}伤害。",
   "Whenever a DAMNED gains BOUNTY, it gets {n1} POISON.": "每当罪人获得负担，他获得{n1}毒素。",
   "Whenever a DAMNED hits CRITICAL, gain {n1} SIN.": "每当罪人打出CRITICAL，获得{n1}罪孽。",
+  "Whenever a DAMNED hits CRITICAL, gain {n1} SIN and that DAMNED takes {n2} damage.": "每当罪人打出CRITICAL，获得{n1}罪孽，且该罪人受到{n2}点伤害。",
   "Whenever a DAMNED loses SIN, it takes {n1} damage.": "每当罪人失去罪孽，他受到{n1}点伤害。",
   "Whenever a DAMNED with {n1} or more BOUNTY dies, deal {n2} damage to the highest-SOUL enemy and give it +{n3} BOUNTY.": "每当负担达到{n1}或以上的罪人死亡，对灵魂最高的敌人造成{n2}点伤害，并给其+{n3}负担。",
   "Whenever a DAMNED's personality is altered by a SEAL or ARTIFACT, they take {n1} damage.": "每当罪人的性格被印记或法器改变，他受到{n1}点伤害。",
@@ -10752,7 +10756,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Dantre",
     price: 16,
-    description: "Whenever a DAMNED hits CRITICAL, gain 1 SIN. When you hit CRITICAL, other CRITICALS can't hurt you that round. ELITE increases the SIN gained by +20% each level, rounded up."
+    description: "Whenever a DAMNED hits CRITICAL, gain 1 SIN and that DAMNED takes 10 damage. When you hit CRITICAL, other CRITICALS can't hurt you that round. ELITE multiplies the damage by x1.5 and increases the SIN gained by +20% each level, rounded up."
   },
   p129: {
     id: "p129",
@@ -15890,7 +15894,7 @@ function itemDescription(item) {
     return `At end of round, every non-BOSS DAMNED with more than 8 MEMORY gains +1 BOUNTY and takes ${vapulaMemoryDamage(item)} damage.`;
   }
   if (item.id === "p128") {
-    return `Whenever a DAMNED hits CRITICAL, gain ${scaledPassiveValueForItem(item, 1)} SIN. When you hit CRITICAL, other CRITICALS can't hurt you that round.`;
+    return `Whenever a DAMNED hits CRITICAL, gain ${scaledPassiveValueForItem(item, 1)} SIN and that DAMNED takes ${dantreCriticalDamage(item)} damage. When you hit CRITICAL, other CRITICALS can't hurt you that round.`;
   }
   if (item.id === "p121") return `${zilonConversionPercent(item)}% of a BOSS's BOSS BOUNTY becomes regular BOUNTY on that BOSS, and the rest is randomly distributed among the other DAMNED as BOUNTY.`;
   if (item.id === "p123") {
@@ -21025,7 +21029,7 @@ function applyPenalties() {
   criticals.forEach((hitter) => {
     const criticalSummary = criticalSummaryForHitter(hitter);
     round.roundEvents.push(`${hitter.name} hit CRITICAL ${round.criticalInteger} for ${criticalSummary}.`);
-    applyEligosCriticalReward(hitter);
+    applyEligosCriticalReward(hitter, botDamages, botDamageSources);
     getParticipants().forEach((victim) => {
       if (victim.key === hitter.key) return;
       const criticalDamage = criticalDamageForVictim(hitter, victim);
@@ -21372,12 +21376,26 @@ function findCriticalHits() {
   return hits;
 }
 
-function applyEligosCriticalReward(hitter) {
+// Seal of Dantre: a DAMNED's CRITICAL pays you SIN and costs that DAMNED 10 damage (ELITE x1.5 per level)
+function dantreCriticalDamage(idOrItem) {
+  return flatDamageValue(idOrItem, 10);
+}
+
+function applyEligosCriticalReward(hitter, botDamages = null, botDamageSources = null) {
   if (hitter.kind !== "bot") return;
   orderedPassiveEffectEntries("p128").forEach((entry) => {
     markPassiveEntryTriggered(entry);
     const gained = gainCredits(passiveEntryScaledValue(entry, 1), true, ITEMS.p128.name);
     state.roundState.roundEvents.push(`${ITEMS.p128.name} paid ${gained} SIN for ${hitter.name}'s CRITICAL.`);
+    const damage = passiveEntryFlatDamage(entry, 10);
+    if (!hitter.bot || damage <= 0) return;
+    // queued with the round's other damage in applyPenalties; called alone (or from forEach) it hits at once
+    if (typeof botDamages?.get === "function") {
+      addPendingBotDamage(botDamages, botDamageSources, hitter.bot, damage, ITEMS.p128.name, true);
+      state.roundState.roundEvents.push(`${ITEMS.p128.name} struck ${hitter.name} for ${damage} damage for their CRITICAL.`);
+    } else {
+      damageBots([hitter.bot], damage, (bot, dealt) => `${ITEMS.p128.name} struck ${bot.name} for ${dealt} damage for their CRITICAL.`, ITEMS.p128.name);
+    }
   });
 }
 

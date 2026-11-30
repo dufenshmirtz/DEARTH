@@ -1299,6 +1299,7 @@ LOCALES["el"] = {
   "Whenever a DAMNED gains BOUNTY, it gets {n1} POISON, and every POISON deals +{n2} damage.": "Κάθε φορά που ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει ΦΟΡΤΙΟ, παίρνει και {n1} ΔΗΛΗΤΗΡΙΟ, και κάθε ΔΗΛΗΤΗΡΙΟ κάνει +{n2} ζημιά.",
   "Whenever a DAMNED gains BOUNTY, it gets {n1} POISON.": "Κάθε φορά που ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει ΦΟΡΤΙΟ, παίρνει και {n1} ΔΗΛΗΤΗΡΙΟ.",
   "Whenever a DAMNED hits CRITICAL, gain {n1} SIN.": "Κάθε φορά που ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ κάνει CRITICAL, κέρδισε {n1} ΑΜΑΡΤΙΑ.",
+  "Whenever a DAMNED hits CRITICAL, gain {n1} SIN and that DAMNED takes {n2} damage.": "Κάθε φορά που ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ κάνει CRITICAL, κέρδισε {n1} ΑΜΑΡΤΙΑ και αυτός ο ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται {n2} ζημιά.",
   "Whenever a DAMNED loses SIN, it takes {n1} damage.": "Κάθε φορά που ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ χάνει ΑΜΑΡΤΙΑ, δέχεται {n1} ζημιά.",
   "Whenever a DAMNED with {n1} or more BOUNTY dies, deal {n2} damage to the highest-SOUL enemy and give it +{n3} BOUNTY.": "Κάθε φορά που πεθαίνει ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ με {n1} ή περισσότερο ΦΟΡΤΙΟ, κάνε {n2} ζημιά στον εχθρό με την περισσότερη ΨΥΧΗ και δώσ' του +{n3} ΦΟΡΤΙΟ.",
   "Whenever a DAMNED's personality is altered by a SEAL or ARTIFACT, they take {n1} damage.": "Κάθε φορά που η προσωπικότητα ενός ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ αλλάζει από ΣΦΡΑΓΙΔΑ ή ΚΕΙΜΗΛΙΟ, δέχεται {n1} ζημιά.",

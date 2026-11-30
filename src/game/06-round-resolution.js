@@ -406,7 +406,7 @@ function applyPenalties() {
   criticals.forEach((hitter) => {
     const criticalSummary = criticalSummaryForHitter(hitter);
     round.roundEvents.push(`${hitter.name} hit CRITICAL ${round.criticalInteger} for ${criticalSummary}.`);
-    applyEligosCriticalReward(hitter);
+    applyEligosCriticalReward(hitter, botDamages, botDamageSources);
     getParticipants().forEach((victim) => {
       if (victim.key === hitter.key) return;
       const criticalDamage = criticalDamageForVictim(hitter, victim);
@@ -753,12 +753,26 @@ function findCriticalHits() {
   return hits;
 }
 
-function applyEligosCriticalReward(hitter) {
+// Seal of Dantre: a DAMNED's CRITICAL pays you SIN and costs that DAMNED 10 damage (ELITE x1.5 per level)
+function dantreCriticalDamage(idOrItem) {
+  return flatDamageValue(idOrItem, 10);
+}
+
+function applyEligosCriticalReward(hitter, botDamages = null, botDamageSources = null) {
   if (hitter.kind !== "bot") return;
   orderedPassiveEffectEntries("p128").forEach((entry) => {
     markPassiveEntryTriggered(entry);
     const gained = gainCredits(passiveEntryScaledValue(entry, 1), true, ITEMS.p128.name);
     state.roundState.roundEvents.push(`${ITEMS.p128.name} paid ${gained} SIN for ${hitter.name}'s CRITICAL.`);
+    const damage = passiveEntryFlatDamage(entry, 10);
+    if (!hitter.bot || damage <= 0) return;
+    // queued with the round's other damage in applyPenalties; called alone (or from forEach) it hits at once
+    if (typeof botDamages?.get === "function") {
+      addPendingBotDamage(botDamages, botDamageSources, hitter.bot, damage, ITEMS.p128.name, true);
+      state.roundState.roundEvents.push(`${ITEMS.p128.name} struck ${hitter.name} for ${damage} damage for their CRITICAL.`);
+    } else {
+      damageBots([hitter.bot], damage, (bot, dealt) => `${ITEMS.p128.name} struck ${bot.name} for ${dealt} damage for their CRITICAL.`, ITEMS.p128.name);
+    }
   });
 }
 

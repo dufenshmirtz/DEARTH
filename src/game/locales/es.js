@@ -1207,6 +1207,7 @@ LOCALES["es"] = {
   "Whenever a DAMNED gains BOUNTY, it gets {n1} POISON, and every POISON deals +{n2} damage.": "Cada vez que un CONDENADO gana CARGA, recibe {n1} de VENENO, y cada VENENO inflige +{n2} de daño.",
   "Whenever a DAMNED gains BOUNTY, it gets {n1} POISON.": "Cada vez que un CONDENADO gana CARGA, recibe {n1} de VENENO.",
   "Whenever a DAMNED hits CRITICAL, gain {n1} SIN.": "Cada vez que un CONDENADO hace CRITICAL, gana {n1} de PECADO.",
+  "Whenever a DAMNED hits CRITICAL, gain {n1} SIN and that DAMNED takes {n2} damage.": "Cada vez que un CONDENADO hace CRITICAL, gana {n1} de PECADO y ese CONDENADO recibe {n2} de daño.",
   "Whenever a DAMNED loses SIN, it takes {n1} damage.": "Cada vez que un CONDENADO pierde PECADO, recibe {n1} de daño.",
   "Whenever a DAMNED with {n1} or more BOUNTY dies, deal {n2} damage to the highest-SOUL enemy and give it +{n3} BOUNTY.": "Cada vez que muere un CONDENADO con {n1} o más de CARGA, inflige {n2} de daño al enemigo con más ALMA y dale +{n3} de CARGA.",
   "Whenever a DAMNED's personality is altered by a SEAL or ARTIFACT, they take {n1} damage.": "Cada vez que un SELLO o ARTEFACTO altera la personalidad de un CONDENADO, este recibe {n1} de daño.",

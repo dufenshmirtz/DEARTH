@@ -1299,6 +1299,7 @@ LOCALES["zh-Hans"] = {
   "Whenever a DAMNED gains BOUNTY, it gets {n1} POISON, and every POISON deals +{n2} damage.": "每当罪人获得负担，他获得{n1}毒素，且每层毒素造成+{n2}伤害。",
   "Whenever a DAMNED gains BOUNTY, it gets {n1} POISON.": "每当罪人获得负担，他获得{n1}毒素。",
   "Whenever a DAMNED hits CRITICAL, gain {n1} SIN.": "每当罪人打出CRITICAL，获得{n1}罪孽。",
+  "Whenever a DAMNED hits CRITICAL, gain {n1} SIN and that DAMNED takes {n2} damage.": "每当罪人打出CRITICAL，获得{n1}罪孽，且该罪人受到{n2}点伤害。",
   "Whenever a DAMNED loses SIN, it takes {n1} damage.": "每当罪人失去罪孽，他受到{n1}点伤害。",
   "Whenever a DAMNED with {n1} or more BOUNTY dies, deal {n2} damage to the highest-SOUL enemy and give it +{n3} BOUNTY.": "每当负担达到{n1}或以上的罪人死亡，对灵魂最高的敌人造成{n2}点伤害，并给其+{n3}负担。",
   "Whenever a DAMNED's personality is altered by a SEAL or ARTIFACT, they take {n1} damage.": "每当罪人的性格被印记或法器改变，他受到{n1}点伤害。",

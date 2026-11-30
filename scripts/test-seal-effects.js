@@ -232,6 +232,22 @@ test("Dantre pays once per DAMNED critical in real resolution; without your own 
   `);
 });
 
+test("Dantre: each DAMNED that hits CRITICAL takes 10 damage, x1.5 per ELITE level", () => {
+  const critDamage = (stack) => game()(`
+    fixture(${stack ? `[["p128", ${stack}]]` : "[]"}, [50, 50, 40, 50]);
+    state.roundState.targetModifier = 1;
+    applyPenalties();
+    state.bots[0].lastDamage;
+  `);
+  const base = critDamage(0);
+  assert.equal(critDamage(1) - base, 10);
+  assert.equal(critDamage(2) - base, 15);
+  assert.equal(critDamage(3) - base, 23);
+  game()(`
+    assert.ok(itemDescription({ ...ITEMS.p128, stack: 2 }).includes("that DAMNED takes 15 damage"));
+  `);
+});
+
 test("Furfur adds matching divisors and applies normal elite rounding", () => {
   game()(`
     fixture([["p112"]], [9, 10, 14, 15, 21, 35, 0, 11]);
