@@ -1693,6 +1693,25 @@ test("BOSS abilities carry sin names in tooltips and the log", () => {
     assert.ok(state.roundState.roundEvents.some((line) => line.includes("Deceit shifted your guess")));
   `);
 });
+test("Vainglory: 2 damage per reroll you make, none from the new round's offerings", () => {
+  game()(`
+    fixture([], [10, 20, 30, 40, 50]);
+    state.bots[0].isBoss = true;
+    state.bots[0].passiveKeys = ["rerollToll"];
+    state.bots[0].hp = state.bots[0].maxHp = 100000;
+    globalThis.render = () => {};
+    globalThis.playGameSfx = () => {};
+    assert.ok(bossPassiveEffectDescription("rerollToll").includes("you take 2 damage"));
+    applyPenalties();
+    let hp = state.player.hp;
+    advanceAfterSummary();
+    assert.equal(state.round, 2);
+    assert.equal(state.player.hp, hp);
+    state.player.credits = 10;
+    rerollShopClick();
+    assert.equal(state.player.hp, hp - 2);
+  `);
+});
 // ---- conditional extra reveals: Vepar p61, Vine p64, Naberius p65, Seal of Cassiel (p102) p102 ----
 test("Amon always reveals one extra DAMNED", () => {
   game()(`

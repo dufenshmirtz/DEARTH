@@ -1965,7 +1965,7 @@ const BOSS_PASSIVES = {
   },
   rerollToll: {
     name: "Vainglory",
-    baseDamage: 5
+    baseDamage: 2
   },
   offeringToll: {
     name: "Gluttony",

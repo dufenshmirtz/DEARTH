@@ -11814,7 +11814,7 @@ const BOSS_PASSIVES = {
   },
   rerollToll: {
     name: "Vainglory",
-    baseDamage: 5
+    baseDamage: 2
   },
   offeringToll: {
     name: "Gluttony",
@@ -16087,7 +16087,7 @@ function bossPassiveEffectDescription(key) {
   if (key === "soullessness") return `When this BOSS is defeated, it does not heal you and instead deals ${damage} damage.`;
   if (key === "soulStealing") return "While this BOSS ability is alive, you cannot recover SOUL.";
   if (key === "deathRoll") return "If the TARGET is a multiple of 3, you take 3 damage. If it is a multiple of 5, you take 5 damage. If it is a multiple of 7, you take 7 damage.";
-  if (key === "rerollToll") return `Every time you reroll Devil's Offerings, you take ${damage} damage.`;
+  if (key === "rerollToll") return `Every time you reroll Devil's Offerings, you take ${damage} damage. The new offerings each round brings do not count.`;
   if (key === "offeringToll") return `Every time you buy an ARTIFACT or SEAL, you take ${damage} damage.`;
   if (key === "avenging") return `If 2 or more DAMNED are eliminated in the same round, you take ${damage} damage.`;
   if (key === "corruption") return "When you submit a guess, 33% chance to shift it by +10 or -10.";
