@@ -3271,7 +3271,7 @@ function renderPassives() {
       ? renderTrinitySlotSigil(pieceIds, "equipped-seal-sigil") +
         (revealClass ? renderTrinitySlotSigil(pieceIds, "equipped-seal-sigil seal-fill-sigil") : "")
       : renderSealSigil(item, "equipped-seal-sigil") +
-        (revealClass && !SATAN_SEAL_IDS.has(item.id) ? renderSealSigil(item, "equipped-seal-sigil seal-fill-sigil") : "");
+        (revealClass ? renderSealSigil(item, "equipped-seal-sigil seal-fill-sigil") : "");
     const sellDisabled = arcadeActionLocked() ? "disabled" : "";
     const wideClass = slotCost > 1 ? "wide-seal-slot" : "";
     const trinityClass = trinityHost ? `trinity-seal-slot trinity-count-${pieces.length}` : "";

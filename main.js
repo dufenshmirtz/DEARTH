@@ -11562,13 +11562,13 @@ const SEAL_SIGILS = {
   p90: "020_Bifrons.png",
   p91: "003_Aim.png",
   // archangel SEALS (old boss-seal effects); the Dev art below is now used by the Boss SEALS
-  p92: "saturn/handdrawn/Saturn-Pentacle-01.png",
-  p93: "saturn/handdrawn/Saturn-Pentacle-03.png",
-  p94: "saturn/handdrawn/Saturn-Pentacle-06.png",
-  p95: "saturn/handdrawn/Saturn-Pentacle-05.png",
-  p96: "saturn/handdrawn/Saturn-Pentacle-07.png",
-  p97: "saturn/handdrawn/Saturn-Pentacle-02.png",
-  p110: "saturn/handdrawn/Saturn-Pentacle-04.png",
+  p92: "saturn/handdrawn-soft/Saturn-Pentacle-01.png",
+  p93: "saturn/handdrawn-soft/Saturn-Pentacle-03.png",
+  p94: "saturn/handdrawn-soft/Saturn-Pentacle-06.png",
+  p95: "saturn/handdrawn-soft/Saturn-Pentacle-05.png",
+  p96: "saturn/handdrawn-soft/Saturn-Pentacle-07.png",
+  p97: "saturn/handdrawn-soft/Saturn-Pentacle-02.png",
+  p110: "saturn/handdrawn-soft/Saturn-Pentacle-04.png",
   // Boss SEALS
   p121: "dev/ZilonSeal.png",
   p122: "dev/KalhaSeal.png",
@@ -11577,7 +11577,7 @@ const SEAL_SIGILS = {
   p125: "dev/PetrosPavlosSeal.png",
   p126: "dev/SerafeimSeal-v2.png", // old art kept: dev/SerafeimSeal.png
   p127: "dev/ThreonSeal.png",
-  p128: "dev/DantreSeal.png",
+  p128: "dev/DantreSeal-handdrawn.png",
   p111: "satan/lucifer-wide.png",
   p131: "trinity/father.png",
   p132: "trinity/son.png",
@@ -28408,7 +28408,7 @@ function renderPassives() {
       ? renderTrinitySlotSigil(pieceIds, "equipped-seal-sigil") +
         (revealClass ? renderTrinitySlotSigil(pieceIds, "equipped-seal-sigil seal-fill-sigil") : "")
       : renderSealSigil(item, "equipped-seal-sigil") +
-        (revealClass && !SATAN_SEAL_IDS.has(item.id) ? renderSealSigil(item, "equipped-seal-sigil seal-fill-sigil") : "");
+        (revealClass ? renderSealSigil(item, "equipped-seal-sigil seal-fill-sigil") : "");
     const sellDisabled = arcadeActionLocked() ? "disabled" : "";
     const wideClass = slotCost > 1 ? "wide-seal-slot" : "";
     const trinityClass = trinityHost ? `trinity-seal-slot trinity-count-${pieces.length}` : "";
