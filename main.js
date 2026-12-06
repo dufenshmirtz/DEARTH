@@ -1566,8 +1566,13 @@ LOCALES["el"] = {
   "When one falls, its BOUNTY is yours.": "Όταν πέφτει ένας, το ΦΟΡΤΙΟ του είναι δικό σου.",
   "When the TARGET is a multiple of {n1}, eliminate one random non-boss DAMNED.": "Όταν ο ΣΤΟΧΟΣ είναι πολλαπλάσιο του {n1}, εξόντωσε έναν τυχαίο ΚΑΤΑΔΙΚΑΣΜΕΝΟ που δεν είναι BOSS.",
   "BOSS guesses can be revealed.": "Οι μαντεψιές των BOSS μπορούν να αποκαλυφθούν.",
-  "At the end of every round, revealed DAMNED take damage equal to half their guess's difference from your guess.": "Στο τέλος κάθε γύρου, οι αποκαλυμμένοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται ζημιά ίση με το μισό της διαφοράς της μαντεψιάς τους από τη δική σου.",
-  "At the end of every round, revealed DAMNED take damage equal to {n1}x half their guess's difference from your guess.": "Στο τέλος κάθε γύρου, οι αποκαλυμμένοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται ζημιά ίση με {n1}x το μισό της διαφοράς της μαντεψιάς τους από τη δική σου.",
+  "At end of round, if every DAMNED next to a BOSS is revealed, that BOSS takes {n1} damage and its guess is revealed next round.": "Στο τέλος του γύρου, αν όλοι οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δίπλα σε ένα BOSS είναι αποκαλυμμένοι, το BOSS δέχεται {n1} ζημιά και η μαντεψιά του αποκαλύπτεται τον επόμενο γύρο.",
+  "If no BOSS is at the table, each revealed DAMNED gives you {n1} SIN at end of round.": "Αν δεν υπάρχει BOSS στο τραπέζι, κάθε αποκαλυμμένος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ σού δίνει {n1} ΑΜΑΡΤΙΑ στο τέλος του γύρου.",
+  "If your guess is as close to the TARGET as a BOSS's guess or closer, that BOSS's guess is revealed next round.": "Αν η μαντεψιά σου είναι τόσο κοντά στον ΣΤΟΧΟ όσο η μαντεψιά ενός BOSS ή πιο κοντά, η μαντεψιά αυτού του BOSS αποκαλύπτεται τον επόμενο γύρο.",
+  "At end of round, revealed DAMNED take damage equal to the difference between their guess and yours.": "Στο τέλος του γύρου, οι αποκαλυμμένοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται ζημιά ίση με τη διαφορά της μαντεψιάς τους από τη δική σου.",
+  "At end of round, revealed DAMNED take damage equal to {n1}x the difference between their guess and yours.": "Στο τέλος του γύρου, οι αποκαλυμμένοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται ζημιά ίση με {n1}x τη διαφορά της μαντεψιάς τους από τη δική σου.",
+  "Mummified Lamb can reveal BOSSES.": "Ο Μουμιοποιημένος Αμνός μπορεί να αποκαλύψει BOSS.",
+  "Pick a DAMNED, BOSSES included.": "Διάλεξε έναν ΚΑΤΑΔΙΚΑΣΜΕΝΟ, ακόμα και BOSS.",
   "When you croak for the second time now in your pitiful existence, I'll drag you right back up.": "Όταν τα τινάξεις για δεύτερη φορά στην αξιολύπητη ύπαρξή σου, θα σε σύρω αμέσως πίσω επάνω.",
   "When you hit CRITICAL, it deals {n1} damage to everyone else.": "Όταν κάνεις CRITICAL, κάνει {n1} ζημιά σε όλους τους άλλους.",
   "When you hit CRITICAL, other CRITICALS can't hurt you that round.": "Όταν κάνεις CRITICAL, τα άλλα CRITICAL δεν μπορούν να σε πληγώσουν εκείνον τον γύρο.",
@@ -3294,8 +3299,13 @@ LOCALES["de"] = {
   "When one falls, its BOUNTY is yours.": "Fällt einer, gehört seine LADUNG dir.",
   "When the TARGET is a multiple of {n1}, eliminate one random non-boss DAMNED.": "Ist das ZIEL ein Vielfaches von {n1}, eliminiere einen zufälligen VERURTEILTEN, der kein BOSS ist.",
   "BOSS guesses can be revealed.": "Die Tipps von BOSSEN können aufgedeckt werden.",
-  "At the end of every round, revealed DAMNED take damage equal to half their guess's difference from your guess.": "Am Ende jeder Runde erleiden aufgedeckte VERURTEILTE Schaden in Höhe der Hälfte des Abstands ihres Tipps zu deinem.",
-  "At the end of every round, revealed DAMNED take damage equal to {n1}x half their guess's difference from your guess.": "Am Ende jeder Runde erleiden aufgedeckte VERURTEILTE Schaden in Höhe von {n1}x der Hälfte des Abstands ihres Tipps zu deinem.",
+  "At end of round, if every DAMNED next to a BOSS is revealed, that BOSS takes {n1} damage and its guess is revealed next round.": "Am Rundenende: Sind alle VERURTEILTEN neben einem BOSS aufgedeckt, erleidet dieser BOSS {n1} Schaden und sein Tipp wird nächste Runde aufgedeckt.",
+  "If no BOSS is at the table, each revealed DAMNED gives you {n1} SIN at end of round.": "Ist kein BOSS am Tisch, gibt dir jeder aufgedeckte VERURTEILTE am Rundenende {n1} SÜNDE.",
+  "If your guess is as close to the TARGET as a BOSS's guess or closer, that BOSS's guess is revealed next round.": "Liegt dein Tipp so nah am ZIEL wie der Tipp eines BOSSES oder näher, wird der Tipp dieses BOSSES nächste Runde aufgedeckt.",
+  "At end of round, revealed DAMNED take damage equal to the difference between their guess and yours.": "Am Rundenende erleiden aufgedeckte VERURTEILTE Schaden in Höhe des Unterschieds zwischen ihrem Tipp und deinem.",
+  "At end of round, revealed DAMNED take damage equal to {n1}x the difference between their guess and yours.": "Am Rundenende erleiden aufgedeckte VERURTEILTE Schaden in Höhe von {n1}x dem Unterschied zwischen ihrem Tipp und deinem.",
+  "Mummified Lamb can reveal BOSSES.": "Das Mumifizierte Lamm kann BOSSE aufdecken.",
+  "Pick a DAMNED, BOSSES included.": "Wähle einen VERURTEILTEN, auch einen BOSS.",
   "When you croak for the second time now in your pitiful existence, I'll drag you right back up.": "Wenn du in deiner erbärmlichen Existenz zum zweiten Mal abkratzt, zerre ich dich sofort wieder hoch.",
   "When you hit CRITICAL, it deals {n1} damage to everyone else.": "Wenn du ein CRITICAL erzielst, fügt es allen anderen {n1} Schaden zu.",
   "When you hit CRITICAL, other CRITICALS can't hurt you that round.": "Wenn du ein CRITICAL erzielst, können dir andere CRITICALS in dieser Runde nichts anhaben.",
@@ -5023,8 +5033,13 @@ LOCALES["es"] = {
   "When one falls, its BOUNTY is yours.": "Cuando uno cae, su CARGA es tuya.",
   "When the TARGET is a multiple of {n1}, eliminate one random non-boss DAMNED.": "Cuando el OBJETIVO es múltiplo de {n1}, elimina a un CONDENADO al azar que no sea BOSS.",
   "BOSS guesses can be revealed.": "Los intentos de los BOSS pueden revelarse.",
-  "At the end of every round, revealed DAMNED take damage equal to half their guess's difference from your guess.": "Al final de cada ronda, los CONDENADOS revelados reciben daño igual a la mitad de la diferencia entre su intento y el tuyo.",
-  "At the end of every round, revealed DAMNED take damage equal to {n1}x half their guess's difference from your guess.": "Al final de cada ronda, los CONDENADOS revelados reciben daño igual a {n1}x la mitad de la diferencia entre su intento y el tuyo.",
+  "At end of round, if every DAMNED next to a BOSS is revealed, that BOSS takes {n1} damage and its guess is revealed next round.": "Al final de la ronda, si todos los CONDENADOS junto a un BOSS están revelados, ese BOSS recibe {n1} de daño y su intento se revela la siguiente ronda.",
+  "If no BOSS is at the table, each revealed DAMNED gives you {n1} SIN at end of round.": "Si no hay ningún BOSS en la mesa, cada CONDENADO revelado te da {n1} de PECADO al final de la ronda.",
+  "If your guess is as close to the TARGET as a BOSS's guess or closer, that BOSS's guess is revealed next round.": "Si tu intento está tan cerca del OBJETIVO como el intento de un BOSS o más cerca, el intento de ese BOSS se revela la siguiente ronda.",
+  "At end of round, revealed DAMNED take damage equal to the difference between their guess and yours.": "Al final de la ronda, los CONDENADOS revelados reciben un daño igual a la diferencia entre su intento y el tuyo.",
+  "At end of round, revealed DAMNED take damage equal to {n1}x the difference between their guess and yours.": "Al final de la ronda, los CONDENADOS revelados reciben un daño igual a {n1}x la diferencia entre su intento y el tuyo.",
+  "Mummified Lamb can reveal BOSSES.": "El Cordero Momificado puede revelar BOSS.",
+  "Pick a DAMNED, BOSSES included.": "Elige un CONDENADO, BOSS incluidos.",
   "When you croak for the second time now in your pitiful existence, I'll drag you right back up.": "Cuando la palmes por segunda vez en tu lamentable existencia, te arrastraré de vuelta arriba.",
   "When you hit CRITICAL, it deals {n1} damage to everyone else.": "Cuando haces CRITICAL, inflige {n1} de daño a todos los demás.",
   "When you hit CRITICAL, other CRITICALS can't hurt you that round.": "Cuando haces CRITICAL, los demás CRITICALS no pueden herirte esa ronda.",
@@ -6844,8 +6859,13 @@ LOCALES["zh-Hans"] = {
   "When one falls, its BOUNTY is yours.": "有人倒下，他的负担就归你。",
   "When the TARGET is a multiple of {n1}, eliminate one random non-boss DAMNED.": "当目标是{n1}的倍数时，淘汰一名随机非BOSS罪人。",
   "BOSS guesses can be revealed.": "BOSS的猜测可以被揭示。",
-  "At the end of every round, revealed DAMNED take damage equal to half their guess's difference from your guess.": "每回合结束时，被揭示的罪人受到等同于其猜测与你猜测之差一半的伤害。",
-  "At the end of every round, revealed DAMNED take damage equal to {n1}x half their guess's difference from your guess.": "每回合结束时，被揭示的罪人受到等同于其猜测与你猜测之差一半的{n1}倍伤害。",
+  "At end of round, if every DAMNED next to a BOSS is revealed, that BOSS takes {n1} damage and its guess is revealed next round.": "回合结束时，若与某个BOSS相邻的罪人全部已被揭示，该BOSS受到{n1}点伤害，且其猜测在下一回合被揭示。",
+  "If no BOSS is at the table, each revealed DAMNED gives you {n1} SIN at end of round.": "若桌上没有BOSS，每个已揭示的罪人在回合结束时给你{n1}罪孽。",
+  "If your guess is as close to the TARGET as a BOSS's guess or closer, that BOSS's guess is revealed next round.": "若你的猜测离目标不比某个BOSS的猜测远，该BOSS的猜测在下一回合被揭示。",
+  "At end of round, revealed DAMNED take damage equal to the difference between their guess and yours.": "回合结束时，已揭示的罪人受到等同于其猜测与你的猜测之差的伤害。",
+  "At end of round, revealed DAMNED take damage equal to {n1}x the difference between their guess and yours.": "回合结束时，已揭示的罪人受到等同于其猜测与你的猜测之差{n1}倍的伤害。",
+  "Mummified Lamb can reveal BOSSES.": "木乃伊羔羊可以揭示BOSS。",
+  "Pick a DAMNED, BOSSES included.": "选择一名罪人，BOSS也可以。",
   "When you croak for the second time now in your pitiful existence, I'll drag you right back up.": "等你在可悲的一生中第二次翘辫子时，我会立刻把你拖回上面。",
   "When you hit CRITICAL, it deals {n1} damage to everyone else.": "当你打出CRITICAL时，对其他所有人造成{n1}点伤害。",
   "When you hit CRITICAL, other CRITICALS can't hurt you that round.": "当你打出CRITICAL时，该回合其他CRITICAL无法伤到你。",
@@ -10440,7 +10460,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Zepar",
     price: 12,
-    description: "BOSS guesses can be revealed. At the end of every round, revealed DAMNED take damage equal to half their guess's difference from your guess. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "If your guess is as close to the TARGET as a BOSS's guess or closer, that BOSS's guess is revealed next round. At end of round, revealed DAMNED take damage equal to the difference between their guess and yours. ELITE multiplies the damage by x1.5 each level, rounded up."
   },
   p55: {
     id: "p55",
@@ -10819,7 +10839,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Gusion",
     price: 14,
-    description: "BOSSES can have their guesses revealed. Whenever a BOSS's guess is revealed, all revealed DAMNED take 20 damage. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, if every DAMNED next to a BOSS is revealed, that BOSS takes 15 damage and its guess is revealed next round. If no BOSS is at the table, each revealed DAMNED gives you 2 SIN at end of round. ELITE multiplies the damage by x1.5 and increases the SIN gained by +20% each level, rounded up."
   },
   p130: {
     id: "p130",
@@ -10889,7 +10909,7 @@ const ITEMS = {
     name: "Fifth Pentacle of the Moon",
     price: 12,
     description:
-      "BOSS guesses can be revealed. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take 20 damage. Mummified Lamb appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 and adds +3 BOUNTY to the Lamb each level."
+      "Mummified Lamb can reveal BOSSES. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take 17 damage. Mummified Lamb appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 each level, rounded up."
   },
   p139: {
     id: "p139",
@@ -12195,6 +12215,7 @@ const state = {
   recordsAtRunStart: null,
   pendingNextRoundMarbasBonuses: [],
   pendingNextRoundLambReveals: [],
+  pendingNextRoundBossReveals: [],
   pendingSelfStackingPentakillDamage: 0,
   pendingSelfStackingPentakillRound: 0,
   gameMemory: [],
@@ -15252,16 +15273,13 @@ function moonChaliceCriticalDamage(entry = artifactSealEntry("a22")) {
   return entry ? passiveEntryFlatDamage(entry, 12) : 0;
 }
 
-// Fifth Pentacle of the Moon: Mummified Lamb on a DAMNED revealed this round deals 20 (ELITE x1.5 each level)
-const MOON_LAMB_DAMAGE = 20;
+// Fifth Pentacle of the Moon: Mummified Lamb on a DAMNED revealed this round deals 17 (ELITE x1.5 each level);
+// it also lets the Lamb reveal a BOSS next round (owner, Dec 6 2026)
+const MOON_LAMB_DAMAGE = 17;
 
 function moonLambDamage(bot, entry = artifactSealEntry("a25")) {
   if (!entry || !bot) return 0;
   return passiveEntryFlatDamage(entry, MOON_LAMB_DAMAGE);
-}
-
-function moonLambBountyBonus(entry = artifactSealEntry("a25")) {
-  return entry ? 3 * passiveEntryEliteLevels(entry) : 0;
 }
 
 // Second Pentacle of the Moon: Funeral Coin's BOUNTY spread (6-16, ELITE +4 each level)
@@ -15751,7 +15769,7 @@ function artifactDescription(item) {
   if (item.id === "a25") {
     const lamb = artifactSealEntry("a25");
     if (!lamb) return "Pick a DAMNED. Next round, reveal its guess and give it +3 BOUNTY.";
-    return `Pick a DAMNED. Next round, reveal its guess and give it +${3 + moonLambBountyBonus(lamb)} BOUNTY. If it is revealed this round, it also takes ${passiveEntryFlatDamage(lamb, MOON_LAMB_DAMAGE)} damage (${ITEMS.p138.name}).`;
+    return `Pick a DAMNED, BOSSES included. Next round, reveal its guess and give it +3 BOUNTY. If it is revealed this round, it also takes ${passiveEntryFlatDamage(lamb, MOON_LAMB_DAMAGE)} damage (${ITEMS.p138.name}).`;
   }
   if (item.id === "a26") {
     return "Reserved for a future ARTIFACT.";
@@ -15837,12 +15855,12 @@ function itemDescription(item) {
     return `Every Cursed Chalice you use also makes your CRITICAL deal +${flatDamageValue(item, 12)} damage this round, and Cursed Chalice appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p138") {
-    return `BOSS guesses can be revealed. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take ${flatDamageValue(item, MOON_LAMB_DAMAGE)} damage, and the Lamb gives them +${3 + 3 * eliteLevelCount} BOUNTY. Mummified Lamb appears twice as often in Devil's Offerings.`;
+    return `Mummified Lamb can reveal BOSSES. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take ${flatDamageValue(item, MOON_LAMB_DAMAGE)} damage. Mummified Lamb appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p139") {
     return `Vial of Blood eliminates the first DAMNED instead, and the second overheals by the SOUL the first had left, becomes STUBBORN instead of copying its PERSONALITY, and gains ${5 * eliteLevelCount} BOUNTY. Vial of Blood appears twice as often in Devil's Offerings.`;
   }
-  if (item.id === "p129") return `BOSSES can have their guesses revealed. Whenever a BOSS's guess is revealed, all revealed DAMNED take ${flatDamageValue(item, 20)} damage.`;
+  if (item.id === "p129") return `At end of round, if every DAMNED next to a BOSS is revealed, that BOSS takes ${flatDamageValue(item, GUSION_BOSS_DAMAGE)} damage and its guess is revealed next round. If no BOSS is at the table, each revealed DAMNED gives you ${scaledPassiveValueForItem(item, GUSION_REVEALED_SIN)} SIN at end of round.`;
   if (item.id === "p130") return `If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes ${flatDamageValue(item, 40)} damage.`;
   if (item.id === "p1") {
     return `New non-boss DAMNED arrive with 3 MEMORY. The first time a non-boss DAMNED goes above 6 MEMORY, at end of round it deals ${vassagoBurstDamage(item)} damage to every other DAMNED.`;
@@ -15926,7 +15944,7 @@ function itemDescription(item) {
   if (item.id === "p53") return `When a non-boss DAMNED is eliminated, gain bonus SIN equal to ${Math.round(100 * passivePower(item))}% of its MEMORY.`;
   if (item.id === "p54") {
     const multiplier = Number(flatDamagePower(item).toFixed(2));
-    return `BOSS guesses can be revealed. At the end of every round, revealed DAMNED take damage equal to ${multiplier}x half their guess's difference from your guess.`;
+    return `If your guess is as close to the TARGET as a BOSS's guess or closer, that BOSS's guess is revealed next round. At end of round, revealed DAMNED take damage equal to ${multiplier}x the difference between their guess and yours.`;
   }
   if (item.id === "p127") {
     return `Excess MEMORY that would be added to a DAMNED becomes ${sitriExcessMemoryDamage(item)} damage per excess MEMORY to that DAMNED.`;
@@ -19107,6 +19125,7 @@ function startGame(options = {}) {
   state.runStats = defaultRunStats();
   state.pendingNextRoundMarbasBonuses = [];
   state.pendingNextRoundLambReveals = [];
+  state.pendingNextRoundBossReveals = [];
   state.pendingSelfStackingPentakillDamage = 0;
   state.pendingSelfStackingPentakillRound = 0;
   state.gameMemory = [];
@@ -19297,6 +19316,8 @@ function beginRound() {
   applyPadmaStartHealing();
   applyPyrosBuffs();
   applyMarkedProspect();
+  // BOSSES that Gusion or Zepar marked last round go first, so the 4-reveal cap counts them before the free reveal
+  applyPendingNextRoundBossReveals();
   applyGuessReveals();
   applyPendingNextRoundLambReveals();
   applyTrinityPendingReveals();
@@ -19423,15 +19444,15 @@ function applyPendingNextRoundMarbasBonuses() {
   });
 }
 
-function queueMummifiedLambNextRoundReveal(bot, source = activeName("a25"), sealBounty = 0) {
+function queueMummifiedLambNextRoundReveal(bot, source = activeName("a25")) {
   if (!bot) return;
   state.pendingNextRoundLambReveals = state.pendingNextRoundLambReveals || [];
   state.pendingNextRoundLambReveals.push({
     botId: bot.id,
     botName: bot.name,
     bounty: 3,
-    // Fifth Pentacle of the Moon ELITE: extra BOUNTY, counted for that SEAL
-    sealBounty: Math.max(0, Math.ceil(sealBounty || 0)),
+    // Fifth Pentacle of the Moon, held when the Lamb is used: the Lamb can reveal a BOSS
+    allowBoss: orderedPassiveEffectEntries("p138").length > 0,
     source
   });
   state.roundState?.roundEvents.push(`${source} marked ${bot.name} for next-round reveal and BOUNTY.`);
@@ -19448,13 +19469,32 @@ function applyPendingNextRoundLambReveals() {
       state.roundState.roundEvents.push(`${source} found no living target for ${effect.botName || "the marked DAMNED"}.`);
       return;
     }
-    // a BOSS's guess only if a SEAL lets BOSS guesses be revealed (bossRevealAllowedBySeals)
-    revealBotGuess(bot, source);
+    // a BOSS's guess only with the Fifth Pentacle of the Moon, whatever other SEALS allow
+    revealBotGuess(bot, source, null, effect.allowBoss ? { allowBoss: true } : { denyBoss: true });
     const bounty = Math.max(0, Math.ceil(effect.bounty || 0));
     const result = changeBotSin(bot, bounty, "", { source, triggerLossDamage: false });
-    const sealBounty = Math.max(0, Math.ceil(effect.sealBounty || 0));
-    const sealResult = sealBounty ? changeBotSin(bot, sealBounty, "", { source: ITEMS.p138.name, triggerLossDamage: false }) : { gained: 0 };
-    state.roundState.roundEvents.push(`${source} gave ${bot.name} +${result.gained + sealResult.gained} BOUNTY for its next-round mark.`);
+    state.roundState.roundEvents.push(`${source} gave ${bot.name} +${result.gained} BOUNTY for its next-round mark.`);
+  });
+}
+
+// Seal of Gusion and Seal of Zepar mark a BOSS at the end of a round; its guess is revealed at the start of the
+// next one (still within the 4-reveal cap)
+function queueNextRoundBossReveal(bot, source) {
+  if (!bot?.isBoss) return false;
+  state.pendingNextRoundBossReveals = state.pendingNextRoundBossReveals || [];
+  if (state.pendingNextRoundBossReveals.some((effect) => effect.botId === bot.id)) return false;
+  state.pendingNextRoundBossReveals.push({ botId: bot.id, botName: bot.name, source });
+  addRoundEvent(`${source} marked ${bot.name}: its guess is revealed next round.`);
+  return true;
+}
+
+function applyPendingNextRoundBossReveals() {
+  const pending = state.pendingNextRoundBossReveals || [];
+  if (!pending.length || !state.roundState) return;
+  state.pendingNextRoundBossReveals = [];
+  pending.forEach((effect) => {
+    const bot = state.bots.find((candidate) => candidate.id === effect.botId && candidate.hp > 0 && !candidate.eliminated);
+    if (bot) revealBotGuess(bot, effect.source, null, { allowBoss: true });
   });
 }
 
@@ -19933,10 +19973,11 @@ function planPersonaGuess(bot, persona) {
   return guess;
 }
 
-// BOSS guesses stay hidden unless the player holds a SEAL that says they can be revealed:
-// Gusion, Naberius, Zepar and the Fifth Pentacle of the Moon. Then every reveal can pick a BOSS:
-// the free reveal each round, other SEALS and Mummified Lamb.
-const BOSS_REVEAL_SEAL_IDS = ["p129", "p65", "p54", "p138"];
+// BOSS guesses stay hidden unless something reveals them on purpose (owner, Dec 6 2026): the Seal of Naberius
+// ("BOSS guesses can be revealed") lets every reveal pick a BOSS (the free reveal each round, other SEALS);
+// the Seal of Gusion and the Seal of Zepar reveal a BOSS they marked the round before
+// (applyPendingNextRoundBossReveals); Mummified Lamb picks a BOSS only with the Fifth Pentacle of the Moon.
+const BOSS_REVEAL_SEAL_IDS = ["p65"];
 
 function bossRevealAllowedBySeals() {
   return orderedPassiveEffectEntries(BOSS_REVEAL_SEAL_IDS).length > 0;
@@ -19965,6 +20006,7 @@ function canRevealBotGuess(bot, options = {}) {
   if (!bot || bot.hp <= 0 || bot.eliminated || botHasPassive(bot, "shield")) return false;
   if (bot.revealedByPassive) return true;
   if (revealedDamnedCount() >= MAX_REVEALED_DAMNED) return false;
+  if (bot.isBoss && options.denyBoss) return false;
   return options.allowBoss || !bot.isBoss || bossRevealAllowedBySeals();
 }
 
@@ -19976,10 +20018,6 @@ function revealBotGuess(bot, source = "", entry = null, options = {}) {
   bot.revealStacks = wasRevealed ? Math.max(1, Math.ceil(bot.revealStacks || 1)) + (stacked ? 1 : 0) : 1;
   state.roundState?.revealedBotIds?.add(bot.id);
   if (entry && (!wasRevealed || stacked)) markPassiveEntryTriggered(entry);
-  // Seal of Gusion: every time a BOSS is revealed the revealed DAMNED are hit at end of round
-  if (bot.isBoss && (!wasRevealed || stacked) && state.roundState && passiveStack("p129")) {
-    state.roundState.bossRevealEvents = Math.max(0, Math.ceil(state.roundState.bossRevealEvents || 0)) + 1;
-  }
   if (source && !wasRevealed) addRoundEvent(`${source} revealed ${bot.name}'s guess.`);
   if (source && stacked) addRoundEvent(`${source} revealed ${bot.name}'s guess again (x${bot.revealStacks}).`);
   if (!wasRevealed) {
@@ -20807,14 +20845,24 @@ function applyOrderedPenaltyPassiveDamage(activeBotList, botDamages, botDamageSo
   });
 }
 
-// Seal of Zepar: at the end of the round every revealed DAMNED takes half its guess's difference from
-// your guess, rounded up (x1.5 per ELITE level; once per reveal stack with Pyros)
+// Seal of Zepar (owner, Dec 6 2026): a BOSS whose guess was as far from the TARGET as yours or farther is revealed
+// next round; at the end of the round every revealed DAMNED takes its guess's difference from your guess
+// (x1.5 per ELITE level, rounded up; once per reveal stack with Pyros)
 function applyZeparRevealedGuessDamage(botDamages, botDamageSources) {
   const entries = orderedPassiveEffectEntries("p54");
   const round = state.roundState;
   if (!round || !entries.length) return;
   const playerGuess = round.playerEffectiveGuess;
   if (!Number.isFinite(playerGuess)) return;
+  if (Number.isFinite(round.target)) {
+    const yourDistance = Math.abs(playerGuess - round.target);
+    activeBots()
+      .filter((bot) => bot.isBoss && Number.isFinite(round.botEffectiveGuesses.get(bot.id)))
+      .filter((bot) => yourDistance <= Math.abs(round.botEffectiveGuesses.get(bot.id) - round.target))
+      .forEach((bot) => {
+        if (queueNextRoundBossReveal(bot, ITEMS.p54.name)) entries.forEach((entry) => markPassiveEntryTriggered(entry));
+      });
+  }
   entries.forEach((entry) => {
     let hit = false;
     activeBots()
@@ -20822,11 +20870,11 @@ function applyZeparRevealedGuessDamage(botDamages, botDamageSources) {
       .forEach((bot) => {
         const guess = round.botEffectiveGuesses.get(bot.id);
         if (!Number.isFinite(guess)) return;
-        const half = Math.ceil(Math.abs(guess - playerGuess) / 2);
-        if (half <= 0) return;
-        const damage = passiveEntryFlatDamage(entry, half) * revealMultiplicity(bot);
+        const difference = Math.ceil(Math.abs(guess - playerGuess));
+        if (difference <= 0) return;
+        const damage = passiveEntryFlatDamage(entry, difference) * revealMultiplicity(bot);
         addPendingBotDamage(botDamages, botDamageSources, bot, damage, "Seal of Zepar");
-        round.roundEvents.push(`Seal of Zepar dealt ${damage} damage to revealed ${bot.name}, half its guess's difference from yours.`);
+        round.roundEvents.push(`Seal of Zepar dealt ${damage} damage to revealed ${bot.name}, its guess's difference from yours.`);
         hit = true;
       });
     if (hit) markPassiveEntryTriggered(entry);
@@ -22231,6 +22279,39 @@ function applyMarsSeventhPentacle(entry) {
   });
 }
 
+// Seal of Gusion (owner, Dec 6 2026): at end of round a BOSS whose living neighbours are all revealed takes 15
+// damage and is revealed next round; with no BOSS at the table, each revealed DAMNED pays you 2 SIN (once per reveal
+// stack with Pyros). ELITE: damage x1.5, SIN +20% each level, rounded up.
+const GUSION_BOSS_DAMAGE = 15;
+const GUSION_REVEALED_SIN = 2;
+
+function applyGusionEndOfRound(entry) {
+  const name = ITEMS.p129.name;
+  const bosses = activeBots().filter((bot) => bot.isBoss);
+  if (bosses.length) {
+    const surrounded = bosses.filter((boss) => {
+      const neighbours = adjacentLivingBots(boss);
+      return neighbours.length > 0 && neighbours.every((neighbour) => neighbour.revealedByPassive);
+    });
+    if (!surrounded.length) return;
+    markPassiveEntryTriggered(entry);
+    const damage = passiveEntryFlatDamage(entry, GUSION_BOSS_DAMAGE);
+    surrounded.forEach((boss) => {
+      damageBot(boss, damage, `${name} dealt ${damage} damage to ${boss.name}, every DAMNED beside it revealed.`, name);
+      if (boss.hp > 0 && !boss.eliminated) queueNextRoundBossReveal(boss, name);
+    });
+    return;
+  }
+  const revealed = activeBots().filter((bot) => bot.revealedByPassive);
+  if (!revealed.length) return;
+  const perReveal = passiveEntryScaledValue(entry, GUSION_REVEALED_SIN);
+  const sin = revealed.reduce((sum, bot) => sum + perReveal * revealMultiplicity(bot), 0);
+  if (sin <= 0) return;
+  markPassiveEntryTriggered(entry);
+  const gained = gainCredits(sin, false, name);
+  addRoundEvent(`${name} paid ${gained} SIN for ${revealed.length} revealed DAMNED (no BOSS at the table).`);
+}
+
 function applyEndOfRoundPassiveDamageInOrder() {
   orderedPassiveEffectEntries(["p1", "p68", "p12", "p17", "p52", "p21", "p31", "p40", "p56", "p111", "p61", "p65", "p84", "p85", "p89", "p105", "p106", "p112", "p113", "p115", "p118", "p129", "p131", "p145", "p146"]).forEach((entry) => {
     // Sixth Pentacle of Mars: every STUBBORN DAMNED gets 1 POISON
@@ -22260,13 +22341,7 @@ function applyEndOfRoundPassiveDamageInOrder() {
       return;
     }
     if (entry.id === "p129") {
-      const events = Math.max(0, Math.ceil(state.roundState?.bossRevealEvents || 0));
-      const targets = activeBots().filter((bot) => bot.revealedByPassive);
-      const damage = passiveEntryFlatDamage(entry, 20) * events;
-      if (!targets.length || damage <= 0) return;
-      markPassiveEntryTriggered(entry);
-      const name = ITEMS.p129.name;
-      damageBots(targets, damage, (bot, dealt) => `${name} dealt ${dealt} damage to revealed ${bot.name}.`, name);
+      applyGusionEndOfRound(entry);
       return;
     }
     if (entry.id === "p118") {
@@ -23784,22 +23859,22 @@ function chooseBot(botId) {
   }
 
   if (id === "a25") {
-    // Fifth Pentacle of the Moon: a DAMNED revealed this round also takes 20 damage (x1.5 per ELITE level)
+    // Fifth Pentacle of the Moon: a DAMNED revealed this round also takes 17 damage (x1.5 per ELITE level),
+    // and the Lamb can reveal a BOSS next round
     const lambEntry = artifactSealEntry("a25");
-    const sealBounty = moonLambBountyBonus(lambEntry);
     const lambDamage = lambEntry && bot.revealedByPassive ? moonLambDamage(bot, lambEntry) : 0;
-    queueMummifiedLambNextRoundReveal(bot, itemName, sealBounty);
+    queueMummifiedLambNextRoundReveal(bot, itemName);
     applyTargetedItemSinGain(item, [bot]);
     const uid = pending.uid;
     finishActiveResolution(
       index,
-      bot.isBoss && !bossRevealAllowedBySeals()
-        ? `${itemName} marked ${bot.name}. Next round, it gains +${3 + sealBounty} BOUNTY (a BOSS's guess stays hidden).`
-        : `${itemName} marked ${bot.name}. Next round, its guess is revealed and it gains +${3 + sealBounty} BOUNTY.`,
+      bot.isBoss && !lambEntry
+        ? `${itemName} marked ${bot.name}. Next round, it gains +3 BOUNTY (a BOSS's guess stays hidden).`
+        : `${itemName} marked ${bot.name}. Next round, its guess is revealed and it gains +3 BOUNTY.`,
       uid,
       false
     );
-    if (lambEntry && (lambDamage > 0 || sealBounty > 0)) markPassiveEntryTriggered(lambEntry);
+    if (lambEntry && (lambDamage > 0 || bot.isBoss)) markPassiveEntryTriggered(lambEntry);
     if (lambDamage > 0) {
       const name = ITEMS.p138.name;
       damageBot(bot, lambDamage, `${name} dealt ${lambDamage} damage to revealed ${bot.name}.`, name);
@@ -28426,11 +28501,10 @@ function renderPendingText() {
   }
   if (state.pendingActive.id === "a25") {
     const lamb = artifactSealEntry("a25");
-    // a BOSS's guess stays hidden unless a SEAL lets BOSS guesses be revealed (the Fifth Pentacle of the Moon does)
-    const noBoss = bossRevealAllowedBySeals() ? "" : " (never a BOSS)";
+    // the Lamb reveals a BOSS's guess only with the Fifth Pentacle of the Moon
     return lamb
-      ? `${item.name}: pick DAMNED to reveal next round${noBoss} and give +${3 + moonLambBountyBonus(lamb)} BOUNTY. A revealed one also takes ${moonLambDamage({}, lamb)} damage.`
-      : `${item.name}: pick DAMNED to reveal next round${noBoss} and give +3 BOUNTY.`;
+      ? `${item.name}: pick DAMNED to reveal next round and give +3 BOUNTY. A revealed one also takes ${moonLambDamage({}, lamb)} damage.`
+      : `${item.name}: pick DAMNED to reveal next round (never a BOSS) and give +3 BOUNTY.`;
   }
   if (state.pendingActive.id === "a9" && artifactSealEntry("a9")) {
     return `${item.name}: pick DAMNED to remove from the average and push away from the TARGET by its MEMORY.`;

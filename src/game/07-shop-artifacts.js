@@ -921,22 +921,22 @@ function chooseBot(botId) {
   }
 
   if (id === "a25") {
-    // Fifth Pentacle of the Moon: a DAMNED revealed this round also takes 20 damage (x1.5 per ELITE level)
+    // Fifth Pentacle of the Moon: a DAMNED revealed this round also takes 17 damage (x1.5 per ELITE level),
+    // and the Lamb can reveal a BOSS next round
     const lambEntry = artifactSealEntry("a25");
-    const sealBounty = moonLambBountyBonus(lambEntry);
     const lambDamage = lambEntry && bot.revealedByPassive ? moonLambDamage(bot, lambEntry) : 0;
-    queueMummifiedLambNextRoundReveal(bot, itemName, sealBounty);
+    queueMummifiedLambNextRoundReveal(bot, itemName);
     applyTargetedItemSinGain(item, [bot]);
     const uid = pending.uid;
     finishActiveResolution(
       index,
-      bot.isBoss && !bossRevealAllowedBySeals()
-        ? `${itemName} marked ${bot.name}. Next round, it gains +${3 + sealBounty} BOUNTY (a BOSS's guess stays hidden).`
-        : `${itemName} marked ${bot.name}. Next round, its guess is revealed and it gains +${3 + sealBounty} BOUNTY.`,
+      bot.isBoss && !lambEntry
+        ? `${itemName} marked ${bot.name}. Next round, it gains +3 BOUNTY (a BOSS's guess stays hidden).`
+        : `${itemName} marked ${bot.name}. Next round, its guess is revealed and it gains +3 BOUNTY.`,
       uid,
       false
     );
-    if (lambEntry && (lambDamage > 0 || sealBounty > 0)) markPassiveEntryTriggered(lambEntry);
+    if (lambEntry && (lambDamage > 0 || bot.isBoss)) markPassiveEntryTriggered(lambEntry);
     if (lambDamage > 0) {
       const name = ITEMS.p138.name;
       damageBot(bot, lambDamage, `${name} dealt ${lambDamage} damage to revealed ${bot.name}.`, name);

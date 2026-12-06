@@ -865,6 +865,7 @@ function startGame(options = {}) {
   state.runStats = defaultRunStats();
   state.pendingNextRoundMarbasBonuses = [];
   state.pendingNextRoundLambReveals = [];
+  state.pendingNextRoundBossReveals = [];
   state.pendingSelfStackingPentakillDamage = 0;
   state.pendingSelfStackingPentakillRound = 0;
   state.gameMemory = [];
@@ -1055,6 +1056,8 @@ function beginRound() {
   applyPadmaStartHealing();
   applyPyrosBuffs();
   applyMarkedProspect();
+  // BOSSES that Gusion or Zepar marked last round go first, so the 4-reveal cap counts them before the free reveal
+  applyPendingNextRoundBossReveals();
   applyGuessReveals();
   applyPendingNextRoundLambReveals();
   applyTrinityPendingReveals();
@@ -1181,15 +1184,15 @@ function applyPendingNextRoundMarbasBonuses() {
   });
 }
 
-function queueMummifiedLambNextRoundReveal(bot, source = activeName("a25"), sealBounty = 0) {
+function queueMummifiedLambNextRoundReveal(bot, source = activeName("a25")) {
   if (!bot) return;
   state.pendingNextRoundLambReveals = state.pendingNextRoundLambReveals || [];
   state.pendingNextRoundLambReveals.push({
     botId: bot.id,
     botName: bot.name,
     bounty: 3,
-    // Fifth Pentacle of the Moon ELITE: extra BOUNTY, counted for that SEAL
-    sealBounty: Math.max(0, Math.ceil(sealBounty || 0)),
+    // Fifth Pentacle of the Moon, held when the Lamb is used: the Lamb can reveal a BOSS
+    allowBoss: orderedPassiveEffectEntries("p138").length > 0,
     source
   });
   state.roundState?.roundEvents.push(`${source} marked ${bot.name} for next-round reveal and BOUNTY.`);
@@ -1206,13 +1209,32 @@ function applyPendingNextRoundLambReveals() {
       state.roundState.roundEvents.push(`${source} found no living target for ${effect.botName || "the marked DAMNED"}.`);
       return;
     }
-    // a BOSS's guess only if a SEAL lets BOSS guesses be revealed (bossRevealAllowedBySeals)
-    revealBotGuess(bot, source);
+    // a BOSS's guess only with the Fifth Pentacle of the Moon, whatever other SEALS allow
+    revealBotGuess(bot, source, null, effect.allowBoss ? { allowBoss: true } : { denyBoss: true });
     const bounty = Math.max(0, Math.ceil(effect.bounty || 0));
     const result = changeBotSin(bot, bounty, "", { source, triggerLossDamage: false });
-    const sealBounty = Math.max(0, Math.ceil(effect.sealBounty || 0));
-    const sealResult = sealBounty ? changeBotSin(bot, sealBounty, "", { source: ITEMS.p138.name, triggerLossDamage: false }) : { gained: 0 };
-    state.roundState.roundEvents.push(`${source} gave ${bot.name} +${result.gained + sealResult.gained} BOUNTY for its next-round mark.`);
+    state.roundState.roundEvents.push(`${source} gave ${bot.name} +${result.gained} BOUNTY for its next-round mark.`);
+  });
+}
+
+// Seal of Gusion and Seal of Zepar mark a BOSS at the end of a round; its guess is revealed at the start of the
+// next one (still within the 4-reveal cap)
+function queueNextRoundBossReveal(bot, source) {
+  if (!bot?.isBoss) return false;
+  state.pendingNextRoundBossReveals = state.pendingNextRoundBossReveals || [];
+  if (state.pendingNextRoundBossReveals.some((effect) => effect.botId === bot.id)) return false;
+  state.pendingNextRoundBossReveals.push({ botId: bot.id, botName: bot.name, source });
+  addRoundEvent(`${source} marked ${bot.name}: its guess is revealed next round.`);
+  return true;
+}
+
+function applyPendingNextRoundBossReveals() {
+  const pending = state.pendingNextRoundBossReveals || [];
+  if (!pending.length || !state.roundState) return;
+  state.pendingNextRoundBossReveals = [];
+  pending.forEach((effect) => {
+    const bot = state.bots.find((candidate) => candidate.id === effect.botId && candidate.hp > 0 && !candidate.eliminated);
+    if (bot) revealBotGuess(bot, effect.source, null, { allowBoss: true });
   });
 }
 
@@ -1691,10 +1713,11 @@ function planPersonaGuess(bot, persona) {
   return guess;
 }
 
-// BOSS guesses stay hidden unless the player holds a SEAL that says they can be revealed:
-// Gusion, Naberius, Zepar and the Fifth Pentacle of the Moon. Then every reveal can pick a BOSS:
-// the free reveal each round, other SEALS and Mummified Lamb.
-const BOSS_REVEAL_SEAL_IDS = ["p129", "p65", "p54", "p138"];
+// BOSS guesses stay hidden unless something reveals them on purpose (owner, Dec 6 2026): the Seal of Naberius
+// ("BOSS guesses can be revealed") lets every reveal pick a BOSS (the free reveal each round, other SEALS);
+// the Seal of Gusion and the Seal of Zepar reveal a BOSS they marked the round before
+// (applyPendingNextRoundBossReveals); Mummified Lamb picks a BOSS only with the Fifth Pentacle of the Moon.
+const BOSS_REVEAL_SEAL_IDS = ["p65"];
 
 function bossRevealAllowedBySeals() {
   return orderedPassiveEffectEntries(BOSS_REVEAL_SEAL_IDS).length > 0;
@@ -1723,6 +1746,7 @@ function canRevealBotGuess(bot, options = {}) {
   if (!bot || bot.hp <= 0 || bot.eliminated || botHasPassive(bot, "shield")) return false;
   if (bot.revealedByPassive) return true;
   if (revealedDamnedCount() >= MAX_REVEALED_DAMNED) return false;
+  if (bot.isBoss && options.denyBoss) return false;
   return options.allowBoss || !bot.isBoss || bossRevealAllowedBySeals();
 }
 
@@ -1734,10 +1758,6 @@ function revealBotGuess(bot, source = "", entry = null, options = {}) {
   bot.revealStacks = wasRevealed ? Math.max(1, Math.ceil(bot.revealStacks || 1)) + (stacked ? 1 : 0) : 1;
   state.roundState?.revealedBotIds?.add(bot.id);
   if (entry && (!wasRevealed || stacked)) markPassiveEntryTriggered(entry);
-  // Seal of Gusion: every time a BOSS is revealed the revealed DAMNED are hit at end of round
-  if (bot.isBoss && (!wasRevealed || stacked) && state.roundState && passiveStack("p129")) {
-    state.roundState.bossRevealEvents = Math.max(0, Math.ceil(state.roundState.bossRevealEvents || 0)) + 1;
-  }
   if (source && !wasRevealed) addRoundEvent(`${source} revealed ${bot.name}'s guess.`);
   if (source && stacked) addRoundEvent(`${source} revealed ${bot.name}'s guess again (x${bot.revealStacks}).`);
   if (!wasRevealed) {

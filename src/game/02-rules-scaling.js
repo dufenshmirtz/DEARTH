@@ -1209,16 +1209,13 @@ function moonChaliceCriticalDamage(entry = artifactSealEntry("a22")) {
   return entry ? passiveEntryFlatDamage(entry, 12) : 0;
 }
 
-// Fifth Pentacle of the Moon: Mummified Lamb on a DAMNED revealed this round deals 20 (ELITE x1.5 each level)
-const MOON_LAMB_DAMAGE = 20;
+// Fifth Pentacle of the Moon: Mummified Lamb on a DAMNED revealed this round deals 17 (ELITE x1.5 each level);
+// it also lets the Lamb reveal a BOSS next round (owner, Dec 6 2026)
+const MOON_LAMB_DAMAGE = 17;
 
 function moonLambDamage(bot, entry = artifactSealEntry("a25")) {
   if (!entry || !bot) return 0;
   return passiveEntryFlatDamage(entry, MOON_LAMB_DAMAGE);
-}
-
-function moonLambBountyBonus(entry = artifactSealEntry("a25")) {
-  return entry ? 3 * passiveEntryEliteLevels(entry) : 0;
 }
 
 // Second Pentacle of the Moon: Funeral Coin's BOUNTY spread (6-16, ELITE +4 each level)

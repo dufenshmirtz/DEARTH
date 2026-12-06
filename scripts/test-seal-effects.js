@@ -93,8 +93,8 @@ test("each reveal seal adds one reveal when its condition holds, independent of 
   `);
 });
 
-test("Lamb reveals a BOSS only with a SEAL that lets BOSS guesses be revealed (Gusion counts it); it always gives the BOUNTY; suppressed seals do not add reveals", () => {
-  for (const [seals, revealed] of [["[]", false], ['[["p129"]]', true], ['[["p138"]]', true], ['[["p65"]]', true], ['[["p54"]]', true]]) {
+test("Lamb reveals a BOSS only with the Fifth Pentacle of the Moon (no other SEAL lets it); it always gives the BOUNTY; suppressed seals do not add reveals", () => {
+  for (const [seals, revealed] of [["[]", false], ['[["p129"]]', false], ['[["p54"]]', false], ['[["p65"]]', false], ['[["p138"]]', true]]) {
     game()(`
       fixture(${seals}, [10, 20, 30, 40, 50]);
       const hidden = state.bots.find(bot => !bot.revealedByPassive);
@@ -105,7 +105,6 @@ test("Lamb reveals a BOSS only with a SEAL that lets BOSS guesses be revealed (G
       assert.equal(hidden.revealedByPassive, ${revealed}, ${JSON.stringify(seals)});
       assert.equal(revealedDamnedCount(), ${revealed ? 2 : 1});
       assert.equal(botRegularBounty(hidden) - before, 3);
-      assert.equal(state.roundState.bossRevealEvents || 0, ${seals.includes("p129") ? 1 : 0});
     `);
   }
   assert.ok(!game()("artifactDescription(ITEMS.a25)").includes("BOSS"), "the Lamb's text says nothing about BOSSES");
@@ -118,10 +117,7 @@ test("Lamb reveals a BOSS only with a SEAL that lets BOSS guesses be revealed (G
   `);
   game()(`
     fixture([["p64"]], [10, 20, 30, 40, 50]);
-    state.bots[0].isBoss = true;
-    state.bots[0].goeticPassiveId = "p64";
-    beginRound();
-    assert.equal(revealedDamnedCount(), 1);
+    assert.equal(state.sealStats.p117?.credits || 0, 0);
   `);
 });
 
@@ -981,8 +977,8 @@ test("Shax: in a round you hit CRITICAL, every DAMNED that dies pays 3 extra SIN
   `);
 });
 
-test("BOSS guesses stay hidden from the free reveal unless a SEAL says they can be revealed", () => {
-  for (const [seals, expected] of [["[]", 0], ['[["p129"]]', 1], ['[["p138"]]', 1], ['[["p65"]]', 1], ['[["p54"]]', 1]]) {
+test("BOSS guesses stay hidden from the free reveal unless a SEAL says they can be revealed (only Naberius now)", () => {
+  for (const [seals, expected] of [["[]", 0], ['[["p129"]]', 0], ['[["p138"]]', 0], ['[["p54"]]', 0], ['[["p65"]]', 1]]) {
     game()(`
       fixture(${seals}, [10, 20, 30, 40, 50]);
       state.bots.forEach((bot) => { bot.isBoss = true; bot.revealedByPassive = false; bot.revealStacks = 0; });
@@ -992,14 +988,13 @@ test("BOSS guesses stay hidden from the free reveal unless a SEAL says they can 
     `);
   }
   const run = game();
-  for (const id of ["p54", "p65", "p138"]) {
-    assert.ok(run(`ITEMS.${id}.description`).startsWith("BOSS guesses can be revealed."), id);
-    assert.ok(run(`itemDescription({ ...ITEMS.${id}, stack: 2 })`).startsWith("BOSS guesses can be revealed."), id + " ELITE");
-  }
+  assert.ok(run(`ITEMS.p65.description`).startsWith("BOSS guesses can be revealed."));
+  assert.ok(run(`itemDescription({ ...ITEMS.p65, stack: 2 })`).startsWith("BOSS guesses can be revealed."));
+  for (const id of ["p54", "p129", "p138"]) assert.ok(!run(`ITEMS.${id}.description`).includes("BOSS guesses can be revealed"), id);
 });
 
-test("Zepar: at end of round revealed DAMNED take half their guess's difference from yours, x1.5 per ELITE level", () => {
-  for (const [stack, expected] of [[1, 25], [2, 38], [3, 57]]) {
+test("Zepar: at end of round revealed DAMNED take their guess's difference from yours, x1.5 per ELITE level", () => {
+  for (const [stack, expected, other] of [[1, 50, 20], [2, 75, 30], [3, 113, 45]]) {
     game()(`
       fixture([["p54", ${stack}]], [10, 20, 30, 40, 50]);
       state.bots.forEach((bot) => { bot.revealedByPassive = false; bot.revealStacks = 0; });
@@ -1009,12 +1004,44 @@ test("Zepar: at end of round revealed DAMNED take half their guess's difference 
       state.bots[3].revealStacks = 1;
       const damages = new Map();
       applyZeparRevealedGuessDamage(damages, new Map());
-      // your guess is 60: guess 10 is 50 away (25), guess 40 is 20 away (10); hidden DAMNED take nothing
+      // your guess is 60: guess 10 is 50 away, guess 40 is 20 away; hidden DAMNED take nothing
       assert.equal(damages.get(state.bots[0].id), ${expected});
-      assert.equal(damages.get(state.bots[3].id), ${stack === 1 ? 10 : stack === 2 ? 15 : 23});
+      assert.equal(damages.get(state.bots[3].id), ${other});
       assert.equal(damages.get(state.bots[1].id) || 0, 0);
     `);
   }
+});
+
+test("Zepar: a BOSS whose guess is as far from the TARGET as yours or farther is revealed next round, within the 4-reveal cap", () => {
+  game()(`
+    fixture([["p54"]], [10, 20, 30, 70, 50]);
+    // TARGET 50, your guess 60 (10 away): the BOSS on 10 (40 away) and the one on 70 (20 away, as far or farther) are marked, the one on 50 is not
+    const [far, , , tie, close] = state.bots;
+    [far, tie, close].forEach((bot) => { bot.isBoss = true; });
+    state.bots.forEach((bot) => { bot.revealedByPassive = false; bot.revealStacks = 0; });
+    applyZeparRevealedGuessDamage(new Map(), new Map());
+    assert.deepEqual(state.pendingNextRoundBossReveals.map((effect) => effect.botId).sort(), [far.id, tie.id].sort());
+    assert.ok(state.roundState.triggeredPassiveIds.has("p54"));
+    applyPendingNextRoundBossReveals();
+    assert.equal(far.revealedByPassive, true);
+    assert.equal(tie.revealedByPassive, true);
+    assert.equal(close.revealedByPassive, false);
+  `);
+  game()(`
+    fixture([["p54"]], [10, 20, 30, 40, 50]);
+    state.roundState.playerEffectiveGuess = 50;
+    const boss = state.bots[0];
+    boss.isBoss = true;
+    state.bots.forEach((bot) => { bot.revealedByPassive = false; bot.revealStacks = 0; });
+    state.roundState.botEffectiveGuesses.set(boss.id, 50);
+    applyZeparRevealedGuessDamage(new Map(), new Map());
+    assert.equal(state.pendingNextRoundBossReveals.length, 1, "a tie counts");
+    // four DAMNED already revealed: the marked BOSS stays hidden
+    state.bots.slice(1).forEach((bot) => { bot.revealedByPassive = true; bot.revealStacks = 1; });
+    applyPendingNextRoundBossReveals();
+    assert.equal(boss.revealedByPassive, false);
+    assert.equal(revealedDamnedCount(), 4);
+  `);
 });
 
 test("Anael gains +1 damage every 14 ARTIFACTS used", () => {
@@ -1361,33 +1388,60 @@ test("Dantre: when you hit CRITICAL, other CRITICALS can't hurt you; a DAMNED's 
 });
 
 // ---- Gusion and Valac (new Goetic SEALS p129, p130) ----
-test("Gusion lets BOSSES be revealed and hits every revealed DAMNED when one is (x1.5 per ELITE level)", () => {
-  for (const [stack, damage] of [[1, 20], [2, 30]]) {
+test("Gusion: a BOSS with every neighbour revealed takes 15 and is revealed next round; with no BOSS, revealed DAMNED pay 2 SIN (ELITE x1.5 / +20%)", () => {
+  for (const [stack, damage] of [[1, 15], [2, 23]]) {
     game()(`
       fixture([["p129", ${stack}]], [10, 20, 30, 40, 50]);
-      assert.equal(bossRevealAllowedBySeals(), true);
-      state.bots.forEach(bot => { bot.revealedByPassive = false; bot.revealStacks = 0; });
-      state.roundState.bossRevealEvents = 0;
-      const boss = state.bots[0];
+      state.bots.forEach((bot) => { bot.revealedByPassive = false; bot.revealStacks = 0; });
+      const boss = state.bots[2];
       boss.isBoss = true;
-      assert.equal(revealBotGuess(boss, "Test"), true);
-      assert.equal(state.roundState.bossRevealEvents, 1);
-      revealBotGuess(state.bots[1], "Test");
-      assert.equal(state.roundState.bossRevealEvents, 1);
+      [state.bots[1], state.bots[3]].forEach((bot) => { bot.revealedByPassive = true; bot.revealStacks = 1; });
       applyEndOfRoundPassiveDamageInOrder();
-      assert.equal(state.bots[0].lastDamage, ${damage});
-      assert.equal(state.bots[1].lastDamage, ${damage});
-      assert.equal(state.bots[2].lastDamage || 0, 0);
+      assert.equal(boss.lastDamage, ${damage});
+      assert.equal(state.bots[1].lastDamage || 0, 0);
+      assert.deepEqual(state.pendingNextRoundBossReveals.map((effect) => effect.botId), [boss.id]);
+      assert.ok(state.roundState.triggeredPassiveIds.has("p129"));
+      state.bots.forEach((bot) => { bot.revealedByPassive = false; bot.revealStacks = 0; });
+      applyPendingNextRoundBossReveals();
+      assert.equal(boss.revealedByPassive, true);
     `);
   }
   game()(`
-    fixture([], [10, 20]);
-    assert.equal(bossRevealAllowedBySeals(), false);
+    fixture([["p129"]], [10, 20, 30, 40, 50]);
+    state.bots.forEach((bot) => { bot.revealedByPassive = false; bot.revealStacks = 0; });
+    const boss = state.bots[2];
+    boss.isBoss = true;
+    state.bots[1].revealedByPassive = true;
+    const before = state.player.credits;
+    applyEndOfRoundPassiveDamageInOrder();
+    assert.equal(boss.lastDamage || 0, 0, "one neighbour still hidden");
+    assert.equal((state.pendingNextRoundBossReveals || []).length, 0);
+    assert.equal(state.player.credits, before, "a BOSS is at the table: no SIN");
   `);
+  game()(`
+    fixture([["p129"]], [10, 20, 30, 40, 50]);
+    state.bots.forEach((bot) => { bot.revealedByPassive = false; bot.revealStacks = 0; });
+    const boss = state.bots[0];
+    boss.isBoss = true;
+    state.bots[1].revealedByPassive = true;
+    applyEndOfRoundPassiveDamageInOrder();
+    assert.equal(boss.lastDamage, 15, "a BOSS at the end of the table has one neighbour");
+  `);
+  for (const [stack, sin] of [[1, 4], [3, 6]]) {
+    game()(`
+      fixture([["p129", ${stack}]], [10, 20, 30, 40, 50]);
+      state.bots.forEach((bot) => { bot.revealedByPassive = false; bot.revealStacks = 0; });
+      [state.bots[0], state.bots[3]].forEach((bot) => { bot.revealedByPassive = true; bot.revealStacks = 1; });
+      const before = state.player.credits;
+      applyEndOfRoundPassiveDamageInOrder();
+      assert.equal(state.player.credits - before, ${sin}, "two revealed DAMNED, no BOSS");
+    `);
+  }
   const run = game();
+  assert.equal(run("bossRevealAllowedBySeals()"), false);
   assert.ok(fs.readFileSync(path.join(root, "ITEMS.txt"), "utf8").includes(run("ITEMS.p129.description")));
-  assert.ok(run(`itemDescription({ ...ITEMS.p129, stack: 1, description: "Old description" })`).includes("take 20 damage"));
-  assert.ok(run(`itemDescription({ ...ITEMS.p129, stack: 2 })`).includes("take 30 damage"));
+  assert.ok(run(`itemDescription({ ...ITEMS.p129, stack: 1, description: "Old description" })`).includes("takes 15 damage"));
+  assert.equal(run(`itemDescription({ ...ITEMS.p129, stack: 3 })`), "At end of round, if every DAMNED next to a BOSS is revealed, that BOSS takes 35 damage and its guess is revealed next round. If no BOSS is at the table, each revealed DAMNED gives you 3 SIN at end of round.");
 });
 
 test("Valac: after 4 eliminations the last DAMNED is eliminated too, a BOSS takes 40 damage instead; ELITE: x1.5 damage per level", () => {
@@ -3509,7 +3563,7 @@ test("Fourth Pentacle of the Moon: every Cursed Chalice adds +12 damage to your 
   `);
 });
 
-test("Fifth Pentacle of the Moon: Mummified Lamb deals 20 to a DAMNED revealed this round, ELITE x1.5 damage and +3 BOUNTY each level", () => {
+test("Fifth Pentacle of the Moon: Mummified Lamb deals 17 to a DAMNED revealed this round (ELITE x1.5) and can reveal a BOSS next round", () => {
   game()(`
     ${ARTIFACT_TEST_STUBS}
     fixture([["p138"]], [50, 50, 50]);
@@ -3521,7 +3575,7 @@ test("Fifth Pentacle of the Moon: Mummified Lamb deals 20 to a DAMNED revealed t
     chooseBot(revealed.id);
     useActive(0);
     chooseBot(hidden.id);
-    assert.equal(revealed.lastDamage, 20);
+    assert.equal(revealed.lastDamage, 17);
     assert.equal(hidden.lastDamage, 0);
     assert.equal(state.pendingNextRoundLambReveals.length, 2);
     assert.ok(state.roundState.triggeredPassiveIds.has("p138"));
@@ -3535,12 +3589,15 @@ test("Fifth Pentacle of the Moon: Mummified Lamb deals 20 to a DAMNED revealed t
     state.player.actives = [itemCopy("a25")];
     useActive(0);
     chooseBot(boss.id);
-    // a BOSS takes the same: 20, x1.5 twice, rounded up each time (30, 45)
-    assert.equal(boss.lastDamage, 45);
-    assert.equal(state.pendingNextRoundLambReveals[0].sealBounty, 6);
+    // 17, x1.5 twice, rounded up each time (26, 39)
+    assert.equal(boss.lastDamage, 39);
+    assert.equal(state.pendingNextRoundLambReveals[0].allowBoss, true);
+    state.bots.forEach((bot) => { bot.revealedByPassive = false; bot.revealStacks = 0; });
     const before = botRegularBounty(boss);
     applyPendingNextRoundLambReveals();
-    assert.equal(botRegularBounty(boss) - before, 9);
+    assert.equal(boss.revealedByPassive, true, "the Lamb reveals the BOSS next round");
+    assert.equal(botRegularBounty(boss) - before, 3, "ELITE no longer adds BOUNTY");
+    assert.equal(itemDescription({ ...ITEMS.p138, stack: 3 }), "Mummified Lamb can reveal BOSSES. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take 39 damage. Mummified Lamb appears twice as often in Devil's Offerings.");
   `);
 });
 

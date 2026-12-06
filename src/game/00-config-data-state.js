@@ -533,7 +533,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Zepar",
     price: 12,
-    description: "BOSS guesses can be revealed. At the end of every round, revealed DAMNED take damage equal to half their guess's difference from your guess. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "If your guess is as close to the TARGET as a BOSS's guess or closer, that BOSS's guess is revealed next round. At end of round, revealed DAMNED take damage equal to the difference between their guess and yours. ELITE multiplies the damage by x1.5 each level, rounded up."
   },
   p55: {
     id: "p55",
@@ -912,7 +912,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Gusion",
     price: 14,
-    description: "BOSSES can have their guesses revealed. Whenever a BOSS's guess is revealed, all revealed DAMNED take 20 damage. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, if every DAMNED next to a BOSS is revealed, that BOSS takes 15 damage and its guess is revealed next round. If no BOSS is at the table, each revealed DAMNED gives you 2 SIN at end of round. ELITE multiplies the damage by x1.5 and increases the SIN gained by +20% each level, rounded up."
   },
   p130: {
     id: "p130",
@@ -982,7 +982,7 @@ const ITEMS = {
     name: "Fifth Pentacle of the Moon",
     price: 12,
     description:
-      "BOSS guesses can be revealed. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take 20 damage. Mummified Lamb appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 and adds +3 BOUNTY to the Lamb each level."
+      "Mummified Lamb can reveal BOSSES. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take 17 damage. Mummified Lamb appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 each level, rounded up."
   },
   p139: {
     id: "p139",
@@ -2288,6 +2288,7 @@ const state = {
   recordsAtRunStart: null,
   pendingNextRoundMarbasBonuses: [],
   pendingNextRoundLambReveals: [],
+  pendingNextRoundBossReveals: [],
   pendingSelfStackingPentakillDamage: 0,
   pendingSelfStackingPentakillRound: 0,
   gameMemory: [],

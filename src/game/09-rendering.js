@@ -3059,11 +3059,10 @@ function renderPendingText() {
   }
   if (state.pendingActive.id === "a25") {
     const lamb = artifactSealEntry("a25");
-    // a BOSS's guess stays hidden unless a SEAL lets BOSS guesses be revealed (the Fifth Pentacle of the Moon does)
-    const noBoss = bossRevealAllowedBySeals() ? "" : " (never a BOSS)";
+    // the Lamb reveals a BOSS's guess only with the Fifth Pentacle of the Moon
     return lamb
-      ? `${item.name}: pick DAMNED to reveal next round${noBoss} and give +${3 + moonLambBountyBonus(lamb)} BOUNTY. A revealed one also takes ${moonLambDamage({}, lamb)} damage.`
-      : `${item.name}: pick DAMNED to reveal next round${noBoss} and give +3 BOUNTY.`;
+      ? `${item.name}: pick DAMNED to reveal next round and give +3 BOUNTY. A revealed one also takes ${moonLambDamage({}, lamb)} damage.`
+      : `${item.name}: pick DAMNED to reveal next round (never a BOSS) and give +3 BOUNTY.`;
   }
   if (state.pendingActive.id === "a9" && artifactSealEntry("a9")) {
     return `${item.name}: pick DAMNED to remove from the average and push away from the TARGET by its MEMORY.`;

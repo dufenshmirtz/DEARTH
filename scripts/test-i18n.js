@@ -190,16 +190,16 @@ test("Asmoday, Forneus and the same-number bet (with last round's guess) are tra
   `);
 });
 
-test("Zepar, Naberius and the Fifth Pentacle of the Moon (BOSS guesses can be revealed) are translated in every language", () => {
+test("Gusion, Zepar, Naberius and the Fifth Pentacle of the Moon (how BOSSES get revealed) are translated in every language", () => {
   const { run, context } = createGame(1);
   context.__assert = assert;
   run(`
     for (const code of ["el", "de", "es", "zh-Hans"]) {
       setLanguage(code);
-      for (const id of ["p54", "p65", "p138"]) {
+      for (const id of ["p129", "p54", "p65", "p138"]) {
         for (const stack of [1, 2]) {
           const text = t(itemDescription({ ...ITEMS[id], stack }));
-          __assert.ok(!/BOSS guesses|At the end of every round|revealed DAMNED|If the DAMNED/.test(text), code + " " + id + " " + stack + ": " + text);
+          __assert.ok(!/BOSS guesses|At the end of every round|At end of round|revealed DAMNED|If the DAMNED|If your guess|next to a BOSS|no BOSS|can reveal|each level/.test(text), code + " " + id + " " + stack + ": " + text);
         }
       }
     }

@@ -135,14 +135,24 @@ function applyOrderedPenaltyPassiveDamage(activeBotList, botDamages, botDamageSo
   });
 }
 
-// Seal of Zepar: at the end of the round every revealed DAMNED takes half its guess's difference from
-// your guess, rounded up (x1.5 per ELITE level; once per reveal stack with Pyros)
+// Seal of Zepar (owner, Dec 6 2026): a BOSS whose guess was as far from the TARGET as yours or farther is revealed
+// next round; at the end of the round every revealed DAMNED takes its guess's difference from your guess
+// (x1.5 per ELITE level, rounded up; once per reveal stack with Pyros)
 function applyZeparRevealedGuessDamage(botDamages, botDamageSources) {
   const entries = orderedPassiveEffectEntries("p54");
   const round = state.roundState;
   if (!round || !entries.length) return;
   const playerGuess = round.playerEffectiveGuess;
   if (!Number.isFinite(playerGuess)) return;
+  if (Number.isFinite(round.target)) {
+    const yourDistance = Math.abs(playerGuess - round.target);
+    activeBots()
+      .filter((bot) => bot.isBoss && Number.isFinite(round.botEffectiveGuesses.get(bot.id)))
+      .filter((bot) => yourDistance <= Math.abs(round.botEffectiveGuesses.get(bot.id) - round.target))
+      .forEach((bot) => {
+        if (queueNextRoundBossReveal(bot, ITEMS.p54.name)) entries.forEach((entry) => markPassiveEntryTriggered(entry));
+      });
+  }
   entries.forEach((entry) => {
     let hit = false;
     activeBots()
@@ -150,11 +160,11 @@ function applyZeparRevealedGuessDamage(botDamages, botDamageSources) {
       .forEach((bot) => {
         const guess = round.botEffectiveGuesses.get(bot.id);
         if (!Number.isFinite(guess)) return;
-        const half = Math.ceil(Math.abs(guess - playerGuess) / 2);
-        if (half <= 0) return;
-        const damage = passiveEntryFlatDamage(entry, half) * revealMultiplicity(bot);
+        const difference = Math.ceil(Math.abs(guess - playerGuess));
+        if (difference <= 0) return;
+        const damage = passiveEntryFlatDamage(entry, difference) * revealMultiplicity(bot);
         addPendingBotDamage(botDamages, botDamageSources, bot, damage, "Seal of Zepar");
-        round.roundEvents.push(`Seal of Zepar dealt ${damage} damage to revealed ${bot.name}, half its guess's difference from yours.`);
+        round.roundEvents.push(`Seal of Zepar dealt ${damage} damage to revealed ${bot.name}, its guess's difference from yours.`);
         hit = true;
       });
     if (hit) markPassiveEntryTriggered(entry);
@@ -1559,6 +1569,39 @@ function applyMarsSeventhPentacle(entry) {
   });
 }
 
+// Seal of Gusion (owner, Dec 6 2026): at end of round a BOSS whose living neighbours are all revealed takes 15
+// damage and is revealed next round; with no BOSS at the table, each revealed DAMNED pays you 2 SIN (once per reveal
+// stack with Pyros). ELITE: damage x1.5, SIN +20% each level, rounded up.
+const GUSION_BOSS_DAMAGE = 15;
+const GUSION_REVEALED_SIN = 2;
+
+function applyGusionEndOfRound(entry) {
+  const name = ITEMS.p129.name;
+  const bosses = activeBots().filter((bot) => bot.isBoss);
+  if (bosses.length) {
+    const surrounded = bosses.filter((boss) => {
+      const neighbours = adjacentLivingBots(boss);
+      return neighbours.length > 0 && neighbours.every((neighbour) => neighbour.revealedByPassive);
+    });
+    if (!surrounded.length) return;
+    markPassiveEntryTriggered(entry);
+    const damage = passiveEntryFlatDamage(entry, GUSION_BOSS_DAMAGE);
+    surrounded.forEach((boss) => {
+      damageBot(boss, damage, `${name} dealt ${damage} damage to ${boss.name}, every DAMNED beside it revealed.`, name);
+      if (boss.hp > 0 && !boss.eliminated) queueNextRoundBossReveal(boss, name);
+    });
+    return;
+  }
+  const revealed = activeBots().filter((bot) => bot.revealedByPassive);
+  if (!revealed.length) return;
+  const perReveal = passiveEntryScaledValue(entry, GUSION_REVEALED_SIN);
+  const sin = revealed.reduce((sum, bot) => sum + perReveal * revealMultiplicity(bot), 0);
+  if (sin <= 0) return;
+  markPassiveEntryTriggered(entry);
+  const gained = gainCredits(sin, false, name);
+  addRoundEvent(`${name} paid ${gained} SIN for ${revealed.length} revealed DAMNED (no BOSS at the table).`);
+}
+
 function applyEndOfRoundPassiveDamageInOrder() {
   orderedPassiveEffectEntries(["p1", "p68", "p12", "p17", "p52", "p21", "p31", "p40", "p56", "p111", "p61", "p65", "p84", "p85", "p89", "p105", "p106", "p112", "p113", "p115", "p118", "p129", "p131", "p145", "p146"]).forEach((entry) => {
     // Sixth Pentacle of Mars: every STUBBORN DAMNED gets 1 POISON
@@ -1588,13 +1631,7 @@ function applyEndOfRoundPassiveDamageInOrder() {
       return;
     }
     if (entry.id === "p129") {
-      const events = Math.max(0, Math.ceil(state.roundState?.bossRevealEvents || 0));
-      const targets = activeBots().filter((bot) => bot.revealedByPassive);
-      const damage = passiveEntryFlatDamage(entry, 20) * events;
-      if (!targets.length || damage <= 0) return;
-      markPassiveEntryTriggered(entry);
-      const name = ITEMS.p129.name;
-      damageBots(targets, damage, (bot, dealt) => `${name} dealt ${dealt} damage to revealed ${bot.name}.`, name);
+      applyGusionEndOfRound(entry);
       return;
     }
     if (entry.id === "p118") {
