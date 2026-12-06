@@ -47,8 +47,10 @@ function slotSfx(key) {
 // FAVOR: what Satan owes you for doing his work (the run state keeps its old name, state.missions.doubloons)
 const FAVOR_MARK = `<span class="favor-mark" role="img" aria-label="FAVOR"></span>`; // built once at load, before the language is known: stays English (screen readers only)
 
-/* ---- the missions ("Satan's Bets"): 22 worth 1 FAVOR, 23 worth 2, 22 worth 3 or more (3, 4, 6 or 8) ----
-   The owner's list of Nov 17 2026, texts as he wrote them (Guess 0 and Guess 100 raised to 6 later that day; "Sell a SEAL" removed Nov 18). Each round MISSION_TIER_ODDS decides how much the mission
+/* ---- the missions ("Satan's Bets"): 18 worth 1 FAVOR, 26 worth 2, 21 worth 3 or more (3, 4, 6 or 8) ----
+   The owner's list of Nov 17 2026, texts as he wrote them ("Sell a SEAL" removed Nov 18; Nov 27: Guess 0 and Guess 100
+   removed, multiples of 3 / 5 and "Don't buy any Devil's Offerings" / "Buy or upgrade a seal" worth 2, a prime 3, and the
+   multiples and the prime decided by your guess when the TARGET first shows). Each round MISSION_TIER_ODDS decides how much the mission
    is worth (45% 1 FAVOR, 40% 2, 15% 3 or more; the 3, 4, 6 and 8 ones share that 15%), then a mission of that worth
    is drawn, every one as likely as the next. Only missions that can be done right now are drawn.
    when: "event"   checked after every action (shop, ARTIFACT, spin, deal, GUESS) and after the results
@@ -134,9 +136,14 @@ function missionCounted(id, value, text, goal, count, extra = {}) {
   return { id, value, when: "event", text, check: (f) => count(f) >= goal, progress: (f) => missionCount(count(f), goal), ...extra };
 }
 
+// a bet on your guess as it stood when the TARGET first showed (f.reveal, from missionsNoteReveal): won or lost right at GUESS
+function missionRevealGuessBet(id, value, text, test) {
+  const holds = (f) => Boolean(f.reveal) && Number.isFinite(f.reveal.guess) && test(f.reveal.guess);
+  return { id, value, when: "event", text, check: holds, failed: (f) => Boolean(f.reveal) && !holds(f) };
+}
+
 const MISSIONS = [
-  // ---- 1 FAVOR (22) ----
-  { id: "noBuy", value: 1, when: "leave", text: "Don't buy any Devil's Offerings", can: missionShopOpen, check: (f) => f.buys === 0, failed: (f) => f.buys > 0 },
+  // ---- 1 FAVOR (18) ----
   { id: "noKill", value: 1, when: "resolve", text: "Don't eliminate any Damned", check: (f) => f.eliminations === 0, failed: (f) => f.eliminations > 0 },
   {
     id: "noArtifactsHeld",
@@ -159,12 +166,7 @@ const MISSIONS = [
   // your final guess against the round's final TARGET (an exact hit is neither)
   { id: "guessAbove", value: 1, when: "resolve", text: "Guess above the round target", check: (f) => f.guessed && Number.isFinite(f.target) && f.guess > f.target },
   { id: "guessBelow", value: 1, when: "resolve", text: "Guess below the round target", check: (f) => f.guessed && Number.isFinite(f.target) && f.guess < f.target },
-  // 0 is a multiple of both
-  { id: "guessMultiple3", value: 1, when: "resolve", text: "Guess a multiple of 3", check: (f) => f.guessed && f.guess % 3 === 0 },
-  { id: "guessMultiple5", value: 1, when: "resolve", text: "Guess a multiple of 5", check: (f) => f.guessed && f.guess % 5 === 0 },
   { id: "kill1", value: 1, when: "resolve", text: "Eliminate a Damned", check: (f) => f.eliminations >= 1 },
-  // buying a SEAL you own is its ELITE upgrade
-  { id: "buySeal", value: 1, when: "event", text: "Buy or upgrade a seal", can: missionShopOpen, check: (f) => f.sealsBought >= 1 },
   missionCounted("buyArtifacts2", 1, "Buy two artifacts", 2, (f) => f.artifactsBought, { can: missionShopOpen }),
   {
     id: "guessDigit",
@@ -205,7 +207,13 @@ const MISSIONS = [
   }),
   { id: "nextRound12Sin", value: 1, when: "leave", text: "Go into the next round with 12 sin or more", check: (f) => f.sin >= 12 },
 
-  // ---- 2 FAVOR (23) ----
+  // ---- 2 FAVOR (26) ----
+  { id: "noBuy", value: 2, when: "leave", text: "Don't buy any Devil's Offerings", can: missionShopOpen, check: (f) => f.buys === 0, failed: (f) => f.buys > 0 },
+  // buying a SEAL you own is its ELITE upgrade
+  { id: "buySeal", value: 2, when: "event", text: "Buy or upgrade a seal", can: missionShopOpen, check: (f) => f.sealsBought >= 1 },
+  // decided by your guess when the TARGET first shows (an ARTIFACT that moves it later, like the Demonic Idol, changes nothing); 0 is a multiple of both
+  missionRevealGuessBet("guessMultiple3", 2, "Guess a multiple of 3", (guess) => guess % 3 === 0),
+  missionRevealGuessBet("guessMultiple5", 2, "Guess a multiple of 5", (guess) => guess % 5 === 0),
   {
     id: "useItem",
     value: 2,
@@ -254,13 +262,13 @@ const MISSIONS = [
     progress: (f, param) => `${(missionTargets(f, param?.first) >= 1 ? 1 : 0) + (missionTargets(f, param?.second) >= 1 ? 1 : 0)}/2`,
     failed: (f) => f.resolved
   },
-  { id: "guessPrime", value: 2, when: "resolve", text: "Guess a prime number", check: (f) => f.guessed && missionIsPrime(f.guess) },
   // only when you guessed last round (missions.lastGuess)
   {
     id: "sameAsLastRound",
     value: 2,
     when: "resolve",
-    text: "Guess the same number as last round",
+    // shows the number you guessed last round
+    text: (param) => (param ? `Guess the same number as last round (${param.guess})` : "Guess the same number as last round"),
     param: () => {
       const last = missionsState().lastGuess;
       return last && last.round === state.round - 1 && Number.isFinite(last.guess) ? { guess: last.guess } : null;
@@ -306,7 +314,8 @@ const MISSIONS = [
   { id: "seals3", value: 2, when: "resolve", text: "Have 3 seals trigger this round", can: () => missionSealKinds() >= 3, check: (f) => f.sealsTriggered >= 3 },
   { id: "closestReveal", value: 2, when: "resolve", text: "Have the closest Guess at reveal", check: (f) => missionClosest(f.reveal) },
 
-  // ---- 3 FAVOR or more (22) ----
+  // ---- 3 FAVOR or more (21) ----
+  missionRevealGuessBet("guessPrime", 3, "Guess a prime number", missionIsPrime),
   { id: "critical", value: 3, when: "resolve", text: "Get a critical hit", check: (f) => f.critical },
   { id: "zeroSin", value: 3, when: "leave", text: "Have 0 sin at the end of the round", check: (f) => f.sin === 0 },
   missionCounted("reroll6", 3, "Reroll 6 times", 6, (f) => f.rerolls, { can: missionShopOpen }),
@@ -370,8 +379,6 @@ const MISSIONS = [
   { id: "kill3", value: 4, when: "resolve", text: "Eliminate three Damned", check: (f) => f.eliminations >= 3, progress: (f) => missionCount(f.eliminations, 3) },
   missionCounted("buy6", 4, "Buy six seals or artifacts", 6, (f) => f.buys, { can: missionShopOpen }),
   { id: "hurt12", value: 4, when: "resolve", text: "Take 12 or more damage", check: (f) => f.guessed && f.damageTaken >= 12 },
-  { id: "guess0", value: 6, when: "resolve", text: "Guess 0", check: (f) => f.guessed && f.guess === 0 },
-  { id: "guess100", value: 6, when: "resolve", text: "Guess 100", can: () => playerGuessLimit() >= 100, check: (f) => f.guessed && f.guess === 100 },
   { id: "sellStartSeal", value: 4, when: "event", text: "Sell one of the seals you had at the start of the round", can: () => missionSealKinds() >= 1, check: (f) => f.startSealSold },
   { id: "kill4", value: 6, when: "resolve", text: "Eliminate four Damned", check: (f) => f.eliminations >= 4, progress: (f) => missionCount(f.eliminations, 4) },
   // only while the run's one deal is still to be made

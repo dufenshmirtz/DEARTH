@@ -27,7 +27,7 @@ const INTRO_BOOT_REVEAL_MS = 1250; // the boot sound's power chord: the game swi
 const INTRO_BURN_MS = 1900; // offerings / ARTIFACTS / SEALS burning back into place
 
 const INTRO_JUDGEMENT_LINES = [
-  ["jesus", "You died on the 11th of November 2022 at 03:48 after choking on a billiard ball while intoxicated."],
+  ["jesus", "You died on the 11th of November 2022 at 21:00 after choking on a billiard ball while intoxicated."],
   ["jesus", "You are going to HELL."],
   ["you", "Huh, what, no??"],
   ["you", "This can't be true, wait what do you even mean there is an afterlife?"],
@@ -40,7 +40,7 @@ const INTRO_JUDGEMENT_LINES = [
   ["you", "I am sure I went to church like, at least 4 times! And during one Easter I even fasted!"],
   ["jesus", "SILENCE{THUNDER}. My word is final. And during the Easter of 2018 you fasted only because you had gotten food poisoning from eating ten day old pizza."],
   ["you", "Okay okay, but I can change. In middle school we learned that you always accept your children when they turn to you, prodigal son and all that. So please, just send me back and I promise I will do good this time."],
-  ["you", "If I knew you were real I would be going to church every day, having faith and doubt not, voting conservative, being a good Samaritan, loving my neighbor, refusing premarital relations, honoring my father and my mother, trusting in the lord with all my heart, throwing rocks at heretics..."],
+  ["you", "If I knew you were real I would be going to church every day, having faith and doubt not, voting conservative, being a good Samaritan, loving my neighbor, hating everyone different than me, honoring my father and my mother, trusting in the lord with all my heart, throwing rocks at heretics..."],
   ["you", "..."],
   ["you", "Jesus?"],
   ["you", "Hey please, talk to me!"],
@@ -136,6 +136,14 @@ const SATAN_DEAL_INTRO_LINES = [
   ["satan", "Farewell for now, and be sure I'll be keeping a close eye on you my dear flesh puppet..."]
 ];
 
+// the first time a player aims a PERSONALITY change at a BOSS (the Vial of Blood's second pick): Satan explains that
+// BOSSES guess by logic, so only STUBBORN takes on them. Once per player (SATAN_BOSS_PERSONALITY_STORAGE_KEY); the owner's wording.
+const SATAN_BOSS_PERSONALITY_LINES = [
+  ["satan", "Look at you there my accursed pawn. I see you are trying to play with a boss's personality."],
+  ["satan", "Keep this in mind you little rapscallion, my special sinners aren't like your average run of the mill DAMNED. They always guess using logic and experience rather than emotional predisposition, so they are unaffected by your sly tricks. However they are all proud scum, and are indeed susceptible to becoming STUBBORN."],
+  ["satan", "Use that knowledge as you please, I won't be repeating it again. You now go be a good little sinner and get back to work, so long..."]
+];
+
 // the first time a player ever wins the main game (once per player, like the story; then SATAN_VICTORY_LINES)
 const SATAN_FIRST_VICTORY_LINES = [
   ["satan", "Well well well, colour me surprised, some congratulations are indeed in order. You actually defeated all my other special little sinners. While sending a hell of a lot of Damned to my boiling cauldrons as well, how kind of you."],
@@ -186,6 +194,7 @@ const INTRO_SPEAKERS = ["jesus", "you", "satan"];
 
 // phase: off | black | judgement | booting | tutorial | pact | reveal | victory(-leave) | tightwad(-leave)
 //        | deal(-leave) | finale(-leave) (Jesus and Satan before Final Judgment) | dealintro(-leave) (the first BOSS)
+//        | bosspersonality(-leave) (the first PERSONALITY change aimed at a BOSS)
 const introState = {
   phase: "off",
   timers: [],
@@ -255,7 +264,7 @@ function introBlocksRunSave() {
 }
 
 function introCapturesInput() {
-  return ["black", "judgement", "booting", "guide-wait", "guide", "guide-leave", "pact", "victory", "tightwad", "deal", "finale", "dealintro"].includes(introState.phase);
+  return ["black", "judgement", "booting", "guide-wait", "guide", "guide-leave", "pact", "victory", "tightwad", "deal", "finale", "dealintro", "bosspersonality"].includes(introState.phase);
 }
 
 // the tutorial table cannot kill you before Satan has had his say
@@ -265,7 +274,7 @@ function introPlayerHpFloor() {
 
 // leaving the run (menu, PvP) during the story ends the story
 function introGuardMode() {
-  if (["tutorial", "guide-wait", "guide", "guide-leave", "pact", "reveal", "victory", "victory-leave", "tightwad", "tightwad-leave", "deal", "deal-leave", "finale", "finale-leave", "dealintro", "dealintro-leave"].includes(introState.phase) && state.mode !== "arcade") introAbort();
+  if (["tutorial", "guide-wait", "guide", "guide-leave", "pact", "reveal", "victory", "victory-leave", "tightwad", "tightwad-leave", "deal", "deal-leave", "finale", "finale-leave", "dealintro", "dealintro-leave", "bosspersonality", "bosspersonality-leave"].includes(introState.phase) && state.mode !== "arcade") introAbort();
 }
 
 /* ---- timers & teardown ---- */
@@ -516,7 +525,7 @@ function introTypeTo(end) {
 
 // click / tap / Enter / Space
 function introAdvance() {
-  if (!["judgement", "guide", "pact", "victory", "tightwad", "deal", "finale", "dealintro"].includes(introState.phase) || !introState.box) return;
+  if (!["judgement", "guide", "pact", "victory", "tightwad", "deal", "finale", "dealintro", "bosspersonality"].includes(introState.phase) || !introState.box) return;
   if (introState.box.classList.contains("intro-choosing")) return; // only YES / NO answer now
   introWakePencil();
   if (introState.typing) {
@@ -553,6 +562,7 @@ function introAdvance() {
   else if (introState.phase === "tightwad") satanTightwadAsk();
   else if (introState.phase === "deal") satanDealEndOfLines();
   else if (introState.phase === "dealintro") satanDealIntroLeave();
+  else if (introState.phase === "bosspersonality") satanBossPersonalityLeave();
   else introSealPact();
 }
 
@@ -560,7 +570,7 @@ function introBindKeys() {
   if (introState.keyBound) return;
   introState.keyBound = true;
   window.addEventListener("resize", () => {
-    if (["pact", "victory", "tightwad", "deal", "finale"].includes(introState.phase)) introPlacePactBox();
+    if (["pact", "victory", "tightwad", "deal", "finale", "dealintro", "bosspersonality"].includes(introState.phase)) introPlacePactBox();
     else if (introState.phase === "guide") introGuidePlace();
     else if (introState.phase === "judgement") introFitText();
   });
@@ -663,6 +673,10 @@ function introSkip() {
     introClearTimers();
     introState.typing = false;
     satanDealIntroLeave();
+  } else if (introState.phase === "bosspersonality") {
+    introClearTimers();
+    introState.typing = false;
+    satanBossPersonalityLeave();
   }
 }
 
@@ -757,9 +771,10 @@ function introPactReady() {
 }
 
 function introAfterRender() {
-  if (["pact", "victory", "tightwad", "deal", "finale", "dealintro"].includes(introState.phase)) introPlacePactBox();
+  if (["pact", "victory", "tightwad", "deal", "finale", "dealintro", "bosspersonality"].includes(introState.phase)) introPlacePactBox();
   jesusGuideAfterRender();
   satanDealIntroAfterRender();
+  satanBossPersonalityAfterRender();
   satanVictoryAfterRender();
   judgementTalkAfterRender();
   satanTightwadAfterRender();
@@ -1260,6 +1275,67 @@ function satanDealIntroLeave() {
   if (introState.phase !== "dealintro") return;
   unlockSatanDeal();
   satanLeaveScene("dealintro", satanDealBurnIn);
+}
+
+/* ---- the first PERSONALITY change aimed at a BOSS: Satan explains BOSSES only take STUBBORN ----
+   The Vial of Blood's second pick on a BOSS calls noteBossPersonalityAttempt (07-shop-artifacts.js); once the ARTIFACT
+   has settled he walks in like in his other run scenes, says SATAN_BOSS_PERSONALITY_LINES, laughs and goes, and the
+   round carries on where it was. Once per player: ending or skipping him stores SATAN_BOSS_PERSONALITY_STORAGE_KEY;
+   a game closed in the middle of it brings him back at the next try. */
+const SATAN_BOSS_PERSONALITY_STORAGE_KEY = "dearthBossPersonalitySeenV1";
+let satanBossPersonalityDue = false;
+let satanBossPersonalityTimer = null;
+
+function satanBossPersonalitySeen() {
+  try {
+    return localStorage.getItem(SATAN_BOSS_PERSONALITY_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function noteBossPersonalityAttempt() {
+  if (state.mode !== "arcade" || satanBossPersonalitySeen()) return;
+  satanBossPersonalityDue = true;
+}
+
+function satanBossPersonalityReady() {
+  return Boolean(
+    satanBossPersonalityDue &&
+      introState.phase === "off" &&
+      state.mode === "arcade" &&
+      !state.gameOver &&
+      !state.pendingActive &&
+      !state.pauseOpen &&
+      !roundRevealAnimationActive() &&
+      !(activeMoment && activeMoment.until > performance.now())
+  );
+}
+
+function satanBossPersonalityAfterRender() {
+  if (!satanBossPersonalityDue || satanBossPersonalityTimer || introState.phase !== "off") return;
+  const check = () => {
+    satanBossPersonalityTimer = null;
+    if (satanBossPersonalityReady()) startSatanBossPersonality();
+    else if (satanBossPersonalityDue && state.mode === "arcade" && !state.gameOver) satanBossPersonalityTimer = setTimeout(check, 400);
+  };
+  satanBossPersonalityTimer = setTimeout(check, 700);
+}
+
+function startSatanBossPersonality() {
+  satanBossPersonalityDue = false;
+  if (satanBossPersonalitySeen()) return;
+  satanOpenScene("bosspersonality", SATAN_BOSS_PERSONALITY_LINES, "satan-boss-personality-layer");
+}
+
+function satanBossPersonalityLeave() {
+  if (introState.phase !== "bosspersonality") return;
+  try {
+    localStorage.setItem(SATAN_BOSS_PERSONALITY_STORAGE_KEY, "1");
+  } catch {
+    // storage unavailable: he may come once more
+  }
+  satanLeaveScene("bosspersonality");
 }
 
 // the DEAL button comes in like the panels after the pact: a burnt sheet played backwards

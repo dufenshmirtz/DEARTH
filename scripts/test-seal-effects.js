@@ -93,8 +93,8 @@ test("each reveal seal adds one reveal when its condition holds, independent of 
   `);
 });
 
-test("Lamb never reveals a BOSS (even with Gusion) but still gives it BOUNTY; suppressed seals do not add reveals", () => {
-  for (const seals of ["[]", '[["p129"]]']) {
+test("Lamb reveals a BOSS only with a SEAL that lets BOSS guesses be revealed (Gusion counts it); it always gives the BOUNTY; suppressed seals do not add reveals", () => {
+  for (const [seals, revealed] of [["[]", false], ['[["p129"]]', true], ['[["p138"]]', true], ['[["p65"]]', true], ['[["p54"]]', true]]) {
     game()(`
       fixture(${seals}, [10, 20, 30, 40, 50]);
       const hidden = state.bots.find(bot => !bot.revealedByPassive);
@@ -102,11 +102,13 @@ test("Lamb never reveals a BOSS (even with Gusion) but still gives it BOUNTY; su
       const before = botRegularBounty(hidden);
       queueMummifiedLambNextRoundReveal(hidden);
       applyPendingNextRoundLambReveals();
-      assert.equal(hidden.revealedByPassive, false);
-      assert.equal(revealedDamnedCount(), 1);
+      assert.equal(hidden.revealedByPassive, ${revealed}, ${JSON.stringify(seals)});
+      assert.equal(revealedDamnedCount(), ${revealed ? 2 : 1});
       assert.equal(botRegularBounty(hidden) - before, 3);
+      assert.equal(state.roundState.bossRevealEvents || 0, ${seals.includes("p129") ? 1 : 0});
     `);
   }
+  assert.ok(!game()("artifactDescription(ITEMS.a25)").includes("BOSS"), "the Lamb's text says nothing about BOSSES");
   game()(`
     fixture([], [10, 20, 30, 40, 50]);
     const hidden = state.bots.find(bot => !bot.revealedByPassive);
@@ -962,12 +964,12 @@ test("Beleth: your CRITICAL hits the 2 DAMNED with the best guesses for 22 extra
   }
 });
 
-test("Shax: in a round you hit CRITICAL, every DAMNED that dies pays 2 extra SIN", () => {
+test("Shax: in a round you hit CRITICAL, every DAMNED that dies pays 3 extra SIN", () => {
   const run = game();
   run(critRound(`[["p117"]]`, "state.bots[2].hp = 1;"));
   run(`
     assert.ok(state.bots[2].eliminated);
-    assert.equal(state.sealStats.p117.credits, 2);
+    assert.equal(state.sealStats.p117.credits, 3);
   `);
   const quiet = game();
   quiet(`
@@ -976,6 +978,88 @@ test("Shax: in a round you hit CRITICAL, every DAMNED that dies pays 2 extra SIN
     state.bots[0].hp = 0;
     resolveEliminatedBots([state.bots[0]]);
     assert.equal(state.sealStats.p117?.credits || 0, 0);
+  `);
+});
+
+test("BOSS guesses stay hidden from the free reveal unless a SEAL says they can be revealed", () => {
+  for (const [seals, expected] of [["[]", 0], ['[["p129"]]', 1], ['[["p138"]]', 1], ['[["p65"]]', 1], ['[["p54"]]', 1]]) {
+    game()(`
+      fixture(${seals}, [10, 20, 30, 40, 50]);
+      state.bots.forEach((bot) => { bot.isBoss = true; bot.revealedByPassive = false; bot.revealStacks = 0; });
+      state.stage = "guess";
+      applyGuessReveals();
+      assert.equal(revealedDamnedCount(), ${expected}, ${JSON.stringify(seals)});
+    `);
+  }
+  const run = game();
+  for (const id of ["p54", "p65", "p138"]) {
+    assert.ok(run(`ITEMS.${id}.description`).startsWith("BOSS guesses can be revealed."), id);
+    assert.ok(run(`itemDescription({ ...ITEMS.${id}, stack: 2 })`).startsWith("BOSS guesses can be revealed."), id + " ELITE");
+  }
+});
+
+test("Zepar: at end of round revealed DAMNED take half their guess's difference from yours, x1.5 per ELITE level", () => {
+  for (const [stack, expected] of [[1, 25], [2, 38], [3, 57]]) {
+    game()(`
+      fixture([["p54", ${stack}]], [10, 20, 30, 40, 50]);
+      state.bots.forEach((bot) => { bot.revealedByPassive = false; bot.revealStacks = 0; });
+      state.bots[0].revealedByPassive = true;
+      state.bots[0].revealStacks = 1;
+      state.bots[3].revealedByPassive = true;
+      state.bots[3].revealStacks = 1;
+      const damages = new Map();
+      applyZeparRevealedGuessDamage(damages, new Map());
+      // your guess is 60: guess 10 is 50 away (25), guess 40 is 20 away (10); hidden DAMNED take nothing
+      assert.equal(damages.get(state.bots[0].id), ${expected});
+      assert.equal(damages.get(state.bots[3].id), ${stack === 1 ? 10 : stack === 2 ? 15 : 23});
+      assert.equal(damages.get(state.bots[1].id) || 0, 0);
+    `);
+  }
+});
+
+test("Anael gains +1 damage every 14 ARTIFACTS used", () => {
+  game()(`
+    fixture([["p103"]], [10, 20, 30, 40, 50]);
+    for (let use = 1; use <= 13; use += 1) recordArtifactUseForSelfStacking();
+    assert.equal(selfStackingCurrentDamageForId("p103"), 0);
+    recordArtifactUseForSelfStacking();
+    assert.equal(selfStackingCurrentDamageForId("p103"), 1);
+    for (let use = 15; use <= 28; use += 1) recordArtifactUseForSelfStacking();
+    assert.equal(selfStackingCurrentDamageForId("p103"), 2);
+    assert.ok(ITEMS.p103.description.startsWith("Every 14 ARTIFACTS used"));
+  `);
+});
+
+test("Asmoday spreads excess damage for only the first two deaths each round", () => {
+  game()(`
+    fixture([["p73"]], [10, 20, 30, 40, 50, 60]);
+    const fallen = state.bots.slice(0, 3);
+    fallen.forEach((bot) => { bot.hp = 0; bot.eliminated = true; bot.excessDamage = 9; });
+    const living = state.bots.slice(3);
+    const before = living.map((bot) => bot.hp);
+    applyExcessDamageSpread(fallen);
+    const taken = living.reduce((sum, bot, index) => sum + before[index] - bot.hp, 0);
+    assert.equal(taken, 18, "two deaths of 9 excess each are spread, the third is not");
+    assert.equal(state.roundState.roundEvents.filter((line) => line.startsWith("Seal of Asmoday split")).length, 2);
+    // a new round counts again
+    beginRound();
+    const next = state.bots[3];
+    next.hp = 0; next.eliminated = true; next.excessDamage = 6;
+    const others = state.bots.slice(4);
+    const hpBefore = others.map((bot) => bot.hp);
+    applyExcessDamageSpread([next]);
+    assert.equal(others.reduce((sum, bot, index) => sum + hpBefore[index] - bot.hp, 0), 6);
+  `);
+});
+
+test("Forneus gives the three highest BOUNTY DAMNED +1 BOUNTY", () => {
+  game()(`
+    fixture([["p35"]], [10, 20, 30, 40, 50]);
+    [5, 9, 1, 7, 3].forEach((reward, index) => { state.bots[index].reward = reward; });
+    const before = state.bots.map((bot) => botSin(bot));
+    applyInflationEngine();
+    const gained = state.bots.map((bot, index) => botSin(bot) - before[index]);
+    assert.deepEqual(gained, [1, 1, 0, 1, 0]);
   `);
 });
 
@@ -1306,7 +1390,7 @@ test("Gusion lets BOSSES be revealed and hits every revealed DAMNED when one is 
   assert.ok(run(`itemDescription({ ...ITEMS.p129, stack: 2 })`).includes("take 30 damage"));
 });
 
-test("Valac eliminates a lone non-BOSS survivor after 4 eliminations and pays +2 SIN per ELITE level on PENTAKILLS", () => {
+test("Valac: after 4 eliminations the last DAMNED is eliminated too, a BOSS takes 40% max-SOUL damage instead; ELITE: +4 SIN per level on a MASSACRE", () => {
   game()(`
     fixture([["p130"]], [10, 20, 30, 40, 50]);
     const round = state.roundState;
@@ -1318,18 +1402,36 @@ test("Valac eliminates a lone non-BOSS survivor after 4 eliminations and pays +2
   `);
   game()(`
     fixture([["p130"]], [10, 20, 30, 40, 50]);
-    state.bots[4].isBoss = true;
+    const boss = state.bots[4];
+    boss.isBoss = true;
+    boss.maxHp = 1000;
+    boss.hp = 900;
     state.bots.slice(0, 4).forEach(bot => { bot.hp = 0; });
     resolveEliminatedBots(state.bots.slice(0, 4));
-    assert.equal(state.bots[4].eliminated, false);
+    assert.equal(boss.eliminated, false);
+    assert.equal(boss.hp, 500, "40% of 1000");
+    assert.ok(state.roundState.triggeredPassiveIds.has("p130"));
+  `);
+  game()(`
+    fixture([["p130"]], [10, 20, 30, 40, 50]);
+    const boss = state.bots[4];
+    boss.isBoss = true;
+    boss.maxHp = 1000;
+    boss.hp = 300;
+    state.bots.slice(0, 4).forEach(bot => { bot.hp = 0; });
+    resolveEliminatedBots(state.bots.slice(0, 4));
+    assert.equal(boss.eliminated, true, "40% is enough to finish it");
+    assert.equal(state.roundState.pentakillAwarded, true);
   `);
   game()(`
     fixture([["p130", 3]], [10, 20, 30, 40, 50]);
     const before = state.player.credits;
     state.roundState.eliminationsThisRound = BOT_COUNT;
     checkRoundPentakillBonus();
-    assert.ok(state.player.credits - before >= 8 + 4);
-    assert.equal(state.sealStats.p130.credits, 4);
+    assert.ok(state.player.credits - before >= 8 + 8);
+    assert.equal(state.sealStats.p130.credits, 8, "ELITE II: +4 SIN per level");
+    assert.equal(itemDescription({ ...ITEMS.p130, stack: 3 }), "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40% max-SOUL damage. MASSACRES give +8 SIN.");
+    assert.equal(ITEMS.p130.description, "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40% max-SOUL damage. ELITE makes MASSACRES give +4 SIN each level.");
   `);
 });
 
@@ -1768,7 +1870,7 @@ test("Vepar reveals one more DAMNED the first time each round the leftmost or ri
   `);
 });
 
-test("Fourth Pentacle of Saturn: on its roll every revealed DAMNED deals 10 damage to every other revealed DAMNED", () => {
+test("Fourth Pentacle of Saturn: on its roll all revealed DAMNED take 10 damage for every revealed DAMNED", () => {
   game()(`
     fixture([["p95"]], [10, 20, 30, 40, 50]);
     ${CLEAR_REVEALS}
@@ -1778,7 +1880,7 @@ test("Fourth Pentacle of Saturn: on its roll every revealed DAMNED deals 10 dama
     Math.random = () => 0.29;
     applyDevSealsAfterReady();
     applyQueuedEndOfRoundBotDamage();
-    assertDamage([20, 0, 20, 20, 0]);
+    assertDamage([30, 0, 30, 30, 0]);
   `);
   game()(`
     fixture([["p95"]], [10, 20, 30, 40, 50]);
@@ -1797,9 +1899,18 @@ test("Fourth Pentacle of Saturn: on its roll every revealed DAMNED deals 10 dama
     Math.random = () => 0.3;
     applyDevSealsAfterReady();
     applyQueuedEndOfRoundBotDamage();
-    assertDamage([0, 0, 0, 0, 0]);
-    assert.ok(!state.roundState.triggeredPassiveIds.has("p95"), "no glow with a single revealed DAMNED");
+    assertDamage([0, 10, 0, 0, 0]);
+    assert.ok(state.roundState.triggeredPassiveIds.has("p95"), "a single revealed DAMNED is enough: it takes 10");
     assert.equal(devSealEntryChance({ id: "p95", stack: 3 }), 0.4);
+  `);
+  game()(`
+    fixture([["p95", 3]], [10, 20, 30, 40, 50]);
+    ${CLEAR_REVEALS}
+    Math.random = () => 0;
+    applyDevSealsAfterReady();
+    applyQueuedEndOfRoundBotDamage();
+    assertDamage([0, 0, 0, 0, 0]);
+    assert.ok(!state.roundState.triggeredPassiveIds.has("p95"), "no glow with no revealed DAMNED");
   `);
 });
 
@@ -2982,13 +3093,13 @@ test("KARMA drops: the nth main BOSS at n x 10% (the twins roll once), +8 for be
 test("Jesus' Gifts: three packs whose odds match the table, every locked SEAL also has an achievement", () => {
   game()(`
     fixture([], [10, 20, 30, 40, 50]);
-    assert.deepEqual(GIFT_PACKS.map((pack) => [pack.key, pack.price]), [["myrrh", 44], ["frankincense", 88], ["gold", 166]]);
+    assert.deepEqual(GIFT_PACKS.map((pack) => [pack.key, pack.price]), [["myrrh", 22], ["frankincense", 44], ["gold", 83]]);
     const sum = (pack) => Object.values(pack.odds).reduce((total, odds) => total + odds, 0);
     assert.ok(Math.abs(sum(giftPack("myrrh")) - 100) < 0.01);
     assert.ok(Math.abs(sum(giftPack("frankincense")) - 100) < 0.01);
     assert.ok(Math.abs(sum(giftPack("gold")) - 100) < 0.01);
     assert.deepEqual(GIFT_PACKS.map((pack) => [pack.odds.trinity, pack.odds.satan]), [[1.333, 0.666], [1.333, 0.666], [1.333, 0.666]]);
-    assert.deepEqual(GIFT_PACKS.map(giftRefund), [22, 44, 83]);
+    assert.deepEqual(GIFT_PACKS.map(giftRefund), [11, 22, 41]);
     // every kind has something to give, and the Ars Goetia are the 72
     GIFT_KINDS.forEach((kind) => assert.ok(giftKindItems(kind.key).length, kind.key));
     assert.equal(giftKindItems("goetia").length, 72);
@@ -3014,9 +3125,9 @@ test("Jesus' Gifts: opening a pack spends KARMA, unlocks what it rolls, and refu
     globalThis.window = globalThis;
     const progress = loadCollectionProgress();
     const randoms = (...values) => { Math.random = () => values.length ? values.shift() : 0; };
-    progress.karma = 40;
+    progress.karma = 20;
     assert.deepEqual(openGift("myrrh"), { error: "karma" });
-    assert.equal(karmaBalance(), 40);
+    assert.equal(karmaBalance(), 20);
     // Myrrh: the first 57 of 100 are Ars Goetia; the item roll picks the demon
     progress.karma = 100;
     randoms(0, 0);
@@ -3025,13 +3136,13 @@ test("Jesus' Gifts: opening a pack spends KARMA, unlocks what it rolls, and refu
     assert.equal(demon.item, GOETIC_BOSS_KEYS[0]);
     assert.equal(demon.duplicate, false);
     assert.equal(isDemonSlain(GOETIC_BOSS_KEYS[0]), true);
-    assert.equal(karmaBalance(), 56);
-    // the same demon again: half of 44 back
+    assert.equal(karmaBalance(), 78);
+    // the same demon again: half of 22 back
     randoms(0, 0);
     const again = openGift("myrrh");
     assert.equal(again.duplicate, true);
-    assert.equal(again.refund, 22);
-    assert.equal(karmaBalance(), 56 - 44 + 22);
+    assert.equal(again.refund, 11);
+    assert.equal(karmaBalance(), 78 - 22 + 11);
     // Gold: Goetia 5, Planetary 40, so 0.2 of the total lands on a Planetary SEAL
     progress.karma = 400;
     randoms(0.2, 0);
@@ -3039,7 +3150,7 @@ test("Jesus' Gifts: opening a pack spends KARMA, unlocks what it rolls, and refu
     assert.equal(seal.kind, "planet");
     assert.equal(seal.item, giftKindItems("planet")[0]);
     assert.equal(isSealLocked(seal.item), false);
-    assert.equal(karmaBalance(), 400 - 166);
+    assert.equal(karmaBalance(), 400 - 83);
     // the very top of the roll is the Seal of Satan
     randoms(0.99999, 0);
     const satan = openGift("gold");
@@ -3059,7 +3170,7 @@ test("Jesus' Gifts: opening a pack spends KARMA, unlocks what it rolls, and refu
 test("Jesus' Gifts screen: Jesus on the left, three cards with price and odds, and the menu wiring", () => {
   game()(`
     fixture([], [10, 20, 30, 40, 50]);
-    loadCollectionProgress().karma = 50;
+    loadCollectionProgress().karma = 30;
     state.menuGiftsOpen = true;
     const html = renderGiftsScreen();
     assert.ok(html.includes('class="gifts-jesus"'));
@@ -3085,9 +3196,9 @@ test("Jesus' Gifts screen: Jesus on the left, three cards with price and odds, a
     assert.equal(typeof bindGiftsEvents, "function");
     assert.equal(typeof startGiftOpening, "function");
     assert.ok(renderOptionsMenu().includes('data-menu-action="gifts">Shop<'));
-    // 50 pays for Myrrh only: the other two cards say how much is missing
+    // 30 pays for Myrrh only: the other two cards say how much is missing
     assert.equal((html.match(/gift-card gift-\\w+ cant/g) || []).length, 2);
-    assert.ok(html.includes("You need 38") && html.includes("You need 116"));
+    assert.ok(html.includes("You need 14") && html.includes("You need 53"));
     assert.ok(renderMenuApp().includes("gifts-screen"));
     state.menuGiftsOpen = false;
     assert.ok(!renderMenuApp().includes("gifts-screen"));
@@ -3131,16 +3242,16 @@ const ARTIFACT_TEST_STUBS = `
   globalThis.closeMobileOfferingsForTargetPick = () => {};
 `;
 
-test("1st Pentacle of the Moon keeps the old Seal of Amy Dagger effect; Seal of Amy stays the demon Amy's Goetic SEAL", () => {
+test("First Pentacle of the Moon keeps the old Seal of Amy Dagger effect; Seal of Amy stays the demon Amy's Goetic SEAL", () => {
   game()(`
     ${ARTIFACT_TEST_STUBS}
-    assert.equal(ITEMS.p70.name, "1st Pentacle of the Moon");
+    assert.equal(ITEMS.p70.name, "First Pentacle of the Moon");
     assert.equal(ITEMS.p134.name, "Seal of Amy");
     assert.equal(GOETIC_BOSS_SPECS.find((spec) => spec.key === "amy").passiveId, "p134");
     assert.ok(GOETIC_BOSS_PASSIVE_IDS.includes("p134") && !GOETIC_BOSS_PASSIVE_IDS.includes("p70"));
     fixture([["p70"]], [50, 50]);
     assert.equal(sacrificialDaggerExtraDamage(), 10);
-    assert.ok(artifactDescription(ITEMS.a15).includes("1st Pentacle of the Moon"));
+    assert.ok(artifactDescription(ITEMS.a15).includes("First Pentacle of the Moon"));
     // a living Goetic BOSS Amy switches off the new Seal of Amy, not the Dagger pentacle
     const boss = state.bots[0];
     boss.isBoss = true;
@@ -3184,7 +3295,7 @@ test("every Artifact SEAL doubles its ARTIFACT in the Devil's Offerings and is i
   }
 });
 
-test("2nd Pentacle of the Moon: Funeral Coin spreads 6-16 BOUNTY among the DAMNED instead of paying you (ELITE +4)", () => {
+test("Second Pentacle of the Moon: Funeral Coin spreads 6-16 BOUNTY among the DAMNED instead of paying you (ELITE +4)", () => {
   for (const [stack, roll, expected] of [[1, 0, 6], [1, 0.999, 16], [2, 0, 10], [3, 0.999, 24]]) {
     game()(`
       ${ARTIFACT_TEST_STUBS}
@@ -3212,7 +3323,7 @@ test("2nd Pentacle of the Moon: Funeral Coin spreads 6-16 BOUNTY among the DAMNE
   `);
 });
 
-test("3rd Pentacle of the Moon: Inverted Cross pushes the DAMNED's guess away from the final TARGET by its MEMORY (ELITE +3 MEMORY)", () => {
+test("Third Pentacle of the Moon: Inverted Cross pushes the DAMNED's guess away from the final TARGET by its MEMORY (ELITE +3 MEMORY)", () => {
   for (const [stack, guess, expected] of [[1, 60, 64], [1, 30, 26], [1, 98, 100], [2, 60, 67]]) {
     game()(`
       ${ARTIFACT_TEST_STUBS}
@@ -3353,7 +3464,7 @@ test("Seal of Haures: 50% rebirth at every ELITE level, ELITE pays 4 SIN per lev
   `);
 });
 
-test("4th Pentacle of the Moon: every Cursed Chalice adds +12 damage to your CRITICAL this round (ELITE x1.5 each level)", () => {
+test("Fourth Pentacle of the Moon: every Cursed Chalice adds +12 damage to your CRITICAL this round (ELITE x1.5 each level)", () => {
   game()(`
     ${ARTIFACT_TEST_STUBS}
     fixture([["p137"]], [50, 50]);
@@ -3388,64 +3499,42 @@ test("4th Pentacle of the Moon: every Cursed Chalice adds +12 damage to your CRI
   `);
 });
 
-test("5th Pentacle of the Moon: Mummified Lamb can reveal a BOSS and deals no damage; ELITE +3 BOUNTY", () => {
+test("Fifth Pentacle of the Moon: Mummified Lamb deals 20 to a DAMNED revealed this round, ELITE x1.5 damage and +3 BOUNTY each level", () => {
   game()(`
     ${ARTIFACT_TEST_STUBS}
     fixture([["p138"]], [50, 50, 50]);
     state.stage = "active";
-    state.bots.forEach(bot => { bot.revealedByPassive = false; bot.revealStacks = 0; bot.lastDamage = 0; });
-    const [damned, boss] = state.bots;
-    boss.isBoss = true;
+    const revealed = state.bots.find((bot) => bot.revealedByPassive);
+    const hidden = state.bots.find((bot) => !bot.revealedByPassive);
     state.player.actives = [itemCopy("a25"), itemCopy("a25")];
     useActive(0);
-    chooseBot(damned.id);
+    chooseBot(revealed.id);
     useActive(0);
-    chooseBot(boss.id);
-    assert.equal(damned.lastDamage || 0, 0, "the Lamb no longer hurts");
-    assert.equal(boss.lastDamage || 0, 0);
+    chooseBot(hidden.id);
+    assert.equal(revealed.lastDamage, 20);
+    assert.equal(hidden.lastDamage, 0);
     assert.equal(state.pendingNextRoundLambReveals.length, 2);
-    const bossBounty = botRegularBounty(boss);
-    applyPendingNextRoundLambReveals();
-    assert.equal(damned.revealedByPassive, true);
-    assert.equal(boss.revealedByPassive, true, "the BOSS's guess is revealed");
-    assert.equal(botRegularBounty(boss) - bossBounty, 3);
     assert.ok(state.roundState.triggeredPassiveIds.has("p138"));
   `);
   game()(`
     ${ARTIFACT_TEST_STUBS}
     fixture([["p138", 3]], [50, 50, 50]);
     state.stage = "active";
-    state.bots.forEach(bot => { bot.revealedByPassive = false; bot.revealStacks = 0; bot.lastDamage = 0; });
-    const boss = state.bots[0];
+    const boss = state.bots.find((bot) => bot.revealedByPassive);
     boss.isBoss = true;
     state.player.actives = [itemCopy("a25")];
     useActive(0);
     chooseBot(boss.id);
+    // a BOSS takes the same: 20, x1.5 twice, rounded up each time (30, 45)
+    assert.equal(boss.lastDamage, 45);
     assert.equal(state.pendingNextRoundLambReveals[0].sealBounty, 6);
     const before = botRegularBounty(boss);
     applyPendingNextRoundLambReveals();
-    assert.equal(boss.revealedByPassive, true);
     assert.equal(botRegularBounty(boss) - before, 9);
   `);
-  // without the Pentacle the Lamb still leaves a BOSS hidden
-  game()(`
-    ${ARTIFACT_TEST_STUBS}
-    fixture([], [50, 50, 50]);
-    state.stage = "active";
-    state.bots.forEach(bot => { bot.revealedByPassive = false; bot.revealStacks = 0; });
-    const boss = state.bots[0];
-    boss.isBoss = true;
-    state.player.actives = [itemCopy("a25")];
-    useActive(0);
-    chooseBot(boss.id);
-    applyPendingNextRoundLambReveals();
-    assert.equal(boss.revealedByPassive, false);
-  `);
-  const run = game();
-  assert.ok(fs.readFileSync(path.join(root, "ITEMS.txt"), "utf8").includes(run("ITEMS.p138.description")));
 });
 
-test("6th Pentacle of the Moon: Vial of Blood eliminates the first DAMNED; the second overheals by its SOUL and turns STUBBORN (ELITE +5 BOUNTY)", () => {
+test("Sixth Pentacle of the Moon: Vial of Blood eliminates the first DAMNED; the second overheals by its SOUL and turns STUBBORN (ELITE +5 BOUNTY)", () => {
   game()(`
     ${ARTIFACT_TEST_STUBS}
     fixture([["p139", 2]], [50, 50, 50]);
@@ -3472,7 +3561,7 @@ test("6th Pentacle of the Moon: Vial of Blood eliminates the first DAMNED; the s
     ${ARTIFACT_TEST_STUBS}
     fixture([["p139"], ["p19"]], [50, 50, 50]);
     const [first, second, third] = state.bots;
-    second.isBoss = true;
+    second.buffPassiveKey = "shield"; // Pyros's Regia: ARTIFACTS cannot pick it
     third.hp = 5; // Seal of Sabnock's 5 damage on the first death finishes it
     state.player.actives = [{ ...ITEMS.a11, uid: "vial-1" }];
     state.pendingActive = { index: 0, uid: "vial-1", id: "a11", mode: "bot", step: "damage" };
@@ -3572,7 +3661,7 @@ test("The death round plays out in full: end-of-round damage still lands and kil
   `);
 });
 
-test("POISON deals 5 damage per stack at the end of every round, and ELITE 4th/5th/6th Pentacles of Mars raise it", () => {
+test("POISON deals 5 damage per stack at the end of every round, and ELITE Fourth/Fifth/Sixth Pentacles of Mars raise it", () => {
   for (const [passives, perStack] of [["[]", 5], ['[["p143", 2]]', 7], ['[["p143", 3], ["p144", 2], ["p145", 3]]', 12]]) {
     game()(`
       ${poisonRound(passives)}
@@ -3591,7 +3680,7 @@ test("POISON deals 5 damage per stack at the end of every round, and ELITE 4th/5
   }
 });
 
-test("1st Pentacle of Mars: a random DAMNED gets 1 POISON per 80 max SOUL (at least 1), ELITE -25% SOUL needed", () => {
+test("First Pentacle of Mars: a random DAMNED gets 1 POISON per 80 max SOUL (at least 1), ELITE -25% SOUL needed", () => {
   for (const [stack, maxHp, expected] of [[1, 1000, 12], [1, 40, 1], [2, 1000, 16], [3, 1000, 22]]) {
     game()(`
       ${poisonRound(`[["p140", ${stack}]]`)}
@@ -3605,7 +3694,7 @@ test("1st Pentacle of Mars: a random DAMNED gets 1 POISON per 80 max SOUL (at le
   }
 });
 
-test("2nd Pentacle of Mars: a random DAMNED gets 1 POISON per 5 MEMORY, ELITE +2 POISON each level", () => {
+test("Second Pentacle of Mars: a random DAMNED gets 1 POISON per 5 MEMORY, ELITE +2 POISON each level", () => {
   for (const [stack, memory, expected] of [[1, 12, 2], [3, 12, 6], [1, 4, 0], [2, 0, 2]]) {
     game()(`
       ${poisonRound(`[["p141", ${stack}]]`)}
@@ -3619,7 +3708,7 @@ test("2nd Pentacle of Mars: a random DAMNED gets 1 POISON per 5 MEMORY, ELITE +2
   }
 });
 
-test("3rd Pentacle of Mars: your CRITICAL gives every DAMNED POISON (ELITE +1); a POISONED death spreads half, BOSSES first", () => {
+test("Third Pentacle of Mars: your CRITICAL gives every DAMNED POISON (ELITE +1); a POISONED death spreads half, BOSSES first", () => {
   for (const [stack, expected] of [[1, 1], [3, 3]]) {
     const run = game();
     run(critRound(`[["p142", ${stack}]]`, "state.bots.forEach((bot) => { bot.poisonCounters = 0; });"));
@@ -3646,7 +3735,7 @@ test("3rd Pentacle of Mars: your CRITICAL gives every DAMNED POISON (ELITE +1); 
   `);
 });
 
-test("4th Pentacle of Mars: every DAMNED revealed at the start of the round gets 2 POISON", () => {
+test("Fourth Pentacle of Mars: every DAMNED revealed at the start of the round gets 2 POISON", () => {
   game()(`
     ${poisonRound('[["p143"]]')}
     state.bots.forEach((bot, index) => { bot.revealedByPassive = index < 2; });
@@ -3656,7 +3745,7 @@ test("4th Pentacle of Mars: every DAMNED revealed at the start of the round gets
   `);
 });
 
-test("5th Pentacle of Mars: a DAMNED that gains BOUNTY gets 1 POISON, losing BOUNTY gives none", () => {
+test("Fifth Pentacle of Mars: a DAMNED that gains BOUNTY gets 1 POISON, losing BOUNTY gives none", () => {
   game()(`
     ${poisonRound('[["p144"]]')}
     const [gainer, loser] = state.bots;
@@ -3670,7 +3759,7 @@ test("5th Pentacle of Mars: a DAMNED that gains BOUNTY gets 1 POISON, losing BOU
   `);
 });
 
-test("6th Pentacle of Mars: STUBBORN DAMNED get 1 POISON at the end of the round, after POISON has dealt its damage", () => {
+test("Sixth Pentacle of Mars: STUBBORN DAMNED get 1 POISON at the end of the round, after POISON has dealt its damage", () => {
   game()(`
     ${poisonRound('[["p145"]]')}
     state.bots.forEach((bot, index) => setBotPersonality(bot, index < 2 ? "Stubborn" : "Analyst", "", { triggerAlterationDamage: false }));
@@ -3682,7 +3771,7 @@ test("6th Pentacle of Mars: STUBBORN DAMNED get 1 POISON at the end of the round
   `);
 });
 
-test("7th Pentacle of Mars: the two most POISONED take 15 (ELITE x1.5), lose 1 POISON and poison their neighbours", () => {
+test("Seventh Pentacle of Mars: the two most POISONED take 15 (ELITE x1.5), lose 1 POISON and poison their neighbours", () => {
   for (const [stack, damage] of [[1, 15], [2, 23]]) {
     game()(`
       ${poisonRound(`[["p146", ${stack}]]`)}
@@ -3759,7 +3848,7 @@ test("Dev SEAL search suggests SEALS named like what you type, best matches firs
     // an exact name, with or without "Seal of", or the only match, picks one SEAL
     assert.equal(devResolveSealQuery("bael").id, "p16");
     assert.equal(devResolveSealQuery("SEAL OF BAEL").id, "p16");
-    assert.equal(devResolveSealQuery("7th pentacle of mars").id, "p146");
+    assert.equal(devResolveSealQuery("seventh pentacle of mars").id, "p146");
     assert.equal(devResolveSealQuery("pentacle").id, null);
     assert.ok(devResolveSealQuery("pentacle").note.includes("Several"));
     assert.equal(devResolveSealQuery("zzzzqqq").id, null);
@@ -3908,47 +3997,45 @@ test("Seere and Vassago play their trigger animation as soon as the DAMNED they 
   `);
 });
 
-test("Seal of Leraje: picks its DAMNED and turns it STUBBORN at round start, deals the damage only at READY", () => {
+test("Seal of Leraje: when you hit READY a random DAMNED, BOSSES included, turns STUBBORN and takes 20 damage (ELITE x1.5)", () => {
   game()(`
     fixture([["p14"]], [10, 20, 30, 40, 50]);
     const round = state.roundState;
-    assert.equal(round.lerajeMarks.length, 1);
-    const marked = state.bots.find((bot) => bot.id === round.lerajeMarks[0].botId);
-    assert.ok(personalityTypes(marked).includes("Stubborn"));
     // nothing before READY
     assert.ok(state.bots.every((bot) => bot.hp === bot.maxHp), "no damage at round start");
     assert.equal(round.triggeredPassiveIds.has("p14"), false);
-    applyPenalties();
+    const stubbornBefore = state.bots.filter((bot) => personalityTypes(bot).includes("Stubborn")).length;
+    applyLerajeAtReady();
     assert.equal(round.triggeredPassiveIds.has("p14"), true);
-    assert.ok(marked.maxHp - marked.hp >= 20, "the marked DAMNED took the 20 at READY");
-    assert.equal(round.lerajeMarks.length, 0);
+    const hit = state.bots.filter((bot) => bot.maxHp - bot.hp === 20);
+    assert.equal(hit.length, 1);
+    assert.ok(personalityTypes(hit[0]).includes("Stubborn"));
+    assert.ok(state.bots.filter((bot) => personalityTypes(bot).includes("Stubborn")).length >= Math.max(1, stubbornBefore));
+    assert.equal(ITEMS.p14.description, "When you hit READY, change a random DAMNED's personality to STUBBORN and deal 20 damage to them. ELITE increases the damage dealt by 1.5 times each level.");
   `);
   game()(`
     fixture([["p14", 2]], [10, 20, 30, 40, 50]);
-    const marked = state.bots.find((bot) => bot.id === state.roundState.lerajeMarks[0].botId);
     applyLerajeAtReady();
-    assert.equal(marked.maxHp - marked.hp, 30, "ELITE: x1.5");
+    assert.equal(state.bots.filter((bot) => bot.maxHp - bot.hp === 30).length, 1, "ELITE: x1.5");
+    assert.equal(itemDescription({ ...ITEMS.p14, stack: 2 }), "When you hit READY, change a random DAMNED's personality to STUBBORN and deal 30 damage to them.");
   `);
+  // a BOSS can be picked; it prefers one that can still turn STUBBORN
   game()(`
-    fixture([["p14"]], [10, 20, 30, 40, 50]);
-    const marked = state.bots.find((bot) => bot.id === state.roundState.lerajeMarks[0].botId);
-    marked.hp = 15;
+    fixture([["p14"]], [10, 20, 30]);
+    const [a, b, boss] = state.bots;
+    setBotPersonality(a, "Stubborn", "", { triggerAlterationDamage: false });
+    setBotPersonality(b, "Stubborn", "", { triggerAlterationDamage: false });
+    boss.isBoss = true;
     applyLerajeAtReady();
-    assert.ok(marked.eliminated);
-    assert.ok(state.roundState.roundEvents.includes(\`Seal of Leraje paid 8 SIN for eliminating \${marked.name}.\`), "a kill pays 8 SIN (on top of its BOUNTY)");
-  `);
-  game()(`
-    fixture([["p14"]], [10, 20, 30, 40, 50]);
-    const marked = state.bots.find((bot) => bot.id === state.roundState.lerajeMarks[0].botId);
-    marked.hp = 0;
-    resolveEliminatedBots([marked]);
-    const others = state.bots.filter((bot) => bot !== marked);
-    others.forEach((bot) => { bot.hp = bot.maxHp; });
+    assert.equal(boss.stubborn, true);
+    assert.equal(boss.maxHp - boss.hp, 20);
+    // everyone already STUBBORN: any of them still takes the damage, and its kill no longer pays Leraje's SIN
+    a.hp = 10;
+    b.hp = 10;
+    boss.hp = 10;
     applyLerajeAtReady();
-    const hit = others.filter((bot) => bot.hp < bot.maxHp);
-    assert.equal(hit.length, 1, "a fallen mark passes the damage to one living DAMNED");
-    assert.equal(hit[0].maxHp - hit[0].hp, 20);
-    assert.ok(personalityTypes(hit[0]).includes("Stubborn"));
+    assert.equal(state.bots.filter((bot) => bot.hp <= 0).length, 1);
+    assert.ok(!state.roundState.roundEvents.some((event) => /Seal of Leraje paid/.test(event)));
   `);
 });
 
@@ -4211,14 +4298,14 @@ test("a DAMNED that falls before READY shows dead at once; its KO notice waits f
   `);
 });
 
-test("Satan's Bets: the list of Nov 17 2026: 67 bets (22 worth 1 FAVOR, 23 worth 2, 22 worth 3 or more: 13 at 3, 4 at 4, 4 at 6, the pentakill 8); one per round, replaced at the start of the next round", () => {
+test("Satan's Bets: the list of Nov 17 2026 as changed on Nov 27: 65 bets (18 worth 1 FAVOR, 26 worth 2, 21 worth 3 or more: 14 at 3, 4 at 4, 2 at 6, the massacre 8); one per round, replaced at the start of the next round", () => {
   game()(`
     unlockSlotsForTest();
     fixture([], [10, 20, 30, 40, 50]);
-    assert.equal(MISSIONS.length, 67);
+    assert.equal(MISSIONS.length, 65);
     assert.equal(new Set(MISSIONS.map((mission) => mission.id)).size, MISSIONS.length);
-    assert.equal(JSON.stringify([1, 2, 3].map((tier) => MISSIONS.filter((mission) => missionTier(mission) === tier).length)), "[22,23,22]");
-    assert.equal(JSON.stringify([3, 4, 6, 8].map((value) => MISSIONS.filter((mission) => mission.value === value).length)), "[13,4,4,1]");
+    assert.equal(JSON.stringify([1, 2, 3].map((tier) => MISSIONS.filter((mission) => missionTier(mission) === tier).length)), "[18,26,21]");
+    assert.equal(JSON.stringify([3, 4, 6, 8].map((value) => MISSIONS.filter((mission) => mission.value === value).length)), "[14,4,2,1]");
     // every bet as likely as the next one of its worth
     assert.equal(MISSIONS.filter((mission) => mission.weight).length, 0);
     assert.equal(JSON.stringify(MISSION_TIER_ODDS), JSON.stringify({ 1: 45, 2: 40, 3: 15 }));
@@ -4235,8 +4322,12 @@ test("Satan's Bets: the list of Nov 17 2026: 67 bets (22 worth 1 FAVOR, 23 worth
     assert.equal(worth.buy3, 2);
     assert.equal(worth.buy6, 4);
     assert.equal(worth.hurt12, 4);
-    assert.equal(worth.guess0, 6);
-    assert.equal(worth.guess100, 6);
+    // Nov 27: the multiples of 3 / 5, no buying and buy or upgrade a seal worth 2, a prime 3
+    assert.equal(worth.guessMultiple3, 2);
+    assert.equal(worth.guessMultiple5, 2);
+    assert.equal(worth.noBuy, 2);
+    assert.equal(worth.buySeal, 2);
+    assert.equal(worth.guessPrime, 3);
     assert.equal(worth.sellStartSeal, 4);
     assert.equal(worth.killName, 2);
     assert.equal(worth.killRevealed, 2);
@@ -4244,7 +4335,7 @@ test("Satan's Bets: the list of Nov 17 2026: 67 bets (22 worth 1 FAVOR, 23 worth
     assert.equal(worth.killStrongest, 3);
     assert.equal(worth.deal, 6);
     assert.equal(worth.closestReveal, 2);
-    ["gain6", "gain12", "reroll5", "hurt4", "sell1", "sellSeal", "over66", "under12", "guess50", "guessLowest", "useItemTwice", "buy4", "buy7"].forEach((id) => assert.equal(MISSION_BY_ID[id], undefined, id));
+    ["gain6", "gain12", "reroll5", "hurt4", "sell1", "sellSeal", "over66", "under12", "guess50", "guessLowest", "useItemTwice", "buy4", "buy7", "guess0", "guess100"].forEach((id) => assert.equal(MISSION_BY_ID[id], undefined, id));
     const first = missionsEnsureRound();
     assert.ok(first && MISSION_BY_ID[first.id]);
     assert.equal(missionsEnsureRound(), first);
@@ -4367,8 +4458,6 @@ test("Satan's Bets read as they were written", () => {
       buy3: "Buy three seals or artifacts",
       hurt12: "Take 12 or more damage",
       under11: "Guess under 11",
-      guess0: "Guess 0",
-      guess100: "Guess 100",
       noBuy: "Don't buy any Devil's Offerings",
       killMemory: "Eliminate a Damned with 12 or more memory",
       killBounty: "Eliminate a Damned with 12 or more bounty",
@@ -4461,7 +4550,7 @@ test("Satan's Bets: the shop and SIN ones (buys, rerolls, SIN earned without sal
     missionsNoteShop("buyArtifact");
     paid(0);
     missionsNoteShop("buySeal");
-    paid(1);
+    paid(2);
     set("buyArtifacts2");
     missionsNoteShop("buyArtifact");
     paid(1);
@@ -4659,7 +4748,7 @@ test("Satan's Bets: eliminations as each DAMNED fell (MEMORY / BOUNTY 12, reveal
   `);
 });
 
-test("Satan's Bets: guesses (prime, multiples with 0, a digit, under 11, 0 and 100, last round's number), within 3 / closest / lower than all / closer than 3 at READY", () => {
+test("Satan's Bets: guesses (a digit, under 11, last round's number), within 3 / closest / lower than all / closer than 3 at READY", () => {
   game()(`
     unlockSlotsForTest();
     fixture([], [10, 20, 30, 40, 50]);
@@ -4668,29 +4757,18 @@ test("Satan's Bets: guesses (prime, multiples with 0, a digit, under 11, 0 and 1
       state.missions.round.resolved = true;
       return MISSION_BY_ID[id].check(missionFacts(), param);
     };
-    assert.deepEqual([0, 1, 2, 3, 4, 9, 13, 49, 89, 97, 100].map((n) => missionIsPrime(n)), [false, false, true, true, false, false, true, false, true, true, false]);
-    assert.equal(check("guessPrime", 13), true);
-    assert.equal(check("guessPrime", 15), false);
-    assert.equal(check("guessMultiple3", 0), true);
-    assert.equal(check("guessMultiple3", 51), true);
-    assert.equal(check("guessMultiple3", 50), false);
-    assert.equal(check("guessMultiple5", 0), true);
-    assert.equal(check("guessMultiple5", 35), true);
-    assert.equal(check("guessMultiple5", 36), false);
     assert.equal(check("guessDigit", 70, { digit: 7 }), true);
     assert.equal(check("guessDigit", 17, { digit: 7 }), true);
     assert.equal(check("guessDigit", 100, { digit: 0 }), true);
     assert.equal(check("guessDigit", 18, { digit: 7 }), false);
     assert.equal(check("under11", 10), true);
     assert.equal(check("under11", 11), false);
-    assert.equal(check("guess0", 0), true);
-    assert.equal(check("guess100", 100), true);
     assert.equal(check("sameAsLastRound", 0, { guess: 0 }), true);
     assert.equal(check("sameAsLastRound", 1, { guess: 0 }), false);
     // not before the results are in
-    state.roundState.playerSubmittedGuess = 13;
+    state.roundState.playerSubmittedGuess = 7;
     state.missions.round.resolved = false;
-    assert.equal(MISSION_BY_ID.guessPrime.check(missionFacts()), false);
+    assert.equal(MISSION_BY_ID.under11.check(missionFacts()), false);
     // the guesses as they are scored at READY: yours 60 by the fixture, the DAMNED 10-50, TARGET 50
     missionsNoteReady();
     state.missions.round.resolved = true;
@@ -5191,7 +5269,7 @@ test("Unlocks: every locked SEAL has the designer's achievement, worded as writt
     const goal = (id) => sealUnlockProgress(id).goal;
     assert.deepEqual(["p139", "p98", "p102", "p70", "p135", "p123", "p138", "p137", "p136", "p142", "p146", "p131", "p133", "p141"].map(goal), [8, 8, 24, 666, 66, 8, 666, 666, 66, 66, 100, 72, 7, 1]);
     assert.deepEqual(["p79", "p77", "p109", "p80", "p74", "p144", "p124", "p125", "p93", "p95", "p78", "p94", "p96", "p100", "p92"].map(goal), [666, 8, 3, 3, 6, 160, 8, 5, 40, 4, 160, 8, 5, 66, 30]);
-    // the 6th Pentacle of the Moon has the Yannis one; "deal 666 damage" is not used
+    // the Sixth Pentacle of the Moon has the Yannis one; "deal 666 damage" is not used
     assert.equal(SEAL_UNLOCKS.p139.stat, "yannisKills");
   `);
 });
@@ -6052,5 +6130,324 @@ test("READY animation: damage-multiplier SEALS cast last, and a SEAL that cast s
     state.roundRevealAnimation.stepIndex = 2;
     state.roundRevealAnimation.phase = "effect";
     assert.deepEqual(lit(), ["p112", "p74", "p78"].sort());
+  `);
+});
+
+test("Satan's Bets: a multiple of 3 / 5 and a prime are decided by your guess when the TARGET first shows; a Demonic Idol moving it later changes nothing", () => {
+  game()(`
+    unlockSlotsForTest();
+    fixture([], [10, 20, 30, 40, 50]);
+    const set = (id) => { state.missions.current = { id, value: MISSION_BY_ID[id].value, param: null, round: state.round, done: false }; };
+    const reveal = (guess) => {
+      missionsBeginRound();
+      state.roundState.revealedTarget = 50;
+      state.roundState.playerEffectiveGuess = guess;
+      missionsNoteReveal();
+    };
+    assert.deepEqual([0, 1, 2, 3, 4, 9, 13, 49, 89, 97, 100].map((n) => missionIsPrime(n)), [false, false, true, true, false, false, true, false, true, true, false]);
+    let favor = 0;
+    const paid = (value) => { favor += value; assert.equal(state.missions.doubloons, favor); };
+    // a prime at GUESS pays 3 at once; the guess moved later (Demonic Idol) does not take it back
+    set("guessPrime");
+    reveal(13);
+    paid(3);
+    state.roundState.playerEffectiveGuess = 14;
+    state.roundState.playerSubmittedGuess = 14;
+    state.missions.round.resolved = true;
+    missionsCheck("resolve");
+    paid(0);
+    // not a prime at GUESS: lost at once, and moving the guess onto a prime later does not win it
+    set("guessPrime");
+    reveal(15);
+    assert.ok(MISSION_BY_ID.guessPrime.failed(missionFacts()));
+    state.roundState.playerEffectiveGuess = 17;
+    state.missions.round.resolved = true;
+    missionsCheck("resolve");
+    paid(0);
+    // multiples of 3 and 5 pay 2, 0 counts for both
+    set("guessMultiple3");
+    reveal(0);
+    paid(2);
+    set("guessMultiple3");
+    reveal(51);
+    paid(2);
+    set("guessMultiple3");
+    reveal(50);
+    paid(0);
+    set("guessMultiple5");
+    reveal(0);
+    paid(2);
+    set("guessMultiple5");
+    reveal(35);
+    paid(2);
+    set("guessMultiple5");
+    reveal(36);
+    paid(0);
+    // nothing is decided before GUESS
+    missionsBeginRound();
+    set("guessMultiple5");
+    missionsCheck("event");
+    paid(0);
+    assert.ok(!MISSION_BY_ID.guessMultiple5.failed(missionFacts()));
+  `);
+});
+
+test("Pyros' Alchemies: Sulphur deals 2 damage per ARTIFACT you use; Vitaea heals every other DAMNED 16 SOUL when it dies", () => {
+  game()(`
+    ${ARTIFACT_TEST_STUBS}
+    fixture([], [50, 50, 50]);
+    assert.ok(PYROS_GIFT_PASSIVES.spite.description.includes("you take 2 damage"));
+    assert.ok(PYROS_GIFT_PASSIVES.lamb.description.includes("gain 16 SOUL"));
+    const [sulphur, vitaea, other] = state.bots;
+    sulphur.buffPassiveKey = "spite";
+    state.stage = "active";
+    state.player.actives = [itemCopy("a10")];
+    const hp = state.player.hp;
+    useActive(0);
+    assert.equal(hp - state.player.hp, 2);
+    // Vitaea
+    vitaea.buffPassiveKey = "lamb";
+    other.hp = 500;
+    sulphur.hp = 600;
+    vitaea.hp = 0;
+    resolveEliminatedBots([vitaea]);
+    assert.equal(other.hp, 516);
+    assert.equal(sulphur.hp, 616);
+  `);
+});
+
+test("Vial of Blood can pick BOSSES: a BOSS first takes no damage and passes on STUBBORN only if it is a STUBBORN BOSS; a BOSS second overheals and can only take STUBBORN", () => {
+  game()(`
+    ${ARTIFACT_TEST_STUBS}
+    fixture([], [50, 50, 50, 50]);
+    const [boss, second, third] = state.bots;
+    boss.isBoss = true;
+    boss.maxHp = 2000;
+    boss.hp = 1500;
+    setBotPersonality(second, "Analyst", "", { triggerAlterationDamage: false });
+    assert.ok(itemDescription(ITEMS.a11).startsWith("Pick two DAMNED. The first, if they are not a BOSS, takes 30% max-SOUL damage."));
+    assert.equal(ITEMS.a11.description, "Pick two DAMNED. The first, if they are not a BOSS, takes 30% max-SOUL damage. The second overheals 30% max SOUL and copies the first's PERSONALITY.");
+    // a BOSS without a PERSONALITY first: no damage, nothing to pass on; the second still overheals
+    state.player.actives = [{ ...ITEMS.a11, uid: "vial-1" }];
+    state.pendingActive = { index: 0, uid: "vial-1", id: "a11", mode: "bot", step: "damage" };
+    resolveBloodVial(boss);
+    assert.equal(boss.hp, 1500);
+    assert.equal(state.pendingActive.step, "heal");
+    second.hp = 600;
+    resolveBloodVial(second);
+    assert.equal(second.hp, 900);
+    assert.equal(personalityType(second), "Analyst");
+    assert.equal(state.pendingActive, null);
+    // a STUBBORN BOSS first passes STUBBORN on
+    makeBossStubborn(boss, "Stubborn", "", { triggerAlterationDamage: false });
+    state.player.actives = [{ ...ITEMS.a11, uid: "vial-2" }];
+    state.pendingActive = { index: 0, uid: "vial-2", id: "a11", mode: "bot", step: "damage" };
+    resolveBloodVial(boss);
+    assert.equal(boss.hp, 1500);
+    resolveBloodVial(second);
+    assert.equal(personalityType(second), "Stubborn");
+    // a BOSS second: overheals 30% of its max SOUL, takes STUBBORN but no other PERSONALITY
+    const boss2 = state.bots[3];
+    boss2.isBoss = true;
+    boss2.maxHp = 1000;
+    boss2.hp = 1000;
+    setBotPersonality(third, "Anchor", "", { triggerAlterationDamage: false });
+    state.player.actives = [{ ...ITEMS.a11, uid: "vial-3" }];
+    state.pendingActive = { index: 0, uid: "vial-3", id: "a11", mode: "bot", step: "damage" };
+    third.hp = 1000;
+    resolveBloodVial(third);
+    assert.equal(third.hp, 700);
+    resolveBloodVial(boss2);
+    assert.equal(boss2.hp, 1300);
+    assert.equal(Boolean(boss2.stubborn), false, "an Anchor cannot be passed to a BOSS");
+    setBotPersonality(third, "Stubborn", "", { triggerAlterationDamage: false });
+    state.player.actives = [{ ...ITEMS.a11, uid: "vial-4" }];
+    state.pendingActive = { index: 0, uid: "vial-4", id: "a11", mode: "bot", step: "damage" };
+    resolveBloodVial(third);
+    resolveBloodVial(boss2);
+    assert.equal(boss2.stubborn, true);
+  `);
+  // with the Sixth Pentacle of the Moon a BOSS first is not eliminated and passes no SOUL; the second still turns STUBBORN
+  game()(`
+    ${ARTIFACT_TEST_STUBS}
+    fixture([["p139"]], [50, 50, 50]);
+    const [boss, second] = state.bots;
+    boss.isBoss = true;
+    boss.hp = 900;
+    second.hp = 400;
+    setBotPersonality(second, "Analyst", "", { triggerAlterationDamage: false });
+    assert.ok(itemDescription(ITEMS.a11).startsWith("Pick two DAMNED. The first, if they are not a BOSS, is eliminated."));
+    state.player.actives = [{ ...ITEMS.a11, uid: "vial-1" }];
+    state.pendingActive = { index: 0, uid: "vial-1", id: "a11", mode: "bot", step: "damage" };
+    resolveBloodVial(boss);
+    assert.equal(boss.hp, 900);
+    assert.ok(!boss.eliminated);
+    resolveBloodVial(second);
+    assert.equal(second.hp, 400);
+    assert.equal(personalityType(second), "Stubborn");
+    assert.equal(state.pendingActive, null);
+  `);
+  // it needs two DAMNED it can pick, BOSSES counted
+  game()(`
+    ${ARTIFACT_TEST_STUBS}
+    fixture([], [50, 50]);
+    state.bots[0].isBoss = true;
+    state.stage = "active";
+    state.player.actives = [{ ...ITEMS.a11, uid: "vial-1" }];
+    useActive(0);
+    assert.equal(state.pendingActive?.id, "a11");
+    cancelPendingActive();
+    state.bots[1].buffPassiveKey = "shield";
+    useActive(0);
+    assert.equal(state.pendingActive, null);
+    assert.ok(state.log[0].includes("needs two DAMNED it can pick"));
+  `);
+});
+
+test("The SEAL unlocked toast names the challenge that opened it, under the SEAL's name", () => {
+  game()(`
+    let shown = null;
+    globalThis.playGameSfx = () => {};
+    globalThis.setTimeout = () => 0;
+    globalThis.document = {
+      createElement: () => ({ setAttribute() {}, classList: { add() {} }, remove() {} }),
+      body: { appendChild(element) { shown = element; } }
+    };
+    const id = Object.keys(SEAL_UNLOCKS)[0];
+    collectionToastQueue.push(id);
+    showNextCollectionToast();
+    assert.ok(shown.innerHTML.includes('class="collection-toast-name"'));
+    assert.ok(shown.innerHTML.includes('class="collection-toast-challenge">' + descriptionHtml(SEAL_UNLOCKS[id].text)));
+    assert.ok(shown.innerHTML.indexOf("collection-toast-name") < shown.innerHTML.indexOf("collection-toast-challenge"));
+  `);
+});
+
+test("Big moments (CRITICAL, a BOSS, MASSACRE): the text stays sharp 0.5 s after it slams in, then blurs out, in the same total time", () => {
+  game()(`
+    globalThis.performance = globalThis.performance || { now: () => 0 };
+    const card = (kind, duration) => {
+      activeMoment = { id: 1, kind, title: "X", sub: "", duration, until: Infinity };
+      return renderMoment();
+    };
+    assert.ok(card("critical", 1500).includes("--moment-ms: 1500ms; --moment-blur-at: 615ms"));
+    assert.ok(card("boss", 2000).includes("--moment-ms: 2000ms; --moment-blur-at: 720ms"));
+    assert.ok(card("pentakill", 1900).includes("--moment-ms: 1900ms; --moment-blur-at: 709ms"));
+    // at x2 speed the beat is half as long and the blur waits 30% of it
+    assert.ok(card("critical", 750).includes("--moment-ms: 750ms; --moment-blur-at: 308ms"));
+    activeMoment = null;
+  `);
+  const css = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "styles.css"), "utf8");
+  const textKeys = css.match(/@keyframes moment-text \{[\s\S]*?\n\}/)[0];
+  assert.ok(!/blur\([1-9]/.test(textKeys.split("11%")[1]), "the text itself no longer blurs after it lands");
+  assert.ok(/animation: moment-blur-out calc\(var\(--moment-ms\) - var\(--moment-blur-at, 0ms\)\) ease-in var\(--moment-blur-at, 0ms\) both;/.test(css));
+});
+
+test("Devil's Offerings: an ELITE upgrade offer describes the SEAL as it will be after buying, not its first level", () => {
+  game()(`
+    fixture([], [50, 50, 50]);
+    state.player.passives = [itemCopy("p7")];
+    state.shop = [{ item: { ...ITEMS.p7 } }];
+    let html = renderShopSlot(state.shop[0], 0);
+    assert.ok(html.includes("elite-offer"));
+    assert.ok(html.includes("it deals 23 damage to everyone else"), "ELITE I: 23 damage");
+    assert.ok(!html.includes("it deals 15 damage"));
+    state.player.passives[0].stack = 2;
+    html = renderShopSlot(state.shop[0], 0);
+    assert.ok(html.includes("it deals 35 damage to everyone else"), "ELITE II: 35 damage");
+    // a SEAL you do not own still shows its first level
+    state.player.passives = [];
+    html = renderShopSlot(state.shop[0], 0);
+    assert.ok(html.includes("it deals 15 damage to everyone else"));
+  `);
+});
+
+test("Big moments stand over the middle of the DAMNED row (the slot machine column moved the table off the screen's centre), kept inside the screen", () => {
+  game()(`
+    const card = (left, top) => ({ getBoundingClientRect: () => ({ left, top, right: left + 220, bottom: top + 338, width: 220, height: 338 }) });
+    let cards = [0, 1, 2, 3, 4].map((i) => card(52 + i * 230, 169));
+    globalThis.window = { innerWidth: 1600, innerHeight: 900 };
+    globalThis.document = { addEventListener() {}, querySelectorAll: (selector) => (selector === "#app .bot-card[data-bot-id]" ? cards : []) };
+    // five cards from 52 to 1192: the middle card's centre
+    assert.equal(JSON.stringify(momentAnchor(404, 198)), JSON.stringify({ x: 622, y: 338 }));
+    // a long BOSS name near the left edge is pushed back inside the screen
+    cards = [card(10, 100)];
+    assert.equal(JSON.stringify(momentAnchor(700, 160)), JSON.stringify({ x: 362, y: 269 }));
+    // no DAMNED on screen: the screen's centre (CSS default)
+    cards = [];
+    assert.equal(momentAnchor(400, 200), null);
+    activeMoment = { id: 1, kind: "critical", title: "X", sub: "", duration: 1500, until: Infinity, anchor: { x: 622, y: 338 } };
+    globalThis.performance = globalThis.performance || { now: () => 0 };
+    assert.ok(renderMoment().includes("--moment-cx: 622px; --moment-cy: 338px"));
+    activeMoment = null;
+  `);
+});
+
+test("Satan comes once, the first time the player aims a PERSONALITY change at a BOSS (Vial of Blood's second pick), with the owner's three lines", () => {
+  game()(`
+    ${ARTIFACT_TEST_STUBS}
+    assert.deepEqual(SATAN_BOSS_PERSONALITY_LINES.map(([who]) => who), ["satan", "satan", "satan"]);
+    assert.equal(SATAN_BOSS_PERSONALITY_LINES[0][1], "Look at you there my accursed pawn. I see you are trying to play with a boss's personality.");
+    assert.equal(SATAN_BOSS_PERSONALITY_LINES[1][1], "Keep this in mind you little rapscallion, my special sinners aren't like your average run of the mill DAMNED. They always guess using logic and experience rather than emotional predisposition, so they are unaffected by your sly tricks. However they are all proud scum, and are indeed susceptible to becoming STUBBORN.");
+    assert.equal(SATAN_BOSS_PERSONALITY_LINES[2][1], "Use that knowledge as you please, I won't be repeating it again. You now go be a good little sinner and get back to work, so long...");
+    let opened = null;
+    let left = null;
+    globalThis.satanOpenScene = (phase, lines) => { introState.phase = phase; opened = lines; };
+    globalThis.satanLeaveScene = (phase) => { left = phase; introState.phase = "off"; };
+    fixture([], [50, 50, 50, 50]);
+    state.mode = "arcade";
+    const [first, second, boss] = state.bots;
+    boss.isBoss = true;
+    const vial = (a, b) => {
+      state.player.actives = [{ ...ITEMS.a11, uid: "vial" }];
+      state.pendingActive = { index: 0, uid: "vial", id: "a11", mode: "bot", step: "damage" };
+      resolveBloodVial(a);
+      resolveBloodVial(b);
+    };
+    // a DAMNED as the second pick: he stays away
+    vial(first, second);
+    assert.equal(satanBossPersonalityDue, false);
+    // a BOSS as the first pick passes its PERSONALITY on, it does not change it: he stays away
+    vial(boss, second);
+    assert.equal(satanBossPersonalityDue, false);
+    // a BOSS as the second pick: he comes once the ARTIFACT has settled
+    vial(first, boss);
+    assert.equal(satanBossPersonalityDue, true);
+    assert.equal(state.pendingActive, null);
+    startSatanBossPersonality();
+    assert.equal(opened, SATAN_BOSS_PERSONALITY_LINES);
+    assert.equal(introState.phase, "bosspersonality");
+    assert.equal(satanBossPersonalitySeen(), false, "not seen until he has had his say");
+    satanBossPersonalityLeave();
+    assert.equal(left, "bosspersonality");
+    assert.equal(satanBossPersonalitySeen(), true);
+    // never again
+    vial(second, boss);
+    assert.equal(satanBossPersonalityDue, false);
+  `);
+});
+
+test("Seal of Valefor: every elimination gives 1-2 ARTIFACTS with 0 sell value, ELITE +2 SIN sell value per level; a full bag keeps what fits", () => {
+  for (const [stack, roll, count, sell] of [[1, 0, 1, 0], [1, 0.99, 2, 0], [2, 0.99, 2, 2], [4, 0, 1, 6]]) {
+    game()(`
+      fixture([["p11", ${stack}]], [10, 20, 30]);
+      state.player.actives = [];
+      Math.random = () => ${roll};
+      const bot = state.bots[0];
+      bot.hp = 0;
+      resolveEliminatedBots([bot]);
+      assert.equal(state.player.actives.length, ${count});
+      state.player.actives.forEach((item) => assert.equal(activeSellValue(item), ${sell}));
+      assert.ok(state.roundState.triggeredPassiveIds.has("p11"));
+    `);
+  }
+  game()(`
+    fixture([["p11"]], [10, 20, 30]);
+    state.player.actives = [0, 1, 2, 3].map(() => freeActiveCopy("a10"));
+    Math.random = () => 0.99;
+    state.bots[0].hp = 0;
+    resolveEliminatedBots([state.bots[0]]);
+    assert.equal(state.player.actives.length, activeInventoryLimit());
+    assert.equal(ITEMS.p11.description, "Every time a DAMNED is eliminated you get 1-2 ARTIFACTS with 0 sell value. ELITE increases the sell value of the ARTIFACTS by 2 SIN per ELITE level.");
+    assert.equal(itemDescription({ ...ITEMS.p11, stack: 3 }), "Every time a DAMNED is eliminated you get 1-2 ARTIFACTS that sell for 4 SIN.");
   `);
 });

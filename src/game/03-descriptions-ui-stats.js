@@ -20,9 +20,9 @@ function artifactDescription(item) {
     const vial = artifactSealEntry("a11");
     if (vial) {
       const bounty = 5 * passiveEntryEliteLevels(vial);
-      return `Pick two non-boss DAMNED. The first is eliminated. The second overheals by the SOUL the first had left and becomes STUBBORN${bounty ? `, and gains ${bounty} BOUNTY` : ""} (${ITEMS.p139.name}).`;
+      return `Pick two DAMNED. The first, if they are not a BOSS, is eliminated. The second overheals by the SOUL the first had left and becomes STUBBORN${bounty ? `, and gains ${bounty} BOUNTY` : ""} (${ITEMS.p139.name}).`;
     }
-    return `Pick two non-boss DAMNED. The first takes ${artifactPercentValue(30)}% max-SOUL damage. The second overheals ${artifactPercentValue(30)}% max SOUL and copies the first's PERSONALITY.`;
+    return `Pick two DAMNED. The first, if they are not a BOSS, takes ${artifactPercentValue(30)}% max-SOUL damage. The second overheals ${artifactPercentValue(30)}% max SOUL and copies the first's PERSONALITY.`;
   }
   if (item.id === "a12") return `You take ${artifactPercentValue(50)}% less damage this round, including CRITICAL damage. Multiple uses stack multiplicatively.`;
   if (item.id === "a13") {
@@ -49,8 +49,8 @@ function artifactDescription(item) {
   if (item.id === "a23") return `Double the ELITE chance for the Seal slot for the next ${SATANIC_BIBLE_ROLLS} Devil's Offerings rolls. Every cast doubles it again and counts its own ${SATANIC_BIBLE_ROLLS} rolls, up to ${Math.round(SHOP_ELITE_CHANCE_MAX * 100)}%.`;
   if (item.id === "a25") {
     const lamb = artifactSealEntry("a25");
-    if (!lamb) return "Pick a DAMNED. Next round, reveal its guess and give it +3 BOUNTY. It can't reveal a BOSS.";
-    return `Pick a DAMNED. Next round, reveal its guess and give it +${3 + moonLambBountyBonus(lamb)} BOUNTY. It can reveal a BOSS.`;
+    if (!lamb) return "Pick a DAMNED. Next round, reveal its guess and give it +3 BOUNTY.";
+    return `Pick a DAMNED. Next round, reveal its guess and give it +${3 + moonLambBountyBonus(lamb)} BOUNTY. If it is revealed this round, it also takes ${passiveEntryFlatDamage(lamb, MOON_LAMB_DAMAGE)} damage (${ITEMS.p138.name}).`;
   }
   if (item.id === "a26") {
     return "Reserved for a future ARTIFACT.";
@@ -101,7 +101,7 @@ function itemDescription(item) {
     const { main, elite } = splitEliteDescription(rule);
     return `${main}\nCurrent stacks: ${stacks}/${AIM_MAX_CRIT_BONUS} (+${stacks} CRITICAL range).${elite ? ` ${elite}` : ""}`;
   }
-  if (stack <= 1) return ["p86", "p118", "p57", "p14", "p1", "p6", "p7", "p46", "p68", "p116", "p61", "p63", "p64", "p129", "p65", "p70", "p71", "p102", "p75", "p80", "p92", "p95", "p112", "p113", "p121", "p122", "p123", "p124", "p125", "p126", "p127", "p128", "p93", "p133", "p135", "p136", "p137", "p138", "p139", ...POISON_SEAL_IDS].includes(item.id) ? ITEMS[item.id].description : item.description;
+  if (stack <= 1) return ["p86", "p118", "p57", "p14", "p11", "p130", "p54", "p1", "p6", "p7", "p46", "p68", "p116", "p61", "p63", "p64", "p129", "p65", "p70", "p71", "p102", "p75", "p80", "p92", "p95", "p112", "p113", "p121", "p122", "p123", "p124", "p125", "p126", "p127", "p128", "p93", "p133", "p135", "p136", "p137", "p138", "p139", ...POISON_SEAL_IDS].includes(item.id) ? ITEMS[item.id].description : item.description;
   const eliteLevelCount = stack - 1;
   // Poison SEALS (Pentacles of Mars)
   const poisonRule = `Each POISON deals ${POISON_DAMAGE_PER_STACK} damage at the end of every round.`;
@@ -136,13 +136,13 @@ function itemDescription(item) {
     return `Every Cursed Chalice you use also makes your CRITICAL deal +${flatDamageValue(item, 12)} damage this round, and Cursed Chalice appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p138") {
-    return `Mummified Lamb can reveal BOSSES, and gives its DAMNED +${3 + 3 * eliteLevelCount} BOUNTY. Mummified Lamb appears twice as often in Devil's Offerings.`;
+    return `BOSS guesses can be revealed. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take ${flatDamageValue(item, MOON_LAMB_DAMAGE)} damage, and the Lamb gives them +${3 + 3 * eliteLevelCount} BOUNTY. Mummified Lamb appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p139") {
     return `Vial of Blood eliminates the first DAMNED instead, and the second overheals by the SOUL the first had left, becomes STUBBORN instead of copying its PERSONALITY, and gains ${5 * eliteLevelCount} BOUNTY. Vial of Blood appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p129") return `BOSSES can have their guesses revealed. Whenever a BOSS's guess is revealed, all revealed DAMNED take ${flatDamageValue(item, 20)} damage.`;
-  if (item.id === "p130") return `If 4 DAMNED are eliminated in a round and the only living DAMNED is not a BOSS, it is eliminated too. MASSACRES give +${2 * Math.max(0, stack - 1)} SIN.`;
+  if (item.id === "p130") return `If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40% max-SOUL damage. MASSACRES give +${4 * Math.max(0, stack - 1)} SIN.`;
   if (item.id === "p1") {
     return `New non-boss DAMNED arrive with 3 MEMORY. The first time a non-boss DAMNED goes above 6 MEMORY, at end of round it deals ${vassagoBurstDamage(item)} damage to every other DAMNED.`;
   }
@@ -163,14 +163,14 @@ function itemDescription(item) {
     return `Half of MEMORY gained by a DAMNED is converted to BOUNTY, rounded down. Half of BOUNTY gained by a DAMNED is converted to MEMORY, rounded down. Converted amounts are not converted again${bonus ? `. Every conversion also gives +${bonus} free MEMORY or BOUNTY` : ""}.`;
   }
   if (item.id === "p11") {
-    return `When a DAMNED dies, gain ${stack} random ARTIFACT${stack === 1 ? "" : "S"} with 0 sell value if you have room.`;
+    return `Every time a DAMNED is eliminated you get 1-2 ARTIFACTS that sell for ${valeforSellValue(item)} SIN.`;
   }
   if (item.id === "p12") return `At end of round, for every 10 SIN you have, deal ${flatDamageValue(item, 2)} damage to every DAMNED.`;
   if (item.id === "p13") {
     return `If two or more DAMNED are eliminated in a round, gain ${scaledPassiveValueForItem(item, 8)} SIN. If two or more share a personality, gain ${scaledPassiveValueForItem(item, 16)} SIN.`;
   }
   if (item.id === "p14") {
-    return `At the start of each round, change a random DAMNED's personality to STUBBORN. When you press READY, deal ${flatDamageValue(item, 20)} damage to that DAMNED. If that damage eliminates them, gain ${scaledPassiveValueForItem(item, 8)} SIN.`;
+    return `When you hit READY, change a random DAMNED's personality to STUBBORN and deal ${flatDamageValue(item, 20)} damage to them.`;
   }
   if (item.id === "p15") {
     return `Whenever MEMORY would be added to a DAMNED, add +1 extra MEMORY and deal ${bathinMemoryDamage(item)} damage to that DAMNED.`;
@@ -199,7 +199,7 @@ function itemDescription(item) {
   if (item.id === "p34") {
     return `When a DAMNED with 6 or more BOUNTY dies, deal ${flatDamageValue(item, 10)} damage to the highest-SOUL enemy and give it +${scaledPassiveValueForItem(item, 1)} BOUNTY.`;
   }
-  if (item.id === "p35") return `At end of round, the two highest BOUNTY DAMNED gain +${stack} BOUNTY.`;
+  if (item.id === "p35") return `At end of round, the three highest BOUNTY DAMNED gain +${stack} BOUNTY.`;
   if (item.id === "p36") return "Removed.";
   if (item.id === "p37") return `If you take 4 or less TARGET-difference damage in a round, gain ${lowProfileRewardSin(item)} SIN.`;
   if (item.id === "p38") return `Start each round by marking a DAMNED. If it dies, its BOUNTY payout becomes at least ${scaledPassiveValueForItem(item, 6)} SIN or ${Math.round(200 * passivePower(item))}% BOUNTY, and you gain ${passiveConvertedSin(item, 5)} SIN.`;
@@ -225,7 +225,7 @@ function itemDescription(item) {
   if (item.id === "p53") return `When a non-boss DAMNED is eliminated, gain bonus SIN equal to ${Math.round(100 * passivePower(item))}% of its MEMORY.`;
   if (item.id === "p54") {
     const multiplier = Number(flatDamagePower(item).toFixed(2));
-    return `When revealed DAMNED take TARGET-difference damage, each adjacent DAMNED takes ${multiplier}x that damage.`;
+    return `BOSS guesses can be revealed. At the end of every round, revealed DAMNED take damage equal to ${multiplier}x half their guess's difference from your guess.`;
   }
   if (item.id === "p127") {
     return `Excess MEMORY that would be added to a DAMNED becomes ${sitriExcessMemoryDamage(item)} damage per excess MEMORY to that DAMNED.`;
@@ -257,7 +257,7 @@ function itemDescription(item) {
     return `Each round, 50% chance to reveal one extra DAMNED. Revealed DAMNED pay ${revealedBountyMultiplier(item).toFixed(1)}x BOUNTY SIN when eliminated.`;
   }
   if (item.id === "p65") {
-    return `At end of round, each revealed DAMNED with a guess lower than yours takes ${naberiusLowerGuessDamage(item)} damage, and each with a guess higher than yours gives you ${NABERIUS_HIGHER_GUESS_SIN} SIN.`;
+    return `BOSS guesses can be revealed. At end of round, each revealed DAMNED with a guess lower than yours takes ${naberiusLowerGuessDamage(item)} damage, and each with a guess higher than yours gives you ${NABERIUS_HIGHER_GUESS_SIN} SIN.`;
   }
   if (item.id === "p66") return `When the TARGET is a multiple of 5, eliminate one random non-boss DAMNED. If BOSSES are active, each active BOSS takes ${aimBossDamage(item)} damage.`;
   if (item.id === "p67") return `DAMNED with 8 or more MEMORY pay ${memoryBountyMultiplier(item).toFixed(1)}x BOUNTY SIN when eliminated.`;
@@ -274,7 +274,7 @@ function itemDescription(item) {
   }
   if (item.id === "p112") return `At end of round, DAMNED whose guesses are multiples of 2 take ${flatDamageValue(item, 2)} damage, multiples of 3 take ${flatDamageValue(item, 3)} damage, multiples of 5 take ${flatDamageValue(item, 5)} damage, and multiples of 7 take ${flatDamageValue(item, 14)} damage. Matching effects add together.`;
   if (item.id === "p116") return `When you hit CRITICAL, the 2 DAMNED with the best guesses take ${flatDamageValue(item, 22)} extra damage.`;
-  if (item.id === "p117") return `In a round where you hit CRITICAL, every DAMNED that dies gives you ${scaledPassiveValueForItem(item, 2)} extra SIN.`;
+  if (item.id === "p117") return `In a round where you hit CRITICAL, every DAMNED that dies gives you ${scaledPassiveValueForItem(item, 3)} extra SIN.`;
   if (item.id === "p118") return `At end of round, each DAMNED takes ${flatDamageValue(item, 3)} damage for every round it has been alive.`;
   if (item.id === "p120") return `The non-boss DAMNED with the most MEMORY gets double SOUL and +${stack} MEMORY at the end of every round. Only when it dies does another DAMNED take its place.`;
   if (item.id === "p113") return `At end of round, each DAMNED independently has a 30% chance to take ${flatDamageValue(item, 5)} damage and a separate 10% chance to take ${flatDamageValue(item, 10)} damage.`;
@@ -290,7 +290,7 @@ function itemDescription(item) {
     return `Previous TARGET below 40 sets one non-boss DAMNED guess to 100; above 40 sets one DAMNED guess to 0. ELITE deals ${furcasSelectedDamage(item)} damage to the selected DAMNED.`;
   }
   if (item.id === "p73") {
-    return `When a DAMNED dies from excess damage, split ${flatDamagePower(item)}x that excess damage equally among the other living enemies.`;
+    return `When a DAMNED dies from excess damage, up to twice per round, ${flatDamagePower(item)}x that excess damage is distributed equally amongst all other living DAMNED.`;
   }
   if (item.id === "p74") return `DAMNED with 10 or more BOUNTY take x${specialSealBaseMultiplier(item, 1.5).toFixed(2)} damage from all sources.`;
   if (item.id === "p75") return `Each round, every revealed DAMNED has a 50% chance to take x${specialSealBaseMultiplier(item, 1.5).toFixed(2)} damage from all sources.`;
@@ -351,7 +351,7 @@ function itemDescription(item) {
   if (item.id === "p92") return `At reveal, ${devSealChanceText(item)} chance to change the TARGET to your guess.`;
   if (item.id === "p93") return `When you press READY, ${devSealChanceText(item)} chance to multiply every DAMNED BOUNTY by x1.5.`;
   if (item.id === "p94") return `At reveal, ${devSealChanceText(item)} chance to give 5 random temporary ARTIFACTS usable only this round.`;
-  if (item.id === "p95") return `When you press READY, ${devSealChanceText(item)} chance that every revealed DAMNED deals ${SATURN_FOURTH_DAMAGE} damage to every other revealed DAMNED.`;
+  if (item.id === "p95") return `When you press READY, ${devSealChanceText(item)} chance that all revealed DAMNED take ${SATURN_FOURTH_DAMAGE} damage for every revealed DAMNED.`;
   if (item.id === "p96") {
     return `When you press READY, ${devSealChanceText(item)} chance to make every personality STUBBORN. DAMNED already STUBBORN take 25% extra damage this round.`;
   }
@@ -1178,7 +1178,7 @@ function recordArtifactUseForSelfStacking() {
   const before = Math.max(0, Math.floor(state.totalArtifactsUsed || 0));
   const after = before + 1;
   state.totalArtifactsUsed = after;
-  const thresholds = Math.floor(after / 20) - Math.floor(before / 20);
+  const thresholds = Math.floor(after / ANAEL_ARTIFACT_STEP) - Math.floor(before / ANAEL_ARTIFACT_STEP);
   for (let count = 0; count < thresholds; count += 1) {
     triggerSelfStackingSeal("p103");
   }

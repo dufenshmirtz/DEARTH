@@ -10,6 +10,11 @@ const CLOCK_TICK_SFX_SRCS = [
   "assets/audio/tickinclock_RdeIBkld.mp3",
   "assets/audio/tickinclock_N3shRVgw.mp3"
 ];
+// the slot machine's spin and reel stops (the WELCOME TO HELL dice); the new face's reveal
+const DICE_ROLL_SFX_SRC = "assets/audio/sfx/reroll.mp3";
+const DICE_STOP_SFX_SRC = "assets/audio/sfx/ui-hover.mp3";
+const FACE_BURN_SFX_SRC = "assets/audio/intro/intro-burn.mp3";
+const FACE_REVEAL_SFX_SRC = "assets/audio/intro/intro-evil.mp3";
 const GUESS_SFX_VOLUME = 0.9;
 const READY_SFX_VOLUME = 0.2;
 const CLOCK_TICK_SFX_VOLUME = 0.154;
@@ -75,6 +80,16 @@ function playReadySfx() {
   playOneShot(readySfx);
 }
 
+// a one-off sound by file (a fresh Audio each time, so quick repeats overlap)
+function playSfxFile(src, volume = 0.6) {
+  try {
+    const audio = new Audio(src);
+    audio.volume = volume;
+    const playback = audio.play();
+    if (playback && typeof playback.catch === "function") playback.catch(() => {});
+  } catch (error) {}
+}
+
 function playClockTickSfx() {
   ensureButtonSfx();
   const tickIndex = nextClockTickIndex % CLOCK_TICK_SFX_SRCS.length;
@@ -103,7 +118,15 @@ const controllerState = {
   lastGame: null,
   renderedKey: "",
   lastCastSignal: null,
-  rulesOpen: false
+  rulesOpen: false,
+  // the WELCOME TO HELL dice (never 6-6-6) and whether they are rolling
+  dice: [6, 6, 5],
+  diceRolling: false,
+  // after each roll the dice rest for HELL_DICE_COOLDOWN_MS before they can be rolled again
+  diceReadyAt: 0,
+  // the new face shown for BIND / DISCARD (its image), and the one already answered
+  faceShown: null,
+  faceAnswered: null
 };
 
 function escapeHtml(value) {
@@ -383,6 +406,24 @@ async function submitActive(activeId) {
   }
 }
 
+// a command for the host: the Archdemon's table buttons, BIND / DISCARD a new face. The seq is the time,
+// so it always counts up, also after the page reloads.
+async function sendCommand(command) {
+  if (!controllerState.player) return;
+  try {
+    await postJson("/api/player", { id: controllerState.player.id, commandSeq: Date.now(), command });
+    await pollRoom();
+  } catch (error) {
+    controllerState.message = error.message;
+    render(true);
+  }
+}
+
+function isArchdemon() {
+  const host = hostState();
+  return Boolean(host && controllerState.player && host.archdemonId === controllerState.player.id);
+}
+
 // every win buys a face: a random Goetic BOSS, or an Archangel after enough wins
 async function rerollFace(kind) {
   const remote = remotePlayer();
@@ -421,6 +462,7 @@ function renderHeader() {
         <div class="phone-title">
           <h1>${escapeHtml(controllerState.player?.name || t("DEARTH PvP"))}</h1>
           ${wins}
+          ${isArchdemon() ? `<span class="archdemon-mark">${t("Archdemon")}</span>` : ""}
         </div>
         <button class="rules-link" data-rules="open">${t("Rules")}</button>
       </div>
@@ -458,7 +500,7 @@ function renderJoin() {
 function renderFacePanel() {
   const host = hostState();
   const player = hostPlayer();
-  if (!host || !player || !(player.rerolls > 0)) return "";
+  if (!host || !player || !(player.rerolls > 0) || player.pendingFace) return "";
   const archangel = player.wins >= (host.archangelWins || 8);
   return `
     <section class="panel">
@@ -559,6 +601,16 @@ function renderActive() {
 }
 
 function renderReveal() {
+  const host = hostState();
+  if (host?.revealPhase === "critical") {
+    return `
+      ${renderHeader()}
+      <section class="panel critical-panel">
+        <h2>${t("CRITICAL")}</h2>
+        <p class="muted">${escapeHtml(t("{names} hit the TARGET exactly. Everyone else loses {damage} SOUL before the ARTIFACTS.", { names: host.criticalNames || "", damage: host.criticalDamage || 5 }))}</p>
+      </section>
+    `;
+  }
   return `
     ${renderHeader()}
     <section class="panel">
@@ -603,11 +655,182 @@ function renderResults() {
 function renderEliminated() {
   const host = hostState();
   if (host?.stage === "ended") return renderResults();
+  // the dice live outside the rebuilt page (hellDiceNode), so a roll is never cut short by a render
   return `
-    ${renderHeader()}
-    <section class="panel">
-      <h2>${t("Eliminated")}</h2>
-      <p class="muted">${t("You are out. Watch the table: the last soul standing wins.")}</p>
+    <section class="hell-screen" aria-label="${escapeAttr(t("Eliminated"))}">
+      <h1 class="hell-title">${t("WELCOME TO HELL")
+        .split(/\s+/)
+        .map((word) => `<span>${escapeHtml(word)}</span>`)
+        .join("")}</h1>
+      <div id="hellDiceSlot"></div>
+      <p class="hell-note">${t("You are out. Watch the table: the last soul standing wins.")}</p>
+    </section>
+  `;
+}
+
+// ---------- the WELCOME TO HELL dice: a fidget toy that never rolls 6-6-6 ----------
+const HELL_DICE_COOLDOWN_MS = 3000;
+const DIE_PIPS = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
+let hellDiceNode = null;
+
+function dieFaceHtml(value) {
+  return Array.from({ length: 9 }, (_, index) => `<span class="pip ${DIE_PIPS[value].includes(index + 1) ? "on" : ""}"></span>`).join("");
+}
+
+// three dice, anything but three sixes
+function rollHellDice() {
+  const dice = [1, 2, 3].map(() => 1 + Math.floor(Math.random() * 6));
+  if (dice.every((value) => value === 6)) dice[Math.floor(Math.random() * 3)] = 1 + Math.floor(Math.random() * 5);
+  return dice;
+}
+
+function ensureHellDice() {
+  if (hellDiceNode) return hellDiceNode;
+  hellDiceNode = document.createElement("button");
+  hellDiceNode.type = "button";
+  hellDiceNode.className = "hell-dice";
+  hellDiceNode.innerHTML = `
+    <span class="dice-row">${controllerState.dice.map((value) => `<span class="die">${dieFaceHtml(value)}</span>`).join("")}</span>
+    <span class="dice-caption"></span>
+  `;
+  hellDiceNode.addEventListener("click", startHellRoll);
+  return hellDiceNode;
+}
+
+function startHellRoll() {
+  if (controllerState.diceRolling || !hellDiceNode || Date.now() < controllerState.diceReadyAt) return;
+  controllerState.diceRolling = true;
+  const final = rollHellDice();
+  const dice = Array.from(hellDiceNode.querySelectorAll(".die"));
+  hellDiceNode.classList.add("rolling");
+  playSfxFile(DICE_ROLL_SFX_SRC, 0.7);
+  vibrate(30);
+  const started = Date.now();
+  // the faces flicker while the dice tumble; each die lands a beat after the one before
+  const flicker = setInterval(() => {
+    dice.forEach((die, index) => {
+      if (Date.now() - started < 520 + index * 230) die.innerHTML = dieFaceHtml(1 + Math.floor(Math.random() * 6));
+    });
+  }, 70);
+  final.forEach((value, index) => {
+    setTimeout(() => {
+      dice[index].innerHTML = dieFaceHtml(value);
+      dice[index].classList.add("landed");
+      setTimeout(() => dice[index].classList.remove("landed"), 260);
+      playSfxFile(DICE_STOP_SFX_SRC, 0.5);
+      if (index === final.length - 1) {
+        clearInterval(flicker);
+        controllerState.dice = final;
+        controllerState.diceRolling = false;
+        controllerState.diceReadyAt = Date.now() + HELL_DICE_COOLDOWN_MS;
+        hellDiceNode.classList.remove("rolling");
+        // resting: dimmed until they can be rolled again
+        hellDiceNode.classList.add("resting");
+        setTimeout(() => hellDiceNode?.classList.remove("resting"), HELL_DICE_COOLDOWN_MS);
+      }
+    }, 520 + index * 230);
+  });
+}
+
+// puts the dice back into the page after a render (and keeps the caption in the player's language)
+function placeHellDice() {
+  const slot = document.getElementById("hellDiceSlot");
+  if (!slot) return;
+  const node = ensureHellDice();
+  node.querySelector(".dice-caption").textContent = t("ROLL 666 TO BREAK FREE");
+  node.setAttribute("aria-label", t("ROLL 666 TO BREAK FREE"));
+  slot.appendChild(node);
+}
+
+// ---------- a new face: shown like Jesus' Gifts, in red, then BIND or DISCARD ----------
+let faceRevealNode = null;
+
+function syncFaceReveal() {
+  const player = hostPlayer();
+  const pending = player?.pendingFace && controllerState.faceAnswered !== player.pendingFace.image ? player.pendingFace : null;
+  if (!pending) {
+    if (faceRevealNode) faceRevealNode.remove();
+    faceRevealNode = null;
+    controllerState.faceShown = null;
+    return;
+  }
+  if (faceRevealNode && controllerState.faceShown === pending.image) {
+    // the language can change under it
+    faceRevealNode.querySelector("[data-face-bind]").textContent = t("Bind");
+    faceRevealNode.querySelector("[data-face-discard]").textContent = t("Discard");
+    return;
+  }
+  if (faceRevealNode) faceRevealNode.remove();
+  controllerState.faceShown = pending.image;
+  faceRevealNode = document.createElement("div");
+  faceRevealNode.className = "face-reveal";
+  faceRevealNode.setAttribute("role", "dialog");
+  faceRevealNode.innerHTML = `
+    <div class="face-card">
+      <div class="face-card-inner">
+        <div class="face-side face-back">${WINS_MARK}</div>
+        <div class="face-side face-front">
+          <img src="${escapeAttr(encodeURI(pending.image))}" alt="" />
+          <span class="face-name">${escapeHtml(t(pending.name || ""))}</span>
+        </div>
+      </div>
+    </div>
+    <div class="face-actions">
+      <button type="button" class="face-bind" data-face-bind>${t("Bind")}</button>
+      <button type="button" class="face-discard" data-face-discard>${t("Discard")}</button>
+    </div>
+  `;
+  const answer = (command) => {
+    controllerState.faceAnswered = pending.image;
+    faceRevealNode?.remove();
+    faceRevealNode = null;
+    sendCommand(command);
+  };
+  faceRevealNode.querySelector("[data-face-bind]").addEventListener("click", () => answer("bindFace"));
+  faceRevealNode.querySelector("[data-face-discard]").addEventListener("click", () => answer("discardFace"));
+  document.body.appendChild(faceRevealNode);
+  playSfxFile(FACE_BURN_SFX_SRC, 0.6);
+  setTimeout(() => {
+    if (faceRevealNode && controllerState.faceShown === pending.image) {
+      playSfxFile(FACE_REVEAL_SFX_SRC, 0.55);
+      vibrate([60, 40, 120]);
+    }
+  }, 1700);
+}
+
+// ---------- the Archdemon: the host's table buttons, on the first phone at the table ----------
+function renderArchdemonPanel() {
+  const host = hostState();
+  if (!host || !isArchdemon()) return "";
+  const button = (command, label, extra = "") => `<button type="button" data-command="${command}" ${extra}>${label}</button>`;
+  const pause = host.waitForHost ? button("resume", t("Resume")) : button("pause", t("Pause"));
+  let controls = "";
+  if (host.stage === "lobby") {
+    controls = `
+      ${button("start", t("Start"), 'class="archdemon-primary"')}
+      <div class="archdemon-row">
+        <span>${t("Seats")}</span>
+        ${button("seatRemove", "&minus;", `class="archdemon-step" aria-label="${escapeAttr(t("One seat less"))}" ${host.canRemoveSeat ? "" : "disabled"}`)}
+        <strong>${host.seats}</strong>
+        ${button("seatAdd", "+", `class="archdemon-step" aria-label="${escapeAttr(t("One seat more"))}" ${host.canAddSeat ? "" : "disabled"}`)}
+      </div>
+      <div class="archdemon-row archdemon-clock-row">
+        <span>${t("Clock")}</span>
+        ${button("clock", host.timerSeconds ? t("{seconds} s", { seconds: host.timerSeconds }) : t("Off"), 'class="archdemon-clock"')}
+      </div>
+    `;
+  } else if (host.stage === "summary") {
+    controls = `${button("nextRound", t("Next Round"), 'class="archdemon-primary"')}${pause}`;
+  } else if (host.stage === "ended") {
+    controls = `${button("playAgain", t("Play Again"), 'class="archdemon-primary"')}${button("newTable", t("New Table"))}`;
+  } else {
+    controls = pause;
+  }
+  return `
+    <section class="panel archdemon-panel">
+      <h2>${t("Archdemon")}</h2>
+      <p class="muted">${t("You were first at the table: you run it from here.")}</p>
+      ${controls}
     </section>
   `;
 }
@@ -630,6 +853,10 @@ function renderRules() {
 function renderMain() {
   if (controllerState.rulesOpen) return renderRules();
   if (!controllerState.player) return renderJoin();
+  return renderScreen() + renderArchdemonPanel();
+}
+
+function renderScreen() {
   const host = hostState();
   if (!host || !hostPlayer()) return renderLobby();
   if (hostPlayer()?.eliminated) return renderEliminated();
@@ -666,6 +893,9 @@ function bindEvents() {
   document.querySelectorAll("[data-reroll]").forEach((button) => {
     button.addEventListener("click", () => rerollFace(button.dataset.reroll));
   });
+  document.querySelectorAll("[data-command]").forEach((button) => {
+    button.addEventListener("click", () => sendCommand(button.dataset.command));
+  });
   document.querySelectorAll("[data-rules]").forEach((button) => {
     button.addEventListener("click", () => {
       controllerState.rulesOpen = button.dataset.rules === "open";
@@ -675,6 +905,7 @@ function bindEvents() {
 }
 
 function render(force = false) {
+  syncFaceReveal();
   const nextKey = renderKey();
   // nothing shown changed: keep the page (and the keyboard, while typing) as it is
   if (!force && controllerState.renderedKey === nextKey) return;
@@ -682,6 +913,7 @@ function render(force = false) {
   document.querySelector("#controller").innerHTML = renderMain();
   controllerState.renderedKey = nextKey;
   bindEvents();
+  placeHellDice();
   if (focusedId === "guessValue" || focusedId === "joinName") {
     const input = document.getElementById(focusedId);
     if (input && !input.disabled) {
@@ -705,6 +937,13 @@ function renderKey() {
     host?.lang,
     host?.game,
     host?.stage || "offline",
+    host?.revealPhase,
+    host?.criticalNames,
+    host?.archdemonId,
+    host?.seats,
+    host?.canAddSeat,
+    host?.canRemoveSeat,
+    host?.timerSeconds,
     host?.round || 0,
     host?.waitForHost,
     host?.previousTarget,

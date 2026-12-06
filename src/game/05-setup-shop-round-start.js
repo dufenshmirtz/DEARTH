@@ -1007,7 +1007,7 @@ function beginRound() {
     aliveIdsAtStart: new Set(state.bots.filter((bot) => !bot.eliminated && bot.hp > 0).map((bot) => bot.id)),
     penaltiesApplied: false,
     criticalHitKeys: new Set(),
-    // 3rd Pentacle of the Moon: Inverted Cross targets whose guess is pushed away at READY (one entry per use)
+    // Third Pentacle of the Moon: Inverted Cross targets whose guess is pushed away at READY (one entry per use)
     moonCrossBotIds: [],
     roundEvents: []
   };
@@ -1068,7 +1068,7 @@ function beginRound() {
 }
 
 // Poison SEALS at the start of the round, in SEAL slot order (after the start-of-round reveals):
-// 1st Pentacle of Mars (POISON by max SOUL), 2nd (POISON by MEMORY), 4th (revealed DAMNED get 2 POISON)
+// First Pentacle of Mars (POISON by max SOUL), 2nd (POISON by MEMORY), 4th (revealed DAMNED get 2 POISON)
 function applyPoisonStartOfRound() {
   if (!state.roundState) return;
   orderedPassiveEffectEntries(["p140", "p141", "p143"]).forEach((entry) => {
@@ -1188,10 +1188,8 @@ function queueMummifiedLambNextRoundReveal(bot, source = activeName("a25"), seal
     botId: bot.id,
     botName: bot.name,
     bounty: 3,
-    // 5th Pentacle of the Moon ELITE: extra BOUNTY, counted for that SEAL
+    // Fifth Pentacle of the Moon ELITE: extra BOUNTY, counted for that SEAL
     sealBounty: Math.max(0, Math.ceil(sealBounty || 0)),
-    // 5th Pentacle of the Moon: the Lamb may reveal a BOSS (decided when it is cast, like the BOUNTY)
-    revealBoss: Boolean(artifactSealEntry("a25")),
     source
   });
   state.roundState?.roundEvents.push(`${source} marked ${bot.name} for next-round reveal and BOUNTY.`);
@@ -1208,12 +1206,8 @@ function applyPendingNextRoundLambReveals() {
       state.roundState.roundEvents.push(`${source} found no living target for ${effect.botName || "the marked DAMNED"}.`);
       return;
     }
-    // the Lamb never reveals a BOSS's guess (it still gives the BOUNTY), unless the 5th Pentacle of the Moon was held
-    if (!bot.isBoss) revealBotGuess(bot, source);
-    else if (effect.revealBoss && revealBotGuess(bot, source, null, { allowBoss: true })) {
-      const lambEntry = artifactSealEntry("a25");
-      if (lambEntry) markPassiveEntryTriggered(lambEntry);
-    }
+    // a BOSS's guess only if a SEAL lets BOSS guesses be revealed (bossRevealAllowedBySeals)
+    revealBotGuess(bot, source);
     const bounty = Math.max(0, Math.ceil(effect.bounty || 0));
     const result = changeBotSin(bot, bounty, "", { source, triggerLossDamage: false });
     const sealBounty = Math.max(0, Math.ceil(effect.sealBounty || 0));
@@ -1246,43 +1240,23 @@ function applyStartOfRoundSinRedistribution() {
 
 function applyStartOfRoundPassives() {
   applyStartOfRoundSinRedistribution();
-
-  // Seal of Leraje picks its DAMNED now and turns it STUBBORN at once; the damage waits for READY
-  // (applyLerajeAtReady, called from applyPenalties)
-  state.roundState.lerajeMarks = [];
-  orderedPassiveEffectEntries("p14").forEach((entry) => {
-    const targets = activeBots();
-    if (!targets.length) return;
-    const target = randomFrom(targets);
-    state.roundState.lerajeMarks.push({ index: entry.index, botId: target.id });
-    setBotPersonality(target, "Stubborn", ITEMS.p14.name);
-  });
 }
 
-// Seal of Leraje: when you press READY, the DAMNED it picked at the start of the round takes the damage (a random
-// living DAMNED if that one has already fallen, which also turns STUBBORN); a kill pays SIN
+// Seal of Leraje: when you press READY (applyPenalties), a random living DAMNED, BOSSES included, turns STUBBORN and
+// takes 20 damage (x1.5 per ELITE level, rounded up). It picks one that can still turn STUBBORN when there is one
 function applyLerajeAtReady() {
   const round = state.roundState;
   if (!round) return;
-  const marks = Array.isArray(round.lerajeMarks) ? round.lerajeMarks : [];
-  round.lerajeMarks = [];
   const name = ITEMS.p14.name;
   orderedPassiveEffectEntries("p14").forEach((entry) => {
-    const mark = marks.find((candidate) => candidate.index === entry.index);
-    const marked = mark ? state.bots.find((bot) => bot.id === mark.botId && bot.hp > 0 && !bot.eliminated) : null;
     const living = activeBots();
-    const target = marked || (living.length ? randomFrom(living) : null);
-    if (!target) return;
-    const damage = passiveEntryFlatDamage(entry, 20);
-    if (damage <= 0) return;
+    if (!living.length) return;
+    const canTurn = living.filter((bot) => (bot.isBoss ? bossCanTurnStubborn(bot) : !personalityTypes(bot).every((type) => type === "Stubborn")));
+    const target = randomFrom(canTurn.length ? canTurn : living);
     markPassiveEntryTriggered(entry);
-    damageBot(target, damage, `${name} dealt ${damage} damage to ${target.name}.`, name);
-    if (target.eliminated) {
-      const gained = gainCredits(passiveEntryScaledValue(entry, 8), true, name);
-      round.roundEvents.push(`${name} paid ${gained} SIN for eliminating ${target.name}.`);
-      return;
-    }
-    if (!marked) setBotPersonality(target, "Stubborn", name);
+    setBotPersonality(target, "Stubborn", name);
+    const damage = passiveEntryFlatDamage(entry, 20);
+    if (damage > 0 && target.hp > 0 && !target.eliminated) damageBot(target, damage, `${name} dealt ${damage} damage to ${target.name}.`, name);
   });
 }
 
@@ -1717,8 +1691,13 @@ function planPersonaGuess(bot, persona) {
   return guess;
 }
 
+// BOSS guesses stay hidden unless the player holds a SEAL that says they can be revealed:
+// Gusion, Naberius, Zepar and the Fifth Pentacle of the Moon. Then every reveal can pick a BOSS:
+// the free reveal each round, other SEALS and Mummified Lamb.
+const BOSS_REVEAL_SEAL_IDS = ["p129", "p65", "p54", "p138"];
+
 function bossRevealAllowedBySeals() {
-  return orderedPassiveEffectEntries("p129").length > 0;
+  return orderedPassiveEffectEntries(BOSS_REVEAL_SEAL_IDS).length > 0;
 }
 
 function revealedDamnedCount() {
@@ -1954,8 +1933,8 @@ function applyDevSealEntries(ids) {
 
   entries.forEach((entry) => {
     const source = ITEMS[entry.id]?.name || "Dev Seal";
-    // Fourth Pentacle of Saturn needs two revealed DAMNED to turn on each other; no roll (and no glow) without them
-    if (entry.id === "p95" && devSealTargetDamned().filter((bot) => bot.revealedByPassive).length < 2) return;
+    // Fourth Pentacle of Saturn needs a revealed DAMNED; no roll (and no glow) without one
+    if (entry.id === "p95" && !devSealTargetDamned().some((bot) => bot.revealedByPassive)) return;
     if (Math.random() >= devSealEntryChance(entry)) return;
     markPassiveEntryTriggered(entry);
 
@@ -1997,17 +1976,15 @@ function applyDevSealEntries(ids) {
     }
 
     if (entry.id === "p95") {
-      // every revealed DAMNED hits every other revealed DAMNED: each takes 10 per other revealed DAMNED
+      // every revealed DAMNED takes 10 for every revealed DAMNED, itself included
       // (once per its own reveal stack with the Seal of Pyros)
       const targets = devSealTargetDamned().filter((bot) => bot.revealedByPassive);
       let total = 0;
-      if (targets.length >= 2) {
-        targets.forEach((bot) => {
-          const damage = SATURN_FOURTH_DAMAGE * (targets.length - 1) * revealMultiplicity(bot);
-          total += queueEndOfRoundBotDamage(bot, damage, `${source} made the other revealed DAMNED deal ${damage} damage to ${bot.name}.`, source);
-        });
-      }
-      addRoundEvent(total > 0 ? `${source} turned the revealed DAMNED on each other for ${total} total damage.` : `${source} found fewer than two revealed DAMNED.`);
+      targets.forEach((bot) => {
+        const damage = SATURN_FOURTH_DAMAGE * targets.length * revealMultiplicity(bot);
+        total += queueEndOfRoundBotDamage(bot, damage, `${source} dealt ${damage} damage to revealed ${bot.name}.`, source);
+      });
+      addRoundEvent(total > 0 ? `${source} dealt ${total} total damage to the revealed DAMNED.` : `${source} found no revealed DAMNED.`);
       return;
     }
 

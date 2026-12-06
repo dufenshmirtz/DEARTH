@@ -66,11 +66,15 @@ function rememberRound() {
 
 // ---------- Dev: give yourself a SEAL by name (Pause > DEV) ----------
 // "Seal of Bael", "bael", "BAEL" and "seal bael" all name the same SEAL; apostrophes and punctuation are ignored
+// the Pentacles are named First, Second...: "7", "7th" and "seventh" all find the Seventh
+const DEV_SEAL_ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"];
+
 function devSealSearchText(text) {
   return String(text || "")
     .toLowerCase()
     .replace(/['’`]/g, "")
     .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\b([1-7])(?:st|nd|rd|th)?\b/g, (match, digit) => DEV_SEAL_ORDINALS[Number(digit) - 1])
     .trim()
     .replace(/^seal( of)?( |$)/, "")
     .trim();
@@ -484,7 +488,7 @@ function addArtifactCriticalRangeBonus(amount, source) {
   return state.roundState.artifactCriticalRangeBonus;
 }
 
-// Funeral Coin: pays you 3-10 SIN, or with the 2nd Pentacle of the Moon spreads 6-16 BOUNTY among the DAMNED
+// Funeral Coin: pays you 3-10 SIN, or with the Second Pentacle of the Moon spreads 6-16 BOUNTY among the DAMNED
 function resolveFuneralCoin(item) {
   const entry = artifactSealEntry("a10");
   if (!entry) {
@@ -511,7 +515,7 @@ function resolveFuneralCoin(item) {
   return `${item.name} spread ${spread} BOUNTY among the DAMNED (${name}).`;
 }
 
-// Cursed Chalice: +1 CRITICAL range this round; with the 4th Pentacle of the Moon each Chalice also adds flat CRITICAL damage
+// Cursed Chalice: +1 CRITICAL range this round; with the Fourth Pentacle of the Moon each Chalice also adds flat CRITICAL damage
 function resolveCursedChalice(item) {
   const total = addArtifactCriticalRangeBonus(1, item.name);
   let message = `${item.name} raised your CRITICAL range by +1 this round. Total ARTIFACT bonus: +${total}.`;
@@ -524,7 +528,7 @@ function resolveCursedChalice(item) {
   return message;
 }
 
-// Vial of Blood: the second DAMNED takes the first one's PERSONALITY (nothing else)
+// Vial of Blood: the second DAMNED takes the first one's PERSONALITY (nothing else); a BOSS takes only STUBBORN
 function copyDamnedPersonality(bot, personality, source) {
   if (!bot || !personality) return false;
   return Boolean(setBotPersonality(bot, personality, source));
@@ -649,19 +653,16 @@ function useActive(index) {
     return;
   }
 
-  if (item.id === "a11") {
-    const nonBossTargets = state.bots.filter((bot) => bot.hp > 0 && !bot.eliminated && !bot.isBoss);
-    if (nonBossTargets.length < 2) {
-      addLog(`${item.name} needs two non-boss DAMNED.`);
-      render();
-      return;
-    }
+  if (item.id === "a11" && vialTargets().length < 2) {
+    addLog(`${item.name} needs two DAMNED it can pick.`);
+    render();
+    return;
   }
 
   activeBots()
     .filter((bot) => botHasPassive(bot, "spite"))
     .forEach((bot) => {
-      damagePlayer(3, `${bot.name}'s Pyros Gift: ${PYROS_GIFT_PASSIVES.spite.name} dealt 3 damage because you used an ARTIFACT.`);
+      damagePlayer(2, `${bot.name}'s Pyros Gift: ${PYROS_GIFT_PASSIVES.spite.name} dealt 2 damage because you used an ARTIFACT.`);
     });
   if (state.player.hp <= 0) {
     finishGameOverRound();
@@ -728,7 +729,7 @@ function useActive(index) {
   if (item.id === "a11") {
     state.pendingActive = { index, uid: item.uid, id: item.id, mode: "bot", step: "damage", damageBotId: null };
     closeMobileOfferingsForTargetPick();
-    addLog(artifactSealEntry("a11") ? "Pick a non-boss DAMNED to eliminate." : "Pick a non-boss DAMNED to take 30% max-SOUL damage.");
+    addLog(artifactSealEntry("a11") ? "Pick a DAMNED to eliminate (a BOSS is spared)." : "Pick a DAMNED to take 30% max-SOUL damage (a BOSS takes none).");
     render();
     return;
   }
@@ -887,7 +888,7 @@ function chooseBot(botId) {
 
   if (id === "a9") {
     round.removedBotIds.add(bot.id);
-    // 3rd Pentacle of the Moon: its guess is pushed away from the final TARGET at READY (ELITE: +3 MEMORY first)
+    // Third Pentacle of the Moon: its guess is pushed away from the final TARGET at READY (ELITE: +3 MEMORY first)
     const crossEntry = artifactSealEntry("a9");
     let crossText = "";
     if (crossEntry) {
@@ -920,21 +921,26 @@ function chooseBot(botId) {
   }
 
   if (id === "a25") {
-    // 5th Pentacle of the Moon: the Lamb can reveal a BOSS; ELITE adds BOUNTY
+    // Fifth Pentacle of the Moon: a DAMNED revealed this round also takes 20 damage (x1.5 per ELITE level)
     const lambEntry = artifactSealEntry("a25");
     const sealBounty = moonLambBountyBonus(lambEntry);
+    const lambDamage = lambEntry && bot.revealedByPassive ? moonLambDamage(bot, lambEntry) : 0;
     queueMummifiedLambNextRoundReveal(bot, itemName, sealBounty);
     applyTargetedItemSinGain(item, [bot]);
     const uid = pending.uid;
     finishActiveResolution(
       index,
-      bot.isBoss && !lambEntry
+      bot.isBoss && !bossRevealAllowedBySeals()
         ? `${itemName} marked ${bot.name}. Next round, it gains +${3 + sealBounty} BOUNTY (a BOSS's guess stays hidden).`
         : `${itemName} marked ${bot.name}. Next round, its guess is revealed and it gains +${3 + sealBounty} BOUNTY.`,
       uid,
       false
     );
-    if (lambEntry && sealBounty > 0) markPassiveEntryTriggered(lambEntry);
+    if (lambEntry && (lambDamage > 0 || sealBounty > 0)) markPassiveEntryTriggered(lambEntry);
+    if (lambDamage > 0) {
+      const name = ITEMS.p138.name;
+      damageBot(bot, lambDamage, `${name} dealt ${lambDamage} damage to revealed ${bot.name}.`, name);
+    }
     if (state.player.hp <= 0) finishGameOverRound();
     render();
     return;
@@ -975,29 +981,33 @@ function chooseBot(botId) {
   }
 }
 
+// DAMNED the Vial of Blood can pick: anyone alive at the table, BOSSES too, but not one a Pyros Gift (Regia) shields
+function vialTargets(exceptId = null) {
+  return state.bots.filter((bot) => bot.id !== exceptId && bot.hp > 0 && !bot.eliminated && !botHasPassive(bot, "shield"));
+}
+
+// Vial of Blood: the first pick takes 30% max-SOUL damage unless it is a BOSS (with the Sixth Pentacle of the Moon it is
+// eliminated, a BOSS again spared); the second overheals 30% max SOUL and takes the first's PERSONALITY. A BOSS can be either
+// pick: as the first it passes on STUBBORN if it is a STUBBORN BOSS, as the second it can only take STUBBORN.
 function resolveBloodVial(bot) {
   const pending = state.pendingActive;
   const item = pendingArtifactItem();
   const itemName = item?.name || activeName("a11");
   if (pending.step === "damage") {
-    if (bot.isBoss) {
-      addLog(`${itemName} cannot target BOSSES.`);
+    if (!vialTargets(bot.id).length) {
+      addLog("Pick a target that leaves another DAMNED to overheal.");
       render();
       return;
     }
-    const possibleHealTargets = state.bots.filter(
-      (candidate) => candidate.id !== bot.id && candidate.hp > 0 && !candidate.eliminated && !candidate.isBoss
-    );
-    if (!possibleHealTargets.length) {
-      addLog("Pick a target that leaves another non-boss DAMNED to overheal.");
-      render();
-      return;
-    }
-    pending.copiedPersonality = personalityType(bot);
+    pending.copiedPersonality = bot.isBoss ? personalityTypes(bot)[0] || "" : personalityType(bot);
     pending.copiedPersonalityName = bot.name;
-    // 6th Pentacle of the Moon: the first DAMNED is eliminated, and the second overheals by the SOUL it had left
     const vialEntry = artifactSealEntry("a11");
-    if (vialEntry) {
+    if (bot.isBoss) {
+      // a BOSS loses nothing: no damage, and with the Sixth Pentacle no elimination and no SOUL to pass on
+      if (vialEntry) pending.moonHeal = 0;
+      addRoundEvent(`${itemName} spared ${bot.name}: BOSSES take no damage from it.`);
+    } else if (vialEntry) {
+      // Sixth Pentacle of the Moon: the first DAMNED is eliminated, and the second overheals by the SOUL it had left
       const name = ITEMS.p139.name;
       const hpLeft = Math.max(0, Math.ceil(bot.hp || 0));
       markPassiveEntryTriggered(vialEntry);
@@ -1022,17 +1032,14 @@ function resolveBloodVial(bot) {
       return;
     }
     // the first pick's death can take the others with it: with no one left to overheal, the Vial ends here
-    const healTargetsLeft = state.bots.filter(
-      (candidate) => candidate.id !== bot.id && candidate.hp > 0 && !candidate.eliminated && !candidate.isBoss
-    );
-    if (!healTargetsLeft.length) {
+    if (!vialTargets(bot.id).length) {
       finishActiveResolution(pending.index, `${itemName} found no DAMNED left to overheal.`);
       return;
     }
     addLog(
       vialEntry
-        ? "Now pick another non-boss DAMNED to overheal and turn STUBBORN."
-        : "Now pick another non-boss DAMNED to overheal and receive the copied PERSONALITY."
+        ? "Now pick another DAMNED to overheal and turn STUBBORN."
+        : "Now pick another DAMNED to overheal and receive the copied PERSONALITY."
     );
     render();
     return;
@@ -1044,33 +1051,34 @@ function resolveBloodVial(bot) {
       render();
       return;
     }
-    if (bot.isBoss) {
-      addLog(`${itemName} cannot target BOSSES.`);
-      render();
-      return;
-    }
+    // the first PERSONALITY change ever aimed at a BOSS brings Satan in (09-intro-story.js)
+    if (bot.isBoss && typeof noteBossPersonalityAttempt === "function") noteBossPersonalityAttempt();
     if (Number.isFinite(pending.moonHeal)) {
       const name = ITEMS.p139.name;
-      const healed = healBot(bot, pending.moonHeal, itemName, itemName, { allowOverheal: true });
+      const healed = pending.moonHeal > 0 ? healBot(bot, pending.moonHeal, itemName, itemName, { allowOverheal: true }) : 0;
       const stubborn = setBotPersonality(bot, "Stubborn", name);
       const vialEntry = orderedPassiveEffectEntries("p139")[0];
       const bounty = vialEntry ? 5 * passiveEntryEliteLevels(vialEntry) : 0;
       const bountyGained = bounty > 0 ? changeBotSin(bot, bounty, "", { source: name, triggerLossDamage: false }).gained : 0;
       applyTargetedItemSinGain(item, [bot]);
-      finishActiveResolution(
-        pending.index,
-        `${itemName} overhealed ${bot.name} for ${healed}${stubborn ? " and made it STUBBORN" : ""}${bountyGained ? `, +${bountyGained} BOUNTY` : ""} (${name}).`
-      );
+      const parts = [healed ? `overhealed ${bot.name} for ${healed}` : "", stubborn ? `made ${bot.name} STUBBORN` : "", bountyGained ? `gave +${bountyGained} BOUNTY` : ""].filter(Boolean);
+      finishActiveResolution(pending.index, `${itemName} ${parts.length ? parts.join(", ") : `left ${bot.name} as it was`} (${name}).`);
       return;
     }
     const healAmount = Math.ceil((bot.maxHp || 0) * artifactPercent(30));
     const healed = healBot(bot, healAmount, itemName, itemName, { allowOverheal: true });
-    const copied = copyDamnedPersonality(bot, pending.copiedPersonality || pending.copiedAbility?.type, itemName);
+    const personality = pending.copiedPersonality || pending.copiedAbility?.type;
+    const copied = copyDamnedPersonality(bot, personality, itemName);
+    const firstName = pending.copiedPersonalityName || pending.copiedAbilityName || "the first DAMNED";
     applyTargetedItemSinGain(item, [bot]);
-    finishActiveResolution(
-      pending.index,
-      `${itemName} overhealed ${bot.name} for ${healed} and ${copied ? "copied" : "matched"} ${pending.copiedPersonalityName || pending.copiedAbilityName || "the first DAMNED"}'s PERSONALITY.`
-    );
+    const personalityText = copied
+      ? `copied ${firstName}'s PERSONALITY`
+      : !personality
+        ? `${firstName} had no PERSONALITY to pass on`
+        : bot.isBoss
+          ? `a BOSS takes no PERSONALITY but STUBBORN`
+          : `matched ${firstName}'s PERSONALITY`;
+    finishActiveResolution(pending.index, `${itemName} overhealed ${bot.name} for ${healed}; ${personalityText}.`);
   }
 }
 
