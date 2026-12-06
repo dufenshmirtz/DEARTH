@@ -17060,8 +17060,8 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
   }
 }
 
-/* Click drip: a drop of blood falls from where the mouse presses anything clickable
-   (where the cursor turns red; installClickDrip in 10-events-bootstrap.js) */
+/* Click drip: a drop of blood falls from wherever the mouse presses, except on text fields
+   (where the writing quill shows; installClickDrip in 10-events-bootstrap.js) */
 .click-drip {
   position: fixed;
   left: 0;

@@ -473,15 +473,15 @@ function installTabBlock() {
   );
 }
 
-// Click drip: a drop of blood falls from where the mouse presses anything clickable, that is where the
-// cursor turns red (styles.css --cursor-pointer); the owner's pick on the "DEARTH Cursor Lab" page. Mouse only.
+// Click drip: a drop of blood falls from wherever the mouse presses, except on text, where the writing
+// quill shows (styles.css --cursor-text); the owner's pick on the "DEARTH Cursor Lab" page. Mouse only.
 function installClickDrip() {
   document.addEventListener(
     "pointerdown",
     (event) => {
       if (event.pointerType !== "mouse" || event.button !== 0) return;
       const target = event.target instanceof Element ? event.target : null;
-      if (!target || !getComputedStyle(target).cursor.includes("cursor-pointer")) return;
+      if (!target || getComputedStyle(target).cursor.includes("cursor-text")) return;
       const drip = document.createElement("div");
       drip.className = "click-drip";
       drip.setAttribute("aria-hidden", "true");
