@@ -9371,7 +9371,8 @@ body.mobile-arcade #app .mini-stat span.critical-guess-label {
 }
 
 .intro-layer.intro-lit {
-  cursor: var(--cursor-pointer);
+  /* dialogues advance on any click but keep the white cursor (owner's rule); their real buttons stay red */
+  cursor: var(--cursor-default);
 }
 
 .intro-portrait {
@@ -9604,7 +9605,7 @@ body.outline-boil .intro-box::before {
 }
 
 .intro-layer.intro-needs-tap {
-  cursor: var(--cursor-pointer);
+  cursor: var(--cursor-default);
 }
 
 .intro-layer.intro-needs-tap .intro-tap-hint {
@@ -9643,7 +9644,7 @@ body.intro-crt-on #app {
   position: fixed;
   inset: 0;
   z-index: 9000;
-  cursor: var(--cursor-pointer);
+  cursor: var(--cursor-default);
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -10006,7 +10007,7 @@ body.mobile-arcade .intro-satan {
   position: fixed;
   inset: 0;
   z-index: 9000;
-  cursor: var(--cursor-pointer);
+  cursor: var(--cursor-default);
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
