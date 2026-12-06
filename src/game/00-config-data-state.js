@@ -919,7 +919,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Valac",
     price: 15,
-    description: "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40% max-SOUL damage. ELITE makes MASSACRES give +4 SIN each level."
+    description: "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40 damage. ELITE multiplies the damage by x1.5 each level, rounded up."
   },
   // the Trinity SEALS: sold apart, but every one you own shares a single SEAL slot (see TRINITY_SEAL_IDS)
   p131: {

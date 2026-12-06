@@ -1390,7 +1390,7 @@ test("Gusion lets BOSSES be revealed and hits every revealed DAMNED when one is 
   assert.ok(run(`itemDescription({ ...ITEMS.p129, stack: 2 })`).includes("take 30 damage"));
 });
 
-test("Valac: after 4 eliminations the last DAMNED is eliminated too, a BOSS takes 40% max-SOUL damage instead; ELITE: +4 SIN per level on a MASSACRE", () => {
+test("Valac: after 4 eliminations the last DAMNED is eliminated too, a BOSS takes 40 damage instead; ELITE: x1.5 damage per level", () => {
   game()(`
     fixture([["p130"]], [10, 20, 30, 40, 50]);
     const round = state.roundState;
@@ -1409,7 +1409,7 @@ test("Valac: after 4 eliminations the last DAMNED is eliminated too, a BOSS take
     state.bots.slice(0, 4).forEach(bot => { bot.hp = 0; });
     resolveEliminatedBots(state.bots.slice(0, 4));
     assert.equal(boss.eliminated, false);
-    assert.equal(boss.hp, 500, "40% of 1000");
+    assert.equal(boss.hp, 860, "a flat 40, whatever the BOSS's max SOUL");
     assert.ok(state.roundState.triggeredPassiveIds.has("p130"));
   `);
   game()(`
@@ -1417,21 +1417,31 @@ test("Valac: after 4 eliminations the last DAMNED is eliminated too, a BOSS take
     const boss = state.bots[4];
     boss.isBoss = true;
     boss.maxHp = 1000;
-    boss.hp = 300;
+    boss.hp = 30;
     state.bots.slice(0, 4).forEach(bot => { bot.hp = 0; });
     resolveEliminatedBots(state.bots.slice(0, 4));
-    assert.equal(boss.eliminated, true, "40% is enough to finish it");
+    assert.equal(boss.eliminated, true, "40 is enough to finish it");
     assert.equal(state.roundState.pentakillAwarded, true);
+  `);
+  game()(`
+    fixture([["p130", 3]], [10, 20, 30, 40, 50]);
+    const boss = state.bots[4];
+    boss.isBoss = true;
+    boss.maxHp = 1000;
+    boss.hp = 900;
+    state.bots.slice(0, 4).forEach(bot => { bot.hp = 0; });
+    resolveEliminatedBots(state.bots.slice(0, 4));
+    assert.equal(boss.hp, 810, "ELITE II: 40 x1.5 x1.5 = 90");
+    assert.equal(itemDescription({ ...ITEMS.p130, stack: 3 }), "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 90 damage.");
+    assert.equal(ITEMS.p130.description, "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40 damage. ELITE multiplies the damage by x1.5 each level, rounded up.");
   `);
   game()(`
     fixture([["p130", 3]], [10, 20, 30, 40, 50]);
     const before = state.player.credits;
     state.roundState.eliminationsThisRound = BOT_COUNT;
     checkRoundPentakillBonus();
-    assert.ok(state.player.credits - before >= 8 + 8);
-    assert.equal(state.sealStats.p130.credits, 8, "ELITE II: +4 SIN per level");
-    assert.equal(itemDescription({ ...ITEMS.p130, stack: 3 }), "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40% max-SOUL damage. MASSACRES give +8 SIN.");
-    assert.equal(ITEMS.p130.description, "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40% max-SOUL damage. ELITE makes MASSACRES give +4 SIN each level.");
+    assert.equal(state.player.credits - before, 8, "a MASSACRE pays its usual 8 SIN, nothing extra from Valac");
+    assert.ok(!state.sealStats.p130?.credits);
   `);
 });
 

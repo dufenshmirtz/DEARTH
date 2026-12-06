@@ -1037,17 +1037,10 @@ function checkRoundPentakillBonus() {
   queueSelfStackingPentakillDamage();
   round.roundEvents.push(`MASSACRE! Healed ${healed} and gained ${gained} SIN.`);
   applyKalhaPentakillUpgrade();
-  orderedPassiveEffectEntries("p130").forEach((entry) => {
-    const levels = passiveEntryEliteLevels(entry);
-    if (levels <= 0) return;
-    const extra = gainCredits(4 * levels, true, ITEMS.p130.name);
-    markPassiveEntryTriggered(entry);
-    round.roundEvents.push(`${ITEMS.p130.name} paid ${extra} extra SIN for the MASSACRE.`);
-  });
 }
 
 // Seal of Valac: with 4 eliminations this round and a single DAMNED left alive, it is eliminated too; a BOSS left
-// alive takes 40% max-SOUL damage instead (it falls only if that is enough)
+// alive takes 40 damage instead, x1.5 per ELITE level, rounded up (it falls only if that is enough; owner, Dec 6 2026)
 function applyValacSweep() {
   const round = state.roundState;
   const entries = orderedPassiveEffectEntries("p130");
@@ -1061,7 +1054,7 @@ function applyValacSweep() {
   entries.forEach((entry) => markPassiveEntryTriggered(entry));
   const name = ITEMS.p130.name;
   if (last.isBoss) {
-    const damage = Math.ceil((last.maxHp || 0) * 0.4);
+    const damage = Math.max(...entries.map((entry) => passiveEntryFlatDamage(entry, 40)));
     damageBot(last, damage, `${name} dealt ${damage} damage to ${last.name}, the last one standing.`, name);
     if (last.hp <= 0 && !last.eliminated) resolveEliminatedBots([last]);
     return;

@@ -732,14 +732,13 @@ LOCALES["el"] = {
   "ELITE levels add +{n1} BOUNTY.": "Τα επίπεδα ΕΛΙΤ προσθέτουν +{n1} ΦΟΡΤΙΟ.",
   "ELITE levels double one extra random DAMNED.": "Τα επίπεδα ΕΛΙΤ διπλασιάζουν έναν ακόμα τυχαίο ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
   "ELITE lowers the SOUL needed by {n1}% each level.": "Το ΕΛΙΤ μειώνει την ΨΥΧΗ που χρειάζεται κατά {n1}% ανά επίπεδο.",
-  "ELITE makes MASSACRES give +{n1} SIN each level.": "Με το ΕΛΙΤ, τα ΜΑΚΕΛΕΙΑ δίνουν +{n1} ΑΜΑΡΤΙΑ ανά επίπεδο.",
   "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS with {n3} sell value.": "Κάθε φορά που εξοντώνεται ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, παίρνεις {n1}-{n2} ΚΕΙΜΗΛΙΑ με αξία πώλησης {n3}.",
   "ELITE increases the sell value of the ARTIFACTS by {n1} SIN per ELITE level.": "Το ΕΛΙΤ αυξάνει την αξία πώλησης των ΚΕΙΜΗΛΙΩΝ κατά {n1} ΑΜΑΡΤΙΑ ανά επίπεδο ΕΛΙΤ.",
   "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS that sell for {n3} SIN.": "Κάθε φορά που εξοντώνεται ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, παίρνεις {n1}-{n2} ΚΕΙΜΗΛΙΑ που πουλιούνται για {n3} ΑΜΑΡΤΙΑ.",
   "When you hit READY, change a random DAMNED's personality to STUBBORN and deal {n1} damage to them.": "Όταν πατάς ΕΤΟΙΜΟΣ, η προσωπικότητα ενός τυχαίου ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ γίνεται ΠΕΙΣΜΑΤΑΡΗΣ και δέχεται {n1} ζημιά.",
   "ELITE increases the damage dealt by {n1} times each level.": "Το ΕΛΙΤ πολλαπλασιάζει τη ζημιά επί {n1} ανά επίπεδο.",
   "If {n1} DAMNED are eliminated in a round, the last one is eliminated too.": "Αν εξοντωθούν {n1} ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ σε έναν γύρο, εξοντώνεται και ο τελευταίος.",
-  "If it was a BOSS instead, it takes {n1}% max-SOUL damage.": "Αν αντί γι' αυτό ήταν BOSS, δέχεται ζημιά {n1}% της μέγιστης ΨΥΧΗΣ.",
+  "If it was a BOSS instead, it takes {n1} damage.": "Αν αντί γι' αυτό ήταν BOSS, δέχεται {n1} ζημιά.",
   "ELITE makes every POISON deal +{n1} damage each level.": "Με το ΕΛΙΤ, κάθε ΔΗΛΗΤΗΡΙΟ κάνει +{n1} ζημιά ανά επίπεδο.",
   "ELITE makes the copied SEAL resolve one level stronger each level.": "Με το ΕΛΙΤ, η ΣΦΡΑΓΙΔΑ που αντιγράφεται δουλεύει ένα επίπεδο πιο δυνατή ανά επίπεδο.",
   "ELITE makes the copied effect {n1} ELITE levels stronger each level.": "Με το ΕΛΙΤ, το εφέ που αντιγράφεται γίνεται {n1} επίπεδα ΕΛΙΤ πιο δυνατό ανά επίπεδο.",
@@ -1080,7 +1079,6 @@ LOCALES["el"] = {
   "You now go be a good little sinner and get back to work, so long...": "Τώρα πήγαινε να είσαι ένας καλός μικρός αμαρτωλός και γύρνα στη δουλειά σου, τα λέμε...",
   "Looking kinda rough there guy, a few more of these and you'll be going down below where the sun don't shine no more.": "Δεν σε βλέπω και πολύ καλά, φίλε, λίγα ακόμα τέτοια και θα κατέβεις εκεί κάτω που ο ήλιος δεν λάμπει πια.",
   "Lucifer you miserable fucker, I hope you understand this whole situation is your fault.": "Εωσφόρε, άθλιε μαλάκα, ελπίζω να καταλαβαίνεις ότι όλη αυτή η κατάσταση είναι δικό σου φταίξιμο.",
-  "MASSACRES give +{n1} SIN.": "Τα ΜΑΚΕΛΕΙΑ δίνουν +{n1} ΑΜΑΡΤΙΑ.",
   "MASSACRES in a row": "ΜΑΚΕΛΕΙΑ στη σειρά",
   "Main Menu": "Αρχικό Μενού",
   "Make a deal with Satan": "Κάνε μια συμφωνία με τον Σατανά",
@@ -2462,14 +2460,13 @@ LOCALES["de"] = {
   "ELITE levels add +{n1} BOUNTY.": "ELITE-Stufen fügen +{n1} LADUNG hinzu.",
   "ELITE levels double one extra random DAMNED.": "ELITE-Stufen verdoppeln einen weiteren zufälligen VERURTEILTEN.",
   "ELITE lowers the SOUL needed by {n1}% each level.": "ELITE senkt die benötigte SEELE pro Stufe um {n1}%.",
-  "ELITE makes MASSACRES give +{n1} SIN each level.": "Mit ELITE geben MASSAKER pro Stufe +{n1} SÜNDE.",
   "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS with {n3} sell value.": "Jedes Mal, wenn ein VERURTEILTER ausscheidet, bekommst du {n1}-{n2} ARTEFAKTE mit einem Verkaufswert von {n3}.",
   "ELITE increases the sell value of the ARTIFACTS by {n1} SIN per ELITE level.": "ELITE erhöht den Verkaufswert der ARTEFAKTE um {n1} SÜNDE pro ELITE-Stufe.",
   "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS that sell for {n3} SIN.": "Jedes Mal, wenn ein VERURTEILTER ausscheidet, bekommst du {n1}-{n2} ARTEFAKTE, die für {n3} SÜNDE verkauft werden.",
   "When you hit READY, change a random DAMNED's personality to STUBBORN and deal {n1} damage to them.": "Wenn du BEREIT drückst, wird ein zufälliger VERURTEILTER STUR und erleidet {n1} Schaden.",
   "ELITE increases the damage dealt by {n1} times each level.": "ELITE multipliziert den Schaden pro Stufe mit {n1}.",
   "If {n1} DAMNED are eliminated in a round, the last one is eliminated too.": "Wenn in einer Runde {n1} VERURTEILTE ausscheiden, scheidet auch der letzte aus.",
-  "If it was a BOSS instead, it takes {n1}% max-SOUL damage.": "War es stattdessen ein BOSS, erleidet er {n1}% seiner maximalen SEELE als Schaden.",
+  "If it was a BOSS instead, it takes {n1} damage.": "War es stattdessen ein BOSS, erleidet er {n1} Schaden.",
   "ELITE makes every POISON deal +{n1} damage each level.": "Mit ELITE verursacht jedes GIFT pro Stufe +{n1} Schaden.",
   "ELITE makes the copied SEAL resolve one level stronger each level.": "Mit ELITE wirkt das kopierte SIEGEL pro Stufe eine Stufe stärker.",
   "ELITE makes the copied effect {n1} ELITE levels stronger each level.": "Mit ELITE wird der kopierte Effekt pro Stufe {n1} ELITE-Stufen stärker.",
@@ -2810,7 +2807,6 @@ LOCALES["de"] = {
   "You now go be a good little sinner and get back to work, so long...": "Und jetzt sei ein braver kleiner Sünder und mach dich wieder an die Arbeit, bis bald...",
   "Looking kinda rough there guy, a few more of these and you'll be going down below where the sun don't shine no more.": "Siehst ziemlich mitgenommen aus, Kumpel, noch ein paar davon und du landest da unten, wo die Sonne nicht mehr scheint.",
   "Lucifer you miserable fucker, I hope you understand this whole situation is your fault.": "Luzifer, du elender Mistkerl, ich hoffe, dir ist klar, dass diese ganze Situation deine Schuld ist.",
-  "MASSACRES give +{n1} SIN.": "MASSAKER geben +{n1} SÜNDE.",
   "MASSACRES in a row": "MASSAKER in Folge",
   "Main Menu": "Hauptmenü",
   "Make a deal with Satan": "Schließe einen Pakt mit Satan",
@@ -4193,14 +4189,13 @@ LOCALES["es"] = {
   "ELITE levels add +{n1} BOUNTY.": "Los niveles de ÉLITE añaden +{n1} de CARGA.",
   "ELITE levels double one extra random DAMNED.": "Los niveles de ÉLITE duplican a un CONDENADO más al azar.",
   "ELITE lowers the SOUL needed by {n1}% each level.": "ÉLITE reduce el ALMA necesaria en un {n1}% por nivel.",
-  "ELITE makes MASSACRES give +{n1} SIN each level.": "Con ÉLITE, las MASACRES dan +{n1} de PECADO por nivel.",
   "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS with {n3} sell value.": "Cada vez que se elimina a un CONDENADO, obtienes {n1}-{n2} ARTEFACTOS con un valor de venta de {n3}.",
   "ELITE increases the sell value of the ARTIFACTS by {n1} SIN per ELITE level.": "ÉLITE aumenta el valor de venta de los ARTEFACTOS en {n1} de PECADO por nivel de ÉLITE.",
   "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS that sell for {n3} SIN.": "Cada vez que se elimina a un CONDENADO, obtienes {n1}-{n2} ARTEFACTOS que se venden por {n3} de PECADO.",
   "When you hit READY, change a random DAMNED's personality to STUBBORN and deal {n1} damage to them.": "Cuando pulsas LISTO, un CONDENADO al azar se vuelve TERCO y recibe {n1} de daño.",
   "ELITE increases the damage dealt by {n1} times each level.": "ÉLITE multiplica el daño por {n1} en cada nivel.",
   "If {n1} DAMNED are eliminated in a round, the last one is eliminated too.": "Si se eliminan {n1} CONDENADOS en una ronda, el último también es eliminado.",
-  "If it was a BOSS instead, it takes {n1}% max-SOUL damage.": "Si en cambio era un BOSS, recibe un {n1}% de su ALMA máxima como daño.",
+  "If it was a BOSS instead, it takes {n1} damage.": "Si en cambio era un BOSS, recibe {n1} de daño.",
   "ELITE makes every POISON deal +{n1} damage each level.": "Con ÉLITE, cada VENENO inflige +{n1} de daño por nivel.",
   "ELITE makes the copied SEAL resolve one level stronger each level.": "Con ÉLITE, el SELLO copiado actúa un nivel más fuerte por nivel.",
   "ELITE makes the copied effect {n1} ELITE levels stronger each level.": "Con ÉLITE, el efecto copiado es {n1} niveles de ÉLITE más fuerte por nivel.",
@@ -4541,7 +4536,6 @@ LOCALES["es"] = {
   "You now go be a good little sinner and get back to work, so long...": "Ahora ve a ser un buen pecadorcito y vuelve al trabajo, hasta luego...",
   "Looking kinda rough there guy, a few more of these and you'll be going down below where the sun don't shine no more.": "Se te ve bastante hecho polvo, amigo, unas cuantas más de estas y bajarás allí donde ya no brilla el sol.",
   "Lucifer you miserable fucker, I hope you understand this whole situation is your fault.": "Lucifer, miserable cabrón, espero que entiendas que toda esta situación es culpa tuya.",
-  "MASSACRES give +{n1} SIN.": "Las MASACRES dan +{n1} de PECADO.",
   "MASSACRES in a row": "MASACRES seguidas",
   "Main Menu": "Menú Principal",
   "Make a deal with Satan": "Haz un trato con Satanás",
@@ -6016,14 +6010,13 @@ LOCALES["zh-Hans"] = {
   "ELITE levels add +{n1} BOUNTY.": "精英等级+{n1}负担。",
   "ELITE levels double one extra random DAMNED.": "每个精英等级多使一名随机罪人翻倍。",
   "ELITE lowers the SOUL needed by {n1}% each level.": "精英每级使所需灵魂降低{n1}%。",
-  "ELITE makes MASSACRES give +{n1} SIN each level.": "有精英时，每级屠杀额外+{n1}罪孽。",
   "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS with {n3} sell value.": "每当一名罪人被淘汰，你获得{n1}-{n2}件售价为{n3}的法器。",
   "ELITE increases the sell value of the ARTIFACTS by {n1} SIN per ELITE level.": "精英每级使这些法器的售价增加{n1}罪孽。",
   "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS that sell for {n3} SIN.": "每当一名罪人被淘汰，你获得{n1}-{n2}件售价为{n3}罪孽的法器。",
   "When you hit READY, change a random DAMNED's personality to STUBBORN and deal {n1} damage to them.": "当你按下“就绪”时，随机一名罪人的性格变为固执者，并受到{n1}点伤害。",
   "ELITE increases the damage dealt by {n1} times each level.": "精英每级使伤害乘以{n1}。",
   "If {n1} DAMNED are eliminated in a round, the last one is eliminated too.": "如果一回合内淘汰了{n1}名罪人，最后一名也会被淘汰。",
-  "If it was a BOSS instead, it takes {n1}% max-SOUL damage.": "如果最后一名是BOSS，则改为受到其最大灵魂{n1}%的伤害。",
+  "If it was a BOSS instead, it takes {n1} damage.": "如果最后一名是BOSS，则改为受到{n1}点伤害。",
   "ELITE makes every POISON deal +{n1} damage each level.": "有精英时，每级每层毒素+{n1}伤害。",
   "ELITE makes the copied SEAL resolve one level stronger each level.": "有精英时，每级使复制的印记强一级生效。",
   "ELITE makes the copied effect {n1} ELITE levels stronger each level.": "有精英时，每级使复制的效果强{n1}个精英等级。",
@@ -6364,7 +6357,6 @@ LOCALES["zh-Hans"] = {
   "You now go be a good little sinner and get back to work, so long...": "现在去做个乖乖的小罪人，回去干活吧，再会……",
   "Looking kinda rough there guy, a few more of these and you'll be going down below where the sun don't shine no more.": "看起来挺惨的嘛，兄弟，再来几下你就要下到太阳再也照不到的地方了。",
   "Lucifer you miserable fucker, I hope you understand this whole situation is your fault.": "路西法你这个可悲的混蛋，我希望你明白这整件事都是你的错。",
-  "MASSACRES give +{n1} SIN.": "屠杀给予+{n1}罪孽。",
   "MASSACRES in a row": "连续屠杀",
   "Main Menu": "主菜单",
   "Make a deal with Satan": "与撒旦做交易",
@@ -10834,7 +10826,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Valac",
     price: 15,
-    description: "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40% max-SOUL damage. ELITE makes MASSACRES give +4 SIN each level."
+    description: "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40 damage. ELITE multiplies the damage by x1.5 each level, rounded up."
   },
   // the Trinity SEALS: sold apart, but every one you own shares a single SEAL slot (see TRINITY_SEAL_IDS)
   p131: {
@@ -15851,7 +15843,7 @@ function itemDescription(item) {
     return `Vial of Blood eliminates the first DAMNED instead, and the second overheals by the SOUL the first had left, becomes STUBBORN instead of copying its PERSONALITY, and gains ${5 * eliteLevelCount} BOUNTY. Vial of Blood appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p129") return `BOSSES can have their guesses revealed. Whenever a BOSS's guess is revealed, all revealed DAMNED take ${flatDamageValue(item, 20)} damage.`;
-  if (item.id === "p130") return `If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40% max-SOUL damage. MASSACRES give +${4 * Math.max(0, stack - 1)} SIN.`;
+  if (item.id === "p130") return `If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes ${flatDamageValue(item, 40)} damage.`;
   if (item.id === "p1") {
     return `New non-boss DAMNED arrive with 3 MEMORY. The first time a non-boss DAMNED goes above 6 MEMORY, at end of round it deals ${vassagoBurstDamage(item)} damage to every other DAMNED.`;
   }
@@ -21717,17 +21709,10 @@ function checkRoundPentakillBonus() {
   queueSelfStackingPentakillDamage();
   round.roundEvents.push(`MASSACRE! Healed ${healed} and gained ${gained} SIN.`);
   applyKalhaPentakillUpgrade();
-  orderedPassiveEffectEntries("p130").forEach((entry) => {
-    const levels = passiveEntryEliteLevels(entry);
-    if (levels <= 0) return;
-    const extra = gainCredits(4 * levels, true, ITEMS.p130.name);
-    markPassiveEntryTriggered(entry);
-    round.roundEvents.push(`${ITEMS.p130.name} paid ${extra} extra SIN for the MASSACRE.`);
-  });
 }
 
 // Seal of Valac: with 4 eliminations this round and a single DAMNED left alive, it is eliminated too; a BOSS left
-// alive takes 40% max-SOUL damage instead (it falls only if that is enough)
+// alive takes 40 damage instead, x1.5 per ELITE level, rounded up (it falls only if that is enough; owner, Dec 6 2026)
 function applyValacSweep() {
   const round = state.roundState;
   const entries = orderedPassiveEffectEntries("p130");
@@ -21741,7 +21726,7 @@ function applyValacSweep() {
   entries.forEach((entry) => markPassiveEntryTriggered(entry));
   const name = ITEMS.p130.name;
   if (last.isBoss) {
-    const damage = Math.ceil((last.maxHp || 0) * 0.4);
+    const damage = Math.max(...entries.map((entry) => passiveEntryFlatDamage(entry, 40)));
     damageBot(last, damage, `${name} dealt ${damage} damage to ${last.name}, the last one standing.`, name);
     if (last.hp <= 0 && !last.eliminated) resolveEliminatedBots([last]);
     return;
