@@ -25,6 +25,13 @@
   --ink: #fff;
   --shadow: 0 18px 50px rgba(0, 0, 0, 0.7);
   --radius: 8px;
+  /* Custom cursor: the raven quill, red over anything clickable, the writing quill on text
+     (the owner's pick on the "DEARTH Cursor Lab" page; drawings in assets/ui/cursor/, the .svg files are the sources) */
+  --cursor-default: image-set(url("assets/ui/cursor/cursor.png") 1x, url("assets/ui/cursor/cursor@2x.png") 2x) 2 2, auto;
+  --cursor-pointer: image-set(url("assets/ui/cursor/cursor-pointer.png") 1x, url("assets/ui/cursor/cursor-pointer@2x.png") 2x) 2 2, pointer;
+  --cursor-help: image-set(url("assets/ui/cursor/cursor-help.png") 1x, url("assets/ui/cursor/cursor-help@2x.png") 2x) 2 2, help;
+  --cursor-locked: image-set(url("assets/ui/cursor/cursor-locked.png") 1x, url("assets/ui/cursor/cursor-locked@2x.png") 2x) 2 2, not-allowed;
+  --cursor-text: image-set(url("assets/ui/cursor/cursor-text.png") 1x, url("assets/ui/cursor/cursor-text@2x.png") 2x) 2 30, text;
   font-family:
     "Razor Keen", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
@@ -49,6 +56,25 @@ body {
   color: var(--text);
 }
 
+html,
+body {
+  cursor: var(--cursor-default);
+}
+
+input:not([type]),
+input[type="text"],
+input[type="search"],
+input[type="number"],
+textarea,
+[contenteditable="true"] {
+  cursor: var(--cursor-text);
+}
+
+input:disabled,
+textarea:disabled {
+  cursor: var(--cursor-locked);
+}
+
 button,
 input {
   font: inherit;
@@ -60,7 +86,7 @@ button {
   border-radius: 6px;
   background: #252b22;
   color: var(--text);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition:
     transform 120ms ease,
     border-color 120ms ease,
@@ -75,7 +101,7 @@ button:hover:not(:disabled) {
 }
 
 button:disabled {
-  cursor: not-allowed;
+  cursor: var(--cursor-locked);
   opacity: 0.45;
 }
 
@@ -230,7 +256,7 @@ button:disabled {
   background: transparent;
   color: var(--bone, #e9e3d6);
   box-shadow: none;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 #app .pause-card .dev-seal-give svg {
@@ -295,7 +321,7 @@ button:disabled {
   font-size: 14px;
   text-align: left;
   box-shadow: none;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 #app .pause-card .dev-seal-suggestion img {
@@ -976,7 +1002,7 @@ button:disabled {
 
 #app .sitri-host-label {
   color: #dc2a2f !important;
-  cursor: help;
+  cursor: var(--cursor-help);
 }
 
 .bot-health .health-bar {
@@ -3584,7 +3610,7 @@ body.mobile-arcade .bot-card.boss:hover {
   display: inline-flex;
   align-items: center;
   line-height: 1;
-  cursor: help;
+  cursor: var(--cursor-help);
 }
 
 #app .bot-card .poison-label .poison-skull {
@@ -7847,7 +7873,7 @@ body .sound-slider {
   background: url("assets/occult-ui-border-kit/assets/divider-horizontal-b.png") center / 100% 8px no-repeat !important;
   border: 0 !important;
   outline: none;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 body .sound-slider::-webkit-slider-runnable-track {
@@ -7898,7 +7924,7 @@ body .sound-toggle input[type="checkbox"] {
   border: 0 !important;
   border-radius: 0 !important;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23e9e3d6' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M2.2 2.6 17.6 2.1M17.9 2.4l-.4 15.4M17.7 17.6 2.4 17.9M2.1 17.5l.3-15.2'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 body .sound-toggle input[type="checkbox"]:checked {
@@ -8854,7 +8880,7 @@ body.mobile-arcade #app .bot-card .bot-title .bounty-badge {
 
 /* glyph tooltips (personality / boss) */
 #app .bot-glyph[data-tooltip-html] {
-  cursor: help;
+  cursor: var(--cursor-help);
 }
 
 #app .bot-glyph[data-tooltip-html]:hover {
@@ -9338,14 +9364,14 @@ body.mobile-arcade #app .mini-stat span.critical-guess-label {
   z-index: 9000;
   background: #000;
   overflow: hidden;
-  cursor: default;
+  cursor: var(--cursor-default);
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
 .intro-layer.intro-lit {
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .intro-portrait {
@@ -9578,7 +9604,7 @@ body.outline-boil .intro-box::before {
 }
 
 .intro-layer.intro-needs-tap {
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .intro-layer.intro-needs-tap .intro-tap-hint {
@@ -9617,7 +9643,7 @@ body.intro-crt-on #app {
   position: fixed;
   inset: 0;
   z-index: 9000;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -9682,7 +9708,7 @@ body.intro-crt-on #app {
 
 /* main menu: yellow eyes on hover, flare + flash on click */
 .main-menu.figure-hover {
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .menu-fig .fig-eyes {
@@ -9778,7 +9804,7 @@ body.mobile-arcade .intro-box-pact::before {
   line-height: 1;
   color: #8d877c !important;
   opacity: 0.7;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: opacity 0.2s ease, color 0.2s ease;
 }
 
@@ -9828,7 +9854,7 @@ body.mobile-arcade .intro-box-pact::before {
   justify-content: center;
   gap: clamp(18px, 3vw, 48px);
   margin-top: clamp(6px, 1.2vh, 14px);
-  cursor: default;
+  cursor: var(--cursor-default);
   animation: intro-choice-in 0.6s ease-out both;
 }
 
@@ -9856,7 +9882,7 @@ body.mobile-arcade .intro-box-pact::before {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--intro-red) !important;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 
@@ -9980,7 +10006,7 @@ body.mobile-arcade .intro-satan {
   position: fixed;
   inset: 0;
   z-index: 9000;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -10548,7 +10574,7 @@ body.native-arcade #app .pause-scene .pause-overlay {
   font-family: "Razor Keen", Inter, ui-sans-serif, system-ui, sans-serif !important;
   font-size: clamp(17px, 2.3vh, 22px) !important;
   color: #8d877c !important;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: color 0.15s ease;
 }
 
@@ -10672,7 +10698,7 @@ body.native-arcade #app .pause-scene .pause-overlay {
   border-radius: 50% !important;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0) 70%) !important;
   box-shadow: none !important;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: transform 0.15s ease, background 0.2s ease;
 }
 
@@ -10853,7 +10879,7 @@ body.mobile-arcade .collection-grid {
   letter-spacing: 0.03em;
   white-space: nowrap;
   color: #8d877c !important;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: color 0.15s ease;
 }
 
@@ -10916,7 +10942,7 @@ body.mobile-arcade .collection-grid {
   border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .collection-screen .collection-demon:hover:not(:disabled),
@@ -11076,7 +11102,7 @@ body.mobile-arcade .collection-screen .collection-angel-grid {
   padding: 0 2px 3px;
   background: url("assets/occult-ui-border-kit/assets/divider-horizontal-b.png") bottom center / 100% 5px no-repeat;
   color: #8d877c;
-  cursor: text;
+  cursor: var(--cursor-text);
 }
 
 .collection-search:focus-within,
@@ -11140,7 +11166,7 @@ body.mobile-arcade .collection-screen .collection-angel-grid {
   font-size: 18px !important;
   line-height: 1;
   color: #8d877c !important;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .collection-search.has-value .collection-search-clear {
@@ -11189,7 +11215,7 @@ body.mobile-arcade .collection-screen .collection-angel-grid {
   font-size: 12px !important;
   letter-spacing: 0.06em;
   color: #8d877c !important;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 :is(.collection-screen, .gifts-screen) .collection-dev-button.active {
@@ -11227,7 +11253,7 @@ body.mobile-arcade .collection-screen .collection-angel-grid {
   font-family: "Razor Keen", Inter, ui-sans-serif, system-ui, sans-serif !important;
   font-size: 19px !important;
   color: #ece6d8 !important;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 :is(.collection-screen, .gifts-screen) .collection-bind-button::after {
@@ -11532,7 +11558,7 @@ body.outline-boil .collection-screen .codex-leaf::before {
   font-family: "Razor Keen", Inter, ui-sans-serif, system-ui, sans-serif !important;
   font-size: clamp(18px, 2.8vh, 26px) !important;
   color: #e9e3d6 !important;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .collection-screen .codex-turn:hover:not(:disabled) {
@@ -11545,7 +11571,7 @@ body.outline-boil .collection-screen .codex-leaf::before {
 
 .collection-screen .codex-turn:disabled {
   color: #3b3533 !important;
-  cursor: default;
+  cursor: var(--cursor-default);
 }
 
 .collection-screen .codex-folio {
@@ -11769,7 +11795,7 @@ body:is(.mobile-arcade, .native-arcade) .collection-screen .codex-cover .codex-n
 #app .pause-card > .pause-unlock-button.active:disabled {
   opacity: 0.85;
   color: #e0383d !important;
-  cursor: default;
+  cursor: var(--cursor-default);
 }
 
 .collection-seal.wide .collection-lock {
@@ -12424,7 +12450,7 @@ body.outline-boil #app .arena.pvp-arena .pvp-console-head {
   font-size: 17px !important;
   letter-spacing: 0.05em;
   color: var(--blood-bright, #dc2a2f) !important;
-  cursor: help;
+  cursor: var(--cursor-help);
 }
 #app .bot-card .boss-stolen-tag span {
   font-size: 13px !important;
@@ -12683,7 +12709,7 @@ body.mobile-arcade #app .game-over-card .new-record-row small {
   font-family: "Razor Keen", Inter, ui-sans-serif, system-ui, sans-serif !important;
   font-size: 24px !important;
   color: var(--ash) !important;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 #app .settings-tab::after {
   content: "";
@@ -12738,7 +12764,7 @@ body.mobile-arcade #app .game-over-card .new-record-row small {
 #app .setting-toggle-row {
   grid-template-columns: minmax(0, 1fr) auto;
   justify-content: stretch;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 #app .setting-toggle-row input[type="checkbox"] {
   width: 22px;
@@ -12771,7 +12797,7 @@ body.mobile-arcade #app .game-over-card .new-record-row small {
   font-size: 30px !important;
   line-height: 1 !important;
   color: var(--ash) !important;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 #app .setting-arrow:hover,
 #app .setting-arrow:focus-visible {
@@ -13796,7 +13822,7 @@ body.reduce-flashes .deal-button.pact-calling {
 
 #app .deal-button:disabled {
   opacity: 0.35;
-  cursor: default;
+  cursor: var(--cursor-default);
 }
 
 /* where DEAL sits: desktop under Pause, between it and the testing buttons */
@@ -13897,7 +13923,7 @@ body.native-arcade .native-arcade-frame .native-seal-actions {
   font-family: inherit;
   font-size: clamp(13px, 1.35vw, 22px);
   font-style: italic;
-  cursor: text;
+  cursor: var(--cursor-text);
   user-select: text;
   -webkit-user-select: text;
 }
@@ -13959,7 +13985,7 @@ body.mobile-arcade .intro-box .pact-ask .pact-ask-input {
   box-shadow: none !important;
   transform: none !important;
   padding: 2px 4px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   font-family: var(--font-display) !important;
   font-size: 22px !important;
   font-weight: 400 !important;
@@ -14406,7 +14432,7 @@ body.mobile-arcade #app .game-over-card .end-stat-guess strong {
 
 .collection-screen .collection-karma-button:disabled {
   opacity: 0.45;
-  cursor: default;
+  cursor: var(--cursor-default);
 }
 .collection-screen .collection-karma-button.armed {
   color: #dc2a2f !important;
@@ -14512,7 +14538,7 @@ body:not(.mobile-arcade):not(.native-arcade) #app .arena:not(.pvp-arena) .topbar
    table, the chosen one's odds, Open. Opening: burn, smoke, the sigil in the smoke.
    ========================================================================== */
 .main-menu.logo-hover {
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .gifts-screen {
   position: fixed;
@@ -14596,7 +14622,7 @@ body:not(.mobile-arcade):not(.native-arcade) #app .arena:not(.pvp-arena) .topbar
   overflow: hidden;
   color: #ece6d8 !important;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: filter 0.2s ease;
 }
 .gifts-screen button.gift-card:hover:not(.cant),
@@ -14604,7 +14630,7 @@ body:not(.mobile-arcade):not(.native-arcade) #app .arena:not(.pvp-arena) .topbar
   outline: none;
   filter: drop-shadow(0 0 14px rgba(233, 227, 214, 0.22));
 }
-.gifts-screen button.gift-card.cant { cursor: default; }
+.gifts-screen button.gift-card.cant { cursor: var(--cursor-default); }
 .gifts-screen .gift-card-art {
   flex: none;
   height: clamp(44px, 19vh, 180px);
@@ -14899,7 +14925,7 @@ body:not(.mobile-arcade):not(.native-arcade) #app .arena:not(.pvp-arena) .topbar
 }
 .gifts-screen .gift-reveal-actions .collection-bind-button:disabled {
   opacity: 0.45;
-  cursor: default;
+  cursor: var(--cursor-default);
 }
 
 /* phone: landscape, little height */
@@ -15017,7 +15043,7 @@ body.native-arcade .gifts-screen .gifts-dev {
 /* Satanic Bible active: the ELITE chance reads in bone white while its rolls last (hover shows them) */
 #app .elite-chance-label.elite-chance-boosted {
   color: var(--bone) !important;
-  cursor: help;
+  cursor: var(--cursor-help);
 }
 
 /* ==========================================================================
@@ -15270,7 +15296,7 @@ body.outline-boil #app .slot-reel:nth-child(3)::after {
   text-transform: uppercase;
   white-space: nowrap;
   transform: none !important;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 #app .slot-machine .slot-spin::after {
@@ -15304,7 +15330,7 @@ body.outline-boil #app .slot-reel:nth-child(3)::after {
 
 #app .slot-machine .slot-spin:disabled {
   opacity: 0.35;
-  cursor: default;
+  cursor: var(--cursor-default);
 }
 
 #app .slot-cost {
@@ -15842,7 +15868,7 @@ body.native-arcade #app .native-slot-band .mission-text {
   box-shadow: none !important;
   transform: scale(var(--slot-lever-scale, 1)) !important;
   transform-origin: 50% 33.5px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 /* a bigger hit area than the drawing */
@@ -15939,7 +15965,7 @@ body.native-arcade #app .native-slot-band .mission-text {
 
 #app .slot-machine.slot-fancy .slot-lever:disabled {
   opacity: 1;
-  cursor: default;
+  cursor: var(--cursor-default);
 }
 
 #app .slot-machine.slot-fancy .slot-lever:disabled .slot-lever-rod,
@@ -16959,7 +16985,7 @@ body.reduce-flashes #app .arena.pvp-arena .pvp-moment strong {
   position: fixed;
   inset: 0;
   z-index: 29990; /* under the death card (30000), over everything else */
-  cursor: default;
+  cursor: var(--cursor-default);
 }
 .last-breath-black {
   position: absolute;
@@ -17031,5 +17057,51 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
 @media (prefers-reduced-motion: reduce) {
   body.last-breath-fall .last-breath-black {
     animation-name: last-breath-smooth;
+  }
+}
+
+/* Click drip: a drop of blood falls from where the mouse presses anything clickable
+   (where the cursor turns red; installClickDrip in 10-events-bootstrap.js) */
+.click-drip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483000;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.click-drip i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+}
+.click-drip-drop {
+  width: 5px;
+  height: 7px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--blood-bright, #dc2a2f);
+  transform: translate(-50%, -50%);
+  animation: click-drip-fall 900ms cubic-bezier(0.5, 0, 0.8, 0.6) forwards;
+}
+.click-drip-trail {
+  width: 2px;
+  height: 0;
+  background: var(--blood-bright, #dc2a2f);
+  transform: translateX(-50%);
+  animation: click-drip-trail 900ms ease-out forwards;
+}
+@keyframes click-drip-fall {
+  0%, 80% { opacity: 1; }
+  100% { transform: translate(-50%, calc(-50% + 34px)); opacity: 0; }
+}
+@keyframes click-drip-trail {
+  40% { height: 20px; opacity: 0.9; }
+  100% { height: 30px; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .click-drip {
+    display: none;
   }
 }

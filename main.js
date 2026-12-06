@@ -37383,6 +37383,28 @@ function installTabBlock() {
   );
 }
 
+// Click drip: a drop of blood falls from where the mouse presses anything clickable, that is where the
+// cursor turns red (styles.css --cursor-pointer); the owner's pick on the "DEARTH Cursor Lab" page. Mouse only.
+function installClickDrip() {
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target || !getComputedStyle(target).cursor.includes("cursor-pointer")) return;
+      const drip = document.createElement("div");
+      drip.className = "click-drip";
+      drip.setAttribute("aria-hidden", "true");
+      drip.style.left = `${event.clientX}px`;
+      drip.style.top = `${event.clientY}px`;
+      drip.innerHTML = '<i class="click-drip-trail"></i><i class="click-drip-drop"></i>';
+      document.body.appendChild(drip);
+      window.setTimeout(() => drip.remove(), 1000);
+    },
+    { capture: true, passive: true }
+  );
+}
+
 function installNativeSelectionGuards() {
   document.addEventListener("selectstart", blockSelection, { passive: false });
   if (!nativeSelectionGuardsWanted()) return;
@@ -37441,6 +37463,7 @@ installMenuKeyNavigation();
 installShiftTooltipMore();
 installNativeSelectionGuards();
 installTabBlock();
+installClickDrip();
 updateFullscreenLayoutClass();
 if (!resumeNativeArcadeOnForeground()) {
   if (pvpShouldAutoStartFromHash()) {
