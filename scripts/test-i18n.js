@@ -116,6 +116,120 @@ test("English the code built is translated by patterns, line by line and sentenc
   `);
 });
 
+test("Vial of Blood's text (BOSSES spared as the first pick) is translated in every language", () => {
+  const { run, context } = createGame(1);
+  context.__assert = assert;
+  run(`
+    for (const code of ["el", "de", "es", "zh-Hans"]) {
+      setLanguage(code);
+      const text = t(itemDescription(ITEMS.a11));
+      __assert.ok(!/Pick two|The first|The second/.test(text), code + ": " + text);
+      __assert.ok(text.includes("BOSS"), code + ": " + text);
+    }
+    setLanguage("en");
+  `);
+});
+
+test("the Seals of Valefor, Leraje and Valac (changed Nov 27) are translated in every language, ELITE levels too", () => {
+  const { run, context } = createGame(1);
+  context.__assert = assert;
+  run(`
+    for (const code of ["el", "de", "es", "zh-Hans"]) {
+      setLanguage(code);
+      for (const id of ["p11", "p14", "p130"]) {
+        for (const stack of [1, 3]) {
+          const text = t(itemDescription({ ...ITEMS[id], stack }));
+          __assert.ok(!/Every time|When you hit|If 4 DAMNED|If it was|ELITE increases|MASSACRES give/.test(text), code + " " + id + " " + stack + ": " + text);
+        }
+      }
+    }
+    setLanguage("en");
+  `);
+});
+
+test("the Fifth Pentacle of the Moon (back to the Lamb's damage) and the Lamb's text with it are translated in every language", () => {
+  const { run, context } = createGame(1);
+  context.__assert = assert;
+  run(`
+    const realEntry = artifactSealEntry;
+    for (const code of ["el", "de", "es", "zh-Hans"]) {
+      setLanguage(code);
+      for (const stack of [1, 3]) {
+        const text = t(itemDescription({ ...ITEMS.p138, stack }));
+        __assert.ok(!/If the DAMNED|appears twice|ELITE adds/.test(text), code + " " + stack + ": " + text);
+      }
+      for (const stack of [1, 2]) {
+        artifactSealEntry = (id) => (id === "a25" ? { id: "p138", stack } : null);
+        const lamb = t(artifactDescription(ITEMS.a25));
+        artifactSealEntry = realEntry;
+        __assert.ok(!/Pick a DAMNED|If it is revealed|Pentacle/.test(lamb), code + " Lamb " + stack + ": " + lamb);
+      }
+    }
+    setLanguage("en");
+  `);
+});
+
+test("Asmoday, Forneus and the same-number bet (with last round's guess) are translated in every language", () => {
+  const { run, context } = createGame(1);
+  context.__assert = assert;
+  run(`
+    __assert.equal(missionText(MISSION_BY_ID.sameAsLastRound, { guess: 37 }), "Guess the same number as last round (37)");
+    __assert.equal(MISSION_BY_ID.sameAsLastRound.value, 2);
+    for (const code of ["el", "de", "es", "zh-Hans"]) {
+      setLanguage(code);
+      const bet = t(missionText(MISSION_BY_ID.sameAsLastRound, { guess: 37 }));
+      __assert.ok(/37/.test(bet) && !/Guess the same/.test(bet), code + ": " + bet);
+      for (const id of ["p73", "p35"]) {
+        for (const stack of [1, 3]) {
+          const text = t(itemDescription({ ...ITEMS[id], stack }));
+          __assert.ok(!/When a DAMNED|At end of round|excess damage|highest BOUNTY|each level/.test(text), code + " " + id + " " + stack + ": " + text);
+        }
+      }
+    }
+    setLanguage("en");
+  `);
+});
+
+test("Zepar, Naberius and the Fifth Pentacle of the Moon (BOSS guesses can be revealed) are translated in every language", () => {
+  const { run, context } = createGame(1);
+  context.__assert = assert;
+  run(`
+    for (const code of ["el", "de", "es", "zh-Hans"]) {
+      setLanguage(code);
+      for (const id of ["p54", "p65", "p138"]) {
+        for (const stack of [1, 2]) {
+          const text = t(itemDescription({ ...ITEMS[id], stack }));
+          __assert.ok(!/BOSS guesses|At the end of every round|revealed DAMNED|If the DAMNED/.test(text), code + " " + id + " " + stack + ": " + text);
+        }
+      }
+    }
+    setLanguage("en");
+  `);
+});
+
+test("PvP: the rules, the first CRITICAL, the Archdemon and the phones' new texts are translated in every language", () => {
+  const { run, context } = createGame(1);
+  context.__assert = assert;
+  run(`
+    const english = [
+      ...PVP_COMMANDMENTS,
+      "Archdemon",
+      "You were first at the table: you run it from here.",
+      "WELCOME TO HELL",
+      "ROLL 666 TO BREAK FREE",
+      "Bind",
+      "Discard"
+    ];
+    for (const code of ["el", "de", "es", "zh-Hans"]) {
+      setLanguage(code);
+      english.forEach((text) => __assert.notEqual(t(text), text, code + ": " + text));
+      const critical = t("{names} hit the TARGET exactly. Everyone else loses {damage} SOUL before the ARTIFACTS.", { names: "Ann", damage: 5 });
+      __assert.ok(/Ann/.test(critical) && /5/.test(critical) && !/hit the TARGET/.test(critical), code + ": " + critical);
+    }
+    setLanguage("en");
+  `);
+});
+
 test("descriptionHtml shows SEAL texts in the player's language", () => {
   const { run, context } = createGame(1);
   context.__assert = assert;

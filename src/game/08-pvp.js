@@ -8,8 +8,10 @@
 function pvpNewSession() {
   return {
     game: 0,
-    // per human player (phone id): { wins, rerolls, image, rerollSeqSeen }
+    // per human player (phone id): { wins, rerolls, image, rerollSeqSeen, pendingImage }
     players: {},
+    // phone ids in the order they first sat down: the first one still seated is the Archdemon
+    joinOrder: [],
     damnedWins: 0,
     timerSeconds: PVP_DEFAULT_TIMER,
     removedRemoteIds: new Set()
@@ -58,7 +60,7 @@ function pvpSessionEntry(participant) {
   if (!state.pvp || !participant?.human) return null;
   const key = participant.remoteId || participant.id;
   const players = state.pvp.session.players;
-  if (!players[key]) players[key] = { wins: 0, rerolls: 0, image: null, rerollSeqSeen: 0 };
+  if (!players[key]) players[key] = { wins: 0, rerolls: 0, image: null, rerollSeqSeen: 0, pendingImage: null };
   return players[key];
 }
 
@@ -580,9 +582,71 @@ function pvpPrepareActivePhase() {
   pvp.criticalHitIds = new Set(
     alive.filter((participant) => participant.guess === pvp.baseTarget).map((participant) => participant.id)
   );
+  pvp.firstCriticalResults = [];
   alive.forEach((participant) => {
     participant.firstPhaseGuess = participant.guess;
     participant.critical = pvp.criticalHitIds.has(participant.id);
+  });
+  pvpSfx(() => playGameSfx("targetLand"));
+  if (pvp.criticalHitIds.size) {
+    pvpStartFirstCritical(alive);
+    return;
+  }
+  pvpBeginActivePhase();
+}
+
+// A CRITICAL on the first TARGET scores as soon as the guesses are shown: the big CRITICAL, then every
+// other player loses PVP_CRITICAL_DAMAGE before the ARTIFACTS (played back like a short reveal, stage
+// "reveal" with phase "critical"). Whoever falls to it is out and chooses no ARTIFACT.
+function pvpStartFirstCritical(alive) {
+  const pvp = state.pvp;
+  pvp.activeResults = [];
+  const hpBefore = {};
+  alive.forEach((participant) => {
+    participant.lastDamage = 0;
+    participant.damageSources = [];
+    hpBefore[participant.id] = participant.hp;
+  });
+  const hitters = alive.filter((participant) => pvp.criticalHitIds.has(participant.id));
+  hitters.forEach((hitter) => {
+    pvpAliveParticipants()
+      .filter((target) => target.id !== hitter.id)
+      .forEach((target) =>
+        pvpDamageParticipant(target, PVP_CRITICAL_DAMAGE, `${hitter.name} hit CRITICAL: ${target.name} took ${PVP_CRITICAL_DAMAGE}.`, `CRITICAL from ${hitter.name}`)
+      );
+  });
+  pvp.firstCriticalResults = pvp.activeResults.slice();
+  pvp.reveal = {
+    phase: "critical",
+    steps: [{ kind: "critical", ids: hitters.map((participant) => participant.id), first: true }, { kind: "damage" }],
+    index: 0,
+    hpBefore,
+    shownTarget: pvp.baseTarget,
+    targetDelta: 0,
+    focusId: null,
+    criticalIds: [],
+    damageShown: false
+  };
+  pvp.stage = "reveal";
+  pvpMaybeAutoAdvance();
+  pvpPostHostState();
+  render();
+}
+
+// the first CRITICAL, played before the ARTIFACTS (pvpStartFirstCritical)
+function pvpFirstCriticalShowing() {
+  return state.pvp?.stage === "reveal" && state.pvp.reveal?.phase === "critical";
+}
+
+function pvpFirstCriticalNames() {
+  const pvp = state.pvp;
+  return pvp.slots.filter((participant) => participant && pvp.criticalHitIds.has(participant.id)).map((participant) => participant.name).join(" & ");
+}
+
+// the ARTIFACT phase: every player still standing gets two ARTIFACTS to choose from
+function pvpBeginActivePhase() {
+  const pvp = state.pvp;
+  pvpAliveParticipants().forEach((participant) => {
     participant.activeOptions = shuffled(PVP_ACTIVES).slice(0, 2);
     participant.activeChoiceId = null;
     participant.activeTargetId = null;
@@ -592,7 +656,6 @@ function pvpPrepareActivePhase() {
     if (!participant.human) pvpChooseBotActive(participant);
   });
   pvp.stage = "active";
-  pvpSfx(() => playGameSfx("targetLand"));
   pvpStartPhaseClock();
   pvpMaybeAutoAdvance();
   pvpPostHostState();
@@ -733,8 +796,13 @@ function pvpResolveActiveChoice(participant) {
   pvpApplyActiveEffect(participant);
 }
 
-// the TARGET with the ARTIFACTS applied so far: every player alive when the ARTIFACTS resolve counts
-// (one knocked out by an ARTIFACT or a CRITICAL keeps their guess in), minus the Inverted Crosses
+// the guesses of this round: everyone who started it (one knocked out by a CRITICAL or an ARTIFACT
+// keeps their guess in)
+function pvpRoundGuessers() {
+  return state.pvp.slots.filter((participant) => participant?.aliveAtRoundStart && Number.isFinite(participant.guess));
+}
+
+// the TARGET with the ARTIFACTS applied so far: every guess of the round counts, minus the Inverted Crosses
 function pvpTargetFrom(counted) {
   const pvp = state.pvp;
   const kept = counted.filter((participant) => !pvp.removedIds.has(participant.id));
@@ -753,37 +821,34 @@ function pvpResolveActives() {
     return;
   }
   pvpStopPhaseClock();
-  pvp.activeResults = [];
+  // the round's lines start with the first CRITICAL, already played before the ARTIFACTS
+  pvp.activeResults = (pvp.firstCriticalResults || []).slice();
   pvp.removedIds = new Set();
   pvp.targetOffset = 0;
 
   const resolvingParticipants = pvpAliveParticipants();
+  // every guess of the round counts for the TARGET, also one whose player fell to the first CRITICAL
+  const counted = pvpRoundGuessers();
   const hpBefore = {};
   resolvingParticipants.forEach((participant) => {
     participant.damageReduction = 0;
+    participant.lastDamage = 0;
+    participant.damageSources = [];
     hpBefore[participant.id] = participant.hp;
   });
   resolvingParticipants.forEach((participant) => pvpResolveActiveCast(participant));
 
   const steps = [];
   resolvingParticipants.forEach((participant) => {
-    const before = pvpTargetFrom(resolvingParticipants).target;
+    const before = pvpTargetFrom(counted).target;
     pvpApplyActiveEffect(participant);
     const active = pvpActiveById(participant.activeChoiceId);
     if (active.skip) return;
-    const after = pvpTargetFrom(resolvingParticipants).target;
+    const after = pvpTargetFrom(counted).target;
     steps.push({ kind: "artifact", id: participant.id, activeId: active.id, cast: Boolean(participant.activeCast), from: before, to: after });
   });
 
-  const criticalHitters = pvp.slots.filter((participant) => participant && pvp.criticalHitIds.has(participant.id));
-  if (criticalHitters.length) steps.push({ kind: "critical", ids: criticalHitters.map((participant) => participant.id), first: true });
-  criticalHitters.forEach((hitter) => {
-    pvpAliveParticipants()
-      .filter((target) => target.id !== hitter.id)
-      .forEach((target) => pvpDamageParticipant(target, 5, `${hitter.name} hit CRITICAL: ${target.name} took 5.`, `CRITICAL from ${hitter.name}`));
-  });
-
-  const final = pvpTargetFrom(resolvingParticipants);
+  const final = pvpTargetFrom(counted);
   pvp.finalAverage = final.average;
   pvp.finalTarget = final.target;
   pvp.previousTarget = pvp.finalTarget;
@@ -803,7 +868,7 @@ function pvpResolveActives() {
     pvpAliveParticipants()
       .filter((target) => target.id !== hitter.id)
       .forEach((target) =>
-        pvpDamageParticipant(target, 5, `${hitter.name} hit FINAL CRITICAL: ${target.name} took 5.`, `Final CRITICAL from ${hitter.name}`)
+        pvpDamageParticipant(target, PVP_CRITICAL_DAMAGE, `${hitter.name} hit FINAL CRITICAL: ${target.name} took ${PVP_CRITICAL_DAMAGE}.`, `Final CRITICAL from ${hitter.name}`)
       );
   });
 
@@ -814,6 +879,7 @@ function pvpResolveActives() {
   steps.push({ kind: "damage" });
 
   pvp.reveal = {
+    phase: "artifacts",
     steps,
     index: 0,
     hpBefore,
@@ -886,8 +952,13 @@ function pvpFinishRound() {
   pvpClearAutoTimer();
   const pvp = state.pvp;
   if (!pvp || pvp.stage !== "reveal") return;
+  const phase = pvp.reveal?.phase;
   pvp.reveal = null;
   const alive = pvpAliveParticipants();
+  if (phase === "critical" && alive.length > 1) {
+    pvpBeginActivePhase();
+    return;
+  }
   if (alive.length <= 1) {
     const decided = alive.length ? { winners: alive, reason: { kind: "last", round: pvp.round } } : pvpNoSurvivorWinners();
     pvpEndGame(decided.winners, decided.reason);
@@ -953,16 +1024,72 @@ function pvpFaceChoices(kind) {
   return GOETIC_BOSS_SPECS.map((spec) => `${GOETIC_BOSS_IMAGE_ROOT}/${spec.image}`);
 }
 
+// a reroll draws a new face and shows it on the phone; the player BINDs it (it becomes their face) or
+// DISCARDs it (they keep the old one). The reroll is spent either way.
 function pvpRerollFace(participant, kind = "goetic") {
   const entry = pvpSessionEntry(participant);
-  if (!entry || entry.rerolls <= 0) return false;
+  if (!entry || entry.rerolls <= 0 || entry.pendingImage) return false;
   if (kind === "archangel" && entry.wins < PVP_ARCHANGEL_WINS) return false;
   const choices = pvpFaceChoices(kind).filter((image) => image !== participant.image);
   if (!choices.length) return false;
   entry.rerolls -= 1;
-  entry.image = randomFrom(choices);
-  participant.image = entry.image;
-  pvpSfx(() => playGameSfx("reroll"));
+  entry.pendingImage = randomFrom(choices);
+  return true;
+}
+
+function pvpSettleFace(participant, bind) {
+  const entry = pvpSessionEntry(participant);
+  if (!entry?.pendingImage) return false;
+  if (bind) {
+    entry.image = entry.pendingImage;
+    participant.image = entry.image;
+    pvpSfx(() => playGameSfx("reroll"));
+  }
+  entry.pendingImage = null;
+  return true;
+}
+
+// the demon (or Archangel) a face shows
+function pvpFaceName(image) {
+  const file = String(image || "").split("/").pop();
+  const spec = [...GOETIC_BOSS_SPECS, ...ARCHANGEL_BOSS_SPECS].find((candidate) => candidate.image === file);
+  return spec?.name || "";
+}
+
+// ---------- the Archdemon: the first phone at the table runs it from there too ----------
+function pvpArchdemon() {
+  const pvp = state.pvp;
+  if (!pvp) return null;
+  for (const id of pvp.session.joinOrder || []) {
+    const seated = pvp.slots.find((participant) => participant?.remoteId === id);
+    if (seated) return seated;
+  }
+  return null;
+}
+
+// the Archdemon's buttons do what the host's do; BIND / DISCARD are every player's own
+function pvpApplyPhoneCommand(participant, command) {
+  const pvp = state.pvp;
+  if (command === "bindFace" || command === "discardFace") return pvpSettleFace(participant, command === "bindFace");
+  if (!pvp || pvpArchdemon()?.id !== participant.id) return false;
+  if (command === "start" && pvp.stage === "lobby") pvpFillBotsAndStart();
+  else if (command === "seatAdd") pvpAddEmptySlot();
+  else if (command === "seatRemove") pvpRemoveEmptySlot();
+  else if (command === "clock") pvpCycleTimer();
+  else if (command === "pause" && pvp.stage !== "lobby" && pvp.stage !== "ended" && !pvp.waitForHost) {
+    state.pauseOpen = true;
+    state.pauseScreen = "main";
+    pvpSetHostPaused(true);
+    render();
+  } else if (command === "resume" && pvp.waitForHost) {
+    state.pauseOpen = false;
+    state.pauseScreen = "main";
+    pvpSetHostPaused(false);
+    render();
+  } else if (command === "nextRound" && pvp.stage === "summary") pvpNextRound();
+  else if (command === "playAgain" && pvp.stage === "ended") pvpRematch();
+  else if (command === "newTable" && pvp.stage === "ended") restartPvpMode();
+  else return false;
   return true;
 }
 
@@ -992,6 +1119,10 @@ function pvpPublicState() {
     lang: currentLang(),
     game: pvp.game,
     stage: pvp.stage,
+    // "critical": the first CRITICAL, played before the ARTIFACTS; "artifacts": the ARTIFACTS answer
+    revealPhase: pvp.stage === "reveal" ? pvp.reveal?.phase || "artifacts" : null,
+    criticalNames: pvp.stage === "reveal" && pvp.reveal?.phase === "critical" ? pvpFirstCriticalNames() : "",
+    criticalDamage: PVP_CRITICAL_DAMAGE,
     round: pvp.round,
     modifier: pvp.modifier,
     previousTarget: Number.isFinite(pvp.lastRoundTarget) ? pvp.lastRoundTarget : null,
@@ -1004,6 +1135,11 @@ function pvpPublicState() {
     phaseRemaining: pvp.waitForHost && Number.isFinite(pvp.phaseRemaining) ? pvp.phaseRemaining : null,
     timerSeconds: pvp.session.timerSeconds,
     archangelWins: PVP_ARCHANGEL_WINS,
+    // the Archdemon's phone shows the table controls
+    archdemonId: pvpArchdemon()?.id || null,
+    seats: pvp.slots.length,
+    canAddSeat: pvp.stage === "lobby" && pvp.slots.length < PVP_MAX_SLOT_COUNT,
+    canRemoveSeat: pvp.stage === "lobby" && pvp.slots.length > 2 && pvp.slots.some((participant) => !participant),
     rules: PVP_COMMANDMENTS,
     players: pvp.slots.map((participant) => {
       if (!participant) return null;
@@ -1016,6 +1152,8 @@ function pvpPublicState() {
         image: participant.image,
         wins: entry?.wins || 0,
         rerolls: entry?.rerolls || 0,
+        // a rerolled face waiting for BIND or DISCARD
+        pendingFace: entry?.pendingImage ? { image: entry.pendingImage, name: pvpFaceName(entry.pendingImage) } : null,
         hp: hideDamage ? pvp.reveal.hpBefore[participant.id] ?? participant.hp : participant.hp,
         eliminated: hideDamage ? participant.eliminated && participant.fellRound !== pvp.round : participant.eliminated,
         lastDamage: hideDamage ? 0 : participant.lastDamage,
@@ -1126,6 +1264,8 @@ async function pvpPollRoom() {
     changed = pvpImportRemotePlayers(players) || changed;
     changed = pvpImportConnections(players) || changed;
     changed = pvpImportRerolls(players) || changed;
+    changed = pvpImportCommands(players) || changed;
+    if (!state.pvp) return;
     changed = pvpImportRemoteInputs(players) || changed;
     if (state.pvp.serverDown) {
       state.pvp.serverDown = false;
@@ -1156,6 +1296,7 @@ function pvpImportRemotePlayers(players) {
     if (slotIndex < 0 && state.pvp.slots.length >= PVP_MAX_SLOT_COUNT) return;
     const targetSlot = slotIndex >= 0 ? slotIndex : state.pvp.slots.length;
     state.pvp.slots[targetSlot] = pvpParticipant(targetSlot, player.name, true, player.id);
+    if (!state.pvp.session.joinOrder.includes(player.id)) state.pvp.session.joinOrder.push(player.id);
     pvpSfx(() => playGameSfx("artifactBuy"));
     changed = true;
   });
@@ -1188,6 +1329,25 @@ function pvpImportRerolls(players) {
     entry.rerollSeqSeen = player.rerollSeq;
     if (pvpRerollFace(participant, player.rerollKind)) changed = true;
     else changed = true; // the phone still needs to hear that nothing changed
+  });
+  return changed;
+}
+
+// every phone command not applied yet, in order (pvpHandledCommandSeq outlives New Table, so an old
+// command is never applied twice)
+function pvpImportCommands(players) {
+  let changed = false;
+  players.forEach((player) => {
+    if (!player?.id || !Array.isArray(player.commands) || !state.pvp) return;
+    const seen = pvpHandledCommandSeq.get(player.id) || 0;
+    player.commands
+      .filter((entry) => Number.isFinite(entry?.seq) && entry.seq > seen)
+      .sort((left, right) => left.seq - right.seq)
+      .forEach((entry) => {
+        pvpHandledCommandSeq.set(player.id, entry.seq);
+        const participant = state.pvp?.slots.find((slot) => slot?.remoteId === player.id);
+        if (participant && pvpApplyPhoneCommand(participant, entry.command)) changed = true;
+      });
   });
   return changed;
 }

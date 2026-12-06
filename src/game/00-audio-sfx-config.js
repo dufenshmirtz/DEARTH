@@ -139,9 +139,10 @@ const GAME_SFX = {
   codexPage: { srcs: [1, 2, 3, 4, 5].map((n) => `assets/audio/intro/intro-pencil-${n}.mp3`), tier: "ui", pitch: 0.1 },
   codexNewPage: { srcs: ["assets/audio/intro/intro-burn.mp3"], tier: "accent" },
   menuSatanOpen: { srcs: [SEAL_PURCHASE_SFX_SRC], tier: "quiet", rate: 0.8 },
-  // PvP (08-pvp.js): an ARTIFACT that failed to cast fizzles out (a soft, short falling tone; synthesised
-  // placeholder, Nov 27 2026); the winner gets the pact sound, deeper
-  pvpFizzle: { srcs: ["assets/audio/sfx/artifact-fizzle.mp3"], tier: "effect", pitch: 0.04 },
+  // PvP (08-pvp.js): an ARTIFACT that failed to cast plays the error sound (freesound community, chosen
+  // Dec 6 2026; as loud as a medium hit on the owner's ask, the hitMid level); the winner gets the pact
+  // sound, deeper
+  pvpFizzle: { srcs: ["assets/audio/sfx/artifact-fail.mp3"], tier: "accent", trim: 3, pitch: 0.04 },
   pvpWinner: { srcs: ["assets/audio/intro/intro-evil.mp3"], tier: "stinger", rate: 0.92, duck: 3000 }
 };
 

@@ -32,7 +32,7 @@ Seal of Andromalius (15 SIN)
 At end of round, any non-boss DAMNED with 2 or less BOUNTY is eliminated. Its SIN goes to the living DAMNED with the highest BOUNTY. ELITE increases the BOUNTY limit by +1 each level.
 
 Seal of Asmoday (12 SIN)
-When a DAMNED dies from excess damage, split that excess damage equally among the other living enemies. ELITE multiplies the excess damage split by x1.5 each level, rounded up.
+When a DAMNED dies from excess damage, up to twice per round, that excess damage is distributed equally amongst all other living DAMNED. ELITE multiplies the excess damage split by x1.5 each level, rounded up.
 
 Seal of Astaroth (13 SIN)
 At end of round, every revealed DAMNED makes each adjacent DAMNED take damage equal to that revealed DAMNED's TARGET-difference damage this round. Worst guess penalty counts as TARGET-difference damage. ELITE multiplies the damage by x1.5 each level, rounded up.
@@ -95,7 +95,7 @@ Seal of Foras (14 SIN)
 Every time a DAMNED dies, all other DAMNED gain +1 or +2 BOUNTY. ELITE increases the BOUNTY gain by +20% each level, rounded up.
 
 Seal of Forneus (15 SIN)
-At end of round, the two highest BOUNTY DAMNED gain +1 BOUNTY. ELITE levels add +1 BOUNTY.
+At end of round, the three highest BOUNTY DAMNED gain +1 BOUNTY. ELITE levels add +1 BOUNTY.
 
 Seal of Furcas (11 SIN)
 Every round, if the previous TARGET was below 40, one random non-boss DAMNED guess becomes 100. If it was above 40, one random DAMNED guess becomes 0. ELITE deals 5 damage per level to the selected DAMNED.
@@ -128,7 +128,7 @@ Seal of Ipos (13 SIN)
 The worst guess penalty hits the 3 furthest guesses. The furthest takes 20 damage, the next two take 10. ELITE multiplies both damage values by x1.5 each level, rounded up.
 
 Seal of Leraje (12 SIN)
-At the start of each round, change a random DAMNED's personality to STUBBORN. When you press READY, deal 20 damage to that DAMNED. If that damage eliminates them, gain 8 SIN. ELITE multiplies the damage by x1.5 each level, rounded up, and increases the SIN payout by +20%.
+When you hit READY, change a random DAMNED's personality to STUBBORN and deal 20 damage to them. ELITE increases the damage dealt by 1.5 times each level.
 
 Seal of Malphas (13 SIN)
 At end of round, each DAMNED takes 2 damage for every round it has been alive: 2 in its first round, 4 in its second, and so on. ELITE multiplies the damage by x1.5 each level, rounded up.
@@ -146,7 +146,7 @@ Seal of Murmur (14 SIN)
 At end of round, two random DAMNED take damage equal to their BOUNTY. ELITE multiplies the damage by x1.5 each level, rounded up.
 
 Seal of Naberius (12 SIN)
-At end of round, each revealed DAMNED with a guess lower than yours takes 15 damage, and each with a guess higher than yours gives you 2 SIN. ELITE multiplies only the damage by x1.5 each level, rounded up.
+BOSS guesses can be revealed. At end of round, each revealed DAMNED with a guess lower than yours takes 15 damage, and each with a guess higher than yours gives you 2 SIN. ELITE multiplies only the damage by x1.5 each level, rounded up.
 
 Seal of Orias (13 SIN)
 If you did not hit CRITICAL last round, your CRITICAL hit triggers when your guess is within 1 of the right integer. Hitting CRITICAL turns this off for the next round. ELITE widens the CRITICAL range by +1 each level.
@@ -185,7 +185,7 @@ Seal of Seere (10 SIN)
 New non-boss DAMNED have a 33% chance to spawn with +6 BOUNTY. ELITE increases the spawn chance by +20% each level, capped at 100%.
 
 Seal of Shax (11 SIN)
-In a round where you hit CRITICAL, every DAMNED that dies gives you 2 extra SIN. ELITE increases the SIN by +20% each level, rounded up.
+In a round where you hit CRITICAL, every DAMNED that dies gives you 3 extra SIN. ELITE increases the SIN by +20% each level, rounded up.
 
 Seal of Sitri (13 SIN)
 The non-boss DAMNED with the most MEMORY gets double SOUL and +1 MEMORY at the end of every round. Only when it dies does another DAMNED take its place. ELITE adds +1 MEMORY each round per level.
@@ -194,10 +194,10 @@ Seal of Stolas (13 SIN)
 When a DAMNED with 3 or less MEMORY dies, gain SIN equal to its MEMORY. If it had more than 3 MEMORY, split its MEMORY between the DAMNED on its left and right; with only one side, only half is transferred and the rest is lost. ELITE increases only the low-MEMORY SIN payout by +20%.
 
 Seal of Valac (15 SIN)
-If 4 DAMNED are eliminated in a round and the only living DAMNED is not a BOSS, it is eliminated too. ELITE makes MASSACRES give +2 SIN each level.
+If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40% max-SOUL damage. ELITE makes MASSACRES give +4 SIN each level.
 
 Seal of Valefor (12 SIN)
-When a DAMNED dies, gain a random ARTIFACT with 0 sell value if you have room. ELITE gives +1 random ARTIFACT each level.
+Every time a DAMNED is eliminated you get 1-2 ARTIFACTS with 0 sell value. ELITE increases the sell value of the ARTIFACTS by 2 SIN per ELITE level.
 
 Seal of Vapula (13 SIN)
 At end of round, every non-BOSS DAMNED with more than 8 MEMORY gains +1 BOUNTY and takes 10 damage. ELITE multiplies the damage by x1.5 each level, rounded up.
@@ -218,7 +218,7 @@ Seal of Zagan (15 SIN)
 At end of round, DAMNED with the most prevalent personality take 5 damage for every DAMNED with that personality. ELITE multiplies the damage by x1.5 each level, rounded up.
 
 Seal of Zepar (12 SIN)
-When revealed DAMNED take TARGET-difference damage, each adjacent DAMNED takes that much damage too. ELITE multiplies the echoed damage by x1.5 each level, rounded up.
+BOSS guesses can be revealed. At the end of every round, revealed DAMNED take damage equal to half their guess's difference from your guess. ELITE multiplies the damage by x1.5 each level, rounded up.
 
 Apocalypse Seals
 
@@ -274,7 +274,7 @@ Archangel Seals (self-stacking)
 They took the self-stacking effects from the Pentacles of Saturn in Nov 2026.
 
 Seal of Anael (15 SIN)
-Every 20 ARTIFACTS used, this SEAL gains +1 damage. After that, every ARTIFACT used deals its current damage to all DAMNED. Cannot be upgraded.
+Every 14 ARTIFACTS used, this SEAL gains +1 damage. After that, every ARTIFACT used deals its current damage to all DAMNED. Cannot be upgraded.
 
 Seal of Cassiel (15 SIN)
 If a DAMNED died last round, reveal one extra DAMNED. Whenever a revealed DAMNED dies, this SEAL gains +1 damage, then adjacent DAMNED take its current damage. Cannot be upgraded.
@@ -326,7 +326,7 @@ Third Pentacle of Saturn (16 SIN)
 At reveal, 15% chance to change the TARGET to your guess. ELITE adds +5% chance, capped at 80%.
 
 Fourth Pentacle of Saturn (16 SIN)
-When you press READY, 30% chance that every revealed DAMNED deals 10 damage to every other revealed DAMNED. ELITE adds +5% chance, capped at 80%.
+When you press READY, 30% chance that all revealed DAMNED take 10 damage for every revealed DAMNED. ELITE adds +5% chance, capped at 80%.
 
 Fifth Pentacle of Saturn (16 SIN)
 When you press READY, 30% chance to remove all MEMORY and BOUNTY from all DAMNED, then each DAMNED takes damage equal to the total removed MEMORY and BOUNTY. ELITE adds +5% chance, capped at 80%.
@@ -341,47 +341,47 @@ Seals of Moon
 
 Each Pentacle of the Moon strengthens one ARTIFACT and makes it appear twice as often in Devil's Offerings.
 
-1st Pentacle of the Moon (12 SIN)
+First Pentacle of the Moon (12 SIN)
 Sacrificial Dagger deals 10 extra flat damage and appears twice as often in Devil's Offerings. ELITE multiplies the flat damage by x1.5 each level, rounded up.
 
-2nd Pentacle of the Moon (12 SIN)
+Second Pentacle of the Moon (12 SIN)
 Funeral Coin no longer pays you SIN: it spreads 6 to 16 BOUNTY randomly among the DAMNED instead, and appears twice as often in Devil's Offerings. ELITE adds +4 BOUNTY to the spread each level.
 
-3rd Pentacle of the Moon (12 SIN)
+Third Pentacle of the Moon (12 SIN)
 The DAMNED you pick with Inverted Cross also has its guess pushed away from the final TARGET by 1 for every MEMORY it has. Inverted Cross appears twice as often in Devil's Offerings. ELITE gives that DAMNED +3 MEMORY each level before it is pushed.
 
-4th Pentacle of the Moon (12 SIN)
+Fourth Pentacle of the Moon (12 SIN)
 Every Cursed Chalice you use also makes your CRITICAL deal +12 damage this round, and Cursed Chalice appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 each level, rounded up.
 
-5th Pentacle of the Moon (12 SIN)
-Mummified Lamb can reveal BOSSES. Mummified Lamb appears twice as often in Devil's Offerings. ELITE adds +3 BOUNTY to the Lamb each level.
+Fifth Pentacle of the Moon (12 SIN)
+BOSS guesses can be revealed. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take 20 damage. Mummified Lamb appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 and adds +3 BOUNTY to the Lamb each level.
 
-6th Pentacle of the Moon (12 SIN)
+Sixth Pentacle of the Moon (12 SIN)
 Vial of Blood eliminates the first DAMNED instead, and the second overheals by the SOUL the first had left and becomes STUBBORN instead of copying its PERSONALITY. Vial of Blood appears twice as often in Devil's Offerings. ELITE gives the second DAMNED +5 BOUNTY each level.
 
 Seals of Mars
 
 Each Pentacle of Mars gives the DAMNED POISON. Every POISON a DAMNED carries deals 5 damage to it at the end of every round, before the end-of-round SEALS act. POISON stays until the DAMNED dies, and shows as a small skull next to its max SOUL (hover it to see the stacks, the damage each round and the POISON damage taken so far).
 
-1st Pentacle of Mars (12 SIN)
+First Pentacle of Mars (12 SIN)
 At the start of every round, a random DAMNED gets 1 POISON for every 80 max SOUL it has (at least 1). Each POISON deals 5 damage at the end of every round. ELITE lowers the SOUL needed by 25% each level.
 
-2nd Pentacle of Mars (12 SIN)
+Second Pentacle of Mars (12 SIN)
 At the start of every round, a random DAMNED gets 1 POISON for every 5 MEMORY it has. Each POISON deals 5 damage at the end of every round. ELITE gives that DAMNED +2 POISON each level.
 
-3rd Pentacle of Mars (12 SIN)
+Third Pentacle of Mars (12 SIN)
 When you score a CRITICAL, every DAMNED gets 1 POISON. When a DAMNED with POISON is eliminated, half its POISON (rounded down) spreads randomly to the other DAMNED, BOSSES first. Each POISON deals 5 damage at the end of every round. ELITE adds +1 POISON to each DAMNED on your CRITICAL each level.
 
-4th Pentacle of Mars (12 SIN)
+Fourth Pentacle of Mars (12 SIN)
 At the start of every round, every revealed DAMNED gets 2 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +2 damage each level.
 
-5th Pentacle of Mars (12 SIN)
+Fifth Pentacle of Mars (12 SIN)
 Whenever a DAMNED gains BOUNTY, it gets 1 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +1 damage each level.
 
-6th Pentacle of Mars (12 SIN)
+Sixth Pentacle of Mars (12 SIN)
 At the end of every round, every STUBBORN DAMNED gets 1 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +1 damage each level.
 
-7th Pentacle of Mars (12 SIN)
+Seventh Pentacle of Mars (12 SIN)
 At the end of every round, the two DAMNED with the most POISON take 15 damage, lose 1 POISON, and give 1 POISON to each DAMNED beside them. If no DAMNED has POISON, two random DAMNED get 1 POISON instead. Each POISON deals 5 damage at the end of every round. ELITE: x1.5 damage each level.
 
 Unlockable Seals
@@ -421,19 +421,19 @@ Fourth Pentacle of Saturn: Have 4 revealed Damned at the same time.
 Fifth Pentacle of Saturn: Have a non-boss Damned with more than 25 bounty and more than 25 memory.
 Sixth Pentacle of Saturn: Buy 8 items (seals or artifacts) in one round.
 Seventh Pentacle of Saturn: Eliminate 5 Stubborn Damned in a single round.
-1st Pentacle of the Moon: Eliminate in total 666 Damned.
-2nd Pentacle of the Moon: Eliminate in total 66 demons (end game bosses).
-3rd Pentacle of the Moon: Complete 66 Deals.
-4th Pentacle of the Moon: Reroll the Devil's Offerings 666 times.
-5th Pentacle of the Moon: Use a total of 666 artifacts.
-6th Pentacle of the Moon: Eliminate in total 8 Damned named Yannis.
-1st Pentacle of Mars: Have the round target be below 0.
-2nd Pentacle of Mars: Defeat an Archangel.
-3rd Pentacle of Mars: Discover 66 unique seals.
-4th Pentacle of Mars: Beat the first two bosses without buying a seal.
-5th Pentacle of Mars: Spend 160 sin in one round.
-6th Pentacle of Mars: Beat the game without falling below 50 SOUL.
-7th Pentacle of Mars: Discover 100 unique seals.
+First Pentacle of the Moon: Eliminate in total 666 Damned.
+Second Pentacle of the Moon: Eliminate in total 66 demons (end game bosses).
+Third Pentacle of the Moon: Complete 66 Deals.
+Fourth Pentacle of the Moon: Reroll the Devil's Offerings 666 times.
+Fifth Pentacle of the Moon: Use a total of 666 artifacts.
+Sixth Pentacle of the Moon: Eliminate in total 8 Damned named Yannis.
+First Pentacle of Mars: Have the round target be below 0.
+Second Pentacle of Mars: Defeat an Archangel.
+Third Pentacle of Mars: Discover 66 unique seals.
+Fourth Pentacle of Mars: Beat the first two bosses without buying a seal.
+Fifth Pentacle of Mars: Spend 160 sin in one round.
+Sixth Pentacle of Mars: Beat the game without falling below 50 SOUL.
+Seventh Pentacle of Mars: Discover 100 unique seals.
 
 Artifacts
 
@@ -465,7 +465,7 @@ Inverted Cross (2 SIN)
 Pick a DAMNED; remove their guess from the TARGET average, though they still take damage.
 
 Mummified Lamb (2 SIN)
-Pick a DAMNED. Next round, reveal its guess and give it +3 BOUNTY. It can't reveal a BOSS.
+Pick a DAMNED. Next round, reveal its guess and give it +3 BOUNTY.
 
 Sacrificial Dagger (3 SIN)
 Pick a DAMNED. Deal 20% max-SOUL damage to non-boss DAMNED, or 10% to BOSSES.
@@ -477,7 +477,7 @@ Spirit Board (3 SIN)
 During reveal, reduce the TARGET by 10. (Was the Black Candle; same effect.)
 
 Vial of Blood (2 SIN)
-Pick two non-boss DAMNED. The first takes 30% max-SOUL damage. The second overheals 30% max SOUL and copies the first's PERSONALITY.
+Pick two DAMNED. The first, if they are not a BOSS, takes 30% max-SOUL damage. The second overheals 30% max SOUL and copies the first's PERSONALITY.
 
 Voodoo Doll (3 SIN)
 This round, whenever you take damage, each DAMNED takes max-SOUL damage equal to the same percent of your max SOUL that you took.

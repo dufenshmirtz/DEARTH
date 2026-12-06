@@ -59,6 +59,8 @@ const PVP_TIMER_TICK_SECONDS = 5; // the clock ticks out loud for the last secon
 const PVP_ARCHANGEL_WINS = 8;
 // the reveal after the ARTIFACTS (ms, before animation speed): each ARTIFACT, the final TARGET, a CRITICAL, the damage
 const PVP_REVEAL_TIMING = { start: 700, artifact: 1150, target: 1100, critical: 1300, damage: 1500 };
+// a CRITICAL (first or final TARGET hit exactly): every other player loses this much SOUL
+const PVP_CRITICAL_DAMAGE = 5;
 // arcade ARTIFACT sounds for the PvP ARTIFACTS (ARTIFACT_SFX ids); Demon Bowl borrows the chalice
 const PVP_ARTIFACT_SFX = { pulse: "a22", rise: "a6", sink: "a14", shield: "a12", markBest: "a15", jam: "a9" };
 // The PvP rules, as commandments (Rules button on the host and the phones). Translated where shown.
@@ -66,7 +68,7 @@ const PVP_COMMANDMENTS = [
   "Thou shalt guess a whole number from 0 to 100, and tell no one.",
   "The TARGET is the average of all guesses, times the MODIFIER.",
   "For every step thou art from the final TARGET, thou shalt lose 1 SOUL.",
-  "Strike the TARGET exactly and every other player loses 5 SOUL: once for the first TARGET, once more for the final.",
+  "Strike the first TARGET exactly and every other player loses 5 SOUL at once, before the ARTIFACTS; whoso falls to it shall choose none. Strike the final TARGET exactly and they lose 5 more.",
   "When the first TARGET is shown, thou shalt choose one of two ARTIFACTS. Each one casts only half of the time.",
   "Whoso skips an ARTIFACT, his next one shall cast for certain.",
   "The MODIFIER changes every 3 rounds, and whenever the TARGET reaches 100.",
@@ -227,7 +229,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Valefor",
     price: 12,
-    description: "When a DAMNED dies, gain a random ARTIFACT with 0 sell value if you have room. ELITE gives +1 random ARTIFACT each level."
+    description: "Every time a DAMNED is eliminated you get 1-2 ARTIFACTS with 0 sell value. ELITE increases the sell value of the ARTIFACTS by 2 SIN per ELITE level."
   },
   p12: {
     id: "p12",
@@ -248,7 +250,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Leraje",
     price: 12,
-    description: "At the start of each round, change a random DAMNED's personality to STUBBORN. When you press READY, deal 20 damage to that DAMNED. If that damage eliminates them, gain 8 SIN. ELITE multiplies the damage by x1.5 each level, rounded up, and increases the SIN payout by +20%."
+    description: "When you hit READY, change a random DAMNED's personality to STUBBORN and deal 20 damage to them. ELITE increases the damage dealt by 1.5 times each level."
   },
   p15: {
     id: "p15",
@@ -396,7 +398,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Forneus",
     price: 15,
-    description: "At end of round, the two highest BOUNTY DAMNED gain +1 BOUNTY. ELITE levels add +1 BOUNTY."
+    description: "At end of round, the three highest BOUNTY DAMNED gain +1 BOUNTY. ELITE levels add +1 BOUNTY."
   },
   p36: {
     id: "p36",
@@ -531,7 +533,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Zepar",
     price: 12,
-    description: "When revealed DAMNED take TARGET-difference damage, each adjacent DAMNED takes that much damage too. ELITE multiplies the echoed damage by x1.5 each level, rounded up."
+    description: "BOSS guesses can be revealed. At the end of every round, revealed DAMNED take damage equal to half their guess's difference from your guess. ELITE multiplies the damage by x1.5 each level, rounded up."
   },
   p55: {
     id: "p55",
@@ -616,7 +618,7 @@ const ITEMS = {
     name: "Seal of Naberius",
     price: 12,
     description:
-      "At end of round, each revealed DAMNED with a guess lower than yours takes 15 damage, and each with a guess higher than yours gives you 2 SIN. ELITE multiplies only the damage by x1.5 each level, rounded up."
+      "BOSS guesses can be revealed. At end of round, each revealed DAMNED with a guess lower than yours takes 15 damage, and each with a guess higher than yours gives you 2 SIN. ELITE multiplies only the damage by x1.5 each level, rounded up."
   },
   p66: {
     id: "p66",
@@ -653,7 +655,7 @@ const ITEMS = {
   p70: {
     id: "p70",
     type: "passive",
-    name: "1st Pentacle of the Moon",
+    name: "First Pentacle of the Moon",
     price: 12,
     description:
       "Sacrificial Dagger deals 10 extra flat damage and appears twice as often in Devil's Offerings. ELITE multiplies the flat damage by x1.5 each level, rounded up."
@@ -679,7 +681,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Asmoday",
     price: 12,
-    description: "When a DAMNED dies from excess damage, split that excess damage equally among the other living enemies. ELITE multiplies the excess damage split by x1.5 each level, rounded up."
+    description: "When a DAMNED dies from excess damage, up to twice per round, that excess damage is distributed equally amongst all other living DAMNED. ELITE multiplies the excess damage split by x1.5 each level, rounded up."
   },
   p74: {
     id: "p74",
@@ -826,7 +828,7 @@ const ITEMS = {
     type: "passive",
     name: "Fourth Pentacle of Saturn",
     price: 16,
-    description: "When you press READY, 30% chance that every revealed DAMNED deals 10 damage to every other revealed DAMNED. ELITE adds +5% chance, capped at 80%."
+    description: "When you press READY, 30% chance that all revealed DAMNED take 10 damage for every revealed DAMNED. ELITE adds +5% chance, capped at 80%."
   },
   p96: {
     id: "p96",
@@ -917,7 +919,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Valac",
     price: 15,
-    description: "If 4 DAMNED are eliminated in a round and the only living DAMNED is not a BOSS, it is eliminated too. ELITE makes MASSACRES give +2 SIN each level."
+    description: "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40% max-SOUL damage. ELITE makes MASSACRES give +4 SIN each level."
   },
   // the Trinity SEALS: sold apart, but every one you own shares a single SEAL slot (see TRINITY_SEAL_IDS)
   p131: {
@@ -941,7 +943,7 @@ const ITEMS = {
     price: 33,
     description: "When you press READY, one of ten is cast at random: +5 MEMORY to every DAMNED; double 2 random BOUNTIES; reveal 4 DAMNED guesses next round; 3 copies of one ARTIFACT; your guess is CRITICAL; 4 DAMNED turn STUBBORN; the next SEAL offer is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or a 50% chance the next offerings hold one of the Trinity SEALS you are missing (with all three: heal 3 SOUL). Shares one SEAL slot with the other Trinity SEALS (together, the Seal of God). Cannot be upgraded."
   },
-  // Seal of Amy: the Goetic SEAL of the demon Amy (its old Sacrificial Dagger effect is now the 1st Pentacle of the Moon)
+  // Seal of Amy: the Goetic SEAL of the demon Amy (its old Sacrificial Dagger effect is now the First Pentacle of the Moon)
   p134: {
     id: "p134",
     type: "passive",
@@ -953,7 +955,7 @@ const ITEMS = {
   p135: {
     id: "p135",
     type: "passive",
-    name: "2nd Pentacle of the Moon",
+    name: "Second Pentacle of the Moon",
     price: 12,
     description:
       "Funeral Coin no longer pays you SIN: it spreads 6 to 16 BOUNTY randomly among the DAMNED instead, and appears twice as often in Devil's Offerings. ELITE adds +4 BOUNTY to the spread each level."
@@ -961,7 +963,7 @@ const ITEMS = {
   p136: {
     id: "p136",
     type: "passive",
-    name: "3rd Pentacle of the Moon",
+    name: "Third Pentacle of the Moon",
     price: 12,
     description:
       "The DAMNED you pick with Inverted Cross also has its guess pushed away from the final TARGET by 1 for every MEMORY it has. Inverted Cross appears twice as often in Devil's Offerings. ELITE gives that DAMNED +3 MEMORY each level before it is pushed."
@@ -969,7 +971,7 @@ const ITEMS = {
   p137: {
     id: "p137",
     type: "passive",
-    name: "4th Pentacle of the Moon",
+    name: "Fourth Pentacle of the Moon",
     price: 12,
     description:
       "Every Cursed Chalice you use also makes your CRITICAL deal +12 damage this round, and Cursed Chalice appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 each level, rounded up."
@@ -977,15 +979,15 @@ const ITEMS = {
   p138: {
     id: "p138",
     type: "passive",
-    name: "5th Pentacle of the Moon",
+    name: "Fifth Pentacle of the Moon",
     price: 12,
     description:
-      "Mummified Lamb can reveal BOSSES. Mummified Lamb appears twice as often in Devil's Offerings. ELITE adds +3 BOUNTY to the Lamb each level."
+      "BOSS guesses can be revealed. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take 20 damage. Mummified Lamb appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 and adds +3 BOUNTY to the Lamb each level."
   },
   p139: {
     id: "p139",
     type: "passive",
-    name: "6th Pentacle of the Moon",
+    name: "Sixth Pentacle of the Moon",
     price: 12,
     description:
       "Vial of Blood eliminates the first DAMNED instead, and the second overheals by the SOUL the first had left and becomes STUBBORN instead of copying its PERSONALITY. Vial of Blood appears twice as often in Devil's Offerings. ELITE gives the second DAMNED +5 BOUNTY each level."
@@ -995,7 +997,7 @@ const ITEMS = {
   p140: {
     id: "p140",
     type: "passive",
-    name: "1st Pentacle of Mars",
+    name: "First Pentacle of Mars",
     price: 12,
     description:
       "At the start of every round, a random DAMNED gets 1 POISON for every 80 max SOUL it has (at least 1). Each POISON deals 5 damage at the end of every round. ELITE lowers the SOUL needed by 25% each level."
@@ -1003,7 +1005,7 @@ const ITEMS = {
   p141: {
     id: "p141",
     type: "passive",
-    name: "2nd Pentacle of Mars",
+    name: "Second Pentacle of Mars",
     price: 12,
     description:
       "At the start of every round, a random DAMNED gets 1 POISON for every 5 MEMORY it has. Each POISON deals 5 damage at the end of every round. ELITE gives that DAMNED +2 POISON each level."
@@ -1011,7 +1013,7 @@ const ITEMS = {
   p142: {
     id: "p142",
     type: "passive",
-    name: "3rd Pentacle of Mars",
+    name: "Third Pentacle of Mars",
     price: 12,
     description:
       "When you score a CRITICAL, every DAMNED gets 1 POISON. When a DAMNED with POISON is eliminated, half its POISON (rounded down) spreads randomly to the other DAMNED, BOSSES first. Each POISON deals 5 damage at the end of every round. ELITE adds +1 POISON to each DAMNED on your CRITICAL each level."
@@ -1019,7 +1021,7 @@ const ITEMS = {
   p143: {
     id: "p143",
     type: "passive",
-    name: "4th Pentacle of Mars",
+    name: "Fourth Pentacle of Mars",
     price: 12,
     description:
       "At the start of every round, every revealed DAMNED gets 2 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +2 damage each level."
@@ -1027,7 +1029,7 @@ const ITEMS = {
   p144: {
     id: "p144",
     type: "passive",
-    name: "5th Pentacle of Mars",
+    name: "Fifth Pentacle of Mars",
     price: 12,
     description:
       "Whenever a DAMNED gains BOUNTY, it gets 1 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +1 damage each level."
@@ -1035,7 +1037,7 @@ const ITEMS = {
   p145: {
     id: "p145",
     type: "passive",
-    name: "6th Pentacle of Mars",
+    name: "Sixth Pentacle of Mars",
     price: 12,
     description:
       "At the end of every round, every STUBBORN DAMNED gets 1 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +1 damage each level."
@@ -1043,7 +1045,7 @@ const ITEMS = {
   p146: {
     id: "p146",
     type: "passive",
-    name: "7th Pentacle of Mars",
+    name: "Seventh Pentacle of Mars",
     price: 12,
     description:
       "At the end of every round, the two DAMNED with the most POISON take 15 damage, lose 1 POISON, and give 1 POISON to each DAMNED beside them. If no DAMNED has POISON, two random DAMNED get 1 POISON instead. Each POISON deals 5 damage at the end of every round. ELITE: x1.5 damage each level."
@@ -1095,7 +1097,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Anael",
     price: 15,
-    description: "Every 20 ARTIFACTS used, this SEAL gains +1 damage. After that, every ARTIFACT used deals its current damage to all DAMNED. Cannot be upgraded."
+    description: "Every 14 ARTIFACTS used, this SEAL gains +1 damage. After that, every ARTIFACT used deals its current damage to all DAMNED. Cannot be upgraded."
   },
   p104: {
     id: "p104",
@@ -1179,7 +1181,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Shax",
     price: 11,
-    description: "In a round where you hit CRITICAL, every DAMNED that dies gives you 2 extra SIN. ELITE increases the SIN by +20% each level, rounded up."
+    description: "In a round where you hit CRITICAL, every DAMNED that dies gives you 3 extra SIN. ELITE increases the SIN by +20% each level, rounded up."
   },
   p118: {
     id: "p118",
@@ -1263,7 +1265,7 @@ const ITEMS = {
     type: "active",
     name: "Vial of Blood",
     price: 2,
-    description: "Pick two non-boss DAMNED. The first takes 30% max-SOUL damage. The second overheals 30% max SOUL and copies the first's PERSONALITY."
+    description: "Pick two DAMNED. The first, if they are not a BOSS, takes 30% max-SOUL damage. The second overheals 30% max SOUL and copies the first's PERSONALITY."
   },
   a12: {
     id: "a12",
@@ -1326,7 +1328,7 @@ const ITEMS = {
     type: "active",
     name: "Mummified Lamb",
     price: 2,
-    description: "Pick a DAMNED. Next round, reveal its guess and give it +3 BOUNTY. It can't reveal a BOSS."
+    description: "Pick a DAMNED. Next round, reveal its guess and give it +3 BOUNTY."
   },
   a26: {
     id: "a26",
@@ -1551,13 +1553,15 @@ const POISON_DAMAGE_PER_STACK = 5;
 // former Goetic SEALS whose demons went to newer SEALS; drawn with the old self-stacking art for now
 const SPECIAL_SEAL_IDS = new Set();
 const SELF_STACKING_SEAL_IDS = new Set(["p98", "p99", "p100", "p101", "p102", "p103", "p109"]);
+// Seal of Anael: it gains +1 damage every this many ARTIFACTS used
+const ANAEL_ARTIFACT_STEP = 14;
 const SELF_STACKING_SEAL_SPECS = {
   p98: { key: "critical", label: "Player CRITICAL", increment: 3 },
   p99: { key: "memoryOverTen", label: "Non-boss MEMORY over 10", increment: 2 },
   p100: { key: "bountySum", label: "Regular BOUNTY sum over 40", increment: 1 },
   p101: { key: "pentakill", label: "MASSACRE", increment: 20 },
   p102: { key: "revealedDeath", label: "Revealed death", increment: 1 },
-  p103: { key: "artifactThreshold", label: "20 ARTIFACT uses", increment: 1 },
+  p103: { key: "artifactThreshold", label: "14 ARTIFACT uses", increment: 1 },
   p109: { key: "stubbornDeath", label: "STUBBORN death", increment: 1 }
 };
 const ACTIVE_IDS = [
@@ -2008,7 +2012,7 @@ const PYROS_GIFT_PASSIVES = {
   },
   spite: {
     name: "Sulphur",
-    description: "While this Pyros Gift is alive, every time you use an ARTIFACT, you take 3 damage."
+    description: "While this Pyros Gift is alive, every time you use an ARTIFACT, you take 2 damage."
   },
   wideCrit: {
     name: "Fortis",
@@ -2020,7 +2024,7 @@ const PYROS_GIFT_PASSIVES = {
   },
   lamb: {
     name: "Vitaea",
-    description: "When this Pyros Gift dies, all other DAMNED gain 10 SOUL."
+    description: "When this Pyros Gift dies, all other DAMNED gain 16 SOUL."
   }
 };
 const PYROS_GIFT_KEYS = Object.keys(PYROS_GIFT_PASSIVES);
@@ -2356,6 +2360,8 @@ let pvpPollTimer = null;
 let pvpAutoTimer = null;
 let pvpClockTimer = null; // the PvP phase clock's ticker (08-pvp.js)
 let pvpLastClockSecond = null;
+// the last command applied from each phone (08-pvp.js, pvpImportCommands)
+const pvpHandledCommandSeq = new Map();
 let soundtrackAudio = null;
 let sealPurchaseSfx = null;
 let guessSfx = null;

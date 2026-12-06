@@ -135,30 +135,29 @@ function applyOrderedPenaltyPassiveDamage(activeBotList, botDamages, botDamageSo
   });
 }
 
-function applyZeparAdjacentTargetDifferenceDamage(botDamages, botDamageSources) {
+// Seal of Zepar: at the end of the round every revealed DAMNED takes half its guess's difference from
+// your guess, rounded up (x1.5 per ELITE level; once per reveal stack with Pyros)
+function applyZeparRevealedGuessDamage(botDamages, botDamageSources) {
   const entries = orderedPassiveEffectEntries("p54");
   const round = state.roundState;
   if (!round || !entries.length) return;
-  const revealedDamageSources = activeBots()
-    .filter((bot) => bot.revealedByPassive)
-    .map((bot) => ({ bot, damage: Math.max(0, Math.ceil(botDamages.get(bot.id) || 0)) }))
-    .filter((entry) => entry.damage > 0);
-  if (!revealedDamageSources.length) return;
+  const playerGuess = round.playerEffectiveGuess;
+  if (!Number.isFinite(playerGuess)) return;
   entries.forEach((entry) => {
-    let echoed = false;
-    revealedDamageSources.forEach(({ bot: sourceBot, damage }) => {
-      const targets = adjacentLivingBots(sourceBot);
-      if (!targets.length) return;
-      const echoedDamage = passiveEntryFlatDamage(entry, damage) * revealMultiplicity(sourceBot);
-      targets.forEach((bot) => {
-        addPendingBotDamage(botDamages, botDamageSources, bot, echoedDamage, "Seal of Zepar", false);
+    let hit = false;
+    activeBots()
+      .filter((bot) => bot.revealedByPassive)
+      .forEach((bot) => {
+        const guess = round.botEffectiveGuesses.get(bot.id);
+        if (!Number.isFinite(guess)) return;
+        const half = Math.ceil(Math.abs(guess - playerGuess) / 2);
+        if (half <= 0) return;
+        const damage = passiveEntryFlatDamage(entry, half) * revealMultiplicity(bot);
+        addPendingBotDamage(botDamages, botDamageSources, bot, damage, "Seal of Zepar");
+        round.roundEvents.push(`Seal of Zepar dealt ${damage} damage to revealed ${bot.name}, half its guess's difference from yours.`);
+        hit = true;
       });
-      echoed = true;
-      round.roundEvents.push(`Seal of Zepar echoed ${echoedDamage} damage from revealed ${sourceBot.name} to adjacent DAMNED.`);
-    });
-    if (echoed) {
-      markPassiveEntryTriggered(entry);
-    }
+    if (hit) markPassiveEntryTriggered(entry);
   });
 }
 
@@ -359,7 +358,7 @@ function applyPenalties() {
   // Gabriel: every CRITICAL, yours or a DAMNED's
   criticals.forEach(() => applyArchangelTrigger("gabriel", 3, "a CRITICAL", addPlayerDamage));
   if (playerCritThisRound) {
-    // 3rd Pentacle of Mars: your CRITICAL gives every DAMNED POISON (ELITE +1 each level)
+    // Third Pentacle of Mars: your CRITICAL gives every DAMNED POISON (ELITE +1 each level)
     orderedPassiveEffectEntries("p142").forEach((entry) => {
       const amount = 1 + passiveEntryEliteLevels(entry);
       // (applyPenalties has its own activeBots list, so read the living DAMNED directly)
@@ -480,7 +479,7 @@ function applyPenalties() {
     markPassiveEntryTriggered(trinityEntry("p131"));
     round.roundEvents.push(`${ITEMS.p131.name} turned every DAMNED's TARGET difference into % of max SOUL.`);
   }
-  applyZeparAdjacentTargetDifferenceDamage(targetBotDamages, targetBotDamageSources);
+  applyZeparRevealedGuessDamage(targetBotDamages, targetBotDamageSources);
 
   if (round.playerDamageReduction) {
     const beforeReduction = playerDamage;
@@ -565,7 +564,7 @@ function applyPenalties() {
   addLog("Penalties applied. Advance when ready.");
 }
 
-// 3rd Pentacle of the Moon: every Inverted Cross target's guess is pushed away from the final TARGET by 1 per MEMORY
+// Third Pentacle of the Moon: every Inverted Cross target's guess is pushed away from the final TARGET by 1 per MEMORY
 // it has (once per Cross used on it). Its guess no longer counts for the average, so the TARGET does not move.
 function applyMoonCrossGuessShifts() {
   const round = state.roundState;
@@ -668,7 +667,7 @@ function playerCriticalFlatBonus() {
   return ascendingCritDamageBonus() + Math.max(0, Math.ceil(state.roundState?.selfStackingCriticalDamage || 0)) + chaliceCriticalBonus();
 }
 
-// 4th Pentacle of the Moon: flat damage added to your CRITICAL by the Cursed Chalices used this round
+// Fourth Pentacle of the Moon: flat damage added to your CRITICAL by the Cursed Chalices used this round
 function chaliceCriticalBonus() {
   return Math.max(0, Math.ceil(state.roundState?.artifactCriticalFlatBonus || 0));
 }
@@ -793,6 +792,9 @@ function equalDamageSplit(totalDamage, targets) {
   return allocations;
 }
 
+// Seal of Asmoday: up to this many deaths from excess damage spread it each round
+const ASMODAY_SPREADS_PER_ROUND = 2;
+
 function applyExcessDamageSpread(eliminations) {
   const entries = orderedPassiveEffectEntries("p73");
   if (!entries.length) return;
@@ -800,6 +802,10 @@ function applyExcessDamageSpread(eliminations) {
     const excess = Math.max(0, Math.ceil(fallen?.excessDamage || 0));
     if (excess <= 0) return;
     fallen.excessDamage = 0;
+    const round = state.roundState;
+    if (!round) return;
+    if ((round.asmodaySpreads || 0) >= ASMODAY_SPREADS_PER_ROUND) return;
+    round.asmodaySpreads = (round.asmodaySpreads || 0) + 1;
     entries.forEach((entry) => {
       const targets = activeBots().filter((bot) => bot.id !== fallen.id);
       if (!targets.length) return;
@@ -934,7 +940,7 @@ function resolveEliminatedBots(eliminated) {
 
   const lambDeaths = freshEliminations.filter((bot) => botHasPassive(bot, "lamb")).length;
   if (lambDeaths) {
-    const heal = 10 * lambDeaths;
+    const heal = 16 * lambDeaths;
     activeBots().forEach((bot) => healBot(bot, heal, `Pyros Gift: ${PYROS_GIFT_PASSIVES.lamb.name}`));
   }
 
@@ -1036,13 +1042,14 @@ function checkRoundPentakillBonus() {
   orderedPassiveEffectEntries("p130").forEach((entry) => {
     const levels = passiveEntryEliteLevels(entry);
     if (levels <= 0) return;
-    const extra = gainCredits(2 * levels, true, ITEMS.p130.name);
+    const extra = gainCredits(4 * levels, true, ITEMS.p130.name);
     markPassiveEntryTriggered(entry);
     round.roundEvents.push(`${ITEMS.p130.name} paid ${extra} extra SIN for the MASSACRE.`);
   });
 }
 
-// Seal of Valac: with 4 eliminations this round and a single non-BOSS DAMNED left alive, it is eliminated too
+// Seal of Valac: with 4 eliminations this round and a single DAMNED left alive, it is eliminated too; a BOSS left
+// alive takes 40% max-SOUL damage instead (it falls only if that is enough)
 function applyValacSweep() {
   const round = state.roundState;
   const entries = orderedPassiveEffectEntries("p130");
@@ -1051,11 +1058,18 @@ function applyValacSweep() {
   const alive = activeBots();
   if (alive.length !== 1) return;
   const last = alive[0];
-  if (last.isBoss || last.immortal) return;
+  if (last.immortal) return;
   round.valacSwept = true;
   entries.forEach((entry) => markPassiveEntryTriggered(entry));
+  const name = ITEMS.p130.name;
+  if (last.isBoss) {
+    const damage = Math.ceil((last.maxHp || 0) * 0.4);
+    damageBot(last, damage, `${name} dealt ${damage} damage to ${last.name}, the last one standing.`, name);
+    if (last.hp <= 0 && !last.eliminated) resolveEliminatedBots([last]);
+    return;
+  }
   last.hp = 0;
-  round.roundEvents.push(`${ITEMS.p130.name} eliminated ${last.name}, the last DAMNED standing.`);
+  round.roundEvents.push(`${name} eliminated ${last.name}, the last DAMNED standing.`);
   resolveEliminatedBots([last]);
 }
 
@@ -1329,7 +1343,7 @@ function applyEliminationPassives(bot) {
   applySelfStackingRevealedDeath(bot);
   applySelfStackingStubbornDeath(bot);
   orderedPassiveEffectEntries(["p9", "p11", "p19", "p30", "p32", "p33", "p34", "p38", "p42", "p53", "p87", "p88", "p108", "p117", "p142"]).forEach((entry) => {
-    // 3rd Pentacle of Mars: half the dead DAMNED's POISON (rounded down) spreads one at a time, BOSSES first
+    // Third Pentacle of Mars: half the dead DAMNED's POISON (rounded down) spreads one at a time, BOSSES first
     if (entry.id === "p142") {
       const amount = Math.floor(botPoison(bot) / 2);
       const others = activeBots().filter((other) => other.id !== bot.id && canPoisonBot(other));
@@ -1343,7 +1357,7 @@ function applyEliminationPassives(bot) {
     }
     if (entry.id === "p117") {
       if (!state.roundState?.criticalHitKeys?.has("player")) return;
-      const bonus = passiveEntryScaledValue(entry, 2);
+      const bonus = passiveEntryScaledValue(entry, 3);
       if (bonus <= 0) return;
       markPassiveEntryTriggered(entry);
       const gained = gainEliminationCredits(bonus, true, ITEMS.p117.name);
@@ -1356,16 +1370,22 @@ function applyEliminationPassives(bot) {
       return;
     }
 
+    // Seal of Valefor: 1-2 random ARTIFACTS per elimination, selling for 2 SIN per ELITE level (nothing at the first level);
+    // the ones that do not fit in a full bag are lost
     if (entry.id === "p11") {
       markPassiveEntryTriggered(entry);
-      for (let draw = 0; draw < entry.stack; draw += 1) {
+      const name = ITEMS.p11.name;
+      const sellValue = valeforSellValue(entry);
+      const count = randomInt(1, 2);
+      for (let draw = 0; draw < count; draw += 1) {
         if (state.player.actives.length >= activeInventoryLimit()) {
-        state.roundState.roundEvents.push("Seal of Valefor found an Artifact, but your Artifact inventory is full.");
-          return;
+          state.roundState.roundEvents.push(`${name} found an ARTIFACT, but your ARTIFACT inventory is full.`);
+          break;
         }
         const active = freeActiveCopy(randomFrom(ACTIVE_IDS));
+        active.sellValueOverride = sellValue;
         state.player.actives.push(active);
-      state.roundState.roundEvents.push(`Seal of Valefor found ${active.name}.`);
+        state.roundState.roundEvents.push(`${name} found ${active.name}.`);
       }
       normalizeActiveCarouselIndex();
       return;
@@ -1509,7 +1529,7 @@ function applyEliminationPassives(bot) {
 // Seal of Furfur: [divisor, damage]; multiples of 7 hit twice as hard
 const FURFUR_DIVISOR_DAMAGE = [[2, 2], [3, 3], [5, 5], [7, 14]];
 
-// every DAMNED with POISON takes poisonDamagePerStack() per stack (5, raised by ELITE 4th/5th/6th Pentacles of Mars)
+// every DAMNED with POISON takes poisonDamagePerStack() per stack (5, raised by ELITE Fourth/Fifth/Sixth Pentacles of Mars)
 function applyPoisonDamage() {
   const poisoned = activeBots().filter((bot) => canPoisonBot(bot) && botPoison(bot) > 0);
   if (!poisoned.length) return;
@@ -1525,7 +1545,7 @@ function applyPoisonDamage() {
   });
 }
 
-// 7th Pentacle of Mars: the two DAMNED with the most POISON take 15 damage (ELITE x1.5), lose 1 POISON and give 1
+// Seventh Pentacle of Mars: the two DAMNED with the most POISON take 15 damage (ELITE x1.5), lose 1 POISON and give 1
 // POISON to each DAMNED beside them; with no POISON anywhere, two random DAMNED get 1 POISON instead
 function applyMarsSeventhPentacle(entry) {
   const name = ITEMS.p146.name;
@@ -1550,7 +1570,7 @@ function applyMarsSeventhPentacle(entry) {
 
 function applyEndOfRoundPassiveDamageInOrder() {
   orderedPassiveEffectEntries(["p1", "p68", "p12", "p17", "p52", "p21", "p31", "p40", "p56", "p111", "p61", "p65", "p84", "p85", "p89", "p105", "p106", "p112", "p113", "p115", "p118", "p129", "p131", "p145", "p146"]).forEach((entry) => {
-    // 6th Pentacle of Mars: every STUBBORN DAMNED gets 1 POISON
+    // Sixth Pentacle of Mars: every STUBBORN DAMNED gets 1 POISON
     if (entry.id === "p145") {
       const stubborn = activeBots().filter((bot) => canPoisonBot(bot) && hasPersonality(bot, "Stubborn"));
       if (!stubborn.length) return;
@@ -1988,7 +2008,7 @@ function applyInflationEngine() {
   entries.forEach((entry) => {
     const targets = activeBots()
       .sort((left, right) => botSin(right) - botSin(left) || left.id - right.id)
-      .slice(0, 2);
+      .slice(0, 3);
     if (!targets.length) return;
     const bonus = Math.max(1, entry.stack || 1);
     markPassiveEntryTriggered(entry);
@@ -1999,7 +2019,7 @@ function applyInflationEngine() {
       });
       totalBonus += result.gained;
     });
-    if (totalBonus > 0) state.roundState.roundEvents.push(`Seal of Forneus added ${totalBonus} total BOUNTY to the two richest DAMNED.`);
+    if (totalBonus > 0) state.roundState.roundEvents.push(`Seal of Forneus added ${totalBonus} total BOUNTY to the three richest DAMNED.`);
   });
 }
 

@@ -283,7 +283,7 @@ function passiveStack(id) {
 }
 
 // ---------- POISON (Poison SEALS, the Pentacles of Mars) ----------
-// A DAMNED's POISON stacks live on bot.poisonCounters. They stay until it dies (the 7th Pentacle removes one at a
+// A DAMNED's POISON stacks live on bot.poisonCounters. They stay until it dies (the Seventh Pentacle removes one at a
 // time) and deal poisonDamagePerStack() damage each at the end of every round, even after the SEALS are sold.
 function botPoison(bot) {
   return Math.max(0, Math.ceil(bot?.poisonCounters || 0));
@@ -315,7 +315,7 @@ function poisonCreditSealId(sealId) {
   return sealId;
 }
 
-// take POISON away (7th Pentacle of Mars), from the SEAL that gave the most first
+// take POISON away (Seventh Pentacle of Mars), from the SEAL that gave the most first
 function removeBotPoison(bot, amount) {
   let left = Math.min(botPoison(bot), Math.max(0, Math.ceil(amount || 0)));
   bot.poisonCounters = botPoison(bot) - left;
@@ -388,12 +388,12 @@ function poisonDamagePerStack() {
   return POISON_DAMAGE_PER_STACK + poisonDamageBonusEntries().reduce((sum, part) => sum + part.bonus, 0);
 }
 
-// 1st Pentacle of Mars: max SOUL per POISON (80, ELITE -25% each level, never below 1)
+// First Pentacle of Mars: max SOUL per POISON (80, ELITE -25% each level, never below 1)
 function marsHealthPerPoison(entry) {
   return Math.max(1, Math.round(80 * Math.pow(0.75, entry ? passiveEntryEliteLevels(entry) : 0)));
 }
 
-// 5th Pentacle of Mars: a DAMNED that gains BOUNTY gets 1 POISON
+// Fifth Pentacle of Mars: a DAMNED that gains BOUNTY gets 1 POISON
 function applyBountyPoison(bot) {
   const entry = poisonSealEntry("p144");
   if (!entry || !state.roundState) return;
@@ -412,6 +412,11 @@ function artifactSealEntry(artifactId) {
 function artifactSealLevels(artifactId) {
   const entry = artifactSealEntry(artifactId);
   return entry ? passiveEntryEliteLevels(entry) : 0;
+}
+
+// Seal of Valefor: what its ARTIFACTS sell for, 2 SIN per ELITE level (a SEAL item or an effect entry)
+function valeforSellValue(itemOrEntry) {
+  return 2 * passiveEntryEliteLevels(itemOrEntry);
 }
 
 function eliteLevels(idOrItem) {
@@ -1057,7 +1062,7 @@ function veparAdjacentDamage(idOrItem) {
   return flatDamageValue(idOrItem, 8);
 }
 
-// Fourth Pentacle of Saturn: what each revealed DAMNED deals to every other revealed DAMNED (ELITE raises the chance)
+// Fourth Pentacle of Saturn: each revealed DAMNED takes this for every revealed DAMNED (ELITE raises the chance)
 const SATURN_FOURTH_DAMAGE = 10;
 
 // the worst guess penalty is 10% max SOUL
@@ -1197,17 +1202,24 @@ function hauresRebirthSin(entry) {
   return 4 * passiveEntryEliteLevels(entry);
 }
 
-// 4th Pentacle of the Moon: each Cursed Chalice adds flat damage to your CRITICAL this round (12, ELITE x1.5 each level)
+// Fourth Pentacle of the Moon: each Cursed Chalice adds flat damage to your CRITICAL this round (12, ELITE x1.5 each level)
 function moonChaliceCriticalDamage(entry = artifactSealEntry("a22")) {
   return entry ? passiveEntryFlatDamage(entry, 12) : 0;
 }
 
-// 5th Pentacle of the Moon: Mummified Lamb can reveal BOSSES; ELITE adds +3 BOUNTY to the Lamb each level
+// Fifth Pentacle of the Moon: Mummified Lamb on a DAMNED revealed this round deals 20 (ELITE x1.5 each level)
+const MOON_LAMB_DAMAGE = 20;
+
+function moonLambDamage(bot, entry = artifactSealEntry("a25")) {
+  if (!entry || !bot) return 0;
+  return passiveEntryFlatDamage(entry, MOON_LAMB_DAMAGE);
+}
+
 function moonLambBountyBonus(entry = artifactSealEntry("a25")) {
   return entry ? 3 * passiveEntryEliteLevels(entry) : 0;
 }
 
-// 2nd Pentacle of the Moon: Funeral Coin's BOUNTY spread (6-16, ELITE +4 each level)
+// Second Pentacle of the Moon: Funeral Coin's BOUNTY spread (6-16, ELITE +4 each level)
 function moonCoinSpreadRange(entry = artifactSealEntry("a10")) {
   const bonus = entry ? 4 * passiveEntryEliteLevels(entry) : 0;
   return { min: 6 + bonus, max: 16 + bonus };

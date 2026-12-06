@@ -291,13 +291,8 @@ LOCALES["el"] = {
   "At end of round, every non-BOSS DAMNED with more than {n1} MEMORY gains +{n2} BOUNTY and takes {n3} damage.": "Στο τέλος του γύρου, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που δεν είναι BOSS και έχει περισσότερη από {n1} ΜΝΗΜΗ κερδίζει +{n2} ΦΟΡΤΙΟ και δέχεται {n3} ζημιά.",
   "ELITE redirects +{n1}% more each level.": "Το ΕΛΙΤ μεταφέρει +{n1}% περισσότερο ανά επίπεδο.",
   "If a BOSS is active, revealed or not, it takes all of it instead.": "Αν υπάρχει ενεργό BOSS, αποκαλυμμένο ή όχι, τη δέχεται όλη εκείνο.",
-  "It can't reveal a BOSS.": "Δεν μπορεί να αποκαλύψει BOSS.",
   "A DAMNED with the same guess as you takes it too.": "Ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ με την ίδια μαντεψιά με σένα τη δέχεται κι αυτός.",
   "At end of round, each revealed DAMNED with a guess lower than yours takes {n1} damage, and each with a guess higher than yours gives you {n2} SIN.": "Στο τέλος του γύρου, κάθε αποκαλυμμένος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ με μαντεψιά μικρότερη από τη δική σου δέχεται {n1} ζημιά, και κάθε ένας με μεγαλύτερη σου δίνει {n2} ΑΜΑΡΤΙΑ.",
-  "Mummified Lamb can reveal BOSSES.": "Ο Μουμιοποιημένος Αμνός μπορεί να αποκαλύψει BOSS.",
-  "ELITE adds +{n1} BOUNTY to the Lamb each level.": "Το ΕΛΙΤ προσθέτει +{n1} ΦΟΡΤΙΟ στον Αμνό, ανά επίπεδο.",
-  "Mummified Lamb can reveal BOSSES, and gives its DAMNED +{n1} BOUNTY.": "Ο Μουμιοποιημένος Αμνός μπορεί να αποκαλύψει BOSS και δίνει στον ΚΑΤΑΔΙΚΑΣΜΕΝΟ του +{n1} ΦΟΡΤΙΟ.",
-  "It can reveal a BOSS.": "Μπορεί να αποκαλύψει BOSS.",
   "SIN": "ΑΜΑΡΤΙΑ",
   "SOUL": "ΨΥΧΗ",
   "DAMNED": "ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ",
@@ -440,19 +435,19 @@ LOCALES["el"] = {
   "+{n1} CRITICAL range for the round.": "+{n1} εύρος CRITICAL για τον γύρο.",
   "+{n1} SOUL": "+{n1} ΨΥΧΗ",
   "...That name.": "...Αυτό το όνομα.",
-  "1st Pentacle of Mars": "1ο Πεντάκλο του Άρη",
-  "1st Pentacle of the Moon": "1ο Πεντάκλο της Σελήνης",
-  "2nd Pentacle of Mars": "2ο Πεντάκλο του Άρη",
-  "2nd Pentacle of the Moon": "2ο Πεντάκλο της Σελήνης",
-  "3rd Pentacle of Mars": "3ο Πεντάκλο του Άρη",
-  "3rd Pentacle of the Moon": "3ο Πεντάκλο της Σελήνης",
-  "4th Pentacle of Mars": "4ο Πεντάκλο του Άρη",
-  "4th Pentacle of the Moon": "4ο Πεντάκλο της Σελήνης",
-  "5th Pentacle of Mars": "5ο Πεντάκλο του Άρη",
-  "5th Pentacle of the Moon": "5ο Πεντάκλο της Σελήνης",
-  "6th Pentacle of Mars": "6ο Πεντάκλο του Άρη",
-  "6th Pentacle of the Moon": "6ο Πεντάκλο της Σελήνης",
-  "7th Pentacle of Mars": "7ο Πεντάκλο του Άρη",
+  "First Pentacle of Mars": "Πρώτο Πεντάκλο του Άρη",
+  "First Pentacle of the Moon": "Πρώτο Πεντάκλο της Σελήνης",
+  "Second Pentacle of Mars": "Δεύτερο Πεντάκλο του Άρη",
+  "Second Pentacle of the Moon": "Δεύτερο Πεντάκλο της Σελήνης",
+  "Third Pentacle of Mars": "Τρίτο Πεντάκλο του Άρη",
+  "Third Pentacle of the Moon": "Τρίτο Πεντάκλο της Σελήνης",
+  "Fourth Pentacle of Mars": "Τέταρτο Πεντάκλο του Άρη",
+  "Fourth Pentacle of the Moon": "Τέταρτο Πεντάκλο της Σελήνης",
+  "Fifth Pentacle of Mars": "Πέμπτο Πεντάκλο του Άρη",
+  "Fifth Pentacle of the Moon": "Πέμπτο Πεντάκλο της Σελήνης",
+  "Sixth Pentacle of Mars": "Έκτο Πεντάκλο του Άρη",
+  "Sixth Pentacle of the Moon": "Έκτο Πεντάκλο της Σελήνης",
+  "Seventh Pentacle of Mars": "Έβδομο Πεντάκλο του Άρη",
   "A CRITICAL.": "Ένα CRITICAL.",
   "A DAMNED with the same PERSONALITY twice is affected twice by effects that target that PERSONALITY.": "Ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ με την ίδια ΠΡΟΣΩΠΙΚΟΤΗΤΑ δύο φορές επηρεάζεται δύο φορές από τα εφέ που στοχεύουν αυτή την ΠΡΟΣΩΠΙΚΟΤΗΤΑ.",
   "A discount, for the poet.": "Έκπτωση, για τον ποιητή.",
@@ -532,7 +527,7 @@ LOCALES["el"] = {
   "At end of round, revealed DAMNED take damage equal to half their guess.": "Στο τέλος του γύρου, οι αποκαλυμμένοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται ζημιά ίση με τη μισή μαντεψιά τους.",
   "At end of round, revealed DAMNED take {n1}x half their guess as damage.": "Στο τέλος του γύρου, οι αποκαλυμμένοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται {n1}x τη μισή μαντεψιά τους ως ζημιά.",
   "At end of round, spread {n1} damage randomly among enemies.": "Στο τέλος του γύρου, μοίρασε τυχαία {n1} ζημιά στους εχθρούς.",
-  "At end of round, the two highest BOUNTY DAMNED gain +{n1} BOUNTY.": "Στο τέλος του γύρου, οι δύο ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ με το μεγαλύτερο ΦΟΡΤΙΟ παίρνουν +{n1} ΦΟΡΤΙΟ.",
+  "At end of round, the three highest BOUNTY DAMNED gain +{n1} BOUNTY.": "Στο τέλος του γύρου, οι τρεις ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ με το μεγαλύτερο ΦΟΡΤΙΟ παίρνουν +{n1} ΦΟΡΤΙΟ.",
   "At end of round, this SEAL's sell value increases by {n1}.": "Στο τέλος του γύρου, η τιμή πώλησης αυτής της ΣΦΡΑΓΙΔΑΣ ανεβαίνει κατά {n1}.",
   "At end of round, two random DAMNED take damage equal to their BOUNTY.": "Στο τέλος του γύρου, δύο τυχαίοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται ζημιά ίση με το ΦΟΡΤΙΟ τους.",
   "At end of round, two random DAMNED take {n1}x their BOUNTY as damage.": "Στο τέλος του γύρου, δύο τυχαίοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται {n1}x το ΦΟΡΤΙΟ τους ως ζημιά.",
@@ -547,7 +542,6 @@ LOCALES["el"] = {
   "At the end of every round, every STUBBORN DAMNED gets {n1} POISON.": "Στο τέλος κάθε γύρου, κάθε ΠΕΙΣΜΑΤΑΡΗΣ ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει {n1} ΔΗΛΗΤΗΡΙΟ.",
   "At the end of every round, one random DAMNED personality changes to STUBBORN.": "Στο τέλος κάθε γύρου, η προσωπικότητα ενός τυχαίου ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ γίνεται ΠΕΙΣΜΑΤΑΡΗΣ.",
   "At the end of every round, the two DAMNED with the most POISON take {n1} damage, lose {n2} POISON, and give {n3} POISON to each DAMNED beside them.": "Στο τέλος κάθε γύρου, οι δύο ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ με το περισσότερο ΔΗΛΗΤΗΡΙΟ δέχονται {n1} ζημιά, χάνουν {n2} ΔΗΛΗΤΗΡΙΟ και δίνουν {n3} ΔΗΛΗΤΗΡΙΟ σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ δίπλα τους.",
-  "At the start of each round, change a random DAMNED's personality to STUBBORN.": "Στην αρχή κάθε γύρου, η προσωπικότητα ενός τυχαίου ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ γίνεται ΠΕΙΣΜΑΤΑΡΗΣ.",
   "At the start of each round, mark a DAMNED until round end.": "Στην αρχή κάθε γύρου, σημάδεψε έναν ΚΑΤΑΔΙΚΑΣΜΕΝΟ μέχρι το τέλος του γύρου.",
   "At the start of every round, a random DAMNED gets {n1} POISON for every {n2} MEMORY it has, plus {n3}.": "Στην αρχή κάθε γύρου, ένας τυχαίος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει {n1} ΔΗΛΗΤΗΡΙΟ για κάθε {n2} ΜΝΗΜΗ που έχει, συν {n3}.",
   "At the start of every round, a random DAMNED gets {n1} POISON for every {n2} MEMORY it has.": "Στην αρχή κάθε γύρου, ένας τυχαίος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει {n1} ΔΗΛΗΤΗΡΙΟ για κάθε {n2} ΜΝΗΜΗ που έχει.",
@@ -714,7 +708,6 @@ LOCALES["el"] = {
   "ELITE gains +{n1} SIN each level whenever this happens.": "Το ΕΛΙΤ δίνει +{n1} ΑΜΑΡΤΙΑ ανά επίπεδο κάθε φορά που συμβαίνει αυτό.",
   "ELITE gives +{n1} SIN each round per upgrade.": "Το ΕΛΙΤ δίνει +{n1} ΑΜΑΡΤΙΑ κάθε γύρο ανά αναβάθμιση.",
   "ELITE gives +{n1} free MEMORY or BOUNTY with every conversion each level.": "Το ΕΛΙΤ δίνει +{n1} δωρεάν ΜΝΗΜΗ ή ΦΟΡΤΙΟ σε κάθε μετατροπή, ανά επίπεδο.",
-  "ELITE gives +{n1} random ARTIFACT each level.": "Το ΕΛΙΤ δίνει +{n1} τυχαίο ΚΕΙΜΗΛΙΟ ανά επίπεδο.",
   "ELITE gives that DAMNED +{n1} MEMORY each level before it is pushed.": "Το ΕΛΙΤ δίνει σε εκείνον τον ΚΑΤΑΔΙΚΑΣΜΕΝΟ +{n1} ΜΝΗΜΗ ανά επίπεδο πριν μετακινηθεί.",
   "ELITE gives that DAMNED +{n1} POISON each level.": "Το ΕΛΙΤ δίνει σε εκείνον τον ΚΑΤΑΔΙΚΑΣΜΕΝΟ +{n1} ΔΗΛΗΤΗΡΙΟ ανά επίπεδο.",
   "ELITE gives the second DAMNED +{n1} BOUNTY each level.": "Το ΕΛΙΤ δίνει στον δεύτερο ΚΑΤΑΔΙΚΑΣΜΕΝΟ +{n1} ΦΟΡΤΙΟ ανά επίπεδο.",
@@ -740,6 +733,13 @@ LOCALES["el"] = {
   "ELITE levels double one extra random DAMNED.": "Τα επίπεδα ΕΛΙΤ διπλασιάζουν έναν ακόμα τυχαίο ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
   "ELITE lowers the SOUL needed by {n1}% each level.": "Το ΕΛΙΤ μειώνει την ΨΥΧΗ που χρειάζεται κατά {n1}% ανά επίπεδο.",
   "ELITE makes MASSACRES give +{n1} SIN each level.": "Με το ΕΛΙΤ, τα ΜΑΚΕΛΕΙΑ δίνουν +{n1} ΑΜΑΡΤΙΑ ανά επίπεδο.",
+  "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS with {n3} sell value.": "Κάθε φορά που εξοντώνεται ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, παίρνεις {n1}-{n2} ΚΕΙΜΗΛΙΑ με αξία πώλησης {n3}.",
+  "ELITE increases the sell value of the ARTIFACTS by {n1} SIN per ELITE level.": "Το ΕΛΙΤ αυξάνει την αξία πώλησης των ΚΕΙΜΗΛΙΩΝ κατά {n1} ΑΜΑΡΤΙΑ ανά επίπεδο ΕΛΙΤ.",
+  "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS that sell for {n3} SIN.": "Κάθε φορά που εξοντώνεται ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, παίρνεις {n1}-{n2} ΚΕΙΜΗΛΙΑ που πουλιούνται για {n3} ΑΜΑΡΤΙΑ.",
+  "When you hit READY, change a random DAMNED's personality to STUBBORN and deal {n1} damage to them.": "Όταν πατάς ΕΤΟΙΜΟΣ, η προσωπικότητα ενός τυχαίου ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ γίνεται ΠΕΙΣΜΑΤΑΡΗΣ και δέχεται {n1} ζημιά.",
+  "ELITE increases the damage dealt by {n1} times each level.": "Το ΕΛΙΤ πολλαπλασιάζει τη ζημιά επί {n1} ανά επίπεδο.",
+  "If {n1} DAMNED are eliminated in a round, the last one is eliminated too.": "Αν εξοντωθούν {n1} ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ σε έναν γύρο, εξοντώνεται και ο τελευταίος.",
+  "If it was a BOSS instead, it takes {n1}% max-SOUL damage.": "Αν αντί γι' αυτό ήταν BOSS, δέχεται ζημιά {n1}% της μέγιστης ΨΥΧΗΣ.",
   "ELITE makes every POISON deal +{n1} damage each level.": "Με το ΕΛΙΤ, κάθε ΔΗΛΗΤΗΡΙΟ κάνει +{n1} ζημιά ανά επίπεδο.",
   "ELITE makes the copied SEAL resolve one level stronger each level.": "Με το ΕΛΙΤ, η ΣΦΡΑΓΙΔΑ που αντιγράφεται δουλεύει ένα επίπεδο πιο δυνατή ανά επίπεδο.",
   "ELITE makes the copied effect {n1} ELITE levels stronger each level.": "Με το ΕΛΙΤ, το εφέ που αντιγράφεται γίνεται {n1} επίπεδα ΕΛΙΤ πιο δυνατό ανά επίπεδο.",
@@ -751,7 +751,6 @@ LOCALES["el"] = {
   "ELITE multiplies the collapse damage by x{n1} each level, rounded up.": "Το ΕΛΙΤ πολλαπλασιάζει τη ζημιά της κατάρρευσης επί x{n1} ανά επίπεδο, στρογγυλεμένη προς τα πάνω.",
   "ELITE multiplies the damage by x{n1} and increases the BOUNTY gain by +{n2}%.": "Το ΕΛΙΤ πολλαπλασιάζει τη ζημιά επί x{n1} και αυξάνει το κέρδος ΦΟΡΤΙΟΥ κατά +{n2}%.",
   "ELITE multiplies the damage by x{n1} and increases the SIN gained by +{n2}% each level, rounded up.": "Το ΕΛΙΤ πολλαπλασιάζει τη ζημιά επί x{n1} και αυξάνει την ΑΜΑΡΤΙΑ που κερδίζεις κατά +{n2}% ανά επίπεδο, στρογγυλεμένα προς τα πάνω.",
-  "ELITE multiplies the damage by x{n1} each level, rounded up, and increases the SIN payout by +{n2}%.": "Το ΕΛΙΤ πολλαπλασιάζει τη ζημιά επί x{n1} ανά επίπεδο, στρογγυλεμένη προς τα πάνω, και αυξάνει την πληρωμή ΑΜΑΡΤΙΑΣ κατά +{n2}%.",
   "ELITE multiplies the damage by x{n1} each level, rounded up.": "Το ΕΛΙΤ πολλαπλασιάζει τη ζημιά επί x{n1} ανά επίπεδο, στρογγυλεμένη προς τα πάνω.",
   "ELITE multiplies the damage outcome by x{n1} each level, rounded up, and increases the SIN outcome by +{n2}%.": "Το ΕΛΙΤ πολλαπλασιάζει το αποτέλεσμα ζημιάς επί x{n1} ανά επίπεδο, στρογγυλεμένο προς τα πάνω, και αυξάνει το αποτέλεσμα ΑΜΑΡΤΙΑΣ κατά +{n2}%.",
   "ELITE multiplies the echoed damage by x{n1} each level, rounded up.": "Το ΕΛΙΤ πολλαπλασιάζει τη ζημιά της ηχούς επί x{n1} ανά επίπεδο, στρογγυλεμένη προς τα πάνω.",
@@ -894,6 +893,7 @@ LOCALES["el"] = {
   "Guess quality": "Ποιότητα μαντεψιάς",
   "Guess the same number as a revealed damned": "Μάντεψε τον ίδιο αριθμό με έναν αποκαλυμμένο καταδικασμένο",
   "Guess the same number as last round": "Μάντεψε τον ίδιο αριθμό με τον προηγούμενο γύρο",
+  "Guess the same number as last round ({n1})": "Μάντεψε τον ίδιο αριθμό με τον προηγούμενο γύρο ({n1})",
   "Guess under {n1}": "Μάντεψε κάτω από {n1}",
   "Guess what they will guess, times the MODIFIER.": "Μάντεψε τι θα μαντέψουν αυτοί, επί τον ΣΥΝΤΕΛΕΣΤΗ.",
   "Guess within {n1} of the TARGET at reveal": "Μάντεψε μέσα σε {n1} από τον ΣΤΟΧΟ στην αποκάλυψη",
@@ -984,7 +984,7 @@ LOCALES["el"] = {
   "If BOSSES are active, hit all active BOSSES and exclude BOSS MEMORY from the sum.": "Αν υπάρχουν ενεργά BOSS, χτύπα όλα τα ενεργά BOSS και άφησε τη ΜΝΗΜΗ των BOSS έξω από το άθροισμα.",
   "If He does not understand you He laughs, and the laugh is free.": "Αν δεν σε καταλάβει, γελάει, και το γέλιο είναι δωρεάν.",
   "If He names a price and you refuse it, the door is shut until you die again.": "Αν πει μια τιμή και την αρνηθείς, η πόρτα κλείνει μέχρι να ξαναπεθάνεις.",
-  "If I knew you were real I would be going to church every day, having faith and doubt not, voting conservative, being a good Samaritan, loving my neighbor, refusing premarital relations, honoring my father and my mother, trusting in the lord with all my heart, throwing rocks at heretics...": "Αν ήξερα ότι υπάρχεις θα πήγαινα στην εκκλησία κάθε μέρα, θα είχα πίστη και καμία αμφιβολία, θα ψήφιζα συντηρητικούς, θα ήμουν καλός Σαμαρείτης, θα αγαπούσα τον πλησίον μου, θα αρνιόμουν τις προγαμιαίες σχέσεις, θα τιμούσα τον πατέρα μου και τη μητέρα μου, θα εμπιστευόμουν τον κύριο με όλη μου την καρδιά, θα πετούσα πέτρες στους αιρετικούς...",
+  "If I knew you were real I would be going to church every day, having faith and doubt not, voting conservative, being a good Samaritan, loving my neighbor, hating everyone different than me, honoring my father and my mother, trusting in the lord with all my heart, throwing rocks at heretics...": "Αν ήξερα ότι υπάρχεις θα πήγαινα στην εκκλησία κάθε μέρα, θα είχα πίστη και καμία αμφιβολία, θα ψήφιζα συντηρητικούς, θα ήμουν καλός Σαμαρείτης, θα αγαπούσα τον πλησίον μου, θα μισούσα όποιον είναι διαφορετικός από μένα, θα τιμούσα τον πατέρα μου και τη μητέρα μου, θα εμπιστευόμουν τον κύριο με όλη μου την καρδιά, θα πετούσα πέτρες στους αιρετικούς...",
   "If a BOSS is active, deal {n1} damage to each active BOSS.": "Αν υπάρχει ενεργό BOSS, κάνε {n1} ζημιά σε κάθε ενεργό BOSS.",
   "If a BOSS is active, this SEAL's damage is dealt to that BOSS instead.": "Αν υπάρχει ενεργό BOSS, η ζημιά αυτής της ΣΦΡΑΓΙΔΑΣ πηγαίνει σε εκείνο το BOSS.",
   "If a BOSS is alive, all of it goes to the BOSS instead.": "Αν ζει ένα BOSS, όλη πηγαίνει σε εκείνο.",
@@ -1001,8 +1001,11 @@ LOCALES["el"] = {
   "If it was above {n1}, one random DAMNED guess becomes {n2}.": "Αν ήταν πάνω από {n1}, η μαντεψιά ενός τυχαίου ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ γίνεται {n2}.",
   "If no DAMNED has POISON, two random DAMNED get {n1} POISON instead.": "Αν κανένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δεν έχει ΔΗΛΗΤΗΡΙΟ, δύο τυχαίοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ παίρνουν αντί γι' αυτό {n1} ΔΗΛΗΤΗΡΙΟ.",
   "If no SEAL is available, it waits for the next SEAL you buy.": "Αν δεν υπάρχει διαθέσιμη ΣΦΡΑΓΙΔΑ, περιμένει την επόμενη ΣΦΡΑΓΙΔΑ που θα αγοράσεις.",
-  "If that damage eliminates them, gain {n1} SIN.": "Αν αυτή η ζημιά τον εξοντώσει, κέρδισε {n1} ΑΜΑΡΤΙΑ.",
   "If the marked DAMNED dies, its BOUNTY payout becomes double BOUNTY or {n1} SIN, whichever is greater, and you gain {n2} SIN.": "Αν ο σημαδεμένος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ πεθάνει, η πληρωμή του ΦΟΡΤΙΟΥ του γίνεται το διπλό ΦΟΡΤΙΟ ή {n1} ΑΜΑΡΤΙΑ, όποιο είναι μεγαλύτερο, και εσύ κερδίζεις {n2} ΑΜΑΡΤΙΑ.",
+  "If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take {n1} damage.": "Αν ο ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που διάλεξες αυτόν τον γύρο με τον Μουμιοποιημένο Αμνό αποκαλύφθηκε αυτόν τον γύρο, δέχεται {n1} ζημιά.",
+  "If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take {n1} damage, and the Lamb gives them +{n2} BOUNTY.": "Αν ο ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που διάλεξες αυτόν τον γύρο με τον Μουμιοποιημένο Αμνό αποκαλύφθηκε αυτόν τον γύρο, δέχεται {n1} ζημιά, και ο Αμνός του δίνει +{n2} ΦΟΡΤΙΟ.",
+  "ELITE multiplies the damage by x{n1} and adds +{n2} BOUNTY to the Lamb each level.": "Το ΕΛΙΤ πολλαπλασιάζει τη ζημιά επί x{n1} και προσθέτει +{n2} ΦΟΡΤΙΟ στον Αμνό, ανά επίπεδο.",
+  "If it is revealed this round, it also takes {n1} damage ({seal}).": "Αν αποκαλυφθεί αυτόν τον γύρο, δέχεται επίσης {n1} ζημιά ({seal}).",
   "If the rounded TARGET is a multiple of {n1}, all DAMNED take {n2} extra damage.": "Αν ο στρογγυλεμένος ΣΤΟΧΟΣ είναι πολλαπλάσιο του {n1}, όλοι οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται {n2} επιπλέον ζημιά.",
   "If the rounded TARGET is a multiple of {n1}, gain SIN equal to your current SIN.": "Αν ο στρογγυλεμένος ΣΤΟΧΟΣ είναι πολλαπλάσιο του {n1}, κέρδισε ΑΜΑΡΤΙΑ ίση με την ΑΜΑΡΤΙΑ που έχεις τώρα.",
   "If the rounded TARGET is a multiple of {n1}, gain SIN equal to {n2}% of your current SIN.": "Αν ο στρογγυλεμένος ΣΤΟΧΟΣ είναι πολλαπλάσιο του {n1}, κέρδισε ΑΜΑΡΤΙΑ ίση με το {n2}% της ΑΜΑΡΤΙΑΣ που έχεις τώρα.",
@@ -1021,7 +1024,6 @@ LOCALES["el"] = {
   "If your final effective guess is {n1}, {n2}, or {n3}, deal {n4} damage to every DAMNED, take half TARGET-difference damage, and ignore worst guess penalty damage.": "Αν η τελική πραγματική μαντεψιά σου είναι {n1}, {n2} ή {n3}, κάνε {n4} ζημιά σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ, δέξου τη μισή ζημιά διαφοράς από τον ΣΤΟΧΟ και αγνόησε τη ζημιά ποινής της χειρότερης μαντεψιάς.",
   "If your final guess is close to the TARGET, gain ladder SIN: {n1} at +/-{n2}, +{n3} per step closer, up to {n4} at +/-{n5}.": "Αν η τελική σου μαντεψιά είναι κοντά στον ΣΤΟΧΟ, κέρδισε ΑΜΑΡΤΙΑ κλιμακωτά: {n1} στο +/-{n2}, +{n3} για κάθε βήμα πιο κοντά, έως {n4} στο +/-{n5}.",
   "If your guess is exactly the TARGET when it is revealed (before ARTIFACTS change it), your next CRITICAL deals {n1}% max-SOUL damage instead of {n2}%.": "Αν η μαντεψιά σου είναι ακριβώς ο ΣΤΟΧΟΣ όταν αποκαλύπτεται (πριν τον αλλάξουν τα ΚΕΙΜΗΛΙΑ), το επόμενο CRITICAL σου κάνει ζημιά {n1}% της μέγιστης ΨΥΧΗΣ αντί για {n2}%.",
-  "If {n1} DAMNED are eliminated in a round and the only living DAMNED is not a BOSS, it is eliminated too.": "Αν εξοντωθούν {n1} ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ σε έναν γύρο και ο μόνος ζωντανός ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δεν είναι BOSS, εξοντώνεται κι αυτός.",
   "If {n1} or more DAMNED are eliminated in a round, at the end of the round the DAMNED still standing take x{n2} of all the damage they took that round.": "Αν εξοντωθούν {n1} ή περισσότεροι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ σε έναν γύρο, στο τέλος του γύρου οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ που μένουν όρθιοι δέχονται x{n2} όλης της ζημιάς που δέχτηκαν εκείνον τον γύρο.",
   "If {n1} or more DAMNED are eliminated in one round, deal {n2} damage split equally among the DAMNED that remain.": "Αν εξοντωθούν {n1} ή περισσότεροι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ σε έναν γύρο, κάνε {n2} ζημιά μοιρασμένη εξίσου στους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ που μένουν.",
   "In a round where you hit CRITICAL, every DAMNED that dies gives you {n1} extra SIN.": "Σε έναν γύρο που κάνεις CRITICAL, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που πεθαίνει σου δίνει {n1} επιπλέον ΑΜΑΡΤΙΑ.",
@@ -1069,6 +1071,13 @@ LOCALES["el"] = {
   "Look I did make some mistakes, and I wasn't always the better person, but you can't forsake me like this!": "Κοίτα, έκανα κάποια λάθη, και δεν ήμουν πάντα ο καλύτερος άνθρωπος, αλλά δεν μπορείς να με εγκαταλείψεις έτσι!",
   "Look at it before every single guess.": "Κοίτα το πριν από κάθε μαντεψιά.",
   "Look at you my little heathen, you managed to eliminate one of my special sinners.": "Για δες, μικρέ μου αιρετικέ, κατάφερες να εξοντώσεις έναν από τους ειδικούς μου αμαρτωλούς.",
+  "Look at you there my accursed pawn.": "Για δες σε εκεί, καταραμένο μου πιόνι.",
+  "I see you are trying to play with a boss's personality.": "Βλέπω ότι προσπαθείς να παίξεις με την προσωπικότητα ενός BOSS.",
+  "Keep this in mind you little rapscallion, my special sinners aren't like your average run of the mill DAMNED.": "Να το θυμάσαι αυτό, μικρέ μου κατεργάρη: οι ειδικοί μου αμαρτωλοί δεν μοιάζουν με τους συνηθισμένους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ της σειράς.",
+  "They always guess using logic and experience rather than emotional predisposition, so they are unaffected by your sly tricks.": "Μαντεύουν πάντα με λογική και εμπειρία, όχι με συναισθηματικές προδιαθέσεις, οπότε τα πονηρά σου κόλπα δεν τους αγγίζουν.",
+  "However they are all proud scum, and are indeed susceptible to becoming STUBBORN.": "Όμως είναι όλοι τους περήφανα καθάρματα, και πράγματι μπορούν να γίνουν ΠΕΙΣΜΑΤΑΡΗΔΕΣ.",
+  "Use that knowledge as you please, I won't be repeating it again.": "Χρησιμοποίησε αυτή τη γνώση όπως θέλεις, δεν θα το ξαναπώ.",
+  "You now go be a good little sinner and get back to work, so long...": "Τώρα πήγαινε να είσαι ένας καλός μικρός αμαρτωλός και γύρνα στη δουλειά σου, τα λέμε...",
   "Looking kinda rough there guy, a few more of these and you'll be going down below where the sun don't shine no more.": "Δεν σε βλέπω και πολύ καλά, φίλε, λίγα ακόμα τέτοια και θα κατέβεις εκεί κάτω που ο ήλιος δεν λάμπει πια.",
   "Lucifer you miserable fucker, I hope you understand this whole situation is your fault.": "Εωσφόρε, άθλιε μαλάκα, ελπίζω να καταλαβαίνεις ότι όλη αυτή η κατάσταση είναι δικό σου φταίξιμο.",
   "MASSACRES give +{n1} SIN.": "Τα ΜΑΚΕΛΕΙΑ δίνουν +{n1} ΑΜΑΡΤΙΑ.",
@@ -1183,7 +1192,7 @@ LOCALES["el"] = {
   "Pick a non-boss DAMNED and swap your effective guess with theirs.": "Διάλεξε έναν ΚΑΤΑΔΙΚΑΣΜΕΝΟ που δεν είναι BOSS και άλλαξε την πραγματική σου μαντεψιά με τη δική του.",
   "Pick a number between {n1} and {max}": "Διάλεξε έναν αριθμό από {n1} έως {max}",
   "Pick a target.": "Διάλεξε στόχο.",
-  "Pick two non-boss DAMNED.": "Διάλεξε δύο ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ που δεν είναι BOSS.",
+  "Pick two DAMNED.": "Διάλεξε δύο ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ.",
   "Pixabay contributors": "Συνεργάτες του Pixabay",
   "Pixabay": "Pixabay",
   "Planetary Seal": "Πλανητική Σφραγίδα",
@@ -1451,7 +1460,8 @@ LOCALES["el"] = {
   "The avoided damage becomes {n1}x MEMORY for the living DAMNED with the most MEMORY.": "Η ζημιά που απέφυγες γίνεται {n1}x ΜΝΗΜΗ για τους ζωντανούς ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ με την περισσότερη ΜΝΗΜΗ.",
   "The closest thing to a miracle you will see down here.": "Ό,τι πιο κοντινό σε θαύμα θα δεις εδώ κάτω.",
   "The dead.": "Οι νεκροί.",
-  "The first takes {n1}% max-SOUL damage.": "Ο πρώτος δέχεται ζημιά {n1}% της μέγιστης ΨΥΧΗΣ.",
+  "The first, if they are not a BOSS, takes {n1}% max-SOUL damage.": "Ο πρώτος, αν δεν είναι BOSS, δέχεται ζημιά {n1}% της μέγιστης ΨΥΧΗΣ.",
+  "The first, if they are not a BOSS, is eliminated.": "Ο πρώτος, αν δεν είναι BOSS, εξοντώνεται.",
   "The first time a non-boss DAMNED goes above {n1} MEMORY, at end of round it deals {n2} damage to every other DAMNED.": "Την πρώτη φορά που ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που δεν είναι BOSS ξεπερνά τις {n1} ΜΝΗΜΗ, στο τέλος του γύρου κάνει {n2} ζημιά σε κάθε άλλο ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
   "The first time each full-SOUL DAMNED takes damage in a round, it takes {n1} extra damage.": "Την πρώτη φορά σε κάθε γύρο που ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ με γεμάτη ΨΥΧΗ δέχεται ζημιά, δέχεται {n1} επιπλέον ζημιά.",
   "The first time each round the leftmost or rightmost DAMNED is revealed, reveal one more DAMNED.": "Την πρώτη φορά σε κάθε γύρο που αποκαλύπτεται ο πρώτος ή ο τελευταίος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ της σειράς, αποκάλυψε έναν ακόμα ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
@@ -1535,10 +1545,8 @@ LOCALES["el"] = {
   "What say you, flesh puppet?": "Τι λες, σάρκινη μαριονέτα;",
   "What you have to do is enter a number from {n1} to {n2}, and be the closest to {n3} of the average of all the guesses.": "Αυτό που έχεις να κάνεις είναι να βάλεις έναν αριθμό από {n1} έως {n2}, και να είσαι ο πιο κοντινός στα {n3} του μέσου όρου όλων των μαντεψιών.",
   "What's the deal?": "Τι συμφωνία λέμε;",
-  "When a DAMNED dies from excess damage, split that excess damage equally among the other living enemies.": "Όταν ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ πεθαίνει από υπερβολική ζημιά, μοίρασε αυτή την περίσσεια εξίσου στους άλλους ζωντανούς εχθρούς.",
-  "When a DAMNED dies from excess damage, split {n1}x that excess damage equally among the other living enemies.": "Όταν ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ πεθαίνει από υπερβολική ζημιά, μοίρασε {n1}x αυτή την περίσσεια εξίσου στους άλλους ζωντανούς εχθρούς.",
-  "When a DAMNED dies, gain a random ARTIFACT with {n1} sell value if you have room.": "Όταν πεθαίνει ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, πάρε ένα τυχαίο ΚΕΙΜΗΛΙΟ με τιμή πώλησης {n1} αν έχεις χώρο.",
-  "When a DAMNED dies, gain {n1} random ARTIFACTS with {n2} sell value if you have room.": "Όταν πεθαίνει ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, πάρε {n1} τυχαία ΚΕΙΜΗΛΙΑ με τιμή πώλησης {n2} αν έχεις χώρο.",
+  "When a DAMNED dies from excess damage, up to twice per round, that excess damage is distributed equally amongst all other living DAMNED.": "Όταν ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ πεθαίνει από υπερβολική ζημιά, έως δύο φορές ανά γύρο, αυτή η περίσσεια ζημιάς μοιράζεται εξίσου σε όλους τους άλλους ζωντανούς ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ.",
+  "When a DAMNED dies from excess damage, up to twice per round, {n1}x that excess damage is distributed equally amongst all other living DAMNED.": "Όταν ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ πεθαίνει από υπερβολική ζημιά, έως δύο φορές ανά γύρο, {n1}x αυτής της περίσσειας ζημιάς μοιράζεται εξίσου σε όλους τους άλλους ζωντανούς ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ.",
   "When a DAMNED dies, half of their BOUNTY is added to each other living DAMNED with the same personality.": "Όταν πεθαίνει ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, το μισό ΦΟΡΤΙΟ του προστίθεται σε κάθε άλλο ζωντανό ΚΑΤΑΔΙΚΑΣΜΕΝΟ με την ίδια προσωπικότητα.",
   "When a DAMNED dies, {n1}x its BOUNTY is added to each other living DAMNED with the same personality, and you gain {n2}% of its BOUNTY.": "Όταν πεθαίνει ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, {n1}x το ΦΟΡΤΙΟ του προστίθεται σε κάθε άλλο ζωντανό ΚΑΤΑΔΙΚΑΣΜΕΝΟ με την ίδια προσωπικότητα, και εσύ κερδίζεις το {n2}% του ΦΟΡΤΙΟΥ του.",
   "When a DAMNED is eliminated, deal {n1} damage to each other living DAMNED with the same personality.": "Όταν εξοντώνεται ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, κάνε {n1} ζημιά σε κάθε άλλο ζωντανό ΚΑΤΑΔΙΚΑΣΜΕΝΟ με την ίδια προσωπικότητα.",
@@ -1556,21 +1564,21 @@ LOCALES["el"] = {
   "When everyone has guessed, I take the average of all the guesses, multiply it by the MODIFIER and round it up.": "Όταν μαντέψουν όλοι, παίρνω τον μέσο όρο όλων των μαντεψιών, τον πολλαπλασιάζω με τον ΣΥΝΤΕΛΕΣΤΗ και τον στρογγυλεύω προς τα πάνω.",
   "When it is gone, so are you, and this time there will be no one left to beg.": "Όταν χαθεί αυτή, χάνεσαι κι εσύ, και αυτή τη φορά δεν θα έχει μείνει κανείς να παρακαλέσεις.",
   "When one falls, its BOUNTY is yours.": "Όταν πέφτει ένας, το ΦΟΡΤΙΟ του είναι δικό σου.",
-  "When revealed DAMNED take TARGET-difference damage, each adjacent DAMNED takes that much damage too.": "Όταν οι αποκαλυμμένοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται ζημιά διαφοράς από τον ΣΤΟΧΟ, κάθε διπλανός ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται κι αυτός την ίδια ζημιά.",
-  "When revealed DAMNED take TARGET-difference damage, each adjacent DAMNED takes {n1}x that damage.": "Όταν οι αποκαλυμμένοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται ζημιά διαφοράς από τον ΣΤΟΧΟ, κάθε διπλανός ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται {n1}x αυτή τη ζημιά.",
   "When the TARGET is a multiple of {n1}, eliminate one random non-boss DAMNED.": "Όταν ο ΣΤΟΧΟΣ είναι πολλαπλάσιο του {n1}, εξόντωσε έναν τυχαίο ΚΑΤΑΔΙΚΑΣΜΕΝΟ που δεν είναι BOSS.",
+  "BOSS guesses can be revealed.": "Οι μαντεψιές των BOSS μπορούν να αποκαλυφθούν.",
+  "At the end of every round, revealed DAMNED take damage equal to half their guess's difference from your guess.": "Στο τέλος κάθε γύρου, οι αποκαλυμμένοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται ζημιά ίση με το μισό της διαφοράς της μαντεψιάς τους από τη δική σου.",
+  "At the end of every round, revealed DAMNED take damage equal to {n1}x half their guess's difference from your guess.": "Στο τέλος κάθε γύρου, οι αποκαλυμμένοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται ζημιά ίση με {n1}x το μισό της διαφοράς της μαντεψιάς τους από τη δική σου.",
   "When you croak for the second time now in your pitiful existence, I'll drag you right back up.": "Όταν τα τινάξεις για δεύτερη φορά στην αξιολύπητη ύπαρξή σου, θα σε σύρω αμέσως πίσω επάνω.",
   "When you hit CRITICAL, it deals {n1} damage to everyone else.": "Όταν κάνεις CRITICAL, κάνει {n1} ζημιά σε όλους τους άλλους.",
   "When you hit CRITICAL, other CRITICALS can't hurt you that round.": "Όταν κάνεις CRITICAL, τα άλλα CRITICAL δεν μπορούν να σε πληγώσουν εκείνον τον γύρο.",
   "When you hit CRITICAL, the {n1} DAMNED with the best guesses take {n2} extra damage.": "Όταν κάνεις CRITICAL, οι {n1} ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ με τις καλύτερες μαντεψιές δέχονται {n2} επιπλέον ζημιά.",
-  "When you press READY, deal {n1} damage to that DAMNED.": "Όταν πατάς ΕΤΟΙΜΟΣ, κάνε {n1} ζημιά σε εκείνον τον ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
   "When you press READY, every non-boss DAMNED with {n1}+ MEMORY and {n2}+ BOUNTY is eliminated.": "Όταν πατάς ΕΤΟΙΜΟΣ, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που δεν είναι BOSS με {n1}+ ΜΝΗΜΗ και {n2}+ ΦΟΡΤΙΟ εξοντώνεται.",
   "When you press READY, every other soul at the table pays a tenth of their max SOUL for it.": "Όταν πατάς ΕΤΟΙΜΟΣ, κάθε άλλη ψυχή στο τραπέζι το πληρώνει με το ένα δέκατο της μέγιστης ΨΥΧΗΣ της.",
   "When you press READY, one of ten is cast at random: +{n1} MEMORY to every DAMNED; double {n2} random BOUNTIES; reveal {n3} DAMNED guesses next round; {n4} copies of one ARTIFACT; your guess is CRITICAL; {n5} DAMNED turn STUBBORN; the next SEAL offer is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or a {n6}% chance the next offerings hold one of the Trinity SEALS you are missing (with all three: heal {n7} SOUL).": "Όταν πατάς ΕΤΟΙΜΟΣ, ένα από δέκα ρίχνεται στην τύχη: +{n1} ΜΝΗΜΗ σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ· διπλάσιο ΦΟΡΤΙΟ σε {n2} τυχαίους· αποκάλυψη {n3} μαντεψιών ΚΑΤΑΔΙΚΑΣΜΕΝΩΝ τον επόμενο γύρο· {n4} αντίγραφα ενός ΚΕΙΜΗΛΙΟΥ· η μαντεψιά σου είναι CRITICAL· {n5} ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ γίνονται ΠΕΙΣΜΑΤΑΡΗΔΕΣ· η επόμενη προσφορά ΣΦΡΑΓΙΔΑΣ είναι ΕΛΙΤ· ένας τυχαίος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ εξοντώνεται· δεν δέχεσαι ζημιά διαφοράς από τον ΣΤΟΧΟ αυτόν τον γύρο· ή {n6}% πιθανότητα οι επόμενες προσφορές να έχουν μία από τις ΣΦΡΑΓΙΔΕΣ της Τριάδας που σου λείπουν (αν τις έχεις και τις τρεις: θεραπεία {n7} ΨΥΧΗΣ).",
   "When you press READY, one of three is cast at random for the round: every DAMNED takes its TARGET difference as % of its max SOUL instead of flat damage; or a random DAMNED takes {n1}% max-SOUL damage at end of round; or you deal double damage.": "Όταν πατάς ΕΤΟΙΜΟΣ, ένα από τρία ρίχνεται στην τύχη για τον γύρο: κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται τη διαφορά του από τον ΣΤΟΧΟ ως % της μέγιστης ΨΥΧΗΣ του αντί για σταθερή ζημιά· ή ένας τυχαίος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ζημιά {n1}% της μέγιστης ΨΥΧΗΣ στο τέλος του γύρου· ή κάνεις διπλή ζημιά.",
   "When you press READY, one of three is cast at random: double SIN from every source this round; or +{n1} SIN; or {n2} free rerolls until the end of next round.": "Όταν πατάς ΕΤΟΙΜΟΣ, ένα από τρία ρίχνεται στην τύχη: διπλή ΑΜΑΡΤΙΑ από κάθε πηγή αυτόν τον γύρο· ή +{n1} ΑΜΑΡΤΙΑ· ή {n2} δωρεάν reroll μέχρι το τέλος του επόμενου γύρου.",
   "When you press READY, {n1}% chance for all DAMNED to gain up to the highest living non-boss DAMNED MEMORY and take damage equal to their original MEMORY.": "Όταν πατάς ΕΤΟΙΜΟΣ, {n1}% πιθανότητα όλοι οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ να ανέβουν μέχρι τη ΜΝΗΜΗ του ζωντανού ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ, όχι BOSS, με την περισσότερη ΜΝΗΜΗ και να δεχτούν ζημιά ίση με την αρχική τους ΜΝΗΜΗ.",
-  "When you press READY, {n1}% chance that every revealed DAMNED deals {n2} damage to every other revealed DAMNED.": "Όταν πατάς ΕΤΟΙΜΟΣ, {n1}% πιθανότητα κάθε αποκαλυμμένος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ να κάνει {n2} ζημιά σε κάθε άλλο αποκαλυμμένο ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
+  "When you press READY, {n1}% chance that all revealed DAMNED take {n2} damage for every revealed DAMNED.": "Όταν πατάς ΕΤΟΙΜΟΣ, {n1}% πιθανότητα όλοι οι αποκαλυμμένοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ να δεχτούν {n2} ζημιά για κάθε αποκαλυμμένο ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
   "When you press READY, {n1}% chance to make every personality STUBBORN.": "Όταν πατάς ΕΤΟΙΜΟΣ, {n1}% πιθανότητα να γίνουν όλες οι προσωπικότητες ΠΕΙΣΜΑΤΑΡΗΔΕΣ.",
   "When you press READY, {n1}% chance to multiply every DAMNED BOUNTY by x{n2}.": "Όταν πατάς ΕΤΟΙΜΟΣ, {n1}% πιθανότητα να πολλαπλασιαστεί το ΦΟΡΤΙΟ κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ επί x{n2}.",
   "When you press READY, {n1}% chance to remove all MEMORY and BOUNTY from all DAMNED, then each DAMNED takes damage equal to the total removed MEMORY and BOUNTY.": "Όταν πατάς ΕΤΟΙΜΟΣ, {n1}% πιθανότητα να αφαιρεθεί όλη η ΜΝΗΜΗ και όλο το ΦΟΡΤΙΟ από όλους τους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ, και μετά κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ζημιά ίση με το σύνολο της ΜΝΗΜΗΣ και του ΦΟΡΤΙΟΥ που αφαιρέθηκαν.",
@@ -1969,6 +1977,14 @@ LOCALES["el"] = {
 
   // every other text, in the order of the worklist (node scripts/i18n-report.js el)
   "Bind": "Δέσε",
+  "Strike the first TARGET exactly and every other player loses 5 SOUL at once, before the ARTIFACTS; whoso falls to it shall choose none.": "Πέτυχε τον πρώτο ΣΤΟΧΟ ακριβώς και κάθε άλλος παίκτης χάνει 5 ΨΥΧΗ αμέσως, πριν από τα ΚΕΙΜΗΛΙΑ· όποιος πέσει από αυτό δεν θα διαλέξει κανένα.",
+  "Strike the final TARGET exactly and they lose 5 more.": "Πέτυχε τον τελικό ΣΤΟΧΟ ακριβώς και χάνουν άλλες 5.",
+  "{names} hit the TARGET exactly. Everyone else loses {damage} SOUL before the ARTIFACTS.": "{names}: ακριβώς στον ΣΤΟΧΟ. Όλοι οι άλλοι χάνουν {damage} ΨΥΧΗ πριν από τα ΚΕΙΜΗΛΙΑ.",
+  "Archdemon": "Αρχιδαίμονας",
+  "You were first at the table: you run it from here.": "Ήρθες πρώτος στο τραπέζι: από εδώ το διευθύνεις.",
+  "WELCOME TO HELL": "ΚΑΛΩΣ ΗΡΘΕΣ ΣΤΗΝ ΚΟΛΑΣΗ",
+  "ROLL 666 TO BREAK FREE": "ΦΕΡΕ 666 ΓΙΑ ΝΑ ΛΥΤΡΩΘΕΙΣ",
+  "Discard": "Πέτα",
   "Unbind": "Λύσε",
   "Click to bind.": "Πάτα για να τον δέσεις.",
   "Click to unbind.": "Πάτα για να τον λύσεις.",
@@ -2000,7 +2016,6 @@ LOCALES["el"] = {
   "Thou shalt guess a whole number from 0 to 100, and tell no one.": "Θα μαντέψεις έναν ακέραιο από 0 έως 100 και δεν θα τον πεις σε κανέναν.",
   "The TARGET is the average of all guesses, times the MODIFIER.": "Ο ΣΤΟΧΟΣ είναι ο μέσος όρος όλων των μαντεψιών, επί τον ΣΥΝΤΕΛΕΣΤΗ.",
   "For every step thou art from the final TARGET, thou shalt lose 1 SOUL.": "Για κάθε βήμα που απέχεις από τον τελικό ΣΤΟΧΟ, θα χάνεις 1 ΨΥΧΗ.",
-  "Strike the TARGET exactly and every other player loses 5 SOUL: once for the first TARGET, once more for the final.": "Πέτυχε τον ΣΤΟΧΟ ακριβώς και κάθε άλλος παίκτης χάνει 5 ΨΥΧΗ: μία φορά για τον πρώτο ΣΤΟΧΟ, και άλλη μία για τον τελικό.",
   "When the first TARGET is shown, thou shalt choose one of two ARTIFACTS.": "Όταν φανεί ο πρώτος ΣΤΟΧΟΣ, θα διαλέξεις ένα από δύο ΚΕΙΜΗΛΙΑ.",
   "Each one casts only half of the time.": "Το καθένα πιάνει μόνο τις μισές φορές.",
   "Whoso skips an ARTIFACT, his next one shall cast for certain.": "Όποιος παραλείψει ένα ΚΕΙΜΗΛΙΟ, το επόμενό του θα πιάσει σίγουρα.",
@@ -2095,13 +2110,8 @@ LOCALES["de"] = {
   "At end of round, every non-BOSS DAMNED with more than {n1} MEMORY gains +{n2} BOUNTY and takes {n3} damage.": "Am Ende der Runde erhält jeder VERURTEILTE, der kein BOSS ist und mehr als {n1} GEDÄCHTNIS hat, +{n2} LADUNG und erleidet {n3} Schaden.",
   "ELITE redirects +{n1}% more each level.": "ELITE leitet pro Stufe +{n1}% mehr um.",
   "If a BOSS is active, revealed or not, it takes all of it instead.": "Ist ein BOSS aktiv, aufgedeckt oder nicht, erleidet stattdessen er alles.",
-  "It can't reveal a BOSS.": "Kann keinen BOSS aufdecken.",
   "A DAMNED with the same guess as you takes it too.": "Ein VERURTEILTER mit demselben Tipp wie du erleidet ihn ebenfalls.",
   "At end of round, each revealed DAMNED with a guess lower than yours takes {n1} damage, and each with a guess higher than yours gives you {n2} SIN.": "Am Ende der Runde erleidet jeder aufgedeckte VERURTEILTE mit einem niedrigeren Tipp als deinem {n1} Schaden, und jeder mit einem höheren Tipp gibt dir {n2} SÜNDE.",
-  "Mummified Lamb can reveal BOSSES.": "Das Mumifizierte Lamm kann auch einen BOSS aufdecken.",
-  "ELITE adds +{n1} BOUNTY to the Lamb each level.": "ELITE fügt dem Lamm pro Stufe +{n1} LADUNG hinzu.",
-  "Mummified Lamb can reveal BOSSES, and gives its DAMNED +{n1} BOUNTY.": "Das Mumifizierte Lamm kann auch einen BOSS aufdecken und gibt seinem VERURTEILTEN +{n1} LADUNG.",
-  "It can reveal a BOSS.": "Kann einen BOSS aufdecken.",
   "SIN": "SÜNDE",
   "SOUL": "SEELE",
   "DAMNED": "VERURTEILTE",
@@ -2151,19 +2161,19 @@ LOCALES["de"] = {
   "+{n1} CRITICAL range for the round.": "+{n1} CRITICAL-Bereich für die Runde.",
   "+{n1} SOUL": "+{n1} SEELE",
   "...That name.": "...Dieser Name.",
-  "1st Pentacle of Mars": "1. Pentakel des Mars",
-  "1st Pentacle of the Moon": "1. Pentakel des Mondes",
-  "2nd Pentacle of Mars": "2. Pentakel des Mars",
-  "2nd Pentacle of the Moon": "2. Pentakel des Mondes",
-  "3rd Pentacle of Mars": "3. Pentakel des Mars",
-  "3rd Pentacle of the Moon": "3. Pentakel des Mondes",
-  "4th Pentacle of Mars": "4. Pentakel des Mars",
-  "4th Pentacle of the Moon": "4. Pentakel des Mondes",
-  "5th Pentacle of Mars": "5. Pentakel des Mars",
-  "5th Pentacle of the Moon": "5. Pentakel des Mondes",
-  "6th Pentacle of Mars": "6. Pentakel des Mars",
-  "6th Pentacle of the Moon": "6. Pentakel des Mondes",
-  "7th Pentacle of Mars": "7. Pentakel des Mars",
+  "First Pentacle of Mars": "Erstes Pentakel des Mars",
+  "First Pentacle of the Moon": "Erstes Pentakel des Mondes",
+  "Second Pentacle of Mars": "Zweites Pentakel des Mars",
+  "Second Pentacle of the Moon": "Zweites Pentakel des Mondes",
+  "Third Pentacle of Mars": "Drittes Pentakel des Mars",
+  "Third Pentacle of the Moon": "Drittes Pentakel des Mondes",
+  "Fourth Pentacle of Mars": "Viertes Pentakel des Mars",
+  "Fourth Pentacle of the Moon": "Viertes Pentakel des Mondes",
+  "Fifth Pentacle of Mars": "Fünftes Pentakel des Mars",
+  "Fifth Pentacle of the Moon": "Fünftes Pentakel des Mondes",
+  "Sixth Pentacle of Mars": "Sechstes Pentakel des Mars",
+  "Sixth Pentacle of the Moon": "Sechstes Pentakel des Mondes",
+  "Seventh Pentacle of Mars": "Siebtes Pentakel des Mars",
   "A CRITICAL.": "Ein CRITICAL.",
   "A DAMNED with the same PERSONALITY twice is affected twice by effects that target that PERSONALITY.": "Ein VERURTEILTER mit derselben PERSÖNLICHKEIT doppelt wird von Effekten, die diese PERSÖNLICHKEIT treffen, doppelt getroffen.",
   "A discount, for the poet.": "Ein Rabatt, für den Poeten.",
@@ -2243,7 +2253,7 @@ LOCALES["de"] = {
   "At end of round, revealed DAMNED take damage equal to half their guess.": "Am Rundenende erleiden aufgedeckte VERURTEILTE Schaden in Höhe der Hälfte ihres Tipps.",
   "At end of round, revealed DAMNED take {n1}x half their guess as damage.": "Am Rundenende erleiden aufgedeckte VERURTEILTE {n1}x die Hälfte ihres Tipps als Schaden.",
   "At end of round, spread {n1} damage randomly among enemies.": "Am Rundenende verteile {n1} Schaden zufällig auf die Gegner.",
-  "At end of round, the two highest BOUNTY DAMNED gain +{n1} BOUNTY.": "Am Rundenende erhalten die zwei VERURTEILTEN mit der höchsten LADUNG +{n1} LADUNG.",
+  "At end of round, the three highest BOUNTY DAMNED gain +{n1} BOUNTY.": "Am Rundenende erhalten die drei VERURTEILTEN mit der höchsten LADUNG +{n1} LADUNG.",
   "At end of round, this SEAL's sell value increases by {n1}.": "Am Rundenende steigt der Verkaufswert dieses SIEGELS um {n1}.",
   "At end of round, two random DAMNED take damage equal to their BOUNTY.": "Am Rundenende erleiden zwei zufällige VERURTEILTE Schaden in Höhe ihrer LADUNG.",
   "At end of round, two random DAMNED take {n1}x their BOUNTY as damage.": "Am Rundenende erleiden zwei zufällige VERURTEILTE {n1}x ihre LADUNG als Schaden.",
@@ -2258,7 +2268,6 @@ LOCALES["de"] = {
   "At the end of every round, every STUBBORN DAMNED gets {n1} POISON.": "Am Ende jeder Runde erhält jeder STURE VERURTEILTE {n1} GIFT.",
   "At the end of every round, one random DAMNED personality changes to STUBBORN.": "Am Ende jeder Runde wird die Persönlichkeit eines zufälligen VERURTEILTEN zu STUR.",
   "At the end of every round, the two DAMNED with the most POISON take {n1} damage, lose {n2} POISON, and give {n3} POISON to each DAMNED beside them.": "Am Ende jeder Runde erleiden die zwei VERURTEILTEN mit dem meisten GIFT {n1} Schaden, verlieren {n2} GIFT und geben jedem VERURTEILTEN neben sich {n3} GIFT.",
-  "At the start of each round, change a random DAMNED's personality to STUBBORN.": "Zu Beginn jeder Runde wird die Persönlichkeit eines zufälligen VERURTEILTEN zu STUR.",
   "At the start of each round, mark a DAMNED until round end.": "Zu Beginn jeder Runde markiere einen VERURTEILTEN bis zum Rundenende.",
   "At the start of every round, a random DAMNED gets {n1} POISON for every {n2} MEMORY it has, plus {n3}.": "Zu Beginn jeder Runde erhält ein zufälliger VERURTEILTER {n1} GIFT für je {n2} GEDÄCHTNIS, das er hat, plus {n3}.",
   "At the start of every round, a random DAMNED gets {n1} POISON for every {n2} MEMORY it has.": "Zu Beginn jeder Runde erhält ein zufälliger VERURTEILTER {n1} GIFT für je {n2} GEDÄCHTNIS, das er hat.",
@@ -2425,7 +2434,6 @@ LOCALES["de"] = {
   "ELITE gains +{n1} SIN each level whenever this happens.": "ELITE bringt pro Stufe +{n1} SÜNDE, wann immer das passiert.",
   "ELITE gives +{n1} SIN each round per upgrade.": "ELITE gibt pro Verbesserung jede Runde +{n1} SÜNDE.",
   "ELITE gives +{n1} free MEMORY or BOUNTY with every conversion each level.": "ELITE gibt pro Stufe bei jeder Umwandlung +{n1} kostenloses GEDÄCHTNIS oder LADUNG.",
-  "ELITE gives +{n1} random ARTIFACT each level.": "ELITE gibt pro Stufe +{n1} zufälliges ARTEFAKT.",
   "ELITE gives that DAMNED +{n1} MEMORY each level before it is pushed.": "ELITE gibt diesem VERURTEILTEN pro Stufe +{n1} GEDÄCHTNIS, bevor er verschoben wird.",
   "ELITE gives that DAMNED +{n1} POISON each level.": "ELITE gibt diesem VERURTEILTEN pro Stufe +{n1} GIFT.",
   "ELITE gives the second DAMNED +{n1} BOUNTY each level.": "ELITE gibt dem zweiten VERURTEILTEN pro Stufe +{n1} LADUNG.",
@@ -2451,6 +2459,13 @@ LOCALES["de"] = {
   "ELITE levels double one extra random DAMNED.": "ELITE-Stufen verdoppeln einen weiteren zufälligen VERURTEILTEN.",
   "ELITE lowers the SOUL needed by {n1}% each level.": "ELITE senkt die benötigte SEELE pro Stufe um {n1}%.",
   "ELITE makes MASSACRES give +{n1} SIN each level.": "Mit ELITE geben MASSAKER pro Stufe +{n1} SÜNDE.",
+  "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS with {n3} sell value.": "Jedes Mal, wenn ein VERURTEILTER ausscheidet, bekommst du {n1}-{n2} ARTEFAKTE mit einem Verkaufswert von {n3}.",
+  "ELITE increases the sell value of the ARTIFACTS by {n1} SIN per ELITE level.": "ELITE erhöht den Verkaufswert der ARTEFAKTE um {n1} SÜNDE pro ELITE-Stufe.",
+  "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS that sell for {n3} SIN.": "Jedes Mal, wenn ein VERURTEILTER ausscheidet, bekommst du {n1}-{n2} ARTEFAKTE, die für {n3} SÜNDE verkauft werden.",
+  "When you hit READY, change a random DAMNED's personality to STUBBORN and deal {n1} damage to them.": "Wenn du BEREIT drückst, wird ein zufälliger VERURTEILTER STUR und erleidet {n1} Schaden.",
+  "ELITE increases the damage dealt by {n1} times each level.": "ELITE multipliziert den Schaden pro Stufe mit {n1}.",
+  "If {n1} DAMNED are eliminated in a round, the last one is eliminated too.": "Wenn in einer Runde {n1} VERURTEILTE ausscheiden, scheidet auch der letzte aus.",
+  "If it was a BOSS instead, it takes {n1}% max-SOUL damage.": "War es stattdessen ein BOSS, erleidet er {n1}% seiner maximalen SEELE als Schaden.",
   "ELITE makes every POISON deal +{n1} damage each level.": "Mit ELITE verursacht jedes GIFT pro Stufe +{n1} Schaden.",
   "ELITE makes the copied SEAL resolve one level stronger each level.": "Mit ELITE wirkt das kopierte SIEGEL pro Stufe eine Stufe stärker.",
   "ELITE makes the copied effect {n1} ELITE levels stronger each level.": "Mit ELITE wird der kopierte Effekt pro Stufe {n1} ELITE-Stufen stärker.",
@@ -2462,7 +2477,6 @@ LOCALES["de"] = {
   "ELITE multiplies the collapse damage by x{n1} each level, rounded up.": "ELITE multipliziert den Einsturzschaden pro Stufe mit x{n1}, aufgerundet.",
   "ELITE multiplies the damage by x{n1} and increases the BOUNTY gain by +{n2}%.": "ELITE multipliziert den Schaden mit x{n1} und erhöht den LADUNGS-Gewinn um +{n2}%.",
   "ELITE multiplies the damage by x{n1} and increases the SIN gained by +{n2}% each level, rounded up.": "ELITE multipliziert den Schaden mit x{n1} und erhöht die erhaltene SÜNDE pro Stufe um +{n2}%, aufgerundet.",
-  "ELITE multiplies the damage by x{n1} each level, rounded up, and increases the SIN payout by +{n2}%.": "ELITE multipliziert den Schaden pro Stufe mit x{n1}, aufgerundet, und erhöht die SÜNDE-Auszahlung um +{n2}%.",
   "ELITE multiplies the damage by x{n1} each level, rounded up.": "ELITE multipliziert den Schaden pro Stufe mit x{n1}, aufgerundet.",
   "ELITE multiplies the damage outcome by x{n1} each level, rounded up, and increases the SIN outcome by +{n2}%.": "ELITE multipliziert das Schadensergebnis pro Stufe mit x{n1}, aufgerundet, und erhöht das SÜNDE-Ergebnis um +{n2}%.",
   "ELITE multiplies the echoed damage by x{n1} each level, rounded up.": "ELITE multipliziert den Echo-Schaden pro Stufe mit x{n1}, aufgerundet.",
@@ -2605,6 +2619,7 @@ LOCALES["de"] = {
   "Guess quality": "Tippqualität",
   "Guess the same number as a revealed damned": "Tippe dieselbe Zahl wie ein aufgedeckter Verurteilter",
   "Guess the same number as last round": "Tippe dieselbe Zahl wie letzte Runde",
+  "Guess the same number as last round ({n1})": "Tippe dieselbe Zahl wie letzte Runde ({n1})",
   "Guess under {n1}": "Tippe unter {n1}",
   "Guess what they will guess, times the MODIFIER.": "Tippe, was sie tippen werden, mal den MODIFIKATOR.",
   "Guess within {n1} of the TARGET at reveal": "Tippe beim Aufdecken innerhalb von {n1} am ZIEL",
@@ -2695,7 +2710,7 @@ LOCALES["de"] = {
   "If BOSSES are active, hit all active BOSSES and exclude BOSS MEMORY from the sum.": "Sind BOSSE aktiv, triff alle aktiven BOSSE und lass das BOSS-GEDÄCHTNIS aus der Summe weg.",
   "If He does not understand you He laughs, and the laugh is free.": "Versteht Er dich nicht, lacht Er, und das Lachen ist umsonst.",
   "If He names a price and you refuse it, the door is shut until you die again.": "Nennt Er einen Preis und du lehnst ab, bleibt die Tür zu, bis du wieder stirbst.",
-  "If I knew you were real I would be going to church every day, having faith and doubt not, voting conservative, being a good Samaritan, loving my neighbor, refusing premarital relations, honoring my father and my mother, trusting in the lord with all my heart, throwing rocks at heretics...": "Hätte ich gewusst, dass es dich gibt, wäre ich jeden Tag in die Kirche gegangen, hätte geglaubt und nicht gezweifelt, konservativ gewählt, wäre ein barmherziger Samariter gewesen, hätte meinen Nächsten geliebt, mich vorehelichen Beziehungen verweigert, Vater und Mutter geehrt, dem Herrn von ganzem Herzen vertraut, Steine auf Ketzer geworfen...",
+  "If I knew you were real I would be going to church every day, having faith and doubt not, voting conservative, being a good Samaritan, loving my neighbor, hating everyone different than me, honoring my father and my mother, trusting in the lord with all my heart, throwing rocks at heretics...": "Hätte ich gewusst, dass es dich gibt, wäre ich jeden Tag in die Kirche gegangen, hätte geglaubt und nicht gezweifelt, konservativ gewählt, wäre ein barmherziger Samariter gewesen, hätte meinen Nächsten geliebt, jeden gehasst, der anders ist als ich, Vater und Mutter geehrt, dem Herrn von ganzem Herzen vertraut, Steine auf Ketzer geworfen...",
   "If a BOSS is active, deal {n1} damage to each active BOSS.": "Ist ein BOSS aktiv, füge jedem aktiven BOSS {n1} Schaden zu.",
   "If a BOSS is active, this SEAL's damage is dealt to that BOSS instead.": "Ist ein BOSS aktiv, trifft der Schaden dieses SIEGELS stattdessen diesen BOSS.",
   "If a BOSS is alive, all of it goes to the BOSS instead.": "Lebt ein BOSS, geht stattdessen alles an den BOSS.",
@@ -2712,8 +2727,11 @@ LOCALES["de"] = {
   "If it was above {n1}, one random DAMNED guess becomes {n2}.": "War es über {n1}, wird der Tipp eines zufälligen VERURTEILTEN zu {n2}.",
   "If no DAMNED has POISON, two random DAMNED get {n1} POISON instead.": "Hat kein VERURTEILTER GIFT, erhalten stattdessen zwei zufällige VERURTEILTE {n1} GIFT.",
   "If no SEAL is available, it waits for the next SEAL you buy.": "Ist kein SIEGEL verfügbar, wartet es auf das nächste SIEGEL, das du kaufst.",
-  "If that damage eliminates them, gain {n1} SIN.": "Eliminiert sie dieser Schaden, erhältst du {n1} SÜNDE.",
   "If the marked DAMNED dies, its BOUNTY payout becomes double BOUNTY or {n1} SIN, whichever is greater, and you gain {n2} SIN.": "Stirbt der markierte VERURTEILTE, beträgt seine LADUNGS-Auszahlung die doppelte LADUNG oder {n1} SÜNDE, je nachdem, was höher ist, und du erhältst {n2} SÜNDE.",
+  "If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take {n1} damage.": "Wurde der VERURTEILTE, den du diese Runde mit dem Mumifizierten Lamm gewählt hast, diese Runde aufgedeckt, erleidet er {n1} Schaden.",
+  "If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take {n1} damage, and the Lamb gives them +{n2} BOUNTY.": "Wurde der VERURTEILTE, den du diese Runde mit dem Mumifizierten Lamm gewählt hast, diese Runde aufgedeckt, erleidet er {n1} Schaden, und das Lamm gibt ihm +{n2} LADUNG.",
+  "ELITE multiplies the damage by x{n1} and adds +{n2} BOUNTY to the Lamb each level.": "ELITE multipliziert den Schaden pro Stufe mit x{n1} und fügt dem Lamm +{n2} LADUNG hinzu.",
+  "If it is revealed this round, it also takes {n1} damage ({seal}).": "Wird er diese Runde aufgedeckt, erleidet er zusätzlich {n1} Schaden ({seal}).",
   "If the rounded TARGET is a multiple of {n1}, all DAMNED take {n2} extra damage.": "Ist das gerundete ZIEL ein Vielfaches von {n1}, erleiden alle VERURTEILTEN {n2} zusätzlichen Schaden.",
   "If the rounded TARGET is a multiple of {n1}, gain SIN equal to your current SIN.": "Ist das gerundete ZIEL ein Vielfaches von {n1}, erhältst du so viel SÜNDE, wie du gerade hast.",
   "If the rounded TARGET is a multiple of {n1}, gain SIN equal to {n2}% of your current SIN.": "Ist das gerundete ZIEL ein Vielfaches von {n1}, erhältst du SÜNDE in Höhe von {n2}% deiner aktuellen SÜNDE.",
@@ -2732,7 +2750,6 @@ LOCALES["de"] = {
   "If your final effective guess is {n1}, {n2}, or {n3}, deal {n4} damage to every DAMNED, take half TARGET-difference damage, and ignore worst guess penalty damage.": "Ist dein endgültiger effektiver Tipp {n1}, {n2} oder {n3}, füge jedem VERURTEILTEN {n4} Schaden zu, erleide nur den halben ZIEL-Abstandsschaden und ignoriere den Strafschaden für den schlechtesten Tipp.",
   "If your final guess is close to the TARGET, gain ladder SIN: {n1} at +/-{n2}, +{n3} per step closer, up to {n4} at +/-{n5}.": "Liegt dein endgültiger Tipp nahe am ZIEL, erhältst du gestaffelt SÜNDE: {n1} bei +/-{n2}, +{n3} pro Schritt näher, bis {n4} bei +/-{n5}.",
   "If your guess is exactly the TARGET when it is revealed (before ARTIFACTS change it), your next CRITICAL deals {n1}% max-SOUL damage instead of {n2}%.": "Ist dein Tipp beim Aufdecken genau das ZIEL (bevor ARTEFAKTE es ändern), verursacht dein nächstes CRITICAL {n1}% der maximalen SEELE als Schaden statt {n2}%.",
-  "If {n1} DAMNED are eliminated in a round and the only living DAMNED is not a BOSS, it is eliminated too.": "Scheiden in einer Runde {n1} VERURTEILTE aus und ist der einzige lebende VERURTEILTE kein BOSS, scheidet er ebenfalls aus.",
   "If {n1} or more DAMNED are eliminated in a round, at the end of the round the DAMNED still standing take x{n2} of all the damage they took that round.": "Scheiden in einer Runde {n1} oder mehr VERURTEILTE aus, erleiden die übrigen VERURTEILTEN am Rundenende x{n2} des gesamten Schadens, den sie in dieser Runde erlitten haben.",
   "If {n1} or more DAMNED are eliminated in one round, deal {n2} damage split equally among the DAMNED that remain.": "Scheiden in einer Runde {n1} oder mehr VERURTEILTE aus, verteile {n2} Schaden gleichmäßig auf die übrigen VERURTEILTEN.",
   "In a round where you hit CRITICAL, every DAMNED that dies gives you {n1} extra SIN.": "In einer Runde, in der du ein CRITICAL erzielst, gibt dir jeder sterbende VERURTEILTE {n1} zusätzliche SÜNDE.",
@@ -2780,6 +2797,13 @@ LOCALES["de"] = {
   "Look I did make some mistakes, and I wasn't always the better person, but you can't forsake me like this!": "Schau, ich habe Fehler gemacht, und ich war nicht immer der bessere Mensch, aber du kannst mich nicht so im Stich lassen!",
   "Look at it before every single guess.": "Schau es dir vor jedem einzelnen Tipp an.",
   "Look at you my little heathen, you managed to eliminate one of my special sinners.": "Sieh dich an, mein kleiner Heide, du hast es geschafft, einen meiner besonderen Sünder zu eliminieren.",
+  "Look at you there my accursed pawn.": "Sieh dich an, mein verfluchter Bauer.",
+  "I see you are trying to play with a boss's personality.": "Wie ich sehe, versuchst du, mit der Persönlichkeit eines BOSSES zu spielen.",
+  "Keep this in mind you little rapscallion, my special sinners aren't like your average run of the mill DAMNED.": "Merk dir das, du kleiner Halunke: Meine besonderen Sünder sind nicht wie deine gewöhnlichen VERURTEILTEN von der Stange.",
+  "They always guess using logic and experience rather than emotional predisposition, so they are unaffected by your sly tricks.": "Sie raten immer mit Logik und Erfahrung statt aus emotionaler Veranlagung, deshalb lassen deine listigen Tricks sie kalt.",
+  "However they are all proud scum, and are indeed susceptible to becoming STUBBORN.": "Aber sie sind allesamt stolzes Pack und können tatsächlich STUR werden.",
+  "Use that knowledge as you please, I won't be repeating it again.": "Nutze dieses Wissen, wie du willst, ich werde es nicht wiederholen.",
+  "You now go be a good little sinner and get back to work, so long...": "Und jetzt sei ein braver kleiner Sünder und mach dich wieder an die Arbeit, bis bald...",
   "Looking kinda rough there guy, a few more of these and you'll be going down below where the sun don't shine no more.": "Siehst ziemlich mitgenommen aus, Kumpel, noch ein paar davon und du landest da unten, wo die Sonne nicht mehr scheint.",
   "Lucifer you miserable fucker, I hope you understand this whole situation is your fault.": "Luzifer, du elender Mistkerl, ich hoffe, dir ist klar, dass diese ganze Situation deine Schuld ist.",
   "MASSACRES give +{n1} SIN.": "MASSAKER geben +{n1} SÜNDE.",
@@ -2894,7 +2918,7 @@ LOCALES["de"] = {
   "Pick a non-boss DAMNED and swap your effective guess with theirs.": "Wähle einen VERURTEILTEN, der kein BOSS ist, und tausche deinen effektiven Tipp mit seinem.",
   "Pick a number between {n1} and {max}": "Wähle eine Zahl von {n1} bis {max}",
   "Pick a target.": "Wähle ein Ziel.",
-  "Pick two non-boss DAMNED.": "Wähle zwei VERURTEILTE, die keine BOSSE sind.",
+  "Pick two DAMNED.": "Wähle zwei VERURTEILTE.",
   "Pixabay contributors": "Pixabay-Mitwirkende",
   "Pixabay": "Pixabay",
   "Planetary Seal": "Planeten-Siegel",
@@ -3162,7 +3186,8 @@ LOCALES["de"] = {
   "The avoided damage becomes {n1}x MEMORY for the living DAMNED with the most MEMORY.": "Der vermiedene Schaden wird zu {n1}x GEDÄCHTNIS für die lebenden VERURTEILTEN mit dem meisten GEDÄCHTNIS.",
   "The closest thing to a miracle you will see down here.": "Das Nächste an einem Wunder, das du hier unten sehen wirst.",
   "The dead.": "Die Toten.",
-  "The first takes {n1}% max-SOUL damage.": "Der erste erleidet {n1}% seiner maximalen SEELE als Schaden.",
+  "The first, if they are not a BOSS, takes {n1}% max-SOUL damage.": "Der erste erleidet, wenn er kein BOSS ist, {n1}% seiner maximalen SEELE als Schaden.",
+  "The first, if they are not a BOSS, is eliminated.": "Der erste scheidet aus, wenn er kein BOSS ist.",
   "The first time a non-boss DAMNED goes above {n1} MEMORY, at end of round it deals {n2} damage to every other DAMNED.": "Wenn ein VERURTEILTER, der kein BOSS ist, zum ersten Mal über {n1} GEDÄCHTNIS kommt, fügt er am Rundenende jedem anderen VERURTEILTEN {n2} Schaden zu.",
   "The first time each full-SOUL DAMNED takes damage in a round, it takes {n1} extra damage.": "Wenn ein VERURTEILTER mit voller SEELE zum ersten Mal in einer Runde Schaden erleidet, erleidet er {n1} zusätzlichen Schaden.",
   "The first time each round the leftmost or rightmost DAMNED is revealed, reveal one more DAMNED.": "Wenn in einer Runde zum ersten Mal der VERURTEILTE ganz links oder ganz rechts aufgedeckt wird, decke einen weiteren VERURTEILTEN auf.",
@@ -3246,10 +3271,8 @@ LOCALES["de"] = {
   "What say you, flesh puppet?": "Was sagst du, Fleischpuppe?",
   "What you have to do is enter a number from {n1} to {n2}, and be the closest to {n3} of the average of all the guesses.": "Du musst eine Zahl von {n1} bis {n2} eingeben und am nächsten an {n3} des Durchschnitts aller Tipps liegen.",
   "What's the deal?": "Was ist der Deal?",
-  "When a DAMNED dies from excess damage, split that excess damage equally among the other living enemies.": "Stirbt ein VERURTEILTER an übermäßigem Schaden, verteile diesen Überschuss gleichmäßig auf die anderen lebenden Gegner.",
-  "When a DAMNED dies from excess damage, split {n1}x that excess damage equally among the other living enemies.": "Stirbt ein VERURTEILTER an übermäßigem Schaden, verteile {n1}x diesen Überschuss gleichmäßig auf die anderen lebenden Gegner.",
-  "When a DAMNED dies, gain a random ARTIFACT with {n1} sell value if you have room.": "Stirbt ein VERURTEILTER, erhältst du ein zufälliges ARTEFAKT mit Verkaufswert {n1}, wenn du Platz hast.",
-  "When a DAMNED dies, gain {n1} random ARTIFACTS with {n2} sell value if you have room.": "Stirbt ein VERURTEILTER, erhältst du {n1} zufällige ARTEFAKTE mit Verkaufswert {n2}, wenn du Platz hast.",
+  "When a DAMNED dies from excess damage, up to twice per round, that excess damage is distributed equally amongst all other living DAMNED.": "Stirbt ein VERURTEILTER an übermäßigem Schaden, wird dieser Überschuss bis zu zweimal pro Runde gleichmäßig auf alle anderen lebenden VERURTEILTEN verteilt.",
+  "When a DAMNED dies from excess damage, up to twice per round, {n1}x that excess damage is distributed equally amongst all other living DAMNED.": "Stirbt ein VERURTEILTER an übermäßigem Schaden, wird bis zu zweimal pro Runde {n1}x dieser Überschuss gleichmäßig auf alle anderen lebenden VERURTEILTEN verteilt.",
   "When a DAMNED dies, half of their BOUNTY is added to each other living DAMNED with the same personality.": "Stirbt ein VERURTEILTER, wird die Hälfte seiner LADUNG jedem anderen lebenden VERURTEILTEN mit derselben Persönlichkeit hinzugefügt.",
   "When a DAMNED dies, {n1}x its BOUNTY is added to each other living DAMNED with the same personality, and you gain {n2}% of its BOUNTY.": "Stirbt ein VERURTEILTER, wird {n1}x seine LADUNG jedem anderen lebenden VERURTEILTEN mit derselben Persönlichkeit hinzugefügt, und du erhältst {n2}% seiner LADUNG.",
   "When a DAMNED is eliminated, deal {n1} damage to each other living DAMNED with the same personality.": "Scheidet ein VERURTEILTER aus, füge jedem anderen lebenden VERURTEILTEN mit derselben Persönlichkeit {n1} Schaden zu.",
@@ -3267,21 +3290,21 @@ LOCALES["de"] = {
   "When everyone has guessed, I take the average of all the guesses, multiply it by the MODIFIER and round it up.": "Wenn alle getippt haben, nehme ich den Durchschnitt aller Tipps, multipliziere ihn mit dem MODIFIKATOR und runde auf.",
   "When it is gone, so are you, and this time there will be no one left to beg.": "Ist sie weg, bist du es auch, und diesmal bleibt niemand mehr, den du anbetteln kannst.",
   "When one falls, its BOUNTY is yours.": "Fällt einer, gehört seine LADUNG dir.",
-  "When revealed DAMNED take TARGET-difference damage, each adjacent DAMNED takes that much damage too.": "Erleiden aufgedeckte VERURTEILTE ZIEL-Abstandsschaden, erleidet jeder benachbarte VERURTEILTE ebenso viel Schaden.",
-  "When revealed DAMNED take TARGET-difference damage, each adjacent DAMNED takes {n1}x that damage.": "Erleiden aufgedeckte VERURTEILTE ZIEL-Abstandsschaden, erleidet jeder benachbarte VERURTEILTE {n1}x diesen Schaden.",
   "When the TARGET is a multiple of {n1}, eliminate one random non-boss DAMNED.": "Ist das ZIEL ein Vielfaches von {n1}, eliminiere einen zufälligen VERURTEILTEN, der kein BOSS ist.",
+  "BOSS guesses can be revealed.": "Die Tipps von BOSSEN können aufgedeckt werden.",
+  "At the end of every round, revealed DAMNED take damage equal to half their guess's difference from your guess.": "Am Ende jeder Runde erleiden aufgedeckte VERURTEILTE Schaden in Höhe der Hälfte des Abstands ihres Tipps zu deinem.",
+  "At the end of every round, revealed DAMNED take damage equal to {n1}x half their guess's difference from your guess.": "Am Ende jeder Runde erleiden aufgedeckte VERURTEILTE Schaden in Höhe von {n1}x der Hälfte des Abstands ihres Tipps zu deinem.",
   "When you croak for the second time now in your pitiful existence, I'll drag you right back up.": "Wenn du in deiner erbärmlichen Existenz zum zweiten Mal abkratzt, zerre ich dich sofort wieder hoch.",
   "When you hit CRITICAL, it deals {n1} damage to everyone else.": "Wenn du ein CRITICAL erzielst, fügt es allen anderen {n1} Schaden zu.",
   "When you hit CRITICAL, other CRITICALS can't hurt you that round.": "Wenn du ein CRITICAL erzielst, können dir andere CRITICALS in dieser Runde nichts anhaben.",
   "When you hit CRITICAL, the {n1} DAMNED with the best guesses take {n2} extra damage.": "Wenn du ein CRITICAL erzielst, erleiden die {n1} VERURTEILTEN mit den besten Tipps {n2} zusätzlichen Schaden.",
-  "When you press READY, deal {n1} damage to that DAMNED.": "Wenn du BEREIT drückst, füge diesem VERURTEILTEN {n1} Schaden zu.",
   "When you press READY, every non-boss DAMNED with {n1}+ MEMORY and {n2}+ BOUNTY is eliminated.": "Wenn du BEREIT drückst, scheidet jeder VERURTEILTE, der kein BOSS ist und {n1}+ GEDÄCHTNIS und {n2}+ LADUNG hat, aus.",
   "When you press READY, every other soul at the table pays a tenth of their max SOUL for it.": "Wenn du BEREIT drückst, zahlt jede andere Seele am Tisch dafür ein Zehntel ihrer maximalen SEELE.",
   "When you press READY, one of ten is cast at random: +{n1} MEMORY to every DAMNED; double {n2} random BOUNTIES; reveal {n3} DAMNED guesses next round; {n4} copies of one ARTIFACT; your guess is CRITICAL; {n5} DAMNED turn STUBBORN; the next SEAL offer is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or a {n6}% chance the next offerings hold one of the Trinity SEALS you are missing (with all three: heal {n7} SOUL).": "Wenn du BEREIT drückst, wird zufällig eins von zehn gewirkt: +{n1} GEDÄCHTNIS für jeden VERURTEILTEN; doppelte LADUNG bei {n2} zufälligen; {n3} Tipps von VERURTEILTEN werden nächste Runde aufgedeckt; {n4} Kopien eines ARTEFAKTS; dein Tipp ist CRITICAL; {n5} VERURTEILTE werden STUR; das nächste SIEGEL-Angebot ist ELITE; ein zufälliger VERURTEILTER scheidet aus; du erleidest diese Runde keinen ZIEL-Abstandsschaden; oder {n6}% Chance, dass die nächsten Gaben eins der dir fehlenden SIEGEL der Dreifaltigkeit enthalten (mit allen drei: heile {n7} SEELE).",
   "When you press READY, one of three is cast at random for the round: every DAMNED takes its TARGET difference as % of its max SOUL instead of flat damage; or a random DAMNED takes {n1}% max-SOUL damage at end of round; or you deal double damage.": "Wenn du BEREIT drückst, wird für die Runde zufällig eins von dreien gewirkt: Jeder VERURTEILTE erleidet seinen ZIEL-Abstand als % seiner maximalen SEELE statt festen Schaden; oder ein zufälliger VERURTEILTER erleidet am Rundenende {n1}% seiner maximalen SEELE als Schaden; oder du verursachst doppelten Schaden.",
   "When you press READY, one of three is cast at random: double SIN from every source this round; or +{n1} SIN; or {n2} free rerolls until the end of next round.": "Wenn du BEREIT drückst, wird zufällig eins von dreien gewirkt: doppelte SÜNDE aus jeder Quelle diese Runde; oder +{n1} SÜNDE; oder {n2} Gratis-Neuwürfe bis zum Ende der nächsten Runde.",
   "When you press READY, {n1}% chance for all DAMNED to gain up to the highest living non-boss DAMNED MEMORY and take damage equal to their original MEMORY.": "Wenn du BEREIT drückst, {n1}% Chance, dass alle VERURTEILTEN bis zum GEDÄCHTNIS des lebenden VERURTEILTEN (kein BOSS) mit dem meisten GEDÄCHTNIS aufsteigen und Schaden in Höhe ihres ursprünglichen GEDÄCHTNISSES erleiden.",
-  "When you press READY, {n1}% chance that every revealed DAMNED deals {n2} damage to every other revealed DAMNED.": "Wenn du BEREIT drückst, {n1}% Chance, dass jeder aufgedeckte VERURTEILTE jedem anderen aufgedeckten VERURTEILTEN {n2} Schaden zufügt.",
+  "When you press READY, {n1}% chance that all revealed DAMNED take {n2} damage for every revealed DAMNED.": "Wenn du BEREIT drückst, {n1}% Chance, dass alle aufgedeckten VERURTEILTEN für jeden aufgedeckten VERURTEILTEN {n2} Schaden erleiden.",
   "When you press READY, {n1}% chance to make every personality STUBBORN.": "Wenn du BEREIT drückst, {n1}% Chance, jede Persönlichkeit STUR zu machen.",
   "When you press READY, {n1}% chance to multiply every DAMNED BOUNTY by x{n2}.": "Wenn du BEREIT drückst, {n1}% Chance, die LADUNG jedes VERURTEILTEN mit x{n2} zu multiplizieren.",
   "When you press READY, {n1}% chance to remove all MEMORY and BOUNTY from all DAMNED, then each DAMNED takes damage equal to the total removed MEMORY and BOUNTY.": "Wenn du BEREIT drückst, {n1}% Chance, allen VERURTEILTEN alles GEDÄCHTNIS und alle LADUNG zu nehmen; dann erleidet jeder VERURTEILTE Schaden in Höhe des insgesamt entfernten GEDÄCHTNISSES und der LADUNG.",
@@ -3680,6 +3703,14 @@ LOCALES["de"] = {
 
   // every other text, in the order of the worklist (node scripts/i18n-report.js de)
   "Bind": "Binden",
+  "Strike the first TARGET exactly and every other player loses 5 SOUL at once, before the ARTIFACTS; whoso falls to it shall choose none.": "Triffst du das erste ZIEL genau, verliert jeder andere Spieler sofort 5 SEELE, noch vor den ARTEFAKTEN; wer daran stirbt, wählt keines.",
+  "Strike the final TARGET exactly and they lose 5 more.": "Triffst du das endgültige ZIEL genau, verlieren sie 5 weitere.",
+  "{names} hit the TARGET exactly. Everyone else loses {damage} SOUL before the ARTIFACTS.": "{names}: genau das ZIEL getroffen. Alle anderen verlieren {damage} SEELE vor den ARTEFAKTEN.",
+  "Archdemon": "Erzdämon",
+  "You were first at the table: you run it from here.": "Du warst als Erster am Tisch: Du leitest ihn von hier aus.",
+  "WELCOME TO HELL": "WILLKOMMEN IN DER HÖLLE",
+  "ROLL 666 TO BREAK FREE": "WÜRFLE 666, UM FREIZUKOMMEN",
+  "Discard": "Verwerfen",
   "Unbind": "Lösen",
   "Click to bind.": "Klicke zum Binden.",
   "Click to unbind.": "Klicke zum Lösen.",
@@ -3711,7 +3742,6 @@ LOCALES["de"] = {
   "Thou shalt guess a whole number from 0 to 100, and tell no one.": "Du sollst eine ganze Zahl von 0 bis 100 tippen und sie niemandem verraten.",
   "The TARGET is the average of all guesses, times the MODIFIER.": "Das ZIEL ist der Durchschnitt aller Tipps, mal den MODIFIKATOR.",
   "For every step thou art from the final TARGET, thou shalt lose 1 SOUL.": "Für jeden Schritt, den du vom endgültigen ZIEL entfernt bist, sollst du 1 SEELE verlieren.",
-  "Strike the TARGET exactly and every other player loses 5 SOUL: once for the first TARGET, once more for the final.": "Triffst du das ZIEL genau, verliert jeder andere Spieler 5 SEELE: einmal für das erste ZIEL, noch einmal für das endgültige.",
   "When the first TARGET is shown, thou shalt choose one of two ARTIFACTS.": "Wenn das erste ZIEL erscheint, sollst du eines von zwei ARTEFAKTEN wählen.",
   "Each one casts only half of the time.": "Jedes wirkt nur in der Hälfte der Fälle.",
   "Whoso skips an ARTIFACT, his next one shall cast for certain.": "Wer ein ARTEFAKT überspringt, dessen nächstes wirkt gewiss.",
@@ -3806,13 +3836,8 @@ LOCALES["es"] = {
   "At end of round, every non-BOSS DAMNED with more than {n1} MEMORY gains +{n2} BOUNTY and takes {n3} damage.": "Al final de la ronda, cada CONDENADO que no sea BOSS y tenga más de {n1} de MEMORIA gana +{n2} de CARGA y recibe {n3} de daño.",
   "ELITE redirects +{n1}% more each level.": "ÉLITE redirige un +{n1}% más por nivel.",
   "If a BOSS is active, revealed or not, it takes all of it instead.": "Si hay un BOSS activo, revelado o no, lo recibe todo él en su lugar.",
-  "It can't reveal a BOSS.": "No puede revelar a un BOSS.",
   "A DAMNED with the same guess as you takes it too.": "Un CONDENADO con el mismo intento que tú también lo recibe.",
   "At end of round, each revealed DAMNED with a guess lower than yours takes {n1} damage, and each with a guess higher than yours gives you {n2} SIN.": "Al final de la ronda, cada CONDENADO revelado con un intento menor que el tuyo recibe {n1} de daño, y cada uno con un intento mayor te da {n2} de PECADO.",
-  "Mummified Lamb can reveal BOSSES.": "El Cordero Momificado puede revelar a los BOSS.",
-  "ELITE adds +{n1} BOUNTY to the Lamb each level.": "ÉLITE añade +{n1} de CARGA al Cordero por nivel.",
-  "Mummified Lamb can reveal BOSSES, and gives its DAMNED +{n1} BOUNTY.": "El Cordero Momificado puede revelar a los BOSS y da a su CONDENADO +{n1} de CARGA.",
-  "It can reveal a BOSS.": "Puede revelar a un BOSS.",
   "SIN": "PECADO",
   "SOUL": "ALMA",
   "DAMNED": "CONDENADOS",
@@ -3863,19 +3888,19 @@ LOCALES["es"] = {
   "+{n1} CRITICAL range for the round.": "+{n1} de rango CRITICAL para la ronda.",
   "+{n1} SOUL": "+{n1} ALMA",
   "...That name.": "...Ese nombre.",
-  "1st Pentacle of Mars": "1.er Pentáculo de Marte",
-  "1st Pentacle of the Moon": "1.er Pentáculo de la Luna",
-  "2nd Pentacle of Mars": "2.º Pentáculo de Marte",
-  "2nd Pentacle of the Moon": "2.º Pentáculo de la Luna",
-  "3rd Pentacle of Mars": "3.er Pentáculo de Marte",
-  "3rd Pentacle of the Moon": "3.er Pentáculo de la Luna",
-  "4th Pentacle of Mars": "4.º Pentáculo de Marte",
-  "4th Pentacle of the Moon": "4.º Pentáculo de la Luna",
-  "5th Pentacle of Mars": "5.º Pentáculo de Marte",
-  "5th Pentacle of the Moon": "5.º Pentáculo de la Luna",
-  "6th Pentacle of Mars": "6.º Pentáculo de Marte",
-  "6th Pentacle of the Moon": "6.º Pentáculo de la Luna",
-  "7th Pentacle of Mars": "7.º Pentáculo de Marte",
+  "First Pentacle of Mars": "Primer Pentáculo de Marte",
+  "First Pentacle of the Moon": "Primer Pentáculo de la Luna",
+  "Second Pentacle of Mars": "Segundo Pentáculo de Marte",
+  "Second Pentacle of the Moon": "Segundo Pentáculo de la Luna",
+  "Third Pentacle of Mars": "Tercer Pentáculo de Marte",
+  "Third Pentacle of the Moon": "Tercer Pentáculo de la Luna",
+  "Fourth Pentacle of Mars": "Cuarto Pentáculo de Marte",
+  "Fourth Pentacle of the Moon": "Cuarto Pentáculo de la Luna",
+  "Fifth Pentacle of Mars": "Quinto Pentáculo de Marte",
+  "Fifth Pentacle of the Moon": "Quinto Pentáculo de la Luna",
+  "Sixth Pentacle of Mars": "Sexto Pentáculo de Marte",
+  "Sixth Pentacle of the Moon": "Sexto Pentáculo de la Luna",
+  "Seventh Pentacle of Mars": "Séptimo Pentáculo de Marte",
   "A CRITICAL.": "Un CRITICAL.",
   "A DAMNED with the same PERSONALITY twice is affected twice by effects that target that PERSONALITY.": "Un CONDENADO con la misma PERSONALIDAD dos veces se ve afectado dos veces por los efectos que apuntan a esa PERSONALIDAD.",
   "A discount, for the poet.": "Un descuento, para el poeta.",
@@ -3955,7 +3980,7 @@ LOCALES["es"] = {
   "At end of round, revealed DAMNED take damage equal to half their guess.": "Al final de la ronda, los CONDENADOS revelados reciben un daño igual a la mitad de su intento.",
   "At end of round, revealed DAMNED take {n1}x half their guess as damage.": "Al final de la ronda, los CONDENADOS revelados reciben {n1}x la mitad de su intento como daño.",
   "At end of round, spread {n1} damage randomly among enemies.": "Al final de la ronda, reparte {n1} de daño al azar entre los enemigos.",
-  "At end of round, the two highest BOUNTY DAMNED gain +{n1} BOUNTY.": "Al final de la ronda, los dos CONDENADOS con más CARGA ganan +{n1} de CARGA.",
+  "At end of round, the three highest BOUNTY DAMNED gain +{n1} BOUNTY.": "Al final de la ronda, los tres CONDENADOS con más CARGA ganan +{n1} de CARGA.",
   "At end of round, this SEAL's sell value increases by {n1}.": "Al final de la ronda, el valor de venta de este SELLO aumenta en {n1}.",
   "At end of round, two random DAMNED take damage equal to their BOUNTY.": "Al final de la ronda, dos CONDENADOS al azar reciben un daño igual a su CARGA.",
   "At end of round, two random DAMNED take {n1}x their BOUNTY as damage.": "Al final de la ronda, dos CONDENADOS al azar reciben {n1}x su CARGA como daño.",
@@ -3970,7 +3995,6 @@ LOCALES["es"] = {
   "At the end of every round, every STUBBORN DAMNED gets {n1} POISON.": "Al final de cada ronda, cada CONDENADO TERCO recibe {n1} de VENENO.",
   "At the end of every round, one random DAMNED personality changes to STUBBORN.": "Al final de cada ronda, la personalidad de un CONDENADO al azar cambia a TERCO.",
   "At the end of every round, the two DAMNED with the most POISON take {n1} damage, lose {n2} POISON, and give {n3} POISON to each DAMNED beside them.": "Al final de cada ronda, los dos CONDENADOS con más VENENO reciben {n1} de daño, pierden {n2} de VENENO y dan {n3} de VENENO a cada CONDENADO a su lado.",
-  "At the start of each round, change a random DAMNED's personality to STUBBORN.": "Al comienzo de cada ronda, la personalidad de un CONDENADO al azar cambia a TERCO.",
   "At the start of each round, mark a DAMNED until round end.": "Al comienzo de cada ronda, marca a un CONDENADO hasta el final de la ronda.",
   "At the start of every round, a random DAMNED gets {n1} POISON for every {n2} MEMORY it has, plus {n3}.": "Al comienzo de cada ronda, un CONDENADO al azar recibe {n1} de VENENO por cada {n2} de MEMORIA que tenga, más {n3}.",
   "At the start of every round, a random DAMNED gets {n1} POISON for every {n2} MEMORY it has.": "Al comienzo de cada ronda, un CONDENADO al azar recibe {n1} de VENENO por cada {n2} de MEMORIA que tenga.",
@@ -4137,7 +4161,6 @@ LOCALES["es"] = {
   "ELITE gains +{n1} SIN each level whenever this happens.": "ÉLITE gana +{n1} de PECADO por nivel cada vez que esto ocurre.",
   "ELITE gives +{n1} SIN each round per upgrade.": "ÉLITE da +{n1} de PECADO cada ronda por mejora.",
   "ELITE gives +{n1} free MEMORY or BOUNTY with every conversion each level.": "ÉLITE da +{n1} de MEMORIA o CARGA gratis con cada conversión por nivel.",
-  "ELITE gives +{n1} random ARTIFACT each level.": "ÉLITE da +{n1} ARTEFACTO al azar por nivel.",
   "ELITE gives that DAMNED +{n1} MEMORY each level before it is pushed.": "ÉLITE da a ese CONDENADO +{n1} de MEMORIA por nivel antes de ser empujado.",
   "ELITE gives that DAMNED +{n1} POISON each level.": "ÉLITE da a ese CONDENADO +{n1} de VENENO por nivel.",
   "ELITE gives the second DAMNED +{n1} BOUNTY each level.": "ÉLITE da al segundo CONDENADO +{n1} de CARGA por nivel.",
@@ -4163,6 +4186,13 @@ LOCALES["es"] = {
   "ELITE levels double one extra random DAMNED.": "Los niveles de ÉLITE duplican a un CONDENADO más al azar.",
   "ELITE lowers the SOUL needed by {n1}% each level.": "ÉLITE reduce el ALMA necesaria en un {n1}% por nivel.",
   "ELITE makes MASSACRES give +{n1} SIN each level.": "Con ÉLITE, las MASACRES dan +{n1} de PECADO por nivel.",
+  "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS with {n3} sell value.": "Cada vez que se elimina a un CONDENADO, obtienes {n1}-{n2} ARTEFACTOS con un valor de venta de {n3}.",
+  "ELITE increases the sell value of the ARTIFACTS by {n1} SIN per ELITE level.": "ÉLITE aumenta el valor de venta de los ARTEFACTOS en {n1} de PECADO por nivel de ÉLITE.",
+  "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS that sell for {n3} SIN.": "Cada vez que se elimina a un CONDENADO, obtienes {n1}-{n2} ARTEFACTOS que se venden por {n3} de PECADO.",
+  "When you hit READY, change a random DAMNED's personality to STUBBORN and deal {n1} damage to them.": "Cuando pulsas LISTO, un CONDENADO al azar se vuelve TERCO y recibe {n1} de daño.",
+  "ELITE increases the damage dealt by {n1} times each level.": "ÉLITE multiplica el daño por {n1} en cada nivel.",
+  "If {n1} DAMNED are eliminated in a round, the last one is eliminated too.": "Si se eliminan {n1} CONDENADOS en una ronda, el último también es eliminado.",
+  "If it was a BOSS instead, it takes {n1}% max-SOUL damage.": "Si en cambio era un BOSS, recibe un {n1}% de su ALMA máxima como daño.",
   "ELITE makes every POISON deal +{n1} damage each level.": "Con ÉLITE, cada VENENO inflige +{n1} de daño por nivel.",
   "ELITE makes the copied SEAL resolve one level stronger each level.": "Con ÉLITE, el SELLO copiado actúa un nivel más fuerte por nivel.",
   "ELITE makes the copied effect {n1} ELITE levels stronger each level.": "Con ÉLITE, el efecto copiado es {n1} niveles de ÉLITE más fuerte por nivel.",
@@ -4174,7 +4204,6 @@ LOCALES["es"] = {
   "ELITE multiplies the collapse damage by x{n1} each level, rounded up.": "ÉLITE multiplica el daño del derrumbe por x{n1} por nivel, redondeado hacia arriba.",
   "ELITE multiplies the damage by x{n1} and increases the BOUNTY gain by +{n2}%.": "ÉLITE multiplica el daño por x{n1} y aumenta la ganancia de CARGA en +{n2}%.",
   "ELITE multiplies the damage by x{n1} and increases the SIN gained by +{n2}% each level, rounded up.": "ÉLITE multiplica el daño por x{n1} y aumenta el PECADO ganado en +{n2}% por nivel, redondeado hacia arriba.",
-  "ELITE multiplies the damage by x{n1} each level, rounded up, and increases the SIN payout by +{n2}%.": "ÉLITE multiplica el daño por x{n1} por nivel, redondeado hacia arriba, y aumenta el pago de PECADO en +{n2}%.",
   "ELITE multiplies the damage by x{n1} each level, rounded up.": "ÉLITE multiplica el daño por x{n1} por nivel, redondeado hacia arriba.",
   "ELITE multiplies the damage outcome by x{n1} each level, rounded up, and increases the SIN outcome by +{n2}%.": "ÉLITE multiplica el resultado de daño por x{n1} por nivel, redondeado hacia arriba, y aumenta el resultado de PECADO en +{n2}%.",
   "ELITE multiplies the echoed damage by x{n1} each level, rounded up.": "ÉLITE multiplica el daño del eco por x{n1} por nivel, redondeado hacia arriba.",
@@ -4317,6 +4346,7 @@ LOCALES["es"] = {
   "Guess quality": "Calidad del intento",
   "Guess the same number as a revealed damned": "Elige el mismo número que un condenado revelado",
   "Guess the same number as last round": "Elige el mismo número que la ronda anterior",
+  "Guess the same number as last round ({n1})": "Elige el mismo número que la ronda anterior ({n1})",
   "Guess under {n1}": "Elige por debajo de {n1}",
   "Guess what they will guess, times the MODIFIER.": "Adivina lo que van a elegir ellos, por el MODIFICADOR.",
   "Guess within {n1} of the TARGET at reveal": "Quédate a {n1} o menos del OBJETIVO al revelar",
@@ -4407,7 +4437,7 @@ LOCALES["es"] = {
   "If BOSSES are active, hit all active BOSSES and exclude BOSS MEMORY from the sum.": "Si hay BOSS activos, golpea a todos los BOSS activos y deja fuera de la suma la MEMORIA de BOSS.",
   "If He does not understand you He laughs, and the laugh is free.": "Si no te entiende, se ríe, y la risa es gratis.",
   "If He names a price and you refuse it, the door is shut until you die again.": "Si pone un precio y lo rechazas, la puerta se cierra hasta que vuelvas a morir.",
-  "If I knew you were real I would be going to church every day, having faith and doubt not, voting conservative, being a good Samaritan, loving my neighbor, refusing premarital relations, honoring my father and my mother, trusting in the lord with all my heart, throwing rocks at heretics...": "Si hubiera sabido que eras real, iría a la iglesia cada día, tendría fe y ninguna duda, votaría a los conservadores, sería un buen samaritano, amaría a mi prójimo, rechazaría las relaciones prematrimoniales, honraría a mi padre y a mi madre, confiaría en el señor con todo mi corazón, tiraría piedras a los herejes...",
+  "If I knew you were real I would be going to church every day, having faith and doubt not, voting conservative, being a good Samaritan, loving my neighbor, hating everyone different than me, honoring my father and my mother, trusting in the lord with all my heart, throwing rocks at heretics...": "Si hubiera sabido que eras real, iría a la iglesia cada día, tendría fe y ninguna duda, votaría a los conservadores, sería un buen samaritano, amaría a mi prójimo, odiaría a todo el que sea distinto a mí, honraría a mi padre y a mi madre, confiaría en el señor con todo mi corazón, tiraría piedras a los herejes...",
   "If a BOSS is active, deal {n1} damage to each active BOSS.": "Si hay un BOSS activo, inflige {n1} de daño a cada BOSS activo.",
   "If a BOSS is active, this SEAL's damage is dealt to that BOSS instead.": "Si hay un BOSS activo, el daño de este SELLO va a ese BOSS en su lugar.",
   "If a BOSS is alive, all of it goes to the BOSS instead.": "Si hay un BOSS vivo, todo va para el BOSS en su lugar.",
@@ -4424,8 +4454,11 @@ LOCALES["es"] = {
   "If it was above {n1}, one random DAMNED guess becomes {n2}.": "Si estaba por encima de {n1}, el intento de un CONDENADO al azar pasa a ser {n2}.",
   "If no DAMNED has POISON, two random DAMNED get {n1} POISON instead.": "Si ningún CONDENADO tiene VENENO, dos CONDENADOS al azar reciben {n1} de VENENO en su lugar.",
   "If no SEAL is available, it waits for the next SEAL you buy.": "Si no hay ningún SELLO disponible, espera al siguiente SELLO que compres.",
-  "If that damage eliminates them, gain {n1} SIN.": "Si ese daño los elimina, gana {n1} de PECADO.",
   "If the marked DAMNED dies, its BOUNTY payout becomes double BOUNTY or {n1} SIN, whichever is greater, and you gain {n2} SIN.": "Si el CONDENADO marcado muere, su pago de CARGA pasa a ser el doble de CARGA o {n1} de PECADO, lo que sea mayor, y tú ganas {n2} de PECADO.",
+  "If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take {n1} damage.": "Si el CONDENADO que elegiste esta ronda con el Cordero Momificado fue revelado esta ronda, recibe {n1} de daño.",
+  "If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take {n1} damage, and the Lamb gives them +{n2} BOUNTY.": "Si el CONDENADO que elegiste esta ronda con el Cordero Momificado fue revelado esta ronda, recibe {n1} de daño, y el Cordero le da +{n2} de CARGA.",
+  "ELITE multiplies the damage by x{n1} and adds +{n2} BOUNTY to the Lamb each level.": "ÉLITE multiplica el daño por x{n1} y añade +{n2} de CARGA al Cordero por nivel.",
+  "If it is revealed this round, it also takes {n1} damage ({seal}).": "Si es revelado esta ronda, también recibe {n1} de daño ({seal}).",
   "If the rounded TARGET is a multiple of {n1}, all DAMNED take {n2} extra damage.": "Si el OBJETIVO redondeado es múltiplo de {n1}, todos los CONDENADOS reciben {n2} de daño extra.",
   "If the rounded TARGET is a multiple of {n1}, gain SIN equal to your current SIN.": "Si el OBJETIVO redondeado es múltiplo de {n1}, gana tanto PECADO como el que tienes ahora.",
   "If the rounded TARGET is a multiple of {n1}, gain SIN equal to {n2}% of your current SIN.": "Si el OBJETIVO redondeado es múltiplo de {n1}, gana PECADO igual al {n2}% de tu PECADO actual.",
@@ -4444,7 +4477,6 @@ LOCALES["es"] = {
   "If your final effective guess is {n1}, {n2}, or {n3}, deal {n4} damage to every DAMNED, take half TARGET-difference damage, and ignore worst guess penalty damage.": "Si tu intento efectivo final es {n1}, {n2} o {n3}, inflige {n4} de daño a cada CONDENADO, recibe la mitad del daño por distancia al OBJETIVO e ignora el daño de penalización por peor intento.",
   "If your final guess is close to the TARGET, gain ladder SIN: {n1} at +/-{n2}, +{n3} per step closer, up to {n4} at +/-{n5}.": "Si tu intento final está cerca del OBJETIVO, gana PECADO escalonado: {n1} a +/-{n2}, +{n3} por cada paso más cerca, hasta {n4} a +/-{n5}.",
   "If your guess is exactly the TARGET when it is revealed (before ARTIFACTS change it), your next CRITICAL deals {n1}% max-SOUL damage instead of {n2}%.": "Si tu intento es exactamente el OBJETIVO cuando se revela (antes de que los ARTEFACTOS lo cambien), tu siguiente CRITICAL inflige un {n1}% del ALMA máxima como daño en vez de un {n2}%.",
-  "If {n1} DAMNED are eliminated in a round and the only living DAMNED is not a BOSS, it is eliminated too.": "Si se eliminan {n1} CONDENADOS en una ronda y el único CONDENADO vivo no es un BOSS, también es eliminado.",
   "If {n1} or more DAMNED are eliminated in a round, at the end of the round the DAMNED still standing take x{n2} of all the damage they took that round.": "Si se eliminan {n1} o más CONDENADOS en una ronda, al final de la ronda los CONDENADOS que quedan en pie reciben x{n2} de todo el daño que recibieron esa ronda.",
   "If {n1} or more DAMNED are eliminated in one round, deal {n2} damage split equally among the DAMNED that remain.": "Si se eliminan {n1} o más CONDENADOS en una ronda, inflige {n2} de daño repartido a partes iguales entre los CONDENADOS que quedan.",
   "In a round where you hit CRITICAL, every DAMNED that dies gives you {n1} extra SIN.": "En una ronda en la que haces CRITICAL, cada CONDENADO que muere te da {n1} de PECADO extra.",
@@ -4492,6 +4524,13 @@ LOCALES["es"] = {
   "Look I did make some mistakes, and I wasn't always the better person, but you can't forsake me like this!": "Mira, cometí algunos errores, y no siempre fui la mejor persona, ¡pero no puedes abandonarme así!",
   "Look at it before every single guess.": "Míralo antes de cada intento.",
   "Look at you my little heathen, you managed to eliminate one of my special sinners.": "Mírate, mi pequeño hereje, has conseguido eliminar a uno de mis pecadores especiales.",
+  "Look at you there my accursed pawn.": "Mírate ahí, mi peón maldito.",
+  "I see you are trying to play with a boss's personality.": "Veo que intentas jugar con la personalidad de un BOSS.",
+  "Keep this in mind you little rapscallion, my special sinners aren't like your average run of the mill DAMNED.": "Tenlo presente, pequeño granuja: mis pecadores especiales no son como tus CONDENADOS del montón.",
+  "They always guess using logic and experience rather than emotional predisposition, so they are unaffected by your sly tricks.": "Siempre adivinan con lógica y experiencia en lugar de predisposición emocional, así que tus astutos trucos no les afectan.",
+  "However they are all proud scum, and are indeed susceptible to becoming STUBBORN.": "Pero todos son una escoria orgullosa, y sí pueden volverse TERCOS.",
+  "Use that knowledge as you please, I won't be repeating it again.": "Usa ese conocimiento como quieras, no pienso repetirlo.",
+  "You now go be a good little sinner and get back to work, so long...": "Ahora ve a ser un buen pecadorcito y vuelve al trabajo, hasta luego...",
   "Looking kinda rough there guy, a few more of these and you'll be going down below where the sun don't shine no more.": "Se te ve bastante hecho polvo, amigo, unas cuantas más de estas y bajarás allí donde ya no brilla el sol.",
   "Lucifer you miserable fucker, I hope you understand this whole situation is your fault.": "Lucifer, miserable cabrón, espero que entiendas que toda esta situación es culpa tuya.",
   "MASSACRES give +{n1} SIN.": "Las MASACRES dan +{n1} de PECADO.",
@@ -4606,7 +4645,7 @@ LOCALES["es"] = {
   "Pick a non-boss DAMNED and swap your effective guess with theirs.": "Elige a un CONDENADO que no sea BOSS e intercambia tu intento efectivo por el suyo.",
   "Pick a number between {n1} and {max}": "Elige un número entre {n1} y {max}",
   "Pick a target.": "Elige un objetivo.",
-  "Pick two non-boss DAMNED.": "Elige a dos CONDENADOS que no sean BOSS.",
+  "Pick two DAMNED.": "Elige a dos CONDENADOS.",
   "Pixabay contributors": "Colaboradores de Pixabay",
   "Pixabay": "Pixabay",
   "Planetary Seal": "Sello Planetario",
@@ -4874,7 +4913,8 @@ LOCALES["es"] = {
   "The avoided damage becomes {n1}x MEMORY for the living DAMNED with the most MEMORY.": "El daño evitado se convierte en {n1}x MEMORIA para los CONDENADOS vivos con más MEMORIA.",
   "The closest thing to a miracle you will see down here.": "Lo más parecido a un milagro que verás aquí abajo.",
   "The dead.": "Los muertos.",
-  "The first takes {n1}% max-SOUL damage.": "El primero recibe un {n1}% de su ALMA máxima como daño.",
+  "The first, if they are not a BOSS, takes {n1}% max-SOUL damage.": "El primero, si no es un BOSS, recibe un {n1}% de su ALMA máxima como daño.",
+  "The first, if they are not a BOSS, is eliminated.": "El primero, si no es un BOSS, es eliminado.",
   "The first time a non-boss DAMNED goes above {n1} MEMORY, at end of round it deals {n2} damage to every other DAMNED.": "La primera vez que un CONDENADO que no es BOSS supera {n1} de MEMORIA, al final de la ronda inflige {n2} de daño a cada otro CONDENADO.",
   "The first time each full-SOUL DAMNED takes damage in a round, it takes {n1} extra damage.": "La primera vez en cada ronda que un CONDENADO con el ALMA llena recibe daño, recibe {n1} de daño extra.",
   "The first time each round the leftmost or rightmost DAMNED is revealed, reveal one more DAMNED.": "La primera vez en cada ronda que se revela al CONDENADO del extremo izquierdo o derecho, revela a un CONDENADO más.",
@@ -4958,10 +4998,8 @@ LOCALES["es"] = {
   "What say you, flesh puppet?": "¿Qué dices, marioneta de carne?",
   "What you have to do is enter a number from {n1} to {n2}, and be the closest to {n3} of the average of all the guesses.": "Lo que tienes que hacer es introducir un número de {n1} a {n2} y ser el más cercano a {n3} de la media de todos los intentos.",
   "What's the deal?": "¿De qué va el trato?",
-  "When a DAMNED dies from excess damage, split that excess damage equally among the other living enemies.": "Cuando un CONDENADO muere por exceso de daño, reparte ese exceso a partes iguales entre los demás enemigos vivos.",
-  "When a DAMNED dies from excess damage, split {n1}x that excess damage equally among the other living enemies.": "Cuando un CONDENADO muere por exceso de daño, reparte {n1}x ese exceso a partes iguales entre los demás enemigos vivos.",
-  "When a DAMNED dies, gain a random ARTIFACT with {n1} sell value if you have room.": "Cuando muere un CONDENADO, gana un ARTEFACTO al azar con valor de venta {n1} si tienes sitio.",
-  "When a DAMNED dies, gain {n1} random ARTIFACTS with {n2} sell value if you have room.": "Cuando muere un CONDENADO, gana {n1} ARTEFACTOS al azar con valor de venta {n2} si tienes sitio.",
+  "When a DAMNED dies from excess damage, up to twice per round, that excess damage is distributed equally amongst all other living DAMNED.": "Cuando un CONDENADO muere por exceso de daño, hasta dos veces por ronda, ese exceso se reparte a partes iguales entre todos los demás CONDENADOS vivos.",
+  "When a DAMNED dies from excess damage, up to twice per round, {n1}x that excess damage is distributed equally amongst all other living DAMNED.": "Cuando un CONDENADO muere por exceso de daño, hasta dos veces por ronda, {n1}x ese exceso se reparte a partes iguales entre todos los demás CONDENADOS vivos.",
   "When a DAMNED dies, half of their BOUNTY is added to each other living DAMNED with the same personality.": "Cuando muere un CONDENADO, la mitad de su CARGA se añade a cada otro CONDENADO vivo con la misma personalidad.",
   "When a DAMNED dies, {n1}x its BOUNTY is added to each other living DAMNED with the same personality, and you gain {n2}% of its BOUNTY.": "Cuando muere un CONDENADO, {n1}x su CARGA se añade a cada otro CONDENADO vivo con la misma personalidad, y tú ganas el {n2}% de su CARGA.",
   "When a DAMNED is eliminated, deal {n1} damage to each other living DAMNED with the same personality.": "Cuando se elimina a un CONDENADO, inflige {n1} de daño a cada otro CONDENADO vivo con la misma personalidad.",
@@ -4979,21 +5017,21 @@ LOCALES["es"] = {
   "When everyone has guessed, I take the average of all the guesses, multiply it by the MODIFIER and round it up.": "Cuando todos han elegido, tomo la media de todos los intentos, la multiplico por el MODIFICADOR y la redondeo hacia arriba.",
   "When it is gone, so are you, and this time there will be no one left to beg.": "Cuando se acabe, te acabas tú, y esta vez no quedará nadie a quien suplicar.",
   "When one falls, its BOUNTY is yours.": "Cuando uno cae, su CARGA es tuya.",
-  "When revealed DAMNED take TARGET-difference damage, each adjacent DAMNED takes that much damage too.": "Cuando los CONDENADOS revelados reciben daño por distancia al OBJETIVO, cada CONDENADO adyacente recibe también ese mismo daño.",
-  "When revealed DAMNED take TARGET-difference damage, each adjacent DAMNED takes {n1}x that damage.": "Cuando los CONDENADOS revelados reciben daño por distancia al OBJETIVO, cada CONDENADO adyacente recibe {n1}x ese daño.",
   "When the TARGET is a multiple of {n1}, eliminate one random non-boss DAMNED.": "Cuando el OBJETIVO es múltiplo de {n1}, elimina a un CONDENADO al azar que no sea BOSS.",
+  "BOSS guesses can be revealed.": "Los intentos de los BOSS pueden revelarse.",
+  "At the end of every round, revealed DAMNED take damage equal to half their guess's difference from your guess.": "Al final de cada ronda, los CONDENADOS revelados reciben daño igual a la mitad de la diferencia entre su intento y el tuyo.",
+  "At the end of every round, revealed DAMNED take damage equal to {n1}x half their guess's difference from your guess.": "Al final de cada ronda, los CONDENADOS revelados reciben daño igual a {n1}x la mitad de la diferencia entre su intento y el tuyo.",
   "When you croak for the second time now in your pitiful existence, I'll drag you right back up.": "Cuando la palmes por segunda vez en tu lamentable existencia, te arrastraré de vuelta arriba.",
   "When you hit CRITICAL, it deals {n1} damage to everyone else.": "Cuando haces CRITICAL, inflige {n1} de daño a todos los demás.",
   "When you hit CRITICAL, other CRITICALS can't hurt you that round.": "Cuando haces CRITICAL, los demás CRITICALS no pueden herirte esa ronda.",
   "When you hit CRITICAL, the {n1} DAMNED with the best guesses take {n2} extra damage.": "Cuando haces CRITICAL, los {n1} CONDENADOS con los mejores intentos reciben {n2} de daño extra.",
-  "When you press READY, deal {n1} damage to that DAMNED.": "Cuando pulsas LISTO, inflige {n1} de daño a ese CONDENADO.",
   "When you press READY, every non-boss DAMNED with {n1}+ MEMORY and {n2}+ BOUNTY is eliminated.": "Cuando pulsas LISTO, cada CONDENADO que no es BOSS con {n1}+ de MEMORIA y {n2}+ de CARGA es eliminado.",
   "When you press READY, every other soul at the table pays a tenth of their max SOUL for it.": "Cuando pulsas LISTO, cada otra alma de la mesa lo paga con una décima parte de su ALMA máxima.",
   "When you press READY, one of ten is cast at random: +{n1} MEMORY to every DAMNED; double {n2} random BOUNTIES; reveal {n3} DAMNED guesses next round; {n4} copies of one ARTIFACT; your guess is CRITICAL; {n5} DAMNED turn STUBBORN; the next SEAL offer is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or a {n6}% chance the next offerings hold one of the Trinity SEALS you are missing (with all three: heal {n7} SOUL).": "Cuando pulsas LISTO, se lanza al azar uno de diez: +{n1} de MEMORIA a cada CONDENADO; doble CARGA a {n2} al azar; se revelan {n3} intentos de CONDENADOS la siguiente ronda; {n4} copias de un ARTEFACTO; tu intento es CRITICAL; {n5} CONDENADOS se vuelven TERCOS; la siguiente oferta de SELLO es ÉLITE; un CONDENADO al azar es eliminado; no recibes daño por distancia al OBJETIVO esta ronda; o un {n6}% de probabilidad de que las siguientes ofrendas tengan uno de los SELLOS de la Trinidad que te faltan (con los tres: cura {n7} de ALMA).",
   "When you press READY, one of three is cast at random for the round: every DAMNED takes its TARGET difference as % of its max SOUL instead of flat damage; or a random DAMNED takes {n1}% max-SOUL damage at end of round; or you deal double damage.": "Cuando pulsas LISTO, se lanza al azar uno de tres para la ronda: cada CONDENADO recibe su distancia al OBJETIVO como % de su ALMA máxima en vez de daño fijo; o un CONDENADO al azar recibe un {n1}% de su ALMA máxima como daño al final de la ronda; o infliges el doble de daño.",
   "When you press READY, one of three is cast at random: double SIN from every source this round; or +{n1} SIN; or {n2} free rerolls until the end of next round.": "Cuando pulsas LISTO, se lanza al azar uno de tres: doble PECADO de todas las fuentes esta ronda; o +{n1} de PECADO; o {n2} renovaciones gratis hasta el final de la siguiente ronda.",
   "When you press READY, {n1}% chance for all DAMNED to gain up to the highest living non-boss DAMNED MEMORY and take damage equal to their original MEMORY.": "Cuando pulsas LISTO, {n1}% de probabilidad de que todos los CONDENADOS suban hasta la MEMORIA del CONDENADO vivo (no BOSS) con más MEMORIA y reciban un daño igual a su MEMORIA original.",
-  "When you press READY, {n1}% chance that every revealed DAMNED deals {n2} damage to every other revealed DAMNED.": "Cuando pulsas LISTO, {n1}% de probabilidad de que cada CONDENADO revelado inflija {n2} de daño a cada otro CONDENADO revelado.",
+  "When you press READY, {n1}% chance that all revealed DAMNED take {n2} damage for every revealed DAMNED.": "Cuando pulsas LISTO, {n1}% de probabilidad de que todos los CONDENADOS revelados reciban {n2} de daño por cada CONDENADO revelado.",
   "When you press READY, {n1}% chance to make every personality STUBBORN.": "Cuando pulsas LISTO, {n1}% de probabilidad de volver TERCAS todas las personalidades.",
   "When you press READY, {n1}% chance to multiply every DAMNED BOUNTY by x{n2}.": "Cuando pulsas LISTO, {n1}% de probabilidad de multiplicar la CARGA de cada CONDENADO por x{n2}.",
   "When you press READY, {n1}% chance to remove all MEMORY and BOUNTY from all DAMNED, then each DAMNED takes damage equal to the total removed MEMORY and BOUNTY.": "Cuando pulsas LISTO, {n1}% de probabilidad de quitar toda la MEMORIA y la CARGA a todos los CONDENADOS; luego cada CONDENADO recibe un daño igual al total de MEMORIA y CARGA retiradas.",
@@ -5392,6 +5430,14 @@ LOCALES["es"] = {
 
   // every other text, in the order of the worklist (node scripts/i18n-report.js es)
   "Bind": "Atar",
+  "Strike the first TARGET exactly and every other player loses 5 SOUL at once, before the ARTIFACTS; whoso falls to it shall choose none.": "Acierta el primer OBJETIVO exacto y cada otro jugador pierde 5 ALMA al instante, antes de los ARTEFACTOS; quien caiga por ello no elegirá ninguno.",
+  "Strike the final TARGET exactly and they lose 5 more.": "Acierta el OBJETIVO final exacto y pierden 5 más.",
+  "{names} hit the TARGET exactly. Everyone else loses {damage} SOUL before the ARTIFACTS.": "{names}: acierto exacto del OBJETIVO. Todos los demás pierden {damage} ALMA antes de los ARTEFACTOS.",
+  "Archdemon": "Archidemonio",
+  "You were first at the table: you run it from here.": "Fuiste el primero en la mesa: la diriges desde aquí.",
+  "WELCOME TO HELL": "BIENVENIDO AL INFIERNO",
+  "ROLL 666 TO BREAK FREE": "SACA 666 PARA LIBERARTE",
+  "Discard": "Descartar",
   "Unbind": "Desatar",
   "Click to bind.": "Haz clic para atarlo.",
   "Click to unbind.": "Haz clic para desatarlo.",
@@ -5423,7 +5469,6 @@ LOCALES["es"] = {
   "Thou shalt guess a whole number from 0 to 100, and tell no one.": "Elegirás un número entero del 0 al 100 y no se lo dirás a nadie.",
   "The TARGET is the average of all guesses, times the MODIFIER.": "El OBJETIVO es la media de todos los intentos, por el MODIFICADOR.",
   "For every step thou art from the final TARGET, thou shalt lose 1 SOUL.": "Por cada paso que estés del OBJETIVO final, perderás 1 ALMA.",
-  "Strike the TARGET exactly and every other player loses 5 SOUL: once for the first TARGET, once more for the final.": "Acierta el OBJETIVO exacto y cada otro jugador pierde 5 ALMA: una vez por el primer OBJETIVO y otra más por el final.",
   "When the first TARGET is shown, thou shalt choose one of two ARTIFACTS.": "Cuando se muestre el primer OBJETIVO, elegirás uno de dos ARTEFACTOS.",
   "Each one casts only half of the time.": "Cada uno solo funciona la mitad de las veces.",
   "Whoso skips an ARTIFACT, his next one shall cast for certain.": "Quien se salte un ARTEFACTO, el siguiente le funcionará con certeza.",
@@ -5518,13 +5563,8 @@ LOCALES["zh-Hans"] = {
   "At end of round, every non-BOSS DAMNED with more than {n1} MEMORY gains +{n2} BOUNTY and takes {n3} damage.": "回合结束时，每名记忆超过{n1}的非BOSS罪人获得+{n2}负担，并受到{n3}点伤害。",
   "ELITE redirects +{n1}% more each level.": "精英每级多转+{n1}%。",
   "If a BOSS is active, revealed or not, it takes all of it instead.": "若有BOSS在场，无论是否已揭示，改为全部由它承受。",
-  "It can't reveal a BOSS.": "无法揭示BOSS。",
   "A DAMNED with the same guess as you takes it too.": "与你猜测相同的罪人也会受到该伤害。",
   "At end of round, each revealed DAMNED with a guess lower than yours takes {n1} damage, and each with a guess higher than yours gives you {n2} SIN.": "回合结束时，猜测低于你的每个已揭示罪人受到{n1}点伤害，猜测高于你的每个已揭示罪人给你{n2}罪孽。",
-  "Mummified Lamb can reveal BOSSES.": "木乃伊羔羊可以揭示BOSS。",
-  "ELITE adds +{n1} BOUNTY to the Lamb each level.": "精英每级使羔羊+{n1}负担。",
-  "Mummified Lamb can reveal BOSSES, and gives its DAMNED +{n1} BOUNTY.": "木乃伊羔羊可以揭示BOSS，并使其罪人+{n1}负担。",
-  "It can reveal a BOSS.": "可以揭示BOSS。",
   "SIN": "罪孽",
   "SOUL": "灵魂",
   "DAMNED": "罪人",
@@ -5667,19 +5707,19 @@ LOCALES["zh-Hans"] = {
   "+{n1} CRITICAL range for the round.": "本回合CRITICAL范围+{n1}。",
   "+{n1} SOUL": "+{n1}灵魂",
   "...That name.": "……那个名字。",
-  "1st Pentacle of Mars": "火星第1五芒符",
-  "1st Pentacle of the Moon": "月亮第1五芒符",
-  "2nd Pentacle of Mars": "火星第2五芒符",
-  "2nd Pentacle of the Moon": "月亮第2五芒符",
-  "3rd Pentacle of Mars": "火星第3五芒符",
-  "3rd Pentacle of the Moon": "月亮第3五芒符",
-  "4th Pentacle of Mars": "火星第4五芒符",
-  "4th Pentacle of the Moon": "月亮第4五芒符",
-  "5th Pentacle of Mars": "火星第5五芒符",
-  "5th Pentacle of the Moon": "月亮第5五芒符",
-  "6th Pentacle of Mars": "火星第6五芒符",
-  "6th Pentacle of the Moon": "月亮第6五芒符",
-  "7th Pentacle of Mars": "火星第7五芒符",
+  "First Pentacle of Mars": "火星第一五芒符",
+  "First Pentacle of the Moon": "月亮第一五芒符",
+  "Second Pentacle of Mars": "火星第二五芒符",
+  "Second Pentacle of the Moon": "月亮第二五芒符",
+  "Third Pentacle of Mars": "火星第三五芒符",
+  "Third Pentacle of the Moon": "月亮第三五芒符",
+  "Fourth Pentacle of Mars": "火星第四五芒符",
+  "Fourth Pentacle of the Moon": "月亮第四五芒符",
+  "Fifth Pentacle of Mars": "火星第五五芒符",
+  "Fifth Pentacle of the Moon": "月亮第五五芒符",
+  "Sixth Pentacle of Mars": "火星第六五芒符",
+  "Sixth Pentacle of the Moon": "月亮第六五芒符",
+  "Seventh Pentacle of Mars": "火星第七五芒符",
   "A CRITICAL.": "一次CRITICAL。",
   "A DAMNED with the same PERSONALITY twice is affected twice by effects that target that PERSONALITY.": "同一性格出现两次的罪人，会被针对该性格的效果作用两次。",
   "A discount, for the poet.": "打个折，送给诗人。",
@@ -5759,7 +5799,7 @@ LOCALES["zh-Hans"] = {
   "At end of round, revealed DAMNED take damage equal to half their guess.": "回合结束时，已揭示的罪人受到等同于其猜测一半的伤害。",
   "At end of round, revealed DAMNED take {n1}x half their guess as damage.": "回合结束时，已揭示的罪人受到其猜测一半的{n1}倍伤害。",
   "At end of round, spread {n1} damage randomly among enemies.": "回合结束时，将{n1}点伤害随机分配给敌人。",
-  "At end of round, the two highest BOUNTY DAMNED gain +{n1} BOUNTY.": "回合结束时，负担最高的两名罪人获得+{n1}负担。",
+  "At end of round, the three highest BOUNTY DAMNED gain +{n1} BOUNTY.": "回合结束时，负担最高的三名罪人获得+{n1}负担。",
   "At end of round, this SEAL's sell value increases by {n1}.": "回合结束时，此印记的售价增加{n1}。",
   "At end of round, two random DAMNED take damage equal to their BOUNTY.": "回合结束时，两名随机罪人受到等同于其负担的伤害。",
   "At end of round, two random DAMNED take {n1}x their BOUNTY as damage.": "回合结束时，两名随机罪人受到其负担{n1}倍的伤害。",
@@ -5774,7 +5814,6 @@ LOCALES["zh-Hans"] = {
   "At the end of every round, every STUBBORN DAMNED gets {n1} POISON.": "每回合结束时，每个固执者罪人获得{n1}毒素。",
   "At the end of every round, one random DAMNED personality changes to STUBBORN.": "每回合结束时，一名随机罪人的性格变为固执者。",
   "At the end of every round, the two DAMNED with the most POISON take {n1} damage, lose {n2} POISON, and give {n3} POISON to each DAMNED beside them.": "每回合结束时，毒素最多的两名罪人受到{n1}点伤害，失去{n2}毒素，并给身旁每个罪人{n3}毒素。",
-  "At the start of each round, change a random DAMNED's personality to STUBBORN.": "每回合开始时，把一名随机罪人的性格变为固执者。",
   "At the start of each round, mark a DAMNED until round end.": "每回合开始时，标记一名罪人直到回合结束。",
   "At the start of every round, a random DAMNED gets {n1} POISON for every {n2} MEMORY it has, plus {n3}.": "每回合开始时，一名随机罪人每有{n2}记忆获得{n1}毒素，再加{n3}。",
   "At the start of every round, a random DAMNED gets {n1} POISON for every {n2} MEMORY it has.": "每回合开始时，一名随机罪人每有{n2}记忆获得{n1}毒素。",
@@ -5941,7 +5980,6 @@ LOCALES["zh-Hans"] = {
   "ELITE gains +{n1} SIN each level whenever this happens.": "精英每级在每次发生时+{n1}罪孽。",
   "ELITE gives +{n1} SIN each round per upgrade.": "精英每次升级每回合+{n1}罪孽。",
   "ELITE gives +{n1} free MEMORY or BOUNTY with every conversion each level.": "精英每级在每次转化时额外免费+{n1}记忆或负担。",
-  "ELITE gives +{n1} random ARTIFACT each level.": "精英每级+{n1}个随机法器。",
   "ELITE gives that DAMNED +{n1} MEMORY each level before it is pushed.": "精英每级在该罪人被推开前给其+{n1}记忆。",
   "ELITE gives that DAMNED +{n1} POISON each level.": "精英每级给该罪人+{n1}毒素。",
   "ELITE gives the second DAMNED +{n1} BOUNTY each level.": "精英每级给第二名罪人+{n1}负担。",
@@ -5967,6 +6005,13 @@ LOCALES["zh-Hans"] = {
   "ELITE levels double one extra random DAMNED.": "每个精英等级多使一名随机罪人翻倍。",
   "ELITE lowers the SOUL needed by {n1}% each level.": "精英每级使所需灵魂降低{n1}%。",
   "ELITE makes MASSACRES give +{n1} SIN each level.": "有精英时，每级屠杀额外+{n1}罪孽。",
+  "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS with {n3} sell value.": "每当一名罪人被淘汰，你获得{n1}-{n2}件售价为{n3}的法器。",
+  "ELITE increases the sell value of the ARTIFACTS by {n1} SIN per ELITE level.": "精英每级使这些法器的售价增加{n1}罪孽。",
+  "Every time a DAMNED is eliminated you get {n1}-{n2} ARTIFACTS that sell for {n3} SIN.": "每当一名罪人被淘汰，你获得{n1}-{n2}件售价为{n3}罪孽的法器。",
+  "When you hit READY, change a random DAMNED's personality to STUBBORN and deal {n1} damage to them.": "当你按下“就绪”时，随机一名罪人的性格变为固执者，并受到{n1}点伤害。",
+  "ELITE increases the damage dealt by {n1} times each level.": "精英每级使伤害乘以{n1}。",
+  "If {n1} DAMNED are eliminated in a round, the last one is eliminated too.": "如果一回合内淘汰了{n1}名罪人，最后一名也会被淘汰。",
+  "If it was a BOSS instead, it takes {n1}% max-SOUL damage.": "如果最后一名是BOSS，则改为受到其最大灵魂{n1}%的伤害。",
   "ELITE makes every POISON deal +{n1} damage each level.": "有精英时，每级每层毒素+{n1}伤害。",
   "ELITE makes the copied SEAL resolve one level stronger each level.": "有精英时，每级使复制的印记强一级生效。",
   "ELITE makes the copied effect {n1} ELITE levels stronger each level.": "有精英时，每级使复制的效果强{n1}个精英等级。",
@@ -5978,7 +6023,6 @@ LOCALES["zh-Hans"] = {
   "ELITE multiplies the collapse damage by x{n1} each level, rounded up.": "精英每级使崩塌伤害x{n1}，向上取整。",
   "ELITE multiplies the damage by x{n1} and increases the BOUNTY gain by +{n2}%.": "精英使伤害x{n1}，并使负担收益+{n2}%。",
   "ELITE multiplies the damage by x{n1} and increases the SIN gained by +{n2}% each level, rounded up.": "精英使伤害x{n1}，并每级使获得的罪孽+{n2}%，向上取整。",
-  "ELITE multiplies the damage by x{n1} each level, rounded up, and increases the SIN payout by +{n2}%.": "精英每级使伤害x{n1}（向上取整），并使罪孽支付+{n2}%。",
   "ELITE multiplies the damage by x{n1} each level, rounded up.": "精英每级使伤害x{n1}，向上取整。",
   "ELITE multiplies the damage outcome by x{n1} each level, rounded up, and increases the SIN outcome by +{n2}%.": "精英每级使伤害结果x{n1}（向上取整），并使罪孽结果+{n2}%。",
   "ELITE multiplies the echoed damage by x{n1} each level, rounded up.": "精英每级使回响伤害x{n1}，向上取整。",
@@ -6121,6 +6165,7 @@ LOCALES["zh-Hans"] = {
   "Guess quality": "猜测质量",
   "Guess the same number as a revealed damned": "猜和一名已揭示罪人相同的数字",
   "Guess the same number as last round": "猜和上一回合相同的数字",
+  "Guess the same number as last round ({n1})": "猜和上一回合相同的数字（{n1}）",
   "Guess under {n1}": "猜低于{n1}",
   "Guess what they will guess, times the MODIFIER.": "猜他们会猜什么，再乘以修正值。",
   "Guess within {n1} of the TARGET at reveal": "揭示时猜测在目标{n1}以内",
@@ -6211,7 +6256,7 @@ LOCALES["zh-Hans"] = {
   "If BOSSES are active, hit all active BOSSES and exclude BOSS MEMORY from the sum.": "若有BOSS在场，打击所有在场BOSS，并从总和中排除BOSS记忆。",
   "If He does not understand you He laughs, and the laugh is free.": "祂若听不懂你，便会大笑，而笑声是免费的。",
   "If He names a price and you refuse it, the door is shut until you die again.": "祂若开了价而你拒绝，门就会关上，直到你再死一次。",
-  "If I knew you were real I would be going to church every day, having faith and doubt not, voting conservative, being a good Samaritan, loving my neighbor, refusing premarital relations, honoring my father and my mother, trusting in the lord with all my heart, throwing rocks at heretics...": "要是我知道你是真的，我会天天去教堂，坚信不疑，投票给保守派，做个好撒玛利亚人，爱邻如己，拒绝婚前关系，孝敬父母，全心信靠主，向异端扔石头……",
+  "If I knew you were real I would be going to church every day, having faith and doubt not, voting conservative, being a good Samaritan, loving my neighbor, hating everyone different than me, honoring my father and my mother, trusting in the lord with all my heart, throwing rocks at heretics...": "要是我知道你是真的，我会天天去教堂，坚信不疑，投票给保守派，做个好撒玛利亚人，爱邻如己，讨厌所有和我不同的人，孝敬父母，全心信靠主，向异端扔石头……",
   "If a BOSS is active, deal {n1} damage to each active BOSS.": "若有BOSS在场，对每个在场BOSS造成{n1}点伤害。",
   "If a BOSS is active, this SEAL's damage is dealt to that BOSS instead.": "若有BOSS在场，此印记的伤害改为作用于该BOSS。",
   "If a BOSS is alive, all of it goes to the BOSS instead.": "若有BOSS存活，全部改为给BOSS。",
@@ -6228,8 +6273,11 @@ LOCALES["zh-Hans"] = {
   "If it was above {n1}, one random DAMNED guess becomes {n2}.": "若高于{n1}，一名随机罪人的猜测变为{n2}。",
   "If no DAMNED has POISON, two random DAMNED get {n1} POISON instead.": "若没有罪人身中毒素，改为两名随机罪人获得{n1}毒素。",
   "If no SEAL is available, it waits for the next SEAL you buy.": "若没有可用的印记，它会等你购买的下一个印记。",
-  "If that damage eliminates them, gain {n1} SIN.": "若该伤害将其淘汰，获得{n1}罪孽。",
   "If the marked DAMNED dies, its BOUNTY payout becomes double BOUNTY or {n1} SIN, whichever is greater, and you gain {n2} SIN.": "若被标记的罪人死亡，其负担支付变为双倍负担或{n1}罪孽中较高者，且你获得{n2}罪孽。",
+  "If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take {n1} damage.": "若你本回合用木乃伊羔羊选中的罪人本回合已被揭示，他受到{n1}点伤害。",
+  "If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take {n1} damage, and the Lamb gives them +{n2} BOUNTY.": "若你本回合用木乃伊羔羊选中的罪人本回合已被揭示，他受到{n1}点伤害，羔羊还给他+{n2}负担。",
+  "ELITE multiplies the damage by x{n1} and adds +{n2} BOUNTY to the Lamb each level.": "精英每级使伤害x{n1}，并使羔羊+{n2}负担。",
+  "If it is revealed this round, it also takes {n1} damage ({seal}).": "若他本回合被揭示，还会受到{n1}点伤害（{seal}）。",
   "If the rounded TARGET is a multiple of {n1}, all DAMNED take {n2} extra damage.": "若取整后的目标是{n1}的倍数，所有罪人额外受到{n2}点伤害。",
   "If the rounded TARGET is a multiple of {n1}, gain SIN equal to your current SIN.": "若取整后的目标是{n1}的倍数，获得与你当前罪孽等量的罪孽。",
   "If the rounded TARGET is a multiple of {n1}, gain SIN equal to {n2}% of your current SIN.": "若取整后的目标是{n1}的倍数，获得你当前罪孽{n2}%的罪孽。",
@@ -6248,7 +6296,6 @@ LOCALES["zh-Hans"] = {
   "If your final effective guess is {n1}, {n2}, or {n3}, deal {n4} damage to every DAMNED, take half TARGET-difference damage, and ignore worst guess penalty damage.": "若你最终的有效猜测是{n1}、{n2}或{n3}，对每个罪人造成{n4}点伤害，只受一半目标差伤害，并无视最差猜测的惩罚伤害。",
   "If your final guess is close to the TARGET, gain ladder SIN: {n1} at +/-{n2}, +{n3} per step closer, up to {n4} at +/-{n5}.": "若你的最终猜测接近目标，按阶梯获得罪孽：+/-{n2}时{n1}，每接近一步+{n3}，最高+/-{n5}时{n4}。",
   "If your guess is exactly the TARGET when it is revealed (before ARTIFACTS change it), your next CRITICAL deals {n1}% max-SOUL damage instead of {n2}%.": "若揭示时你的猜测正好是目标（在法器改变它之前），你的下一次CRITICAL造成最大灵魂{n1}%的伤害，而不是{n2}%。",
-  "If {n1} DAMNED are eliminated in a round and the only living DAMNED is not a BOSS, it is eliminated too.": "若一回合内淘汰{n1}名罪人，且唯一存活的罪人不是BOSS，他也会被淘汰。",
   "If {n1} or more DAMNED are eliminated in a round, at the end of the round the DAMNED still standing take x{n2} of all the damage they took that round.": "若一回合内淘汰{n1}名或以上罪人，回合结束时仍站着的罪人再受到其本回合所受全部伤害的x{n2}。",
   "If {n1} or more DAMNED are eliminated in one round, deal {n2} damage split equally among the DAMNED that remain.": "若一回合内淘汰{n1}名或以上罪人，造成{n2}点伤害，平均分给剩下的罪人。",
   "In a round where you hit CRITICAL, every DAMNED that dies gives you {n1} extra SIN.": "在你打出CRITICAL的回合，每死一名罪人额外给你{n1}罪孽。",
@@ -6296,6 +6343,13 @@ LOCALES["zh-Hans"] = {
   "Look I did make some mistakes, and I wasn't always the better person, but you can't forsake me like this!": "听着，我是犯过一些错，也不总是那个更好的人，但你不能就这样抛弃我！",
   "Look at it before every single guess.": "每次猜测之前都看看它。",
   "Look at you my little heathen, you managed to eliminate one of my special sinners.": "看看你，我的小异教徒，你竟然淘汰了我的一个特别罪人。",
+  "Look at you there my accursed pawn.": "看看你，我被诅咒的棋子。",
+  "I see you are trying to play with a boss's personality.": "我看你是想改变BOSS的性格。",
+  "Keep this in mind you little rapscallion, my special sinners aren't like your average run of the mill DAMNED.": "记住这一点，你这小坏蛋，我的特别罪人可不像你那些普通的罪人。",
+  "They always guess using logic and experience rather than emotional predisposition, so they are unaffected by your sly tricks.": "他们总是靠推理和经历来猜，而不是靠情绪偏好，所以你那些鬼把戏对他们没用。",
+  "However they are all proud scum, and are indeed susceptible to becoming STUBBORN.": "不过他们都是骄傲的败类，确实会变成固执者。",
+  "Use that knowledge as you please, I won't be repeating it again.": "这些知识你随便用，我不会再说第二遍。",
+  "You now go be a good little sinner and get back to work, so long...": "现在去做个乖乖的小罪人，回去干活吧，再会……",
   "Looking kinda rough there guy, a few more of these and you'll be going down below where the sun don't shine no more.": "看起来挺惨的嘛，兄弟，再来几下你就要下到太阳再也照不到的地方了。",
   "Lucifer you miserable fucker, I hope you understand this whole situation is your fault.": "路西法你这个可悲的混蛋，我希望你明白这整件事都是你的错。",
   "MASSACRES give +{n1} SIN.": "屠杀给予+{n1}罪孽。",
@@ -6410,7 +6464,7 @@ LOCALES["zh-Hans"] = {
   "Pick a non-boss DAMNED and swap your effective guess with theirs.": "选择一名非BOSS罪人，与他交换你们的有效猜测。",
   "Pick a number between {n1} and {max}": "在{n1}到{max}之间选一个数字",
   "Pick a target.": "选择对象。",
-  "Pick two non-boss DAMNED.": "选择两名非BOSS罪人。",
+  "Pick two DAMNED.": "选择两名罪人。",
   "Pixabay contributors": "Pixabay贡献者",
   "Pixabay": "Pixabay",
   "Planetary Seal": "行星之印",
@@ -6678,7 +6732,8 @@ LOCALES["zh-Hans"] = {
   "The avoided damage becomes {n1}x MEMORY for the living DAMNED with the most MEMORY.": "免除的伤害变为{n1}倍记忆，给记忆最多的存活罪人。",
   "The closest thing to a miracle you will see down here.": "在这下面你能见到的最接近奇迹的东西。",
   "The dead.": "死者。",
-  "The first takes {n1}% max-SOUL damage.": "第一个受到其最大灵魂{n1}%的伤害。",
+  "The first, if they are not a BOSS, takes {n1}% max-SOUL damage.": "第一个如果不是BOSS，受到其最大灵魂{n1}%的伤害。",
+  "The first, if they are not a BOSS, is eliminated.": "第一个如果不是BOSS，则被淘汰。",
   "The first time a non-boss DAMNED goes above {n1} MEMORY, at end of round it deals {n2} damage to every other DAMNED.": "非BOSS罪人首次超过{n1}记忆时，会在回合结束时对其他每个罪人造成{n2}点伤害。",
   "The first time each full-SOUL DAMNED takes damage in a round, it takes {n1} extra damage.": "每回合每个满灵魂的罪人首次受到伤害时，额外受到{n1}点伤害。",
   "The first time each round the leftmost or rightmost DAMNED is revealed, reveal one more DAMNED.": "每回合最左或最右的罪人首次被揭示时，再揭示一名罪人。",
@@ -6762,10 +6817,8 @@ LOCALES["zh-Hans"] = {
   "What say you, flesh puppet?": "你怎么说，血肉傀儡？",
   "What you have to do is enter a number from {n1} to {n2}, and be the closest to {n3} of the average of all the guesses.": "你要做的就是输入一个{n1}到{n2}的数字，并且最接近所有猜测平均值的{n3}。",
   "What's the deal?": "什么交易？",
-  "When a DAMNED dies from excess damage, split that excess damage equally among the other living enemies.": "当罪人因过量伤害死亡时，把溢出的伤害平均分给其他存活的敌人。",
-  "When a DAMNED dies from excess damage, split {n1}x that excess damage equally among the other living enemies.": "当罪人因过量伤害死亡时，把溢出伤害的{n1}倍平均分给其他存活的敌人。",
-  "When a DAMNED dies, gain a random ARTIFACT with {n1} sell value if you have room.": "当罪人死亡时，若有空位，获得一个售价为{n1}的随机法器。",
-  "When a DAMNED dies, gain {n1} random ARTIFACTS with {n2} sell value if you have room.": "当罪人死亡时，若有空位，获得{n1}个售价为{n2}的随机法器。",
+  "When a DAMNED dies from excess damage, up to twice per round, that excess damage is distributed equally amongst all other living DAMNED.": "当罪人因过量伤害死亡时（每回合最多两次），溢出的伤害平均分给其他所有存活的罪人。",
+  "When a DAMNED dies from excess damage, up to twice per round, {n1}x that excess damage is distributed equally amongst all other living DAMNED.": "当罪人因过量伤害死亡时（每回合最多两次），溢出伤害的{n1}倍平均分给其他所有存活的罪人。",
   "When a DAMNED dies, half of their BOUNTY is added to each other living DAMNED with the same personality.": "当罪人死亡时，其一半负担加给其他每个同性格的存活罪人。",
   "When a DAMNED dies, {n1}x its BOUNTY is added to each other living DAMNED with the same personality, and you gain {n2}% of its BOUNTY.": "当罪人死亡时，其负担的{n1}倍加给其他每个同性格的存活罪人，你获得其负担的{n2}%。",
   "When a DAMNED is eliminated, deal {n1} damage to each other living DAMNED with the same personality.": "当罪人被淘汰时，对其他每个同性格的存活罪人造成{n1}点伤害。",
@@ -6783,21 +6836,21 @@ LOCALES["zh-Hans"] = {
   "When everyone has guessed, I take the average of all the guesses, multiply it by the MODIFIER and round it up.": "所有人都猜完后，我取所有猜测的平均值，乘以修正值，再向上取整。",
   "When it is gone, so are you, and this time there will be no one left to beg.": "它没了，你也就没了，而这次不会再有人让你求了。",
   "When one falls, its BOUNTY is yours.": "有人倒下，他的负担就归你。",
-  "When revealed DAMNED take TARGET-difference damage, each adjacent DAMNED takes that much damage too.": "当已揭示的罪人受到目标差伤害时，每个相邻罪人也受到同样多的伤害。",
-  "When revealed DAMNED take TARGET-difference damage, each adjacent DAMNED takes {n1}x that damage.": "当已揭示的罪人受到目标差伤害时，每个相邻罪人受到该伤害的{n1}倍。",
   "When the TARGET is a multiple of {n1}, eliminate one random non-boss DAMNED.": "当目标是{n1}的倍数时，淘汰一名随机非BOSS罪人。",
+  "BOSS guesses can be revealed.": "BOSS的猜测可以被揭示。",
+  "At the end of every round, revealed DAMNED take damage equal to half their guess's difference from your guess.": "每回合结束时，被揭示的罪人受到等同于其猜测与你猜测之差一半的伤害。",
+  "At the end of every round, revealed DAMNED take damage equal to {n1}x half their guess's difference from your guess.": "每回合结束时，被揭示的罪人受到等同于其猜测与你猜测之差一半的{n1}倍伤害。",
   "When you croak for the second time now in your pitiful existence, I'll drag you right back up.": "等你在可悲的一生中第二次翘辫子时，我会立刻把你拖回上面。",
   "When you hit CRITICAL, it deals {n1} damage to everyone else.": "当你打出CRITICAL时，对其他所有人造成{n1}点伤害。",
   "When you hit CRITICAL, other CRITICALS can't hurt you that round.": "当你打出CRITICAL时，该回合其他CRITICAL无法伤到你。",
   "When you hit CRITICAL, the {n1} DAMNED with the best guesses take {n2} extra damage.": "当你打出CRITICAL时，猜测最好的{n1}名罪人额外受到{n2}点伤害。",
-  "When you press READY, deal {n1} damage to that DAMNED.": "当你按下“就绪”时，对该罪人造成{n1}点伤害。",
   "When you press READY, every non-boss DAMNED with {n1}+ MEMORY and {n2}+ BOUNTY is eliminated.": "当你按下“就绪”时，所有记忆{n1}+且负担{n2}+的非BOSS罪人被淘汰。",
   "When you press READY, every other soul at the table pays a tenth of their max SOUL for it.": "当你按下“就绪”时，桌上其他每个灵魂都要为此付出其最大灵魂的十分之一。",
   "When you press READY, one of ten is cast at random: +{n1} MEMORY to every DAMNED; double {n2} random BOUNTIES; reveal {n3} DAMNED guesses next round; {n4} copies of one ARTIFACT; your guess is CRITICAL; {n5} DAMNED turn STUBBORN; the next SEAL offer is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or a {n6}% chance the next offerings hold one of the Trinity SEALS you are missing (with all three: heal {n7} SOUL).": "当你按下“就绪”时，随机施放十种之一：每个罪人+{n1}记忆；{n2}名随机罪人的负担翻倍；下一回合揭示{n3}名罪人的猜测；某个法器的{n4}个复制品；你的猜测为CRITICAL；{n5}名罪人成为固执者；下一个印记报价为精英；淘汰一名随机罪人；本回合你不受目标差伤害；或{n6}%概率下一批献礼包含一个你缺少的三位一体印记（三个都有：恢复{n7}灵魂）。",
   "When you press READY, one of three is cast at random for the round: every DAMNED takes its TARGET difference as % of its max SOUL instead of flat damage; or a random DAMNED takes {n1}% max-SOUL damage at end of round; or you deal double damage.": "当你按下“就绪”时，本回合随机施放三种之一：每个罪人以其最大灵魂的%承受目标差，而不是固定伤害；或一名随机罪人在回合结束时受到其最大灵魂{n1}%的伤害；或你造成双倍伤害。",
   "When you press READY, one of three is cast at random: double SIN from every source this round; or +{n1} SIN; or {n2} free rerolls until the end of next round.": "当你按下“就绪”时，随机施放三种之一：本回合所有来源的罪孽翻倍；或+{n1}罪孽；或{n2}次免费刷新，直到下一回合结束。",
   "When you press READY, {n1}% chance for all DAMNED to gain up to the highest living non-boss DAMNED MEMORY and take damage equal to their original MEMORY.": "当你按下“就绪”时，有{n1}%概率使所有罪人的记忆升到记忆最多的存活非BOSS罪人的水平，并受到等同其原有记忆的伤害。",
-  "When you press READY, {n1}% chance that every revealed DAMNED deals {n2} damage to every other revealed DAMNED.": "当你按下“就绪”时，有{n1}%概率使每个已揭示的罪人对其他每个已揭示的罪人造成{n2}点伤害。",
+  "When you press READY, {n1}% chance that all revealed DAMNED take {n2} damage for every revealed DAMNED.": "当你按下“就绪”时，有{n1}%概率使所有已揭示的罪人每有一名已揭示的罪人就受到{n2}点伤害。",
   "When you press READY, {n1}% chance to make every personality STUBBORN.": "当你按下“就绪”时，有{n1}%概率把所有性格变为固执者。",
   "When you press READY, {n1}% chance to multiply every DAMNED BOUNTY by x{n2}.": "当你按下“就绪”时，有{n1}%概率使每个罪人的负担x{n2}。",
   "When you press READY, {n1}% chance to remove all MEMORY and BOUNTY from all DAMNED, then each DAMNED takes damage equal to the total removed MEMORY and BOUNTY.": "当你按下“就绪”时，有{n1}%概率清除所有罪人的全部记忆和负担，然后每个罪人受到等同于被清除记忆与负担总和的伤害。",
@@ -7197,6 +7250,14 @@ LOCALES["zh-Hans"] = {
 
   // every other text, in the order of the worklist (node scripts/i18n-report.js zh-Hans)
   "Bind": "束缚",
+  "Strike the first TARGET exactly and every other player loses 5 SOUL at once, before the ARTIFACTS; whoso falls to it shall choose none.": "正中首个目标，其他每位玩家立刻失去5点灵魂，先于法器；因此倒下的人不能选择法器。",
+  "Strike the final TARGET exactly and they lose 5 more.": "正中最终目标，他们再失去5点。",
+  "{names} hit the TARGET exactly. Everyone else loses {damage} SOUL before the ARTIFACTS.": "{names}正中目标。其他所有人在法器之前失去{damage}点灵魂。",
+  "Archdemon": "魔王",
+  "You were first at the table: you run it from here.": "你最先入座：由你在这里掌控牌桌。",
+  "WELCOME TO HELL": "欢迎来到地狱",
+  "ROLL 666 TO BREAK FREE": "投出666即可挣脱",
+  "Discard": "放弃",
   "Unbind": "解除束缚",
   "Click to bind.": "点击束缚。",
   "Click to unbind.": "点击解除束缚。",
@@ -7228,7 +7289,6 @@ LOCALES["zh-Hans"] = {
   "Thou shalt guess a whole number from 0 to 100, and tell no one.": "汝当猜一个0到100的整数，且不可告诉任何人。",
   "The TARGET is the average of all guesses, times the MODIFIER.": "目标是所有猜测的平均值乘以修正值。",
   "For every step thou art from the final TARGET, thou shalt lose 1 SOUL.": "汝离最终目标每差一步，便失去1点灵魂。",
-  "Strike the TARGET exactly and every other player loses 5 SOUL: once for the first TARGET, once more for the final.": "正中目标，其他每位玩家失去5点灵魂：首个目标一次，最终目标再一次。",
   "When the first TARGET is shown, thou shalt choose one of two ARTIFACTS.": "首个目标揭晓后，汝当从两件法器中选一件。",
   "Each one casts only half of the time.": "每件法器只有一半的机会生效。",
   "Whoso skips an ARTIFACT, his next one shall cast for certain.": "跳过一次法器者，下一件必定生效。",
@@ -9645,6 +9705,7 @@ const AUDIO_LOUDNESS = {
   "assets/audio/music/hell-is-round-the-corner-placeholder.mp3": { m: -11.1, i: -15 },
   "assets/audio/nextroundSound.mp3": { m: -5.1, i: -7.2 },
   "assets/audio/sfx/artifact-buy.mp3": { m: -17, i: -19.9 },
+  "assets/audio/sfx/artifact-fail.mp3": { m: -12.9, i: -17.5 },
   "assets/audio/sfx/artifact-fizzle.mp3": { m: -18.6, i: -21 },
   "assets/audio/sfx/boss-arrive.mp3": { m: -15.7, i: -18.1 },
   "assets/audio/sfx/bounty-down.mp3": { m: -21, i: -24.1 },
@@ -9820,9 +9881,10 @@ const GAME_SFX = {
   codexPage: { srcs: [1, 2, 3, 4, 5].map((n) => `assets/audio/intro/intro-pencil-${n}.mp3`), tier: "ui", pitch: 0.1 },
   codexNewPage: { srcs: ["assets/audio/intro/intro-burn.mp3"], tier: "accent" },
   menuSatanOpen: { srcs: [SEAL_PURCHASE_SFX_SRC], tier: "quiet", rate: 0.8 },
-  // PvP (08-pvp.js): an ARTIFACT that failed to cast fizzles out (a soft, short falling tone; synthesised
-  // placeholder, Nov 27 2026); the winner gets the pact sound, deeper
-  pvpFizzle: { srcs: ["assets/audio/sfx/artifact-fizzle.mp3"], tier: "effect", pitch: 0.04 },
+  // PvP (08-pvp.js): an ARTIFACT that failed to cast plays the error sound (freesound community, chosen
+  // Dec 6 2026; as loud as a medium hit on the owner's ask, the hitMid level); the winner gets the pact
+  // sound, deeper
+  pvpFizzle: { srcs: ["assets/audio/sfx/artifact-fail.mp3"], tier: "accent", trim: 3, pitch: 0.04 },
   pvpWinner: { srcs: ["assets/audio/intro/intro-evil.mp3"], tier: "stinger", rate: 0.92, duck: 3000 }
 };
 
@@ -9891,6 +9953,8 @@ const PVP_TIMER_TICK_SECONDS = 5; // the clock ticks out loud for the last secon
 const PVP_ARCHANGEL_WINS = 8;
 // the reveal after the ARTIFACTS (ms, before animation speed): each ARTIFACT, the final TARGET, a CRITICAL, the damage
 const PVP_REVEAL_TIMING = { start: 700, artifact: 1150, target: 1100, critical: 1300, damage: 1500 };
+// a CRITICAL (first or final TARGET hit exactly): every other player loses this much SOUL
+const PVP_CRITICAL_DAMAGE = 5;
 // arcade ARTIFACT sounds for the PvP ARTIFACTS (ARTIFACT_SFX ids); Demon Bowl borrows the chalice
 const PVP_ARTIFACT_SFX = { pulse: "a22", rise: "a6", sink: "a14", shield: "a12", markBest: "a15", jam: "a9" };
 // The PvP rules, as commandments (Rules button on the host and the phones). Translated where shown.
@@ -9898,7 +9962,7 @@ const PVP_COMMANDMENTS = [
   "Thou shalt guess a whole number from 0 to 100, and tell no one.",
   "The TARGET is the average of all guesses, times the MODIFIER.",
   "For every step thou art from the final TARGET, thou shalt lose 1 SOUL.",
-  "Strike the TARGET exactly and every other player loses 5 SOUL: once for the first TARGET, once more for the final.",
+  "Strike the first TARGET exactly and every other player loses 5 SOUL at once, before the ARTIFACTS; whoso falls to it shall choose none. Strike the final TARGET exactly and they lose 5 more.",
   "When the first TARGET is shown, thou shalt choose one of two ARTIFACTS. Each one casts only half of the time.",
   "Whoso skips an ARTIFACT, his next one shall cast for certain.",
   "The MODIFIER changes every 3 rounds, and whenever the TARGET reaches 100.",
@@ -10059,7 +10123,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Valefor",
     price: 12,
-    description: "When a DAMNED dies, gain a random ARTIFACT with 0 sell value if you have room. ELITE gives +1 random ARTIFACT each level."
+    description: "Every time a DAMNED is eliminated you get 1-2 ARTIFACTS with 0 sell value. ELITE increases the sell value of the ARTIFACTS by 2 SIN per ELITE level."
   },
   p12: {
     id: "p12",
@@ -10080,7 +10144,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Leraje",
     price: 12,
-    description: "At the start of each round, change a random DAMNED's personality to STUBBORN. When you press READY, deal 20 damage to that DAMNED. If that damage eliminates them, gain 8 SIN. ELITE multiplies the damage by x1.5 each level, rounded up, and increases the SIN payout by +20%."
+    description: "When you hit READY, change a random DAMNED's personality to STUBBORN and deal 20 damage to them. ELITE increases the damage dealt by 1.5 times each level."
   },
   p15: {
     id: "p15",
@@ -10228,7 +10292,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Forneus",
     price: 15,
-    description: "At end of round, the two highest BOUNTY DAMNED gain +1 BOUNTY. ELITE levels add +1 BOUNTY."
+    description: "At end of round, the three highest BOUNTY DAMNED gain +1 BOUNTY. ELITE levels add +1 BOUNTY."
   },
   p36: {
     id: "p36",
@@ -10363,7 +10427,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Zepar",
     price: 12,
-    description: "When revealed DAMNED take TARGET-difference damage, each adjacent DAMNED takes that much damage too. ELITE multiplies the echoed damage by x1.5 each level, rounded up."
+    description: "BOSS guesses can be revealed. At the end of every round, revealed DAMNED take damage equal to half their guess's difference from your guess. ELITE multiplies the damage by x1.5 each level, rounded up."
   },
   p55: {
     id: "p55",
@@ -10448,7 +10512,7 @@ const ITEMS = {
     name: "Seal of Naberius",
     price: 12,
     description:
-      "At end of round, each revealed DAMNED with a guess lower than yours takes 15 damage, and each with a guess higher than yours gives you 2 SIN. ELITE multiplies only the damage by x1.5 each level, rounded up."
+      "BOSS guesses can be revealed. At end of round, each revealed DAMNED with a guess lower than yours takes 15 damage, and each with a guess higher than yours gives you 2 SIN. ELITE multiplies only the damage by x1.5 each level, rounded up."
   },
   p66: {
     id: "p66",
@@ -10485,7 +10549,7 @@ const ITEMS = {
   p70: {
     id: "p70",
     type: "passive",
-    name: "1st Pentacle of the Moon",
+    name: "First Pentacle of the Moon",
     price: 12,
     description:
       "Sacrificial Dagger deals 10 extra flat damage and appears twice as often in Devil's Offerings. ELITE multiplies the flat damage by x1.5 each level, rounded up."
@@ -10511,7 +10575,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Asmoday",
     price: 12,
-    description: "When a DAMNED dies from excess damage, split that excess damage equally among the other living enemies. ELITE multiplies the excess damage split by x1.5 each level, rounded up."
+    description: "When a DAMNED dies from excess damage, up to twice per round, that excess damage is distributed equally amongst all other living DAMNED. ELITE multiplies the excess damage split by x1.5 each level, rounded up."
   },
   p74: {
     id: "p74",
@@ -10658,7 +10722,7 @@ const ITEMS = {
     type: "passive",
     name: "Fourth Pentacle of Saturn",
     price: 16,
-    description: "When you press READY, 30% chance that every revealed DAMNED deals 10 damage to every other revealed DAMNED. ELITE adds +5% chance, capped at 80%."
+    description: "When you press READY, 30% chance that all revealed DAMNED take 10 damage for every revealed DAMNED. ELITE adds +5% chance, capped at 80%."
   },
   p96: {
     id: "p96",
@@ -10749,7 +10813,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Valac",
     price: 15,
-    description: "If 4 DAMNED are eliminated in a round and the only living DAMNED is not a BOSS, it is eliminated too. ELITE makes MASSACRES give +2 SIN each level."
+    description: "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40% max-SOUL damage. ELITE makes MASSACRES give +4 SIN each level."
   },
   // the Trinity SEALS: sold apart, but every one you own shares a single SEAL slot (see TRINITY_SEAL_IDS)
   p131: {
@@ -10773,7 +10837,7 @@ const ITEMS = {
     price: 33,
     description: "When you press READY, one of ten is cast at random: +5 MEMORY to every DAMNED; double 2 random BOUNTIES; reveal 4 DAMNED guesses next round; 3 copies of one ARTIFACT; your guess is CRITICAL; 4 DAMNED turn STUBBORN; the next SEAL offer is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or a 50% chance the next offerings hold one of the Trinity SEALS you are missing (with all three: heal 3 SOUL). Shares one SEAL slot with the other Trinity SEALS (together, the Seal of God). Cannot be upgraded."
   },
-  // Seal of Amy: the Goetic SEAL of the demon Amy (its old Sacrificial Dagger effect is now the 1st Pentacle of the Moon)
+  // Seal of Amy: the Goetic SEAL of the demon Amy (its old Sacrificial Dagger effect is now the First Pentacle of the Moon)
   p134: {
     id: "p134",
     type: "passive",
@@ -10785,7 +10849,7 @@ const ITEMS = {
   p135: {
     id: "p135",
     type: "passive",
-    name: "2nd Pentacle of the Moon",
+    name: "Second Pentacle of the Moon",
     price: 12,
     description:
       "Funeral Coin no longer pays you SIN: it spreads 6 to 16 BOUNTY randomly among the DAMNED instead, and appears twice as often in Devil's Offerings. ELITE adds +4 BOUNTY to the spread each level."
@@ -10793,7 +10857,7 @@ const ITEMS = {
   p136: {
     id: "p136",
     type: "passive",
-    name: "3rd Pentacle of the Moon",
+    name: "Third Pentacle of the Moon",
     price: 12,
     description:
       "The DAMNED you pick with Inverted Cross also has its guess pushed away from the final TARGET by 1 for every MEMORY it has. Inverted Cross appears twice as often in Devil's Offerings. ELITE gives that DAMNED +3 MEMORY each level before it is pushed."
@@ -10801,7 +10865,7 @@ const ITEMS = {
   p137: {
     id: "p137",
     type: "passive",
-    name: "4th Pentacle of the Moon",
+    name: "Fourth Pentacle of the Moon",
     price: 12,
     description:
       "Every Cursed Chalice you use also makes your CRITICAL deal +12 damage this round, and Cursed Chalice appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 each level, rounded up."
@@ -10809,15 +10873,15 @@ const ITEMS = {
   p138: {
     id: "p138",
     type: "passive",
-    name: "5th Pentacle of the Moon",
+    name: "Fifth Pentacle of the Moon",
     price: 12,
     description:
-      "Mummified Lamb can reveal BOSSES. Mummified Lamb appears twice as often in Devil's Offerings. ELITE adds +3 BOUNTY to the Lamb each level."
+      "BOSS guesses can be revealed. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take 20 damage. Mummified Lamb appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 and adds +3 BOUNTY to the Lamb each level."
   },
   p139: {
     id: "p139",
     type: "passive",
-    name: "6th Pentacle of the Moon",
+    name: "Sixth Pentacle of the Moon",
     price: 12,
     description:
       "Vial of Blood eliminates the first DAMNED instead, and the second overheals by the SOUL the first had left and becomes STUBBORN instead of copying its PERSONALITY. Vial of Blood appears twice as often in Devil's Offerings. ELITE gives the second DAMNED +5 BOUNTY each level."
@@ -10827,7 +10891,7 @@ const ITEMS = {
   p140: {
     id: "p140",
     type: "passive",
-    name: "1st Pentacle of Mars",
+    name: "First Pentacle of Mars",
     price: 12,
     description:
       "At the start of every round, a random DAMNED gets 1 POISON for every 80 max SOUL it has (at least 1). Each POISON deals 5 damage at the end of every round. ELITE lowers the SOUL needed by 25% each level."
@@ -10835,7 +10899,7 @@ const ITEMS = {
   p141: {
     id: "p141",
     type: "passive",
-    name: "2nd Pentacle of Mars",
+    name: "Second Pentacle of Mars",
     price: 12,
     description:
       "At the start of every round, a random DAMNED gets 1 POISON for every 5 MEMORY it has. Each POISON deals 5 damage at the end of every round. ELITE gives that DAMNED +2 POISON each level."
@@ -10843,7 +10907,7 @@ const ITEMS = {
   p142: {
     id: "p142",
     type: "passive",
-    name: "3rd Pentacle of Mars",
+    name: "Third Pentacle of Mars",
     price: 12,
     description:
       "When you score a CRITICAL, every DAMNED gets 1 POISON. When a DAMNED with POISON is eliminated, half its POISON (rounded down) spreads randomly to the other DAMNED, BOSSES first. Each POISON deals 5 damage at the end of every round. ELITE adds +1 POISON to each DAMNED on your CRITICAL each level."
@@ -10851,7 +10915,7 @@ const ITEMS = {
   p143: {
     id: "p143",
     type: "passive",
-    name: "4th Pentacle of Mars",
+    name: "Fourth Pentacle of Mars",
     price: 12,
     description:
       "At the start of every round, every revealed DAMNED gets 2 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +2 damage each level."
@@ -10859,7 +10923,7 @@ const ITEMS = {
   p144: {
     id: "p144",
     type: "passive",
-    name: "5th Pentacle of Mars",
+    name: "Fifth Pentacle of Mars",
     price: 12,
     description:
       "Whenever a DAMNED gains BOUNTY, it gets 1 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +1 damage each level."
@@ -10867,7 +10931,7 @@ const ITEMS = {
   p145: {
     id: "p145",
     type: "passive",
-    name: "6th Pentacle of Mars",
+    name: "Sixth Pentacle of Mars",
     price: 12,
     description:
       "At the end of every round, every STUBBORN DAMNED gets 1 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +1 damage each level."
@@ -10875,7 +10939,7 @@ const ITEMS = {
   p146: {
     id: "p146",
     type: "passive",
-    name: "7th Pentacle of Mars",
+    name: "Seventh Pentacle of Mars",
     price: 12,
     description:
       "At the end of every round, the two DAMNED with the most POISON take 15 damage, lose 1 POISON, and give 1 POISON to each DAMNED beside them. If no DAMNED has POISON, two random DAMNED get 1 POISON instead. Each POISON deals 5 damage at the end of every round. ELITE: x1.5 damage each level."
@@ -10927,7 +10991,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Anael",
     price: 15,
-    description: "Every 20 ARTIFACTS used, this SEAL gains +1 damage. After that, every ARTIFACT used deals its current damage to all DAMNED. Cannot be upgraded."
+    description: "Every 14 ARTIFACTS used, this SEAL gains +1 damage. After that, every ARTIFACT used deals its current damage to all DAMNED. Cannot be upgraded."
   },
   p104: {
     id: "p104",
@@ -11011,7 +11075,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Shax",
     price: 11,
-    description: "In a round where you hit CRITICAL, every DAMNED that dies gives you 2 extra SIN. ELITE increases the SIN by +20% each level, rounded up."
+    description: "In a round where you hit CRITICAL, every DAMNED that dies gives you 3 extra SIN. ELITE increases the SIN by +20% each level, rounded up."
   },
   p118: {
     id: "p118",
@@ -11095,7 +11159,7 @@ const ITEMS = {
     type: "active",
     name: "Vial of Blood",
     price: 2,
-    description: "Pick two non-boss DAMNED. The first takes 30% max-SOUL damage. The second overheals 30% max SOUL and copies the first's PERSONALITY."
+    description: "Pick two DAMNED. The first, if they are not a BOSS, takes 30% max-SOUL damage. The second overheals 30% max SOUL and copies the first's PERSONALITY."
   },
   a12: {
     id: "a12",
@@ -11158,7 +11222,7 @@ const ITEMS = {
     type: "active",
     name: "Mummified Lamb",
     price: 2,
-    description: "Pick a DAMNED. Next round, reveal its guess and give it +3 BOUNTY. It can't reveal a BOSS."
+    description: "Pick a DAMNED. Next round, reveal its guess and give it +3 BOUNTY."
   },
   a26: {
     id: "a26",
@@ -11383,13 +11447,15 @@ const POISON_DAMAGE_PER_STACK = 5;
 // former Goetic SEALS whose demons went to newer SEALS; drawn with the old self-stacking art for now
 const SPECIAL_SEAL_IDS = new Set();
 const SELF_STACKING_SEAL_IDS = new Set(["p98", "p99", "p100", "p101", "p102", "p103", "p109"]);
+// Seal of Anael: it gains +1 damage every this many ARTIFACTS used
+const ANAEL_ARTIFACT_STEP = 14;
 const SELF_STACKING_SEAL_SPECS = {
   p98: { key: "critical", label: "Player CRITICAL", increment: 3 },
   p99: { key: "memoryOverTen", label: "Non-boss MEMORY over 10", increment: 2 },
   p100: { key: "bountySum", label: "Regular BOUNTY sum over 40", increment: 1 },
   p101: { key: "pentakill", label: "MASSACRE", increment: 20 },
   p102: { key: "revealedDeath", label: "Revealed death", increment: 1 },
-  p103: { key: "artifactThreshold", label: "20 ARTIFACT uses", increment: 1 },
+  p103: { key: "artifactThreshold", label: "14 ARTIFACT uses", increment: 1 },
   p109: { key: "stubbornDeath", label: "STUBBORN death", increment: 1 }
 };
 const ACTIVE_IDS = [
@@ -11840,7 +11906,7 @@ const PYROS_GIFT_PASSIVES = {
   },
   spite: {
     name: "Sulphur",
-    description: "While this Pyros Gift is alive, every time you use an ARTIFACT, you take 3 damage."
+    description: "While this Pyros Gift is alive, every time you use an ARTIFACT, you take 2 damage."
   },
   wideCrit: {
     name: "Fortis",
@@ -11852,7 +11918,7 @@ const PYROS_GIFT_PASSIVES = {
   },
   lamb: {
     name: "Vitaea",
-    description: "When this Pyros Gift dies, all other DAMNED gain 10 SOUL."
+    description: "When this Pyros Gift dies, all other DAMNED gain 16 SOUL."
   }
 };
 const PYROS_GIFT_KEYS = Object.keys(PYROS_GIFT_PASSIVES);
@@ -12188,6 +12254,8 @@ let pvpPollTimer = null;
 let pvpAutoTimer = null;
 let pvpClockTimer = null; // the PvP phase clock's ticker (08-pvp.js)
 let pvpLastClockSecond = null;
+// the last command applied from each phone (08-pvp.js, pvpImportCommands)
+const pvpHandledCommandSeq = new Map();
 let soundtrackAudio = null;
 let sealPurchaseSfx = null;
 let guessSfx = null;
@@ -14245,7 +14313,7 @@ function passiveStack(id) {
 }
 
 // ---------- POISON (Poison SEALS, the Pentacles of Mars) ----------
-// A DAMNED's POISON stacks live on bot.poisonCounters. They stay until it dies (the 7th Pentacle removes one at a
+// A DAMNED's POISON stacks live on bot.poisonCounters. They stay until it dies (the Seventh Pentacle removes one at a
 // time) and deal poisonDamagePerStack() damage each at the end of every round, even after the SEALS are sold.
 function botPoison(bot) {
   return Math.max(0, Math.ceil(bot?.poisonCounters || 0));
@@ -14277,7 +14345,7 @@ function poisonCreditSealId(sealId) {
   return sealId;
 }
 
-// take POISON away (7th Pentacle of Mars), from the SEAL that gave the most first
+// take POISON away (Seventh Pentacle of Mars), from the SEAL that gave the most first
 function removeBotPoison(bot, amount) {
   let left = Math.min(botPoison(bot), Math.max(0, Math.ceil(amount || 0)));
   bot.poisonCounters = botPoison(bot) - left;
@@ -14350,12 +14418,12 @@ function poisonDamagePerStack() {
   return POISON_DAMAGE_PER_STACK + poisonDamageBonusEntries().reduce((sum, part) => sum + part.bonus, 0);
 }
 
-// 1st Pentacle of Mars: max SOUL per POISON (80, ELITE -25% each level, never below 1)
+// First Pentacle of Mars: max SOUL per POISON (80, ELITE -25% each level, never below 1)
 function marsHealthPerPoison(entry) {
   return Math.max(1, Math.round(80 * Math.pow(0.75, entry ? passiveEntryEliteLevels(entry) : 0)));
 }
 
-// 5th Pentacle of Mars: a DAMNED that gains BOUNTY gets 1 POISON
+// Fifth Pentacle of Mars: a DAMNED that gains BOUNTY gets 1 POISON
 function applyBountyPoison(bot) {
   const entry = poisonSealEntry("p144");
   if (!entry || !state.roundState) return;
@@ -14374,6 +14442,11 @@ function artifactSealEntry(artifactId) {
 function artifactSealLevels(artifactId) {
   const entry = artifactSealEntry(artifactId);
   return entry ? passiveEntryEliteLevels(entry) : 0;
+}
+
+// Seal of Valefor: what its ARTIFACTS sell for, 2 SIN per ELITE level (a SEAL item or an effect entry)
+function valeforSellValue(itemOrEntry) {
+  return 2 * passiveEntryEliteLevels(itemOrEntry);
 }
 
 function eliteLevels(idOrItem) {
@@ -15019,7 +15092,7 @@ function veparAdjacentDamage(idOrItem) {
   return flatDamageValue(idOrItem, 8);
 }
 
-// Fourth Pentacle of Saturn: what each revealed DAMNED deals to every other revealed DAMNED (ELITE raises the chance)
+// Fourth Pentacle of Saturn: each revealed DAMNED takes this for every revealed DAMNED (ELITE raises the chance)
 const SATURN_FOURTH_DAMAGE = 10;
 
 // the worst guess penalty is 10% max SOUL
@@ -15159,17 +15232,24 @@ function hauresRebirthSin(entry) {
   return 4 * passiveEntryEliteLevels(entry);
 }
 
-// 4th Pentacle of the Moon: each Cursed Chalice adds flat damage to your CRITICAL this round (12, ELITE x1.5 each level)
+// Fourth Pentacle of the Moon: each Cursed Chalice adds flat damage to your CRITICAL this round (12, ELITE x1.5 each level)
 function moonChaliceCriticalDamage(entry = artifactSealEntry("a22")) {
   return entry ? passiveEntryFlatDamage(entry, 12) : 0;
 }
 
-// 5th Pentacle of the Moon: Mummified Lamb can reveal BOSSES; ELITE adds +3 BOUNTY to the Lamb each level
+// Fifth Pentacle of the Moon: Mummified Lamb on a DAMNED revealed this round deals 20 (ELITE x1.5 each level)
+const MOON_LAMB_DAMAGE = 20;
+
+function moonLambDamage(bot, entry = artifactSealEntry("a25")) {
+  if (!entry || !bot) return 0;
+  return passiveEntryFlatDamage(entry, MOON_LAMB_DAMAGE);
+}
+
 function moonLambBountyBonus(entry = artifactSealEntry("a25")) {
   return entry ? 3 * passiveEntryEliteLevels(entry) : 0;
 }
 
-// 2nd Pentacle of the Moon: Funeral Coin's BOUNTY spread (6-16, ELITE +4 each level)
+// Second Pentacle of the Moon: Funeral Coin's BOUNTY spread (6-16, ELITE +4 each level)
 function moonCoinSpreadRange(entry = artifactSealEntry("a10")) {
   const bonus = entry ? 4 * passiveEntryEliteLevels(entry) : 0;
   return { min: 6 + bonus, max: 16 + bonus };
@@ -15626,9 +15706,9 @@ function artifactDescription(item) {
     const vial = artifactSealEntry("a11");
     if (vial) {
       const bounty = 5 * passiveEntryEliteLevels(vial);
-      return `Pick two non-boss DAMNED. The first is eliminated. The second overheals by the SOUL the first had left and becomes STUBBORN${bounty ? `, and gains ${bounty} BOUNTY` : ""} (${ITEMS.p139.name}).`;
+      return `Pick two DAMNED. The first, if they are not a BOSS, is eliminated. The second overheals by the SOUL the first had left and becomes STUBBORN${bounty ? `, and gains ${bounty} BOUNTY` : ""} (${ITEMS.p139.name}).`;
     }
-    return `Pick two non-boss DAMNED. The first takes ${artifactPercentValue(30)}% max-SOUL damage. The second overheals ${artifactPercentValue(30)}% max SOUL and copies the first's PERSONALITY.`;
+    return `Pick two DAMNED. The first, if they are not a BOSS, takes ${artifactPercentValue(30)}% max-SOUL damage. The second overheals ${artifactPercentValue(30)}% max SOUL and copies the first's PERSONALITY.`;
   }
   if (item.id === "a12") return `You take ${artifactPercentValue(50)}% less damage this round, including CRITICAL damage. Multiple uses stack multiplicatively.`;
   if (item.id === "a13") {
@@ -15655,8 +15735,8 @@ function artifactDescription(item) {
   if (item.id === "a23") return `Double the ELITE chance for the Seal slot for the next ${SATANIC_BIBLE_ROLLS} Devil's Offerings rolls. Every cast doubles it again and counts its own ${SATANIC_BIBLE_ROLLS} rolls, up to ${Math.round(SHOP_ELITE_CHANCE_MAX * 100)}%.`;
   if (item.id === "a25") {
     const lamb = artifactSealEntry("a25");
-    if (!lamb) return "Pick a DAMNED. Next round, reveal its guess and give it +3 BOUNTY. It can't reveal a BOSS.";
-    return `Pick a DAMNED. Next round, reveal its guess and give it +${3 + moonLambBountyBonus(lamb)} BOUNTY. It can reveal a BOSS.`;
+    if (!lamb) return "Pick a DAMNED. Next round, reveal its guess and give it +3 BOUNTY.";
+    return `Pick a DAMNED. Next round, reveal its guess and give it +${3 + moonLambBountyBonus(lamb)} BOUNTY. If it is revealed this round, it also takes ${passiveEntryFlatDamage(lamb, MOON_LAMB_DAMAGE)} damage (${ITEMS.p138.name}).`;
   }
   if (item.id === "a26") {
     return "Reserved for a future ARTIFACT.";
@@ -15707,7 +15787,7 @@ function itemDescription(item) {
     const { main, elite } = splitEliteDescription(rule);
     return `${main}\nCurrent stacks: ${stacks}/${AIM_MAX_CRIT_BONUS} (+${stacks} CRITICAL range).${elite ? ` ${elite}` : ""}`;
   }
-  if (stack <= 1) return ["p86", "p57", "p14", "p1", "p6", "p7", "p46", "p68", "p116", "p61", "p63", "p64", "p129", "p65", "p70", "p71", "p102", "p75", "p80", "p92", "p95", "p112", "p113", "p121", "p122", "p123", "p124", "p125", "p126", "p127", "p128", "p93", "p133", "p135", "p136", "p137", "p138", "p139", ...POISON_SEAL_IDS].includes(item.id) ? ITEMS[item.id].description : item.description;
+  if (stack <= 1) return ["p86", "p57", "p14", "p11", "p130", "p54", "p1", "p6", "p7", "p46", "p68", "p116", "p61", "p63", "p64", "p129", "p65", "p70", "p71", "p102", "p75", "p80", "p92", "p95", "p112", "p113", "p121", "p122", "p123", "p124", "p125", "p126", "p127", "p128", "p93", "p133", "p135", "p136", "p137", "p138", "p139", ...POISON_SEAL_IDS].includes(item.id) ? ITEMS[item.id].description : item.description;
   const eliteLevelCount = stack - 1;
   // Poison SEALS (Pentacles of Mars)
   const poisonRule = `Each POISON deals ${POISON_DAMAGE_PER_STACK} damage at the end of every round.`;
@@ -15742,13 +15822,13 @@ function itemDescription(item) {
     return `Every Cursed Chalice you use also makes your CRITICAL deal +${flatDamageValue(item, 12)} damage this round, and Cursed Chalice appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p138") {
-    return `Mummified Lamb can reveal BOSSES, and gives its DAMNED +${3 + 3 * eliteLevelCount} BOUNTY. Mummified Lamb appears twice as often in Devil's Offerings.`;
+    return `BOSS guesses can be revealed. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take ${flatDamageValue(item, MOON_LAMB_DAMAGE)} damage, and the Lamb gives them +${3 + 3 * eliteLevelCount} BOUNTY. Mummified Lamb appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p139") {
     return `Vial of Blood eliminates the first DAMNED instead, and the second overheals by the SOUL the first had left, becomes STUBBORN instead of copying its PERSONALITY, and gains ${5 * eliteLevelCount} BOUNTY. Vial of Blood appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p129") return `BOSSES can have their guesses revealed. Whenever a BOSS's guess is revealed, all revealed DAMNED take ${flatDamageValue(item, 20)} damage.`;
-  if (item.id === "p130") return `If 4 DAMNED are eliminated in a round and the only living DAMNED is not a BOSS, it is eliminated too. MASSACRES give +${2 * Math.max(0, stack - 1)} SIN.`;
+  if (item.id === "p130") return `If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40% max-SOUL damage. MASSACRES give +${4 * Math.max(0, stack - 1)} SIN.`;
   if (item.id === "p1") {
     return `New non-boss DAMNED arrive with 3 MEMORY. The first time a non-boss DAMNED goes above 6 MEMORY, at end of round it deals ${vassagoBurstDamage(item)} damage to every other DAMNED.`;
   }
@@ -15769,14 +15849,14 @@ function itemDescription(item) {
     return `Half of MEMORY gained by a DAMNED is converted to BOUNTY, rounded down. Half of BOUNTY gained by a DAMNED is converted to MEMORY, rounded down. Converted amounts are not converted again${bonus ? `. Every conversion also gives +${bonus} free MEMORY or BOUNTY` : ""}.`;
   }
   if (item.id === "p11") {
-    return `When a DAMNED dies, gain ${stack} random ARTIFACT${stack === 1 ? "" : "S"} with 0 sell value if you have room.`;
+    return `Every time a DAMNED is eliminated you get 1-2 ARTIFACTS that sell for ${valeforSellValue(item)} SIN.`;
   }
   if (item.id === "p12") return `At end of round, for every 10 SIN you have, deal ${flatDamageValue(item, 2)} damage to every DAMNED.`;
   if (item.id === "p13") {
     return `If two or more DAMNED are eliminated in a round, gain ${scaledPassiveValueForItem(item, 8)} SIN. If two or more share a personality, gain ${scaledPassiveValueForItem(item, 16)} SIN.`;
   }
   if (item.id === "p14") {
-    return `At the start of each round, change a random DAMNED's personality to STUBBORN. When you press READY, deal ${flatDamageValue(item, 20)} damage to that DAMNED. If that damage eliminates them, gain ${scaledPassiveValueForItem(item, 8)} SIN.`;
+    return `When you hit READY, change a random DAMNED's personality to STUBBORN and deal ${flatDamageValue(item, 20)} damage to them.`;
   }
   if (item.id === "p15") {
     return `Whenever MEMORY would be added to a DAMNED, add +1 extra MEMORY and deal ${bathinMemoryDamage(item)} damage to that DAMNED.`;
@@ -15805,7 +15885,7 @@ function itemDescription(item) {
   if (item.id === "p34") {
     return `When a DAMNED with 6 or more BOUNTY dies, deal ${flatDamageValue(item, 10)} damage to the highest-SOUL enemy and give it +${scaledPassiveValueForItem(item, 1)} BOUNTY.`;
   }
-  if (item.id === "p35") return `At end of round, the two highest BOUNTY DAMNED gain +${stack} BOUNTY.`;
+  if (item.id === "p35") return `At end of round, the three highest BOUNTY DAMNED gain +${stack} BOUNTY.`;
   if (item.id === "p36") return "Removed.";
   if (item.id === "p37") return `If you take 4 or less TARGET-difference damage in a round, gain ${lowProfileRewardSin(item)} SIN.`;
   if (item.id === "p38") return `Start each round by marking a DAMNED. If it dies, its BOUNTY payout becomes at least ${scaledPassiveValueForItem(item, 6)} SIN or ${Math.round(200 * passivePower(item))}% BOUNTY, and you gain ${passiveConvertedSin(item, 5)} SIN.`;
@@ -15831,7 +15911,7 @@ function itemDescription(item) {
   if (item.id === "p53") return `When a non-boss DAMNED is eliminated, gain bonus SIN equal to ${Math.round(100 * passivePower(item))}% of its MEMORY.`;
   if (item.id === "p54") {
     const multiplier = Number(flatDamagePower(item).toFixed(2));
-    return `When revealed DAMNED take TARGET-difference damage, each adjacent DAMNED takes ${multiplier}x that damage.`;
+    return `BOSS guesses can be revealed. At the end of every round, revealed DAMNED take damage equal to ${multiplier}x half their guess's difference from your guess.`;
   }
   if (item.id === "p127") {
     return `Excess MEMORY that would be added to a DAMNED becomes ${sitriExcessMemoryDamage(item)} damage per excess MEMORY to that DAMNED.`;
@@ -15863,7 +15943,7 @@ function itemDescription(item) {
     return `Each round, 50% chance to reveal one extra DAMNED. Revealed DAMNED pay ${revealedBountyMultiplier(item).toFixed(1)}x BOUNTY SIN when eliminated.`;
   }
   if (item.id === "p65") {
-    return `At end of round, each revealed DAMNED with a guess lower than yours takes ${naberiusLowerGuessDamage(item)} damage, and each with a guess higher than yours gives you ${NABERIUS_HIGHER_GUESS_SIN} SIN.`;
+    return `BOSS guesses can be revealed. At end of round, each revealed DAMNED with a guess lower than yours takes ${naberiusLowerGuessDamage(item)} damage, and each with a guess higher than yours gives you ${NABERIUS_HIGHER_GUESS_SIN} SIN.`;
   }
   if (item.id === "p66") return `When the TARGET is a multiple of 5, eliminate one random non-boss DAMNED. If BOSSES are active, each active BOSS takes ${aimBossDamage(item)} damage.`;
   if (item.id === "p67") return `DAMNED with 8 or more MEMORY pay ${memoryBountyMultiplier(item).toFixed(1)}x BOUNTY SIN when eliminated.`;
@@ -15880,7 +15960,7 @@ function itemDescription(item) {
   }
   if (item.id === "p112") return `At end of round, DAMNED whose guesses are multiples of 2 take ${flatDamageValue(item, 2)} damage, multiples of 3 take ${flatDamageValue(item, 3)} damage, multiples of 5 take ${flatDamageValue(item, 5)} damage, and multiples of 7 take ${flatDamageValue(item, 14)} damage. Matching effects add together.`;
   if (item.id === "p116") return `When you hit CRITICAL, the 2 DAMNED with the best guesses take ${flatDamageValue(item, 22)} extra damage.`;
-  if (item.id === "p117") return `In a round where you hit CRITICAL, every DAMNED that dies gives you ${scaledPassiveValueForItem(item, 2)} extra SIN.`;
+  if (item.id === "p117") return `In a round where you hit CRITICAL, every DAMNED that dies gives you ${scaledPassiveValueForItem(item, 3)} extra SIN.`;
   if (item.id === "p118") return `At end of round, each DAMNED takes ${flatDamageValue(item, 2)} damage for every round it has been alive.`;
   if (item.id === "p120") return `The non-boss DAMNED with the most MEMORY gets double SOUL and +${stack} MEMORY at the end of every round. Only when it dies does another DAMNED take its place.`;
   if (item.id === "p113") return `At end of round, each DAMNED independently has a 30% chance to take ${flatDamageValue(item, 5)} damage and a separate 10% chance to take ${flatDamageValue(item, 10)} damage.`;
@@ -15896,7 +15976,7 @@ function itemDescription(item) {
     return `Previous TARGET below 40 sets one non-boss DAMNED guess to 100; above 40 sets one DAMNED guess to 0. ELITE deals ${furcasSelectedDamage(item)} damage to the selected DAMNED.`;
   }
   if (item.id === "p73") {
-    return `When a DAMNED dies from excess damage, split ${flatDamagePower(item)}x that excess damage equally among the other living enemies.`;
+    return `When a DAMNED dies from excess damage, up to twice per round, ${flatDamagePower(item)}x that excess damage is distributed equally amongst all other living DAMNED.`;
   }
   if (item.id === "p74") return `DAMNED with 10 or more BOUNTY take x${specialSealBaseMultiplier(item, 1.5).toFixed(2)} damage from all sources.`;
   if (item.id === "p75") return `Each round, every revealed DAMNED has a 50% chance to take x${specialSealBaseMultiplier(item, 1.5).toFixed(2)} damage from all sources.`;
@@ -15957,7 +16037,7 @@ function itemDescription(item) {
   if (item.id === "p92") return `At reveal, ${devSealChanceText(item)} chance to change the TARGET to your guess.`;
   if (item.id === "p93") return `When you press READY, ${devSealChanceText(item)} chance to multiply every DAMNED BOUNTY by x1.5.`;
   if (item.id === "p94") return `At reveal, ${devSealChanceText(item)} chance to give 5 random temporary ARTIFACTS usable only this round.`;
-  if (item.id === "p95") return `When you press READY, ${devSealChanceText(item)} chance that every revealed DAMNED deals ${SATURN_FOURTH_DAMAGE} damage to every other revealed DAMNED.`;
+  if (item.id === "p95") return `When you press READY, ${devSealChanceText(item)} chance that all revealed DAMNED take ${SATURN_FOURTH_DAMAGE} damage for every revealed DAMNED.`;
   if (item.id === "p96") {
     return `When you press READY, ${devSealChanceText(item)} chance to make every personality STUBBORN. DAMNED already STUBBORN take 25% extra damage this round.`;
   }
@@ -16784,7 +16864,7 @@ function recordArtifactUseForSelfStacking() {
   const before = Math.max(0, Math.floor(state.totalArtifactsUsed || 0));
   const after = before + 1;
   state.totalArtifactsUsed = after;
-  const thresholds = Math.floor(after / 20) - Math.floor(before / 20);
+  const thresholds = Math.floor(after / ANAEL_ARTIFACT_STEP) - Math.floor(before / ANAEL_ARTIFACT_STEP);
   for (let count = 0; count < thresholds; count += 1) {
     triggerSelfStackingSeal("p103");
   }
@@ -19154,7 +19234,7 @@ function beginRound() {
     aliveIdsAtStart: new Set(state.bots.filter((bot) => !bot.eliminated && bot.hp > 0).map((bot) => bot.id)),
     penaltiesApplied: false,
     criticalHitKeys: new Set(),
-    // 3rd Pentacle of the Moon: Inverted Cross targets whose guess is pushed away at READY (one entry per use)
+    // Third Pentacle of the Moon: Inverted Cross targets whose guess is pushed away at READY (one entry per use)
     moonCrossBotIds: [],
     roundEvents: []
   };
@@ -19215,7 +19295,7 @@ function beginRound() {
 }
 
 // Poison SEALS at the start of the round, in SEAL slot order (after the start-of-round reveals):
-// 1st Pentacle of Mars (POISON by max SOUL), 2nd (POISON by MEMORY), 4th (revealed DAMNED get 2 POISON)
+// First Pentacle of Mars (POISON by max SOUL), 2nd (POISON by MEMORY), 4th (revealed DAMNED get 2 POISON)
 function applyPoisonStartOfRound() {
   if (!state.roundState) return;
   orderedPassiveEffectEntries(["p140", "p141", "p143"]).forEach((entry) => {
@@ -19335,10 +19415,8 @@ function queueMummifiedLambNextRoundReveal(bot, source = activeName("a25"), seal
     botId: bot.id,
     botName: bot.name,
     bounty: 3,
-    // 5th Pentacle of the Moon ELITE: extra BOUNTY, counted for that SEAL
+    // Fifth Pentacle of the Moon ELITE: extra BOUNTY, counted for that SEAL
     sealBounty: Math.max(0, Math.ceil(sealBounty || 0)),
-    // 5th Pentacle of the Moon: the Lamb may reveal a BOSS (decided when it is cast, like the BOUNTY)
-    revealBoss: Boolean(artifactSealEntry("a25")),
     source
   });
   state.roundState?.roundEvents.push(`${source} marked ${bot.name} for next-round reveal and BOUNTY.`);
@@ -19355,12 +19433,8 @@ function applyPendingNextRoundLambReveals() {
       state.roundState.roundEvents.push(`${source} found no living target for ${effect.botName || "the marked DAMNED"}.`);
       return;
     }
-    // the Lamb never reveals a BOSS's guess (it still gives the BOUNTY), unless the 5th Pentacle of the Moon was held
-    if (!bot.isBoss) revealBotGuess(bot, source);
-    else if (effect.revealBoss && revealBotGuess(bot, source, null, { allowBoss: true })) {
-      const lambEntry = artifactSealEntry("a25");
-      if (lambEntry) markPassiveEntryTriggered(lambEntry);
-    }
+    // a BOSS's guess only if a SEAL lets BOSS guesses be revealed (bossRevealAllowedBySeals)
+    revealBotGuess(bot, source);
     const bounty = Math.max(0, Math.ceil(effect.bounty || 0));
     const result = changeBotSin(bot, bounty, "", { source, triggerLossDamage: false });
     const sealBounty = Math.max(0, Math.ceil(effect.sealBounty || 0));
@@ -19393,43 +19467,23 @@ function applyStartOfRoundSinRedistribution() {
 
 function applyStartOfRoundPassives() {
   applyStartOfRoundSinRedistribution();
-
-  // Seal of Leraje picks its DAMNED now and turns it STUBBORN at once; the damage waits for READY
-  // (applyLerajeAtReady, called from applyPenalties)
-  state.roundState.lerajeMarks = [];
-  orderedPassiveEffectEntries("p14").forEach((entry) => {
-    const targets = activeBots();
-    if (!targets.length) return;
-    const target = randomFrom(targets);
-    state.roundState.lerajeMarks.push({ index: entry.index, botId: target.id });
-    setBotPersonality(target, "Stubborn", ITEMS.p14.name);
-  });
 }
 
-// Seal of Leraje: when you press READY, the DAMNED it picked at the start of the round takes the damage (a random
-// living DAMNED if that one has already fallen, which also turns STUBBORN); a kill pays SIN
+// Seal of Leraje: when you press READY (applyPenalties), a random living DAMNED, BOSSES included, turns STUBBORN and
+// takes 20 damage (x1.5 per ELITE level, rounded up). It picks one that can still turn STUBBORN when there is one
 function applyLerajeAtReady() {
   const round = state.roundState;
   if (!round) return;
-  const marks = Array.isArray(round.lerajeMarks) ? round.lerajeMarks : [];
-  round.lerajeMarks = [];
   const name = ITEMS.p14.name;
   orderedPassiveEffectEntries("p14").forEach((entry) => {
-    const mark = marks.find((candidate) => candidate.index === entry.index);
-    const marked = mark ? state.bots.find((bot) => bot.id === mark.botId && bot.hp > 0 && !bot.eliminated) : null;
     const living = activeBots();
-    const target = marked || (living.length ? randomFrom(living) : null);
-    if (!target) return;
-    const damage = passiveEntryFlatDamage(entry, 20);
-    if (damage <= 0) return;
+    if (!living.length) return;
+    const canTurn = living.filter((bot) => (bot.isBoss ? bossCanTurnStubborn(bot) : !personalityTypes(bot).every((type) => type === "Stubborn")));
+    const target = randomFrom(canTurn.length ? canTurn : living);
     markPassiveEntryTriggered(entry);
-    damageBot(target, damage, `${name} dealt ${damage} damage to ${target.name}.`, name);
-    if (target.eliminated) {
-      const gained = gainCredits(passiveEntryScaledValue(entry, 8), true, name);
-      round.roundEvents.push(`${name} paid ${gained} SIN for eliminating ${target.name}.`);
-      return;
-    }
-    if (!marked) setBotPersonality(target, "Stubborn", name);
+    setBotPersonality(target, "Stubborn", name);
+    const damage = passiveEntryFlatDamage(entry, 20);
+    if (damage > 0 && target.hp > 0 && !target.eliminated) damageBot(target, damage, `${name} dealt ${damage} damage to ${target.name}.`, name);
   });
 }
 
@@ -19864,8 +19918,13 @@ function planPersonaGuess(bot, persona) {
   return guess;
 }
 
+// BOSS guesses stay hidden unless the player holds a SEAL that says they can be revealed:
+// Gusion, Naberius, Zepar and the Fifth Pentacle of the Moon. Then every reveal can pick a BOSS:
+// the free reveal each round, other SEALS and Mummified Lamb.
+const BOSS_REVEAL_SEAL_IDS = ["p129", "p65", "p54", "p138"];
+
 function bossRevealAllowedBySeals() {
-  return orderedPassiveEffectEntries("p129").length > 0;
+  return orderedPassiveEffectEntries(BOSS_REVEAL_SEAL_IDS).length > 0;
 }
 
 function revealedDamnedCount() {
@@ -20101,8 +20160,8 @@ function applyDevSealEntries(ids) {
 
   entries.forEach((entry) => {
     const source = ITEMS[entry.id]?.name || "Dev Seal";
-    // Fourth Pentacle of Saturn needs two revealed DAMNED to turn on each other; no roll (and no glow) without them
-    if (entry.id === "p95" && devSealTargetDamned().filter((bot) => bot.revealedByPassive).length < 2) return;
+    // Fourth Pentacle of Saturn needs a revealed DAMNED; no roll (and no glow) without one
+    if (entry.id === "p95" && !devSealTargetDamned().some((bot) => bot.revealedByPassive)) return;
     if (Math.random() >= devSealEntryChance(entry)) return;
     markPassiveEntryTriggered(entry);
 
@@ -20144,17 +20203,15 @@ function applyDevSealEntries(ids) {
     }
 
     if (entry.id === "p95") {
-      // every revealed DAMNED hits every other revealed DAMNED: each takes 10 per other revealed DAMNED
+      // every revealed DAMNED takes 10 for every revealed DAMNED, itself included
       // (once per its own reveal stack with the Seal of Pyros)
       const targets = devSealTargetDamned().filter((bot) => bot.revealedByPassive);
       let total = 0;
-      if (targets.length >= 2) {
-        targets.forEach((bot) => {
-          const damage = SATURN_FOURTH_DAMAGE * (targets.length - 1) * revealMultiplicity(bot);
-          total += queueEndOfRoundBotDamage(bot, damage, `${source} made the other revealed DAMNED deal ${damage} damage to ${bot.name}.`, source);
-        });
-      }
-      addRoundEvent(total > 0 ? `${source} turned the revealed DAMNED on each other for ${total} total damage.` : `${source} found fewer than two revealed DAMNED.`);
+      targets.forEach((bot) => {
+        const damage = SATURN_FOURTH_DAMAGE * targets.length * revealMultiplicity(bot);
+        total += queueEndOfRoundBotDamage(bot, damage, `${source} dealt ${damage} damage to revealed ${bot.name}.`, source);
+      });
+      addRoundEvent(total > 0 ? `${source} dealt ${total} total damage to the revealed DAMNED.` : `${source} found no revealed DAMNED.`);
       return;
     }
 
@@ -20710,30 +20767,29 @@ function applyOrderedPenaltyPassiveDamage(activeBotList, botDamages, botDamageSo
   });
 }
 
-function applyZeparAdjacentTargetDifferenceDamage(botDamages, botDamageSources) {
+// Seal of Zepar: at the end of the round every revealed DAMNED takes half its guess's difference from
+// your guess, rounded up (x1.5 per ELITE level; once per reveal stack with Pyros)
+function applyZeparRevealedGuessDamage(botDamages, botDamageSources) {
   const entries = orderedPassiveEffectEntries("p54");
   const round = state.roundState;
   if (!round || !entries.length) return;
-  const revealedDamageSources = activeBots()
-    .filter((bot) => bot.revealedByPassive)
-    .map((bot) => ({ bot, damage: Math.max(0, Math.ceil(botDamages.get(bot.id) || 0)) }))
-    .filter((entry) => entry.damage > 0);
-  if (!revealedDamageSources.length) return;
+  const playerGuess = round.playerEffectiveGuess;
+  if (!Number.isFinite(playerGuess)) return;
   entries.forEach((entry) => {
-    let echoed = false;
-    revealedDamageSources.forEach(({ bot: sourceBot, damage }) => {
-      const targets = adjacentLivingBots(sourceBot);
-      if (!targets.length) return;
-      const echoedDamage = passiveEntryFlatDamage(entry, damage) * revealMultiplicity(sourceBot);
-      targets.forEach((bot) => {
-        addPendingBotDamage(botDamages, botDamageSources, bot, echoedDamage, "Seal of Zepar", false);
+    let hit = false;
+    activeBots()
+      .filter((bot) => bot.revealedByPassive)
+      .forEach((bot) => {
+        const guess = round.botEffectiveGuesses.get(bot.id);
+        if (!Number.isFinite(guess)) return;
+        const half = Math.ceil(Math.abs(guess - playerGuess) / 2);
+        if (half <= 0) return;
+        const damage = passiveEntryFlatDamage(entry, half) * revealMultiplicity(bot);
+        addPendingBotDamage(botDamages, botDamageSources, bot, damage, "Seal of Zepar");
+        round.roundEvents.push(`Seal of Zepar dealt ${damage} damage to revealed ${bot.name}, half its guess's difference from yours.`);
+        hit = true;
       });
-      echoed = true;
-      round.roundEvents.push(`Seal of Zepar echoed ${echoedDamage} damage from revealed ${sourceBot.name} to adjacent DAMNED.`);
-    });
-    if (echoed) {
-      markPassiveEntryTriggered(entry);
-    }
+    if (hit) markPassiveEntryTriggered(entry);
   });
 }
 
@@ -20934,7 +20990,7 @@ function applyPenalties() {
   // Gabriel: every CRITICAL, yours or a DAMNED's
   criticals.forEach(() => applyArchangelTrigger("gabriel", 3, "a CRITICAL", addPlayerDamage));
   if (playerCritThisRound) {
-    // 3rd Pentacle of Mars: your CRITICAL gives every DAMNED POISON (ELITE +1 each level)
+    // Third Pentacle of Mars: your CRITICAL gives every DAMNED POISON (ELITE +1 each level)
     orderedPassiveEffectEntries("p142").forEach((entry) => {
       const amount = 1 + passiveEntryEliteLevels(entry);
       // (applyPenalties has its own activeBots list, so read the living DAMNED directly)
@@ -21055,7 +21111,7 @@ function applyPenalties() {
     markPassiveEntryTriggered(trinityEntry("p131"));
     round.roundEvents.push(`${ITEMS.p131.name} turned every DAMNED's TARGET difference into % of max SOUL.`);
   }
-  applyZeparAdjacentTargetDifferenceDamage(targetBotDamages, targetBotDamageSources);
+  applyZeparRevealedGuessDamage(targetBotDamages, targetBotDamageSources);
 
   if (round.playerDamageReduction) {
     const beforeReduction = playerDamage;
@@ -21140,7 +21196,7 @@ function applyPenalties() {
   addLog("Penalties applied. Advance when ready.");
 }
 
-// 3rd Pentacle of the Moon: every Inverted Cross target's guess is pushed away from the final TARGET by 1 per MEMORY
+// Third Pentacle of the Moon: every Inverted Cross target's guess is pushed away from the final TARGET by 1 per MEMORY
 // it has (once per Cross used on it). Its guess no longer counts for the average, so the TARGET does not move.
 function applyMoonCrossGuessShifts() {
   const round = state.roundState;
@@ -21243,7 +21299,7 @@ function playerCriticalFlatBonus() {
   return ascendingCritDamageBonus() + Math.max(0, Math.ceil(state.roundState?.selfStackingCriticalDamage || 0)) + chaliceCriticalBonus();
 }
 
-// 4th Pentacle of the Moon: flat damage added to your CRITICAL by the Cursed Chalices used this round
+// Fourth Pentacle of the Moon: flat damage added to your CRITICAL by the Cursed Chalices used this round
 function chaliceCriticalBonus() {
   return Math.max(0, Math.ceil(state.roundState?.artifactCriticalFlatBonus || 0));
 }
@@ -21368,6 +21424,9 @@ function equalDamageSplit(totalDamage, targets) {
   return allocations;
 }
 
+// Seal of Asmoday: up to this many deaths from excess damage spread it each round
+const ASMODAY_SPREADS_PER_ROUND = 2;
+
 function applyExcessDamageSpread(eliminations) {
   const entries = orderedPassiveEffectEntries("p73");
   if (!entries.length) return;
@@ -21375,6 +21434,10 @@ function applyExcessDamageSpread(eliminations) {
     const excess = Math.max(0, Math.ceil(fallen?.excessDamage || 0));
     if (excess <= 0) return;
     fallen.excessDamage = 0;
+    const round = state.roundState;
+    if (!round) return;
+    if ((round.asmodaySpreads || 0) >= ASMODAY_SPREADS_PER_ROUND) return;
+    round.asmodaySpreads = (round.asmodaySpreads || 0) + 1;
     entries.forEach((entry) => {
       const targets = activeBots().filter((bot) => bot.id !== fallen.id);
       if (!targets.length) return;
@@ -21509,7 +21572,7 @@ function resolveEliminatedBots(eliminated) {
 
   const lambDeaths = freshEliminations.filter((bot) => botHasPassive(bot, "lamb")).length;
   if (lambDeaths) {
-    const heal = 10 * lambDeaths;
+    const heal = 16 * lambDeaths;
     activeBots().forEach((bot) => healBot(bot, heal, `Pyros Gift: ${PYROS_GIFT_PASSIVES.lamb.name}`));
   }
 
@@ -21611,13 +21674,14 @@ function checkRoundPentakillBonus() {
   orderedPassiveEffectEntries("p130").forEach((entry) => {
     const levels = passiveEntryEliteLevels(entry);
     if (levels <= 0) return;
-    const extra = gainCredits(2 * levels, true, ITEMS.p130.name);
+    const extra = gainCredits(4 * levels, true, ITEMS.p130.name);
     markPassiveEntryTriggered(entry);
     round.roundEvents.push(`${ITEMS.p130.name} paid ${extra} extra SIN for the MASSACRE.`);
   });
 }
 
-// Seal of Valac: with 4 eliminations this round and a single non-BOSS DAMNED left alive, it is eliminated too
+// Seal of Valac: with 4 eliminations this round and a single DAMNED left alive, it is eliminated too; a BOSS left
+// alive takes 40% max-SOUL damage instead (it falls only if that is enough)
 function applyValacSweep() {
   const round = state.roundState;
   const entries = orderedPassiveEffectEntries("p130");
@@ -21626,11 +21690,18 @@ function applyValacSweep() {
   const alive = activeBots();
   if (alive.length !== 1) return;
   const last = alive[0];
-  if (last.isBoss || last.immortal) return;
+  if (last.immortal) return;
   round.valacSwept = true;
   entries.forEach((entry) => markPassiveEntryTriggered(entry));
+  const name = ITEMS.p130.name;
+  if (last.isBoss) {
+    const damage = Math.ceil((last.maxHp || 0) * 0.4);
+    damageBot(last, damage, `${name} dealt ${damage} damage to ${last.name}, the last one standing.`, name);
+    if (last.hp <= 0 && !last.eliminated) resolveEliminatedBots([last]);
+    return;
+  }
   last.hp = 0;
-  round.roundEvents.push(`${ITEMS.p130.name} eliminated ${last.name}, the last DAMNED standing.`);
+  round.roundEvents.push(`${name} eliminated ${last.name}, the last DAMNED standing.`);
   resolveEliminatedBots([last]);
 }
 
@@ -21904,7 +21975,7 @@ function applyEliminationPassives(bot) {
   applySelfStackingRevealedDeath(bot);
   applySelfStackingStubbornDeath(bot);
   orderedPassiveEffectEntries(["p9", "p11", "p19", "p30", "p32", "p33", "p34", "p38", "p42", "p53", "p87", "p88", "p108", "p117", "p142"]).forEach((entry) => {
-    // 3rd Pentacle of Mars: half the dead DAMNED's POISON (rounded down) spreads one at a time, BOSSES first
+    // Third Pentacle of Mars: half the dead DAMNED's POISON (rounded down) spreads one at a time, BOSSES first
     if (entry.id === "p142") {
       const amount = Math.floor(botPoison(bot) / 2);
       const others = activeBots().filter((other) => other.id !== bot.id && canPoisonBot(other));
@@ -21918,7 +21989,7 @@ function applyEliminationPassives(bot) {
     }
     if (entry.id === "p117") {
       if (!state.roundState?.criticalHitKeys?.has("player")) return;
-      const bonus = passiveEntryScaledValue(entry, 2);
+      const bonus = passiveEntryScaledValue(entry, 3);
       if (bonus <= 0) return;
       markPassiveEntryTriggered(entry);
       const gained = gainEliminationCredits(bonus, true, ITEMS.p117.name);
@@ -21931,16 +22002,22 @@ function applyEliminationPassives(bot) {
       return;
     }
 
+    // Seal of Valefor: 1-2 random ARTIFACTS per elimination, selling for 2 SIN per ELITE level (nothing at the first level);
+    // the ones that do not fit in a full bag are lost
     if (entry.id === "p11") {
       markPassiveEntryTriggered(entry);
-      for (let draw = 0; draw < entry.stack; draw += 1) {
+      const name = ITEMS.p11.name;
+      const sellValue = valeforSellValue(entry);
+      const count = randomInt(1, 2);
+      for (let draw = 0; draw < count; draw += 1) {
         if (state.player.actives.length >= activeInventoryLimit()) {
-        state.roundState.roundEvents.push("Seal of Valefor found an Artifact, but your Artifact inventory is full.");
-          return;
+          state.roundState.roundEvents.push(`${name} found an ARTIFACT, but your ARTIFACT inventory is full.`);
+          break;
         }
         const active = freeActiveCopy(randomFrom(ACTIVE_IDS));
+        active.sellValueOverride = sellValue;
         state.player.actives.push(active);
-      state.roundState.roundEvents.push(`Seal of Valefor found ${active.name}.`);
+        state.roundState.roundEvents.push(`${name} found ${active.name}.`);
       }
       normalizeActiveCarouselIndex();
       return;
@@ -22084,7 +22161,7 @@ function applyEliminationPassives(bot) {
 // Seal of Furfur: [divisor, damage]; multiples of 7 hit twice as hard
 const FURFUR_DIVISOR_DAMAGE = [[2, 2], [3, 3], [5, 5], [7, 14]];
 
-// every DAMNED with POISON takes poisonDamagePerStack() per stack (5, raised by ELITE 4th/5th/6th Pentacles of Mars)
+// every DAMNED with POISON takes poisonDamagePerStack() per stack (5, raised by ELITE Fourth/Fifth/Sixth Pentacles of Mars)
 function applyPoisonDamage() {
   const poisoned = activeBots().filter((bot) => canPoisonBot(bot) && botPoison(bot) > 0);
   if (!poisoned.length) return;
@@ -22100,7 +22177,7 @@ function applyPoisonDamage() {
   });
 }
 
-// 7th Pentacle of Mars: the two DAMNED with the most POISON take 15 damage (ELITE x1.5), lose 1 POISON and give 1
+// Seventh Pentacle of Mars: the two DAMNED with the most POISON take 15 damage (ELITE x1.5), lose 1 POISON and give 1
 // POISON to each DAMNED beside them; with no POISON anywhere, two random DAMNED get 1 POISON instead
 function applyMarsSeventhPentacle(entry) {
   const name = ITEMS.p146.name;
@@ -22125,7 +22202,7 @@ function applyMarsSeventhPentacle(entry) {
 
 function applyEndOfRoundPassiveDamageInOrder() {
   orderedPassiveEffectEntries(["p1", "p68", "p12", "p17", "p52", "p21", "p31", "p40", "p56", "p111", "p61", "p65", "p84", "p85", "p89", "p105", "p106", "p112", "p113", "p115", "p118", "p129", "p131", "p145", "p146"]).forEach((entry) => {
-    // 6th Pentacle of Mars: every STUBBORN DAMNED gets 1 POISON
+    // Sixth Pentacle of Mars: every STUBBORN DAMNED gets 1 POISON
     if (entry.id === "p145") {
       const stubborn = activeBots().filter((bot) => canPoisonBot(bot) && hasPersonality(bot, "Stubborn"));
       if (!stubborn.length) return;
@@ -22563,7 +22640,7 @@ function applyInflationEngine() {
   entries.forEach((entry) => {
     const targets = activeBots()
       .sort((left, right) => botSin(right) - botSin(left) || left.id - right.id)
-      .slice(0, 2);
+      .slice(0, 3);
     if (!targets.length) return;
     const bonus = Math.max(1, entry.stack || 1);
     markPassiveEntryTriggered(entry);
@@ -22574,7 +22651,7 @@ function applyInflationEngine() {
       });
       totalBonus += result.gained;
     });
-    if (totalBonus > 0) state.roundState.roundEvents.push(`Seal of Forneus added ${totalBonus} total BOUNTY to the two richest DAMNED.`);
+    if (totalBonus > 0) state.roundState.roundEvents.push(`Seal of Forneus added ${totalBonus} total BOUNTY to the three richest DAMNED.`);
   });
 }
 
@@ -22821,11 +22898,15 @@ function rememberRound() {
 
 // ---------- Dev: give yourself a SEAL by name (Pause > DEV) ----------
 // "Seal of Bael", "bael", "BAEL" and "seal bael" all name the same SEAL; apostrophes and punctuation are ignored
+// the Pentacles are named First, Second...: "7", "7th" and "seventh" all find the Seventh
+const DEV_SEAL_ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"];
+
 function devSealSearchText(text) {
   return String(text || "")
     .toLowerCase()
     .replace(/['’`]/g, "")
     .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\b([1-7])(?:st|nd|rd|th)?\b/g, (match, digit) => DEV_SEAL_ORDINALS[Number(digit) - 1])
     .trim()
     .replace(/^seal( of)?( |$)/, "")
     .trim();
@@ -23239,7 +23320,7 @@ function addArtifactCriticalRangeBonus(amount, source) {
   return state.roundState.artifactCriticalRangeBonus;
 }
 
-// Funeral Coin: pays you 3-10 SIN, or with the 2nd Pentacle of the Moon spreads 6-16 BOUNTY among the DAMNED
+// Funeral Coin: pays you 3-10 SIN, or with the Second Pentacle of the Moon spreads 6-16 BOUNTY among the DAMNED
 function resolveFuneralCoin(item) {
   const entry = artifactSealEntry("a10");
   if (!entry) {
@@ -23266,7 +23347,7 @@ function resolveFuneralCoin(item) {
   return `${item.name} spread ${spread} BOUNTY among the DAMNED (${name}).`;
 }
 
-// Cursed Chalice: +1 CRITICAL range this round; with the 4th Pentacle of the Moon each Chalice also adds flat CRITICAL damage
+// Cursed Chalice: +1 CRITICAL range this round; with the Fourth Pentacle of the Moon each Chalice also adds flat CRITICAL damage
 function resolveCursedChalice(item) {
   const total = addArtifactCriticalRangeBonus(1, item.name);
   let message = `${item.name} raised your CRITICAL range by +1 this round. Total ARTIFACT bonus: +${total}.`;
@@ -23279,7 +23360,7 @@ function resolveCursedChalice(item) {
   return message;
 }
 
-// Vial of Blood: the second DAMNED takes the first one's PERSONALITY (nothing else)
+// Vial of Blood: the second DAMNED takes the first one's PERSONALITY (nothing else); a BOSS takes only STUBBORN
 function copyDamnedPersonality(bot, personality, source) {
   if (!bot || !personality) return false;
   return Boolean(setBotPersonality(bot, personality, source));
@@ -23404,19 +23485,16 @@ function useActive(index) {
     return;
   }
 
-  if (item.id === "a11") {
-    const nonBossTargets = state.bots.filter((bot) => bot.hp > 0 && !bot.eliminated && !bot.isBoss);
-    if (nonBossTargets.length < 2) {
-      addLog(`${item.name} needs two non-boss DAMNED.`);
-      render();
-      return;
-    }
+  if (item.id === "a11" && vialTargets().length < 2) {
+    addLog(`${item.name} needs two DAMNED it can pick.`);
+    render();
+    return;
   }
 
   activeBots()
     .filter((bot) => botHasPassive(bot, "spite"))
     .forEach((bot) => {
-      damagePlayer(3, `${bot.name}'s Pyros Gift: ${PYROS_GIFT_PASSIVES.spite.name} dealt 3 damage because you used an ARTIFACT.`);
+      damagePlayer(2, `${bot.name}'s Pyros Gift: ${PYROS_GIFT_PASSIVES.spite.name} dealt 2 damage because you used an ARTIFACT.`);
     });
   if (state.player.hp <= 0) {
     finishGameOverRound();
@@ -23483,7 +23561,7 @@ function useActive(index) {
   if (item.id === "a11") {
     state.pendingActive = { index, uid: item.uid, id: item.id, mode: "bot", step: "damage", damageBotId: null };
     closeMobileOfferingsForTargetPick();
-    addLog(artifactSealEntry("a11") ? "Pick a non-boss DAMNED to eliminate." : "Pick a non-boss DAMNED to take 30% max-SOUL damage.");
+    addLog(artifactSealEntry("a11") ? "Pick a DAMNED to eliminate (a BOSS is spared)." : "Pick a DAMNED to take 30% max-SOUL damage (a BOSS takes none).");
     render();
     return;
   }
@@ -23642,7 +23720,7 @@ function chooseBot(botId) {
 
   if (id === "a9") {
     round.removedBotIds.add(bot.id);
-    // 3rd Pentacle of the Moon: its guess is pushed away from the final TARGET at READY (ELITE: +3 MEMORY first)
+    // Third Pentacle of the Moon: its guess is pushed away from the final TARGET at READY (ELITE: +3 MEMORY first)
     const crossEntry = artifactSealEntry("a9");
     let crossText = "";
     if (crossEntry) {
@@ -23675,21 +23753,26 @@ function chooseBot(botId) {
   }
 
   if (id === "a25") {
-    // 5th Pentacle of the Moon: the Lamb can reveal a BOSS; ELITE adds BOUNTY
+    // Fifth Pentacle of the Moon: a DAMNED revealed this round also takes 20 damage (x1.5 per ELITE level)
     const lambEntry = artifactSealEntry("a25");
     const sealBounty = moonLambBountyBonus(lambEntry);
+    const lambDamage = lambEntry && bot.revealedByPassive ? moonLambDamage(bot, lambEntry) : 0;
     queueMummifiedLambNextRoundReveal(bot, itemName, sealBounty);
     applyTargetedItemSinGain(item, [bot]);
     const uid = pending.uid;
     finishActiveResolution(
       index,
-      bot.isBoss && !lambEntry
+      bot.isBoss && !bossRevealAllowedBySeals()
         ? `${itemName} marked ${bot.name}. Next round, it gains +${3 + sealBounty} BOUNTY (a BOSS's guess stays hidden).`
         : `${itemName} marked ${bot.name}. Next round, its guess is revealed and it gains +${3 + sealBounty} BOUNTY.`,
       uid,
       false
     );
-    if (lambEntry && sealBounty > 0) markPassiveEntryTriggered(lambEntry);
+    if (lambEntry && (lambDamage > 0 || sealBounty > 0)) markPassiveEntryTriggered(lambEntry);
+    if (lambDamage > 0) {
+      const name = ITEMS.p138.name;
+      damageBot(bot, lambDamage, `${name} dealt ${lambDamage} damage to revealed ${bot.name}.`, name);
+    }
     if (state.player.hp <= 0) finishGameOverRound();
     render();
     return;
@@ -23730,29 +23813,33 @@ function chooseBot(botId) {
   }
 }
 
+// DAMNED the Vial of Blood can pick: anyone alive at the table, BOSSES too, but not one a Pyros Gift (Regia) shields
+function vialTargets(exceptId = null) {
+  return state.bots.filter((bot) => bot.id !== exceptId && bot.hp > 0 && !bot.eliminated && !botHasPassive(bot, "shield"));
+}
+
+// Vial of Blood: the first pick takes 30% max-SOUL damage unless it is a BOSS (with the Sixth Pentacle of the Moon it is
+// eliminated, a BOSS again spared); the second overheals 30% max SOUL and takes the first's PERSONALITY. A BOSS can be either
+// pick: as the first it passes on STUBBORN if it is a STUBBORN BOSS, as the second it can only take STUBBORN.
 function resolveBloodVial(bot) {
   const pending = state.pendingActive;
   const item = pendingArtifactItem();
   const itemName = item?.name || activeName("a11");
   if (pending.step === "damage") {
-    if (bot.isBoss) {
-      addLog(`${itemName} cannot target BOSSES.`);
+    if (!vialTargets(bot.id).length) {
+      addLog("Pick a target that leaves another DAMNED to overheal.");
       render();
       return;
     }
-    const possibleHealTargets = state.bots.filter(
-      (candidate) => candidate.id !== bot.id && candidate.hp > 0 && !candidate.eliminated && !candidate.isBoss
-    );
-    if (!possibleHealTargets.length) {
-      addLog("Pick a target that leaves another non-boss DAMNED to overheal.");
-      render();
-      return;
-    }
-    pending.copiedPersonality = personalityType(bot);
+    pending.copiedPersonality = bot.isBoss ? personalityTypes(bot)[0] || "" : personalityType(bot);
     pending.copiedPersonalityName = bot.name;
-    // 6th Pentacle of the Moon: the first DAMNED is eliminated, and the second overheals by the SOUL it had left
     const vialEntry = artifactSealEntry("a11");
-    if (vialEntry) {
+    if (bot.isBoss) {
+      // a BOSS loses nothing: no damage, and with the Sixth Pentacle no elimination and no SOUL to pass on
+      if (vialEntry) pending.moonHeal = 0;
+      addRoundEvent(`${itemName} spared ${bot.name}: BOSSES take no damage from it.`);
+    } else if (vialEntry) {
+      // Sixth Pentacle of the Moon: the first DAMNED is eliminated, and the second overheals by the SOUL it had left
       const name = ITEMS.p139.name;
       const hpLeft = Math.max(0, Math.ceil(bot.hp || 0));
       markPassiveEntryTriggered(vialEntry);
@@ -23777,17 +23864,14 @@ function resolveBloodVial(bot) {
       return;
     }
     // the first pick's death can take the others with it: with no one left to overheal, the Vial ends here
-    const healTargetsLeft = state.bots.filter(
-      (candidate) => candidate.id !== bot.id && candidate.hp > 0 && !candidate.eliminated && !candidate.isBoss
-    );
-    if (!healTargetsLeft.length) {
+    if (!vialTargets(bot.id).length) {
       finishActiveResolution(pending.index, `${itemName} found no DAMNED left to overheal.`);
       return;
     }
     addLog(
       vialEntry
-        ? "Now pick another non-boss DAMNED to overheal and turn STUBBORN."
-        : "Now pick another non-boss DAMNED to overheal and receive the copied PERSONALITY."
+        ? "Now pick another DAMNED to overheal and turn STUBBORN."
+        : "Now pick another DAMNED to overheal and receive the copied PERSONALITY."
     );
     render();
     return;
@@ -23799,33 +23883,34 @@ function resolveBloodVial(bot) {
       render();
       return;
     }
-    if (bot.isBoss) {
-      addLog(`${itemName} cannot target BOSSES.`);
-      render();
-      return;
-    }
+    // the first PERSONALITY change ever aimed at a BOSS brings Satan in (09-intro-story.js)
+    if (bot.isBoss && typeof noteBossPersonalityAttempt === "function") noteBossPersonalityAttempt();
     if (Number.isFinite(pending.moonHeal)) {
       const name = ITEMS.p139.name;
-      const healed = healBot(bot, pending.moonHeal, itemName, itemName, { allowOverheal: true });
+      const healed = pending.moonHeal > 0 ? healBot(bot, pending.moonHeal, itemName, itemName, { allowOverheal: true }) : 0;
       const stubborn = setBotPersonality(bot, "Stubborn", name);
       const vialEntry = orderedPassiveEffectEntries("p139")[0];
       const bounty = vialEntry ? 5 * passiveEntryEliteLevels(vialEntry) : 0;
       const bountyGained = bounty > 0 ? changeBotSin(bot, bounty, "", { source: name, triggerLossDamage: false }).gained : 0;
       applyTargetedItemSinGain(item, [bot]);
-      finishActiveResolution(
-        pending.index,
-        `${itemName} overhealed ${bot.name} for ${healed}${stubborn ? " and made it STUBBORN" : ""}${bountyGained ? `, +${bountyGained} BOUNTY` : ""} (${name}).`
-      );
+      const parts = [healed ? `overhealed ${bot.name} for ${healed}` : "", stubborn ? `made ${bot.name} STUBBORN` : "", bountyGained ? `gave +${bountyGained} BOUNTY` : ""].filter(Boolean);
+      finishActiveResolution(pending.index, `${itemName} ${parts.length ? parts.join(", ") : `left ${bot.name} as it was`} (${name}).`);
       return;
     }
     const healAmount = Math.ceil((bot.maxHp || 0) * artifactPercent(30));
     const healed = healBot(bot, healAmount, itemName, itemName, { allowOverheal: true });
-    const copied = copyDamnedPersonality(bot, pending.copiedPersonality || pending.copiedAbility?.type, itemName);
+    const personality = pending.copiedPersonality || pending.copiedAbility?.type;
+    const copied = copyDamnedPersonality(bot, personality, itemName);
+    const firstName = pending.copiedPersonalityName || pending.copiedAbilityName || "the first DAMNED";
     applyTargetedItemSinGain(item, [bot]);
-    finishActiveResolution(
-      pending.index,
-      `${itemName} overhealed ${bot.name} for ${healed} and ${copied ? "copied" : "matched"} ${pending.copiedPersonalityName || pending.copiedAbilityName || "the first DAMNED"}'s PERSONALITY.`
-    );
+    const personalityText = copied
+      ? `copied ${firstName}'s PERSONALITY`
+      : !personality
+        ? `${firstName} had no PERSONALITY to pass on`
+        : bot.isBoss
+          ? `a BOSS takes no PERSONALITY but STUBBORN`
+          : `matched ${firstName}'s PERSONALITY`;
+    finishActiveResolution(pending.index, `${itemName} overhealed ${bot.name} for ${healed}; ${personalityText}.`);
   }
 }
 
@@ -23839,8 +23924,10 @@ function resolveBloodVial(bot) {
 function pvpNewSession() {
   return {
     game: 0,
-    // per human player (phone id): { wins, rerolls, image, rerollSeqSeen }
+    // per human player (phone id): { wins, rerolls, image, rerollSeqSeen, pendingImage }
     players: {},
+    // phone ids in the order they first sat down: the first one still seated is the Archdemon
+    joinOrder: [],
     damnedWins: 0,
     timerSeconds: PVP_DEFAULT_TIMER,
     removedRemoteIds: new Set()
@@ -23889,7 +23976,7 @@ function pvpSessionEntry(participant) {
   if (!state.pvp || !participant?.human) return null;
   const key = participant.remoteId || participant.id;
   const players = state.pvp.session.players;
-  if (!players[key]) players[key] = { wins: 0, rerolls: 0, image: null, rerollSeqSeen: 0 };
+  if (!players[key]) players[key] = { wins: 0, rerolls: 0, image: null, rerollSeqSeen: 0, pendingImage: null };
   return players[key];
 }
 
@@ -24411,9 +24498,71 @@ function pvpPrepareActivePhase() {
   pvp.criticalHitIds = new Set(
     alive.filter((participant) => participant.guess === pvp.baseTarget).map((participant) => participant.id)
   );
+  pvp.firstCriticalResults = [];
   alive.forEach((participant) => {
     participant.firstPhaseGuess = participant.guess;
     participant.critical = pvp.criticalHitIds.has(participant.id);
+  });
+  pvpSfx(() => playGameSfx("targetLand"));
+  if (pvp.criticalHitIds.size) {
+    pvpStartFirstCritical(alive);
+    return;
+  }
+  pvpBeginActivePhase();
+}
+
+// A CRITICAL on the first TARGET scores as soon as the guesses are shown: the big CRITICAL, then every
+// other player loses PVP_CRITICAL_DAMAGE before the ARTIFACTS (played back like a short reveal, stage
+// "reveal" with phase "critical"). Whoever falls to it is out and chooses no ARTIFACT.
+function pvpStartFirstCritical(alive) {
+  const pvp = state.pvp;
+  pvp.activeResults = [];
+  const hpBefore = {};
+  alive.forEach((participant) => {
+    participant.lastDamage = 0;
+    participant.damageSources = [];
+    hpBefore[participant.id] = participant.hp;
+  });
+  const hitters = alive.filter((participant) => pvp.criticalHitIds.has(participant.id));
+  hitters.forEach((hitter) => {
+    pvpAliveParticipants()
+      .filter((target) => target.id !== hitter.id)
+      .forEach((target) =>
+        pvpDamageParticipant(target, PVP_CRITICAL_DAMAGE, `${hitter.name} hit CRITICAL: ${target.name} took ${PVP_CRITICAL_DAMAGE}.`, `CRITICAL from ${hitter.name}`)
+      );
+  });
+  pvp.firstCriticalResults = pvp.activeResults.slice();
+  pvp.reveal = {
+    phase: "critical",
+    steps: [{ kind: "critical", ids: hitters.map((participant) => participant.id), first: true }, { kind: "damage" }],
+    index: 0,
+    hpBefore,
+    shownTarget: pvp.baseTarget,
+    targetDelta: 0,
+    focusId: null,
+    criticalIds: [],
+    damageShown: false
+  };
+  pvp.stage = "reveal";
+  pvpMaybeAutoAdvance();
+  pvpPostHostState();
+  render();
+}
+
+// the first CRITICAL, played before the ARTIFACTS (pvpStartFirstCritical)
+function pvpFirstCriticalShowing() {
+  return state.pvp?.stage === "reveal" && state.pvp.reveal?.phase === "critical";
+}
+
+function pvpFirstCriticalNames() {
+  const pvp = state.pvp;
+  return pvp.slots.filter((participant) => participant && pvp.criticalHitIds.has(participant.id)).map((participant) => participant.name).join(" & ");
+}
+
+// the ARTIFACT phase: every player still standing gets two ARTIFACTS to choose from
+function pvpBeginActivePhase() {
+  const pvp = state.pvp;
+  pvpAliveParticipants().forEach((participant) => {
     participant.activeOptions = shuffled(PVP_ACTIVES).slice(0, 2);
     participant.activeChoiceId = null;
     participant.activeTargetId = null;
@@ -24423,7 +24572,6 @@ function pvpPrepareActivePhase() {
     if (!participant.human) pvpChooseBotActive(participant);
   });
   pvp.stage = "active";
-  pvpSfx(() => playGameSfx("targetLand"));
   pvpStartPhaseClock();
   pvpMaybeAutoAdvance();
   pvpPostHostState();
@@ -24564,8 +24712,13 @@ function pvpResolveActiveChoice(participant) {
   pvpApplyActiveEffect(participant);
 }
 
-// the TARGET with the ARTIFACTS applied so far: every player alive when the ARTIFACTS resolve counts
-// (one knocked out by an ARTIFACT or a CRITICAL keeps their guess in), minus the Inverted Crosses
+// the guesses of this round: everyone who started it (one knocked out by a CRITICAL or an ARTIFACT
+// keeps their guess in)
+function pvpRoundGuessers() {
+  return state.pvp.slots.filter((participant) => participant?.aliveAtRoundStart && Number.isFinite(participant.guess));
+}
+
+// the TARGET with the ARTIFACTS applied so far: every guess of the round counts, minus the Inverted Crosses
 function pvpTargetFrom(counted) {
   const pvp = state.pvp;
   const kept = counted.filter((participant) => !pvp.removedIds.has(participant.id));
@@ -24584,37 +24737,34 @@ function pvpResolveActives() {
     return;
   }
   pvpStopPhaseClock();
-  pvp.activeResults = [];
+  // the round's lines start with the first CRITICAL, already played before the ARTIFACTS
+  pvp.activeResults = (pvp.firstCriticalResults || []).slice();
   pvp.removedIds = new Set();
   pvp.targetOffset = 0;
 
   const resolvingParticipants = pvpAliveParticipants();
+  // every guess of the round counts for the TARGET, also one whose player fell to the first CRITICAL
+  const counted = pvpRoundGuessers();
   const hpBefore = {};
   resolvingParticipants.forEach((participant) => {
     participant.damageReduction = 0;
+    participant.lastDamage = 0;
+    participant.damageSources = [];
     hpBefore[participant.id] = participant.hp;
   });
   resolvingParticipants.forEach((participant) => pvpResolveActiveCast(participant));
 
   const steps = [];
   resolvingParticipants.forEach((participant) => {
-    const before = pvpTargetFrom(resolvingParticipants).target;
+    const before = pvpTargetFrom(counted).target;
     pvpApplyActiveEffect(participant);
     const active = pvpActiveById(participant.activeChoiceId);
     if (active.skip) return;
-    const after = pvpTargetFrom(resolvingParticipants).target;
+    const after = pvpTargetFrom(counted).target;
     steps.push({ kind: "artifact", id: participant.id, activeId: active.id, cast: Boolean(participant.activeCast), from: before, to: after });
   });
 
-  const criticalHitters = pvp.slots.filter((participant) => participant && pvp.criticalHitIds.has(participant.id));
-  if (criticalHitters.length) steps.push({ kind: "critical", ids: criticalHitters.map((participant) => participant.id), first: true });
-  criticalHitters.forEach((hitter) => {
-    pvpAliveParticipants()
-      .filter((target) => target.id !== hitter.id)
-      .forEach((target) => pvpDamageParticipant(target, 5, `${hitter.name} hit CRITICAL: ${target.name} took 5.`, `CRITICAL from ${hitter.name}`));
-  });
-
-  const final = pvpTargetFrom(resolvingParticipants);
+  const final = pvpTargetFrom(counted);
   pvp.finalAverage = final.average;
   pvp.finalTarget = final.target;
   pvp.previousTarget = pvp.finalTarget;
@@ -24634,7 +24784,7 @@ function pvpResolveActives() {
     pvpAliveParticipants()
       .filter((target) => target.id !== hitter.id)
       .forEach((target) =>
-        pvpDamageParticipant(target, 5, `${hitter.name} hit FINAL CRITICAL: ${target.name} took 5.`, `Final CRITICAL from ${hitter.name}`)
+        pvpDamageParticipant(target, PVP_CRITICAL_DAMAGE, `${hitter.name} hit FINAL CRITICAL: ${target.name} took ${PVP_CRITICAL_DAMAGE}.`, `Final CRITICAL from ${hitter.name}`)
       );
   });
 
@@ -24645,6 +24795,7 @@ function pvpResolveActives() {
   steps.push({ kind: "damage" });
 
   pvp.reveal = {
+    phase: "artifacts",
     steps,
     index: 0,
     hpBefore,
@@ -24717,8 +24868,13 @@ function pvpFinishRound() {
   pvpClearAutoTimer();
   const pvp = state.pvp;
   if (!pvp || pvp.stage !== "reveal") return;
+  const phase = pvp.reveal?.phase;
   pvp.reveal = null;
   const alive = pvpAliveParticipants();
+  if (phase === "critical" && alive.length > 1) {
+    pvpBeginActivePhase();
+    return;
+  }
   if (alive.length <= 1) {
     const decided = alive.length ? { winners: alive, reason: { kind: "last", round: pvp.round } } : pvpNoSurvivorWinners();
     pvpEndGame(decided.winners, decided.reason);
@@ -24784,16 +24940,72 @@ function pvpFaceChoices(kind) {
   return GOETIC_BOSS_SPECS.map((spec) => `${GOETIC_BOSS_IMAGE_ROOT}/${spec.image}`);
 }
 
+// a reroll draws a new face and shows it on the phone; the player BINDs it (it becomes their face) or
+// DISCARDs it (they keep the old one). The reroll is spent either way.
 function pvpRerollFace(participant, kind = "goetic") {
   const entry = pvpSessionEntry(participant);
-  if (!entry || entry.rerolls <= 0) return false;
+  if (!entry || entry.rerolls <= 0 || entry.pendingImage) return false;
   if (kind === "archangel" && entry.wins < PVP_ARCHANGEL_WINS) return false;
   const choices = pvpFaceChoices(kind).filter((image) => image !== participant.image);
   if (!choices.length) return false;
   entry.rerolls -= 1;
-  entry.image = randomFrom(choices);
-  participant.image = entry.image;
-  pvpSfx(() => playGameSfx("reroll"));
+  entry.pendingImage = randomFrom(choices);
+  return true;
+}
+
+function pvpSettleFace(participant, bind) {
+  const entry = pvpSessionEntry(participant);
+  if (!entry?.pendingImage) return false;
+  if (bind) {
+    entry.image = entry.pendingImage;
+    participant.image = entry.image;
+    pvpSfx(() => playGameSfx("reroll"));
+  }
+  entry.pendingImage = null;
+  return true;
+}
+
+// the demon (or Archangel) a face shows
+function pvpFaceName(image) {
+  const file = String(image || "").split("/").pop();
+  const spec = [...GOETIC_BOSS_SPECS, ...ARCHANGEL_BOSS_SPECS].find((candidate) => candidate.image === file);
+  return spec?.name || "";
+}
+
+// ---------- the Archdemon: the first phone at the table runs it from there too ----------
+function pvpArchdemon() {
+  const pvp = state.pvp;
+  if (!pvp) return null;
+  for (const id of pvp.session.joinOrder || []) {
+    const seated = pvp.slots.find((participant) => participant?.remoteId === id);
+    if (seated) return seated;
+  }
+  return null;
+}
+
+// the Archdemon's buttons do what the host's do; BIND / DISCARD are every player's own
+function pvpApplyPhoneCommand(participant, command) {
+  const pvp = state.pvp;
+  if (command === "bindFace" || command === "discardFace") return pvpSettleFace(participant, command === "bindFace");
+  if (!pvp || pvpArchdemon()?.id !== participant.id) return false;
+  if (command === "start" && pvp.stage === "lobby") pvpFillBotsAndStart();
+  else if (command === "seatAdd") pvpAddEmptySlot();
+  else if (command === "seatRemove") pvpRemoveEmptySlot();
+  else if (command === "clock") pvpCycleTimer();
+  else if (command === "pause" && pvp.stage !== "lobby" && pvp.stage !== "ended" && !pvp.waitForHost) {
+    state.pauseOpen = true;
+    state.pauseScreen = "main";
+    pvpSetHostPaused(true);
+    render();
+  } else if (command === "resume" && pvp.waitForHost) {
+    state.pauseOpen = false;
+    state.pauseScreen = "main";
+    pvpSetHostPaused(false);
+    render();
+  } else if (command === "nextRound" && pvp.stage === "summary") pvpNextRound();
+  else if (command === "playAgain" && pvp.stage === "ended") pvpRematch();
+  else if (command === "newTable" && pvp.stage === "ended") restartPvpMode();
+  else return false;
   return true;
 }
 
@@ -24823,6 +25035,10 @@ function pvpPublicState() {
     lang: currentLang(),
     game: pvp.game,
     stage: pvp.stage,
+    // "critical": the first CRITICAL, played before the ARTIFACTS; "artifacts": the ARTIFACTS answer
+    revealPhase: pvp.stage === "reveal" ? pvp.reveal?.phase || "artifacts" : null,
+    criticalNames: pvp.stage === "reveal" && pvp.reveal?.phase === "critical" ? pvpFirstCriticalNames() : "",
+    criticalDamage: PVP_CRITICAL_DAMAGE,
     round: pvp.round,
     modifier: pvp.modifier,
     previousTarget: Number.isFinite(pvp.lastRoundTarget) ? pvp.lastRoundTarget : null,
@@ -24835,6 +25051,11 @@ function pvpPublicState() {
     phaseRemaining: pvp.waitForHost && Number.isFinite(pvp.phaseRemaining) ? pvp.phaseRemaining : null,
     timerSeconds: pvp.session.timerSeconds,
     archangelWins: PVP_ARCHANGEL_WINS,
+    // the Archdemon's phone shows the table controls
+    archdemonId: pvpArchdemon()?.id || null,
+    seats: pvp.slots.length,
+    canAddSeat: pvp.stage === "lobby" && pvp.slots.length < PVP_MAX_SLOT_COUNT,
+    canRemoveSeat: pvp.stage === "lobby" && pvp.slots.length > 2 && pvp.slots.some((participant) => !participant),
     rules: PVP_COMMANDMENTS,
     players: pvp.slots.map((participant) => {
       if (!participant) return null;
@@ -24847,6 +25068,8 @@ function pvpPublicState() {
         image: participant.image,
         wins: entry?.wins || 0,
         rerolls: entry?.rerolls || 0,
+        // a rerolled face waiting for BIND or DISCARD
+        pendingFace: entry?.pendingImage ? { image: entry.pendingImage, name: pvpFaceName(entry.pendingImage) } : null,
         hp: hideDamage ? pvp.reveal.hpBefore[participant.id] ?? participant.hp : participant.hp,
         eliminated: hideDamage ? participant.eliminated && participant.fellRound !== pvp.round : participant.eliminated,
         lastDamage: hideDamage ? 0 : participant.lastDamage,
@@ -24957,6 +25180,8 @@ async function pvpPollRoom() {
     changed = pvpImportRemotePlayers(players) || changed;
     changed = pvpImportConnections(players) || changed;
     changed = pvpImportRerolls(players) || changed;
+    changed = pvpImportCommands(players) || changed;
+    if (!state.pvp) return;
     changed = pvpImportRemoteInputs(players) || changed;
     if (state.pvp.serverDown) {
       state.pvp.serverDown = false;
@@ -24987,6 +25212,7 @@ function pvpImportRemotePlayers(players) {
     if (slotIndex < 0 && state.pvp.slots.length >= PVP_MAX_SLOT_COUNT) return;
     const targetSlot = slotIndex >= 0 ? slotIndex : state.pvp.slots.length;
     state.pvp.slots[targetSlot] = pvpParticipant(targetSlot, player.name, true, player.id);
+    if (!state.pvp.session.joinOrder.includes(player.id)) state.pvp.session.joinOrder.push(player.id);
     pvpSfx(() => playGameSfx("artifactBuy"));
     changed = true;
   });
@@ -25019,6 +25245,25 @@ function pvpImportRerolls(players) {
     entry.rerollSeqSeen = player.rerollSeq;
     if (pvpRerollFace(participant, player.rerollKind)) changed = true;
     else changed = true; // the phone still needs to hear that nothing changed
+  });
+  return changed;
+}
+
+// every phone command not applied yet, in order (pvpHandledCommandSeq outlives New Table, so an old
+// command is never applied twice)
+function pvpImportCommands(players) {
+  let changed = false;
+  players.forEach((player) => {
+    if (!player?.id || !Array.isArray(player.commands) || !state.pvp) return;
+    const seen = pvpHandledCommandSeq.get(player.id) || 0;
+    player.commands
+      .filter((entry) => Number.isFinite(entry?.seq) && entry.seq > seen)
+      .sort((left, right) => left.seq - right.seq)
+      .forEach((entry) => {
+        pvpHandledCommandSeq.set(player.id, entry.seq);
+        const participant = state.pvp?.slots.find((slot) => slot?.remoteId === player.id);
+        if (participant && pvpApplyPhoneCommand(participant, entry.command)) changed = true;
+      });
   });
   return changed;
 }
@@ -26495,7 +26740,7 @@ function renderPvpTopbar() {
     </div>
     <div class="stat-card pvp-stat pvp-phase-stat">
       <span class="stat-label">${t("Phase")}</span>
-      <span class="stat-value">${PVP_PHASE_NAMES[pvp.stage] ? t(PVP_PHASE_NAMES[pvp.stage]) : ""}</span>
+      <span class="stat-value">${pvpFirstCriticalShowing() ? t("CRITICAL") : PVP_PHASE_NAMES[pvp.stage] ? t(PVP_PHASE_NAMES[pvp.stage]) : ""}</span>
     </div>
   `;
 }
@@ -26783,6 +27028,14 @@ function renderPvpActiveConsole() {
 function renderPvpRevealConsole() {
   const pvp = state.pvp;
   const reveal = pvp.reveal;
+  if (reveal?.phase === "critical") {
+    return renderPvpConsoleFrame(
+      t("CRITICAL"),
+      t("{names} hit the TARGET exactly. Everyone else loses {damage} SOUL before the ARTIFACTS.", { names: pvpFirstCriticalNames(), damage: PVP_CRITICAL_DAMAGE }),
+      "",
+      ""
+    );
+  }
   const lines = (reveal?.steps || [])
     .slice(0, reveal?.index || 0)
     .filter((step) => step.kind === "artifact")
@@ -27083,12 +27336,34 @@ function startMoment(kind, title, sub = "") {
   if (app) {
     app.querySelectorAll(".moment-card").forEach((element) => element.remove());
     app.insertAdjacentHTML("beforeend", renderMoment());
+    // the text stands over the middle of the DAMNED row (set before the first paint, so it never jumps)
+    const card = app.querySelector(".moment-card");
+    const text = card?.querySelector(".moment-text");
+    const anchor = text ? momentAnchor(text.offsetWidth, text.offsetHeight) : null;
+    if (anchor) {
+      activeMoment.anchor = anchor;
+      card.style.setProperty("--moment-cx", `${anchor.x}px`);
+      card.style.setProperty("--moment-cy", `${anchor.y}px`);
+    }
   }
   clearTimeout(momentClearTimer);
   momentClearTimer = setTimeout(() => {
     activeMoment = null;
     document.querySelectorAll(".moment-card").forEach((element) => element.remove());
   }, duration);
+}
+
+// where a big moment's text is centred: on the centre of the DAMNED row (so over the middle card), as when the table
+// filled the screen; the slot machine column / rail moved the table off the screen's centre. Kept inside the screen.
+function momentAnchor(textWidth = 0, textHeight = 0) {
+  if (typeof document === "undefined" || typeof window === "undefined") return null;
+  const cards = [...document.querySelectorAll("#app .bot-card[data-bot-id]")].map((element) => element.getBoundingClientRect()).filter((rect) => rect.width && rect.height);
+  if (!cards.length) return null;
+  const margin = 12;
+  const inside = (centre, size, screen) => (size + margin * 2 >= screen ? screen / 2 : clamp(centre, size / 2 + margin, screen - size / 2 - margin));
+  const x = (Math.min(...cards.map((rect) => rect.left)) + Math.max(...cards.map((rect) => rect.right))) / 2;
+  const y = (Math.min(...cards.map((rect) => rect.top)) + Math.max(...cards.map((rect) => rect.bottom))) / 2;
+  return { x: Math.round(inside(x, textWidth, window.innerWidth)), y: Math.round(inside(y, textHeight, window.innerHeight)) };
 }
 
 function renderMoment() {
@@ -27098,8 +27373,11 @@ function renderMoment() {
     moment.kind === "finals"
       ? `<img class="moment-figure moment-figure-left" src="${FINAL_BOSS_JESUS_SRC}" alt="" /><img class="moment-figure moment-figure-right" src="${FINAL_BOSS_SATAN_SRC}" alt="" />`
       : "";
+  const duration = moment.duration || MOMENT_DURATIONS_MS[moment.kind] || 1600;
+  // the text stays sharp for 0.5 s after it has slammed in (at 11% of the beat), then blurs out; a short beat waits 30% of its length
+  const blurAt = Math.round(duration * 0.11 + Math.min(500, duration * 0.3));
   return `
-    <div class="moment-card moment-${moment.kind}" style="--moment-ms: ${moment.duration || MOMENT_DURATIONS_MS[moment.kind] || 1600}ms" data-morph-keep data-morph-key="moment-${moment.id}" role="status" aria-live="assertive">
+    <div class="moment-card moment-${moment.kind}" style="--moment-ms: ${duration}ms; --moment-blur-at: ${blurAt}ms${moment.anchor ? `; --moment-cx: ${moment.anchor.x}px; --moment-cy: ${moment.anchor.y}px` : ""}" data-morph-keep data-morph-key="moment-${moment.id}" role="status" aria-live="assertive">
       ${figures}
       <div class="moment-text">
         <div class="moment-title">${escapeHtml(moment.title)}</div>
@@ -27992,9 +28270,11 @@ function renderPendingText() {
   }
   if (state.pendingActive.id === "a25") {
     const lamb = artifactSealEntry("a25");
+    // a BOSS's guess stays hidden unless a SEAL lets BOSS guesses be revealed (the Fifth Pentacle of the Moon does)
+    const noBoss = bossRevealAllowedBySeals() ? "" : " (never a BOSS)";
     return lamb
-      ? `${item.name}: pick DAMNED to reveal next round (never a BOSS) and give +${3 + moonLambBountyBonus(lamb)} BOUNTY. A revealed one also takes 30% max SOUL (15% BOSSES).`
-      : `${item.name}: pick DAMNED to reveal next round (never a BOSS) and give +3 BOUNTY.`;
+      ? `${item.name}: pick DAMNED to reveal next round${noBoss} and give +${3 + moonLambBountyBonus(lamb)} BOUNTY. A revealed one also takes ${moonLambDamage({}, lamb)} damage.`
+      : `${item.name}: pick DAMNED to reveal next round${noBoss} and give +3 BOUNTY.`;
   }
   if (state.pendingActive.id === "a9" && artifactSealEntry("a9")) {
     return `${item.name}: pick DAMNED to remove from the average and push away from the TARGET by its MEMORY.`;
@@ -28007,12 +28287,14 @@ function renderPendingText() {
   }
   if (state.pendingActive.id === "a11" && state.pendingActive.step === "heal") {
     if (Number.isFinite(state.pendingActive.moonHeal)) {
-      return `${item.name}: pick a different non-boss DAMNED to overheal ${state.pendingActive.moonHeal} SOUL and turn STUBBORN.`;
+      return state.pendingActive.moonHeal > 0
+        ? `${item.name}: pick a different DAMNED to overheal ${state.pendingActive.moonHeal} SOUL and turn STUBBORN.`
+        : `${item.name}: pick a different DAMNED to turn STUBBORN.`;
     }
-    return `${item.name}: pick a different non-boss DAMNED to overheal ${artifactPercentValue(30)}% max SOUL and copy the first's PERSONALITY.`;
+    return `${item.name}: pick a different DAMNED to overheal ${artifactPercentValue(30)}% max SOUL and copy the first's PERSONALITY.`;
   }
   if (state.pendingActive.id === "a11" && artifactSealEntry("a11")) {
-    return `${item.name}: pick a non-boss DAMNED to eliminate.`;
+    return `${item.name}: pick a DAMNED to eliminate (a BOSS is spared).`;
   }
   return `${item.name}: pick a DAMNED card to resolve it.`;
 }
@@ -28090,11 +28372,9 @@ function renderShopSlot(slot, index) {
   const buttonText = ownedSelfStackingSeal ? t("Owned") : passiveCopies ? t("Upgrade {price}", { price: priceText }) : free ? t("Take free") : t("Buy {price}", { price: priceText });
   const previewItem = ownedSelfStackingSeal ? passiveEntry(item.id) || item : passiveCopies ? { ...item, stack: passiveCopies + 1 } : item;
   const displayName = passiveCopies ? passiveDisplayName(previewItem) : item.name;
-  // an ELITE upgrade offer shows the plain SEAL text: the ELITE numbers only appear on the equipped SEAL (Shift)
+  // an ELITE upgrade offer shows what the SEAL becomes once bought (the next ELITE level's text), not its first level again
   const description =
-    item.type === "passive"
-      ? descriptionWithoutElite(itemDescription(ownedSelfStackingSeal ? previewItem : { ...item, stack: 1 }))
-      : itemDescription(previewItem);
+    item.type === "passive" ? descriptionWithoutElite(itemDescription(passiveCopies ? previewItem : { ...item, stack: 1 })) : itemDescription(previewItem);
   const itemImage =
     item.type === "passive" ? renderSealSigil(previewItem, "shop-seal-sigil") : renderArtifactIcon(previewItem, "shop-artifact-icon");
   const imageClass = itemImage ? `has-item-icon ${item.type === "passive" ? "has-seal-sigil" : "has-artifact-icon"}` : "";
@@ -29105,7 +29385,7 @@ const INTRO_BOOT_REVEAL_MS = 1250; // the boot sound's power chord: the game swi
 const INTRO_BURN_MS = 1900; // offerings / ARTIFACTS / SEALS burning back into place
 
 const INTRO_JUDGEMENT_LINES = [
-  ["jesus", "You died on the 11th of November 2022 at 03:48 after choking on a billiard ball while intoxicated."],
+  ["jesus", "You died on the 11th of November 2022 at 21:00 after choking on a billiard ball while intoxicated."],
   ["jesus", "You are going to HELL."],
   ["you", "Huh, what, no??"],
   ["you", "This can't be true, wait what do you even mean there is an afterlife?"],
@@ -29118,7 +29398,7 @@ const INTRO_JUDGEMENT_LINES = [
   ["you", "I am sure I went to church like, at least 4 times! And during one Easter I even fasted!"],
   ["jesus", "SILENCE{THUNDER}. My word is final. And during the Easter of 2018 you fasted only because you had gotten food poisoning from eating ten day old pizza."],
   ["you", "Okay okay, but I can change. In middle school we learned that you always accept your children when they turn to you, prodigal son and all that. So please, just send me back and I promise I will do good this time."],
-  ["you", "If I knew you were real I would be going to church every day, having faith and doubt not, voting conservative, being a good Samaritan, loving my neighbor, refusing premarital relations, honoring my father and my mother, trusting in the lord with all my heart, throwing rocks at heretics..."],
+  ["you", "If I knew you were real I would be going to church every day, having faith and doubt not, voting conservative, being a good Samaritan, loving my neighbor, hating everyone different than me, honoring my father and my mother, trusting in the lord with all my heart, throwing rocks at heretics..."],
   ["you", "..."],
   ["you", "Jesus?"],
   ["you", "Hey please, talk to me!"],
@@ -29214,6 +29494,14 @@ const SATAN_DEAL_INTRO_LINES = [
   ["satan", "Farewell for now, and be sure I'll be keeping a close eye on you my dear flesh puppet..."]
 ];
 
+// the first time a player aims a PERSONALITY change at a BOSS (the Vial of Blood's second pick): Satan explains that
+// BOSSES guess by logic, so only STUBBORN takes on them. Once per player (SATAN_BOSS_PERSONALITY_STORAGE_KEY); the owner's wording.
+const SATAN_BOSS_PERSONALITY_LINES = [
+  ["satan", "Look at you there my accursed pawn. I see you are trying to play with a boss's personality."],
+  ["satan", "Keep this in mind you little rapscallion, my special sinners aren't like your average run of the mill DAMNED. They always guess using logic and experience rather than emotional predisposition, so they are unaffected by your sly tricks. However they are all proud scum, and are indeed susceptible to becoming STUBBORN."],
+  ["satan", "Use that knowledge as you please, I won't be repeating it again. You now go be a good little sinner and get back to work, so long..."]
+];
+
 // the first time a player ever wins the main game (once per player, like the story; then SATAN_VICTORY_LINES)
 const SATAN_FIRST_VICTORY_LINES = [
   ["satan", "Well well well, colour me surprised, some congratulations are indeed in order. You actually defeated all my other special little sinners. While sending a hell of a lot of Damned to my boiling cauldrons as well, how kind of you."],
@@ -29264,6 +29552,7 @@ const INTRO_SPEAKERS = ["jesus", "you", "satan"];
 
 // phase: off | black | judgement | booting | tutorial | pact | reveal | victory(-leave) | tightwad(-leave)
 //        | deal(-leave) | finale(-leave) (Jesus and Satan before Final Judgment) | dealintro(-leave) (the first BOSS)
+//        | bosspersonality(-leave) (the first PERSONALITY change aimed at a BOSS)
 const introState = {
   phase: "off",
   timers: [],
@@ -29333,7 +29622,7 @@ function introBlocksRunSave() {
 }
 
 function introCapturesInput() {
-  return ["black", "judgement", "booting", "guide-wait", "guide", "guide-leave", "pact", "victory", "tightwad", "deal", "finale", "dealintro"].includes(introState.phase);
+  return ["black", "judgement", "booting", "guide-wait", "guide", "guide-leave", "pact", "victory", "tightwad", "deal", "finale", "dealintro", "bosspersonality"].includes(introState.phase);
 }
 
 // the tutorial table cannot kill you before Satan has had his say
@@ -29343,7 +29632,7 @@ function introPlayerHpFloor() {
 
 // leaving the run (menu, PvP) during the story ends the story
 function introGuardMode() {
-  if (["tutorial", "guide-wait", "guide", "guide-leave", "pact", "reveal", "victory", "victory-leave", "tightwad", "tightwad-leave", "deal", "deal-leave", "finale", "finale-leave", "dealintro", "dealintro-leave"].includes(introState.phase) && state.mode !== "arcade") introAbort();
+  if (["tutorial", "guide-wait", "guide", "guide-leave", "pact", "reveal", "victory", "victory-leave", "tightwad", "tightwad-leave", "deal", "deal-leave", "finale", "finale-leave", "dealintro", "dealintro-leave", "bosspersonality", "bosspersonality-leave"].includes(introState.phase) && state.mode !== "arcade") introAbort();
 }
 
 /* ---- timers & teardown ---- */
@@ -29594,7 +29883,7 @@ function introTypeTo(end) {
 
 // click / tap / Enter / Space
 function introAdvance() {
-  if (!["judgement", "guide", "pact", "victory", "tightwad", "deal", "finale", "dealintro"].includes(introState.phase) || !introState.box) return;
+  if (!["judgement", "guide", "pact", "victory", "tightwad", "deal", "finale", "dealintro", "bosspersonality"].includes(introState.phase) || !introState.box) return;
   if (introState.box.classList.contains("intro-choosing")) return; // only YES / NO answer now
   introWakePencil();
   if (introState.typing) {
@@ -29631,6 +29920,7 @@ function introAdvance() {
   else if (introState.phase === "tightwad") satanTightwadAsk();
   else if (introState.phase === "deal") satanDealEndOfLines();
   else if (introState.phase === "dealintro") satanDealIntroLeave();
+  else if (introState.phase === "bosspersonality") satanBossPersonalityLeave();
   else introSealPact();
 }
 
@@ -29638,7 +29928,7 @@ function introBindKeys() {
   if (introState.keyBound) return;
   introState.keyBound = true;
   window.addEventListener("resize", () => {
-    if (["pact", "victory", "tightwad", "deal", "finale"].includes(introState.phase)) introPlacePactBox();
+    if (["pact", "victory", "tightwad", "deal", "finale", "dealintro", "bosspersonality"].includes(introState.phase)) introPlacePactBox();
     else if (introState.phase === "guide") introGuidePlace();
     else if (introState.phase === "judgement") introFitText();
   });
@@ -29741,6 +30031,10 @@ function introSkip() {
     introClearTimers();
     introState.typing = false;
     satanDealIntroLeave();
+  } else if (introState.phase === "bosspersonality") {
+    introClearTimers();
+    introState.typing = false;
+    satanBossPersonalityLeave();
   }
 }
 
@@ -29835,9 +30129,10 @@ function introPactReady() {
 }
 
 function introAfterRender() {
-  if (["pact", "victory", "tightwad", "deal", "finale", "dealintro"].includes(introState.phase)) introPlacePactBox();
+  if (["pact", "victory", "tightwad", "deal", "finale", "dealintro", "bosspersonality"].includes(introState.phase)) introPlacePactBox();
   jesusGuideAfterRender();
   satanDealIntroAfterRender();
+  satanBossPersonalityAfterRender();
   satanVictoryAfterRender();
   judgementTalkAfterRender();
   satanTightwadAfterRender();
@@ -30338,6 +30633,67 @@ function satanDealIntroLeave() {
   if (introState.phase !== "dealintro") return;
   unlockSatanDeal();
   satanLeaveScene("dealintro", satanDealBurnIn);
+}
+
+/* ---- the first PERSONALITY change aimed at a BOSS: Satan explains BOSSES only take STUBBORN ----
+   The Vial of Blood's second pick on a BOSS calls noteBossPersonalityAttempt (07-shop-artifacts.js); once the ARTIFACT
+   has settled he walks in like in his other run scenes, says SATAN_BOSS_PERSONALITY_LINES, laughs and goes, and the
+   round carries on where it was. Once per player: ending or skipping him stores SATAN_BOSS_PERSONALITY_STORAGE_KEY;
+   a game closed in the middle of it brings him back at the next try. */
+const SATAN_BOSS_PERSONALITY_STORAGE_KEY = "dearthBossPersonalitySeenV1";
+let satanBossPersonalityDue = false;
+let satanBossPersonalityTimer = null;
+
+function satanBossPersonalitySeen() {
+  try {
+    return localStorage.getItem(SATAN_BOSS_PERSONALITY_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function noteBossPersonalityAttempt() {
+  if (state.mode !== "arcade" || satanBossPersonalitySeen()) return;
+  satanBossPersonalityDue = true;
+}
+
+function satanBossPersonalityReady() {
+  return Boolean(
+    satanBossPersonalityDue &&
+      introState.phase === "off" &&
+      state.mode === "arcade" &&
+      !state.gameOver &&
+      !state.pendingActive &&
+      !state.pauseOpen &&
+      !roundRevealAnimationActive() &&
+      !(activeMoment && activeMoment.until > performance.now())
+  );
+}
+
+function satanBossPersonalityAfterRender() {
+  if (!satanBossPersonalityDue || satanBossPersonalityTimer || introState.phase !== "off") return;
+  const check = () => {
+    satanBossPersonalityTimer = null;
+    if (satanBossPersonalityReady()) startSatanBossPersonality();
+    else if (satanBossPersonalityDue && state.mode === "arcade" && !state.gameOver) satanBossPersonalityTimer = setTimeout(check, 400);
+  };
+  satanBossPersonalityTimer = setTimeout(check, 700);
+}
+
+function startSatanBossPersonality() {
+  satanBossPersonalityDue = false;
+  if (satanBossPersonalitySeen()) return;
+  satanOpenScene("bosspersonality", SATAN_BOSS_PERSONALITY_LINES, "satan-boss-personality-layer");
+}
+
+function satanBossPersonalityLeave() {
+  if (introState.phase !== "bosspersonality") return;
+  try {
+    localStorage.setItem(SATAN_BOSS_PERSONALITY_STORAGE_KEY, "1");
+  } catch {
+    // storage unavailable: he may come once more
+  }
+  satanLeaveScene("bosspersonality");
 }
 
 // the DEAL button comes in like the panels after the pact: a burnt sheet played backwards
@@ -32174,7 +32530,7 @@ function evaluateSealUnlocks(announce) {
   if (announce) showNextCollectionToast();
 }
 
-/* ---- "SEAL UNLOCKED" toast: lives outside #app so renders never touch it ---- */
+/* ---- "SEAL UNLOCKED" toast: lives outside #app so renders never touch it; under the SEAL's name, the challenge that opened it ---- */
 function showNextCollectionToast() {
   if (collectionToastBusy || !collectionToastQueue.length) return;
   if (typeof document === "undefined" || typeof document.createElement !== "function") return; // headless (tests)
@@ -32204,9 +32560,12 @@ function showNextCollectionToast() {
     <span class="collection-toast-text">
       <span class="collection-toast-kicker">${t("Seal unlocked")}</span>
       <span class="collection-toast-name">${escapeHtml(t(ITEMS[id]?.name || "Seal"))}</span>
+      ${SEAL_UNLOCKS[id]?.text ? `<span class="collection-toast-challenge">${descriptionHtml(SEAL_UNLOCKS[id].text)}</span>` : ""}
     </span>`;
   document.body.appendChild(toast);
   playGameSfx(item?.kind === "codex" ? (item.first ? "karmaUnlock" : "codexNewPage") : item?.kind === "karma" ? "karmaGain" : "sealUnlock");
+  // a SEAL's toast also names the challenge you met, so it stays up longer
+  const shownMs = item ? 3600 : 5200;
   setTimeout(() => {
     toast.classList.add("leaving");
     setTimeout(() => {
@@ -32214,7 +32573,7 @@ function showNextCollectionToast() {
       collectionToastBusy = false;
       showNextCollectionToast();
     }, 600);
-  }, 3600);
+  }, shownMs);
 }
 
 /* ---- the collection screen ---- */
@@ -32739,9 +33098,9 @@ function collectionKarmaLine() {
    Every locked SEAL can come from a gift or be earned by its achievement (SEAL_UNLOCKS in
    09-collection.js). Opening: a face-down card rises out of the vessel and turns over (see startGiftOpening). */
 const GIFT_PACKS = [
-  { key: "myrrh", name: "Myrrh", price: 44, odds: { goetia: 57, planet: 25, archangel: 10, boss: 4, apocalypse: 2.001, trinity: 1.333, satan: 0.666 } },
-  { key: "frankincense", name: "Frankincense", price: 88, odds: { goetia: 36, planet: 35, archangel: 15, boss: 8, apocalypse: 4.001, trinity: 1.333, satan: 0.666 } },
-  { key: "gold", name: "Gold", price: 166, odds: { goetia: 5, planet: 40, archangel: 25, boss: 18, apocalypse: 10, trinity: 1.333, satan: 0.666 } }
+  { key: "myrrh", name: "Myrrh", price: 22, odds: { goetia: 57, planet: 25, archangel: 10, boss: 4, apocalypse: 2.001, trinity: 1.333, satan: 0.666 } },
+  { key: "frankincense", name: "Frankincense", price: 44, odds: { goetia: 36, planet: 35, archangel: 15, boss: 8, apocalypse: 4.001, trinity: 1.333, satan: 0.666 } },
+  { key: "gold", name: "Gold", price: 83, odds: { goetia: 5, planet: 40, archangel: 25, boss: 18, apocalypse: 10, trinity: 1.333, satan: 0.666 } }
 ];
 // heat: how red the opening is for this kind, 0 (bone white) to 1 (blood red): the rarer, the redder
 const GIFT_KINDS = [
@@ -35221,8 +35580,10 @@ function slotSfx(key) {
 // FAVOR: what Satan owes you for doing his work (the run state keeps its old name, state.missions.doubloons)
 const FAVOR_MARK = `<span class="favor-mark" role="img" aria-label="FAVOR"></span>`; // built once at load, before the language is known: stays English (screen readers only)
 
-/* ---- the missions ("Satan's Bets"): 22 worth 1 FAVOR, 23 worth 2, 22 worth 3 or more (3, 4, 6 or 8) ----
-   The owner's list of Nov 17 2026, texts as he wrote them (Guess 0 and Guess 100 raised to 6 later that day; "Sell a SEAL" removed Nov 18). Each round MISSION_TIER_ODDS decides how much the mission
+/* ---- the missions ("Satan's Bets"): 18 worth 1 FAVOR, 26 worth 2, 21 worth 3 or more (3, 4, 6 or 8) ----
+   The owner's list of Nov 17 2026, texts as he wrote them ("Sell a SEAL" removed Nov 18; Nov 27: Guess 0 and Guess 100
+   removed, multiples of 3 / 5 and "Don't buy any Devil's Offerings" / "Buy or upgrade a seal" worth 2, a prime 3, and the
+   multiples and the prime decided by your guess when the TARGET first shows). Each round MISSION_TIER_ODDS decides how much the mission
    is worth (45% 1 FAVOR, 40% 2, 15% 3 or more; the 3, 4, 6 and 8 ones share that 15%), then a mission of that worth
    is drawn, every one as likely as the next. Only missions that can be done right now are drawn.
    when: "event"   checked after every action (shop, ARTIFACT, spin, deal, GUESS) and after the results
@@ -35308,9 +35669,14 @@ function missionCounted(id, value, text, goal, count, extra = {}) {
   return { id, value, when: "event", text, check: (f) => count(f) >= goal, progress: (f) => missionCount(count(f), goal), ...extra };
 }
 
+// a bet on your guess as it stood when the TARGET first showed (f.reveal, from missionsNoteReveal): won or lost right at GUESS
+function missionRevealGuessBet(id, value, text, test) {
+  const holds = (f) => Boolean(f.reveal) && Number.isFinite(f.reveal.guess) && test(f.reveal.guess);
+  return { id, value, when: "event", text, check: holds, failed: (f) => Boolean(f.reveal) && !holds(f) };
+}
+
 const MISSIONS = [
-  // ---- 1 FAVOR (22) ----
-  { id: "noBuy", value: 1, when: "leave", text: "Don't buy any Devil's Offerings", can: missionShopOpen, check: (f) => f.buys === 0, failed: (f) => f.buys > 0 },
+  // ---- 1 FAVOR (18) ----
   { id: "noKill", value: 1, when: "resolve", text: "Don't eliminate any Damned", check: (f) => f.eliminations === 0, failed: (f) => f.eliminations > 0 },
   {
     id: "noArtifactsHeld",
@@ -35333,12 +35699,7 @@ const MISSIONS = [
   // your final guess against the round's final TARGET (an exact hit is neither)
   { id: "guessAbove", value: 1, when: "resolve", text: "Guess above the round target", check: (f) => f.guessed && Number.isFinite(f.target) && f.guess > f.target },
   { id: "guessBelow", value: 1, when: "resolve", text: "Guess below the round target", check: (f) => f.guessed && Number.isFinite(f.target) && f.guess < f.target },
-  // 0 is a multiple of both
-  { id: "guessMultiple3", value: 1, when: "resolve", text: "Guess a multiple of 3", check: (f) => f.guessed && f.guess % 3 === 0 },
-  { id: "guessMultiple5", value: 1, when: "resolve", text: "Guess a multiple of 5", check: (f) => f.guessed && f.guess % 5 === 0 },
   { id: "kill1", value: 1, when: "resolve", text: "Eliminate a Damned", check: (f) => f.eliminations >= 1 },
-  // buying a SEAL you own is its ELITE upgrade
-  { id: "buySeal", value: 1, when: "event", text: "Buy or upgrade a seal", can: missionShopOpen, check: (f) => f.sealsBought >= 1 },
   missionCounted("buyArtifacts2", 1, "Buy two artifacts", 2, (f) => f.artifactsBought, { can: missionShopOpen }),
   {
     id: "guessDigit",
@@ -35379,7 +35740,13 @@ const MISSIONS = [
   }),
   { id: "nextRound12Sin", value: 1, when: "leave", text: "Go into the next round with 12 sin or more", check: (f) => f.sin >= 12 },
 
-  // ---- 2 FAVOR (23) ----
+  // ---- 2 FAVOR (26) ----
+  { id: "noBuy", value: 2, when: "leave", text: "Don't buy any Devil's Offerings", can: missionShopOpen, check: (f) => f.buys === 0, failed: (f) => f.buys > 0 },
+  // buying a SEAL you own is its ELITE upgrade
+  { id: "buySeal", value: 2, when: "event", text: "Buy or upgrade a seal", can: missionShopOpen, check: (f) => f.sealsBought >= 1 },
+  // decided by your guess when the TARGET first shows (an ARTIFACT that moves it later, like the Demonic Idol, changes nothing); 0 is a multiple of both
+  missionRevealGuessBet("guessMultiple3", 2, "Guess a multiple of 3", (guess) => guess % 3 === 0),
+  missionRevealGuessBet("guessMultiple5", 2, "Guess a multiple of 5", (guess) => guess % 5 === 0),
   {
     id: "useItem",
     value: 2,
@@ -35428,13 +35795,13 @@ const MISSIONS = [
     progress: (f, param) => `${(missionTargets(f, param?.first) >= 1 ? 1 : 0) + (missionTargets(f, param?.second) >= 1 ? 1 : 0)}/2`,
     failed: (f) => f.resolved
   },
-  { id: "guessPrime", value: 2, when: "resolve", text: "Guess a prime number", check: (f) => f.guessed && missionIsPrime(f.guess) },
   // only when you guessed last round (missions.lastGuess)
   {
     id: "sameAsLastRound",
     value: 2,
     when: "resolve",
-    text: "Guess the same number as last round",
+    // shows the number you guessed last round
+    text: (param) => (param ? `Guess the same number as last round (${param.guess})` : "Guess the same number as last round"),
     param: () => {
       const last = missionsState().lastGuess;
       return last && last.round === state.round - 1 && Number.isFinite(last.guess) ? { guess: last.guess } : null;
@@ -35480,7 +35847,8 @@ const MISSIONS = [
   { id: "seals3", value: 2, when: "resolve", text: "Have 3 seals trigger this round", can: () => missionSealKinds() >= 3, check: (f) => f.sealsTriggered >= 3 },
   { id: "closestReveal", value: 2, when: "resolve", text: "Have the closest Guess at reveal", check: (f) => missionClosest(f.reveal) },
 
-  // ---- 3 FAVOR or more (22) ----
+  // ---- 3 FAVOR or more (21) ----
+  missionRevealGuessBet("guessPrime", 3, "Guess a prime number", missionIsPrime),
   { id: "critical", value: 3, when: "resolve", text: "Get a critical hit", check: (f) => f.critical },
   { id: "zeroSin", value: 3, when: "leave", text: "Have 0 sin at the end of the round", check: (f) => f.sin === 0 },
   missionCounted("reroll6", 3, "Reroll 6 times", 6, (f) => f.rerolls, { can: missionShopOpen }),
@@ -35544,8 +35912,6 @@ const MISSIONS = [
   { id: "kill3", value: 4, when: "resolve", text: "Eliminate three Damned", check: (f) => f.eliminations >= 3, progress: (f) => missionCount(f.eliminations, 3) },
   missionCounted("buy6", 4, "Buy six seals or artifacts", 6, (f) => f.buys, { can: missionShopOpen }),
   { id: "hurt12", value: 4, when: "resolve", text: "Take 12 or more damage", check: (f) => f.guessed && f.damageTaken >= 12 },
-  { id: "guess0", value: 6, when: "resolve", text: "Guess 0", check: (f) => f.guessed && f.guess === 0 },
-  { id: "guess100", value: 6, when: "resolve", text: "Guess 100", can: () => playerGuessLimit() >= 100, check: (f) => f.guessed && f.guess === 100 },
   { id: "sellStartSeal", value: 4, when: "event", text: "Sell one of the seals you had at the start of the round", can: () => missionSealKinds() >= 1, check: (f) => f.startSealSold },
   { id: "kill4", value: 6, when: "resolve", text: "Eliminate four Damned", check: (f) => f.eliminations >= 4, progress: (f) => missionCount(f.eliminations, 4) },
   // only while the run's one deal is still to be made

@@ -11,6 +11,8 @@ const { randomUUID } = require("crypto");
 const DEFAULT_PORT = Number(process.env.PORT || 5177);
 const MAX_PLAYERS = 12;
 const BODY_LIMIT = 1024 * 1024;
+// phone commands kept for the host to pick up (it polls about once a second)
+const MAX_QUEUED_COMMANDS = 12;
 // a phone that has not asked for the room for this long shows as disconnected on the host
 const CONNECTED_MS = 5000;
 
@@ -110,6 +112,9 @@ function createPvpServer({ root = __dirname } = {}) {
       // icon rerolls: the phone counts its requests up; the host applies each new one once
       rerollSeq: 0,
       rerollKind: null,
+      // commands from the phone (the Archdemon's table controls, BIND / DISCARD a new face): the last few,
+      // each with a counting seq; the host applies every one it has not seen yet, in order
+      commands: [],
       lastSeen: Date.now()
     };
   }
@@ -229,6 +234,11 @@ function createPvpServer({ root = __dirname } = {}) {
         player.activeTargetId = body.activeTargetId ? String(body.activeTargetId) : null;
         player.activeGame = Number(body.activeGame || 0);
         player.activeRound = Number(body.activeRound || 0);
+      }
+      const lastCommandSeq = player.commands.length ? player.commands[player.commands.length - 1].seq : 0;
+      if (Number.isFinite(body.commandSeq) && body.commandSeq > lastCommandSeq && typeof body.command === "string") {
+        player.commands.push({ seq: body.commandSeq, command: body.command.slice(0, 32) });
+        player.commands = player.commands.slice(-MAX_QUEUED_COMMANDS);
       }
       if (Number.isFinite(body.rerollSeq) && body.rerollSeq > player.rerollSeq) {
         player.rerollSeq = body.rerollSeq;

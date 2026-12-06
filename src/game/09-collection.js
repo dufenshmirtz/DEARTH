@@ -1179,7 +1179,7 @@ function evaluateSealUnlocks(announce) {
   if (announce) showNextCollectionToast();
 }
 
-/* ---- "SEAL UNLOCKED" toast: lives outside #app so renders never touch it ---- */
+/* ---- "SEAL UNLOCKED" toast: lives outside #app so renders never touch it; under the SEAL's name, the challenge that opened it ---- */
 function showNextCollectionToast() {
   if (collectionToastBusy || !collectionToastQueue.length) return;
   if (typeof document === "undefined" || typeof document.createElement !== "function") return; // headless (tests)
@@ -1209,9 +1209,12 @@ function showNextCollectionToast() {
     <span class="collection-toast-text">
       <span class="collection-toast-kicker">${t("Seal unlocked")}</span>
       <span class="collection-toast-name">${escapeHtml(t(ITEMS[id]?.name || "Seal"))}</span>
+      ${SEAL_UNLOCKS[id]?.text ? `<span class="collection-toast-challenge">${descriptionHtml(SEAL_UNLOCKS[id].text)}</span>` : ""}
     </span>`;
   document.body.appendChild(toast);
   playGameSfx(item?.kind === "codex" ? (item.first ? "karmaUnlock" : "codexNewPage") : item?.kind === "karma" ? "karmaGain" : "sealUnlock");
+  // a SEAL's toast also names the challenge you met, so it stays up longer
+  const shownMs = item ? 3600 : 5200;
   setTimeout(() => {
     toast.classList.add("leaving");
     setTimeout(() => {
@@ -1219,7 +1222,7 @@ function showNextCollectionToast() {
       collectionToastBusy = false;
       showNextCollectionToast();
     }, 600);
-  }, 3600);
+  }, shownMs);
 }
 
 /* ---- the collection screen ---- */

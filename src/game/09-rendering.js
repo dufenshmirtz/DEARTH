@@ -1404,7 +1404,7 @@ function renderPvpTopbar() {
     </div>
     <div class="stat-card pvp-stat pvp-phase-stat">
       <span class="stat-label">${t("Phase")}</span>
-      <span class="stat-value">${PVP_PHASE_NAMES[pvp.stage] ? t(PVP_PHASE_NAMES[pvp.stage]) : ""}</span>
+      <span class="stat-value">${pvpFirstCriticalShowing() ? t("CRITICAL") : PVP_PHASE_NAMES[pvp.stage] ? t(PVP_PHASE_NAMES[pvp.stage]) : ""}</span>
     </div>
   `;
 }
@@ -1692,6 +1692,14 @@ function renderPvpActiveConsole() {
 function renderPvpRevealConsole() {
   const pvp = state.pvp;
   const reveal = pvp.reveal;
+  if (reveal?.phase === "critical") {
+    return renderPvpConsoleFrame(
+      t("CRITICAL"),
+      t("{names} hit the TARGET exactly. Everyone else loses {damage} SOUL before the ARTIFACTS.", { names: pvpFirstCriticalNames(), damage: PVP_CRITICAL_DAMAGE }),
+      "",
+      ""
+    );
+  }
   const lines = (reveal?.steps || [])
     .slice(0, reveal?.index || 0)
     .filter((step) => step.kind === "artifact")
@@ -1992,12 +2000,34 @@ function startMoment(kind, title, sub = "") {
   if (app) {
     app.querySelectorAll(".moment-card").forEach((element) => element.remove());
     app.insertAdjacentHTML("beforeend", renderMoment());
+    // the text stands over the middle of the DAMNED row (set before the first paint, so it never jumps)
+    const card = app.querySelector(".moment-card");
+    const text = card?.querySelector(".moment-text");
+    const anchor = text ? momentAnchor(text.offsetWidth, text.offsetHeight) : null;
+    if (anchor) {
+      activeMoment.anchor = anchor;
+      card.style.setProperty("--moment-cx", `${anchor.x}px`);
+      card.style.setProperty("--moment-cy", `${anchor.y}px`);
+    }
   }
   clearTimeout(momentClearTimer);
   momentClearTimer = setTimeout(() => {
     activeMoment = null;
     document.querySelectorAll(".moment-card").forEach((element) => element.remove());
   }, duration);
+}
+
+// where a big moment's text is centred: on the centre of the DAMNED row (so over the middle card), as when the table
+// filled the screen; the slot machine column / rail moved the table off the screen's centre. Kept inside the screen.
+function momentAnchor(textWidth = 0, textHeight = 0) {
+  if (typeof document === "undefined" || typeof window === "undefined") return null;
+  const cards = [...document.querySelectorAll("#app .bot-card[data-bot-id]")].map((element) => element.getBoundingClientRect()).filter((rect) => rect.width && rect.height);
+  if (!cards.length) return null;
+  const margin = 12;
+  const inside = (centre, size, screen) => (size + margin * 2 >= screen ? screen / 2 : clamp(centre, size / 2 + margin, screen - size / 2 - margin));
+  const x = (Math.min(...cards.map((rect) => rect.left)) + Math.max(...cards.map((rect) => rect.right))) / 2;
+  const y = (Math.min(...cards.map((rect) => rect.top)) + Math.max(...cards.map((rect) => rect.bottom))) / 2;
+  return { x: Math.round(inside(x, textWidth, window.innerWidth)), y: Math.round(inside(y, textHeight, window.innerHeight)) };
 }
 
 function renderMoment() {
@@ -2007,8 +2037,11 @@ function renderMoment() {
     moment.kind === "finals"
       ? `<img class="moment-figure moment-figure-left" src="${FINAL_BOSS_JESUS_SRC}" alt="" /><img class="moment-figure moment-figure-right" src="${FINAL_BOSS_SATAN_SRC}" alt="" />`
       : "";
+  const duration = moment.duration || MOMENT_DURATIONS_MS[moment.kind] || 1600;
+  // the text stays sharp for 0.5 s after it has slammed in (at 11% of the beat), then blurs out; a short beat waits 30% of its length
+  const blurAt = Math.round(duration * 0.11 + Math.min(500, duration * 0.3));
   return `
-    <div class="moment-card moment-${moment.kind}" style="--moment-ms: ${moment.duration || MOMENT_DURATIONS_MS[moment.kind] || 1600}ms" data-morph-keep data-morph-key="moment-${moment.id}" role="status" aria-live="assertive">
+    <div class="moment-card moment-${moment.kind}" style="--moment-ms: ${duration}ms; --moment-blur-at: ${blurAt}ms${moment.anchor ? `; --moment-cx: ${moment.anchor.x}px; --moment-cy: ${moment.anchor.y}px` : ""}" data-morph-keep data-morph-key="moment-${moment.id}" role="status" aria-live="assertive">
       ${figures}
       <div class="moment-text">
         <div class="moment-title">${escapeHtml(moment.title)}</div>
@@ -2901,9 +2934,11 @@ function renderPendingText() {
   }
   if (state.pendingActive.id === "a25") {
     const lamb = artifactSealEntry("a25");
+    // a BOSS's guess stays hidden unless a SEAL lets BOSS guesses be revealed (the Fifth Pentacle of the Moon does)
+    const noBoss = bossRevealAllowedBySeals() ? "" : " (never a BOSS)";
     return lamb
-      ? `${item.name}: pick DAMNED to reveal next round (never a BOSS) and give +${3 + moonLambBountyBonus(lamb)} BOUNTY. A revealed one also takes 30% max SOUL (15% BOSSES).`
-      : `${item.name}: pick DAMNED to reveal next round (never a BOSS) and give +3 BOUNTY.`;
+      ? `${item.name}: pick DAMNED to reveal next round${noBoss} and give +${3 + moonLambBountyBonus(lamb)} BOUNTY. A revealed one also takes ${moonLambDamage({}, lamb)} damage.`
+      : `${item.name}: pick DAMNED to reveal next round${noBoss} and give +3 BOUNTY.`;
   }
   if (state.pendingActive.id === "a9" && artifactSealEntry("a9")) {
     return `${item.name}: pick DAMNED to remove from the average and push away from the TARGET by its MEMORY.`;
@@ -2916,12 +2951,14 @@ function renderPendingText() {
   }
   if (state.pendingActive.id === "a11" && state.pendingActive.step === "heal") {
     if (Number.isFinite(state.pendingActive.moonHeal)) {
-      return `${item.name}: pick a different non-boss DAMNED to overheal ${state.pendingActive.moonHeal} SOUL and turn STUBBORN.`;
+      return state.pendingActive.moonHeal > 0
+        ? `${item.name}: pick a different DAMNED to overheal ${state.pendingActive.moonHeal} SOUL and turn STUBBORN.`
+        : `${item.name}: pick a different DAMNED to turn STUBBORN.`;
     }
-    return `${item.name}: pick a different non-boss DAMNED to overheal ${artifactPercentValue(30)}% max SOUL and copy the first's PERSONALITY.`;
+    return `${item.name}: pick a different DAMNED to overheal ${artifactPercentValue(30)}% max SOUL and copy the first's PERSONALITY.`;
   }
   if (state.pendingActive.id === "a11" && artifactSealEntry("a11")) {
-    return `${item.name}: pick a non-boss DAMNED to eliminate.`;
+    return `${item.name}: pick a DAMNED to eliminate (a BOSS is spared).`;
   }
   return `${item.name}: pick a DAMNED card to resolve it.`;
 }
@@ -2999,11 +3036,9 @@ function renderShopSlot(slot, index) {
   const buttonText = ownedSelfStackingSeal ? t("Owned") : passiveCopies ? t("Upgrade {price}", { price: priceText }) : free ? t("Take free") : t("Buy {price}", { price: priceText });
   const previewItem = ownedSelfStackingSeal ? passiveEntry(item.id) || item : passiveCopies ? { ...item, stack: passiveCopies + 1 } : item;
   const displayName = passiveCopies ? passiveDisplayName(previewItem) : item.name;
-  // an ELITE upgrade offer shows the plain SEAL text: the ELITE numbers only appear on the equipped SEAL (Shift)
+  // an ELITE upgrade offer shows what the SEAL becomes once bought (the next ELITE level's text), not its first level again
   const description =
-    item.type === "passive"
-      ? descriptionWithoutElite(itemDescription(ownedSelfStackingSeal ? previewItem : { ...item, stack: 1 }))
-      : itemDescription(previewItem);
+    item.type === "passive" ? descriptionWithoutElite(itemDescription(passiveCopies ? previewItem : { ...item, stack: 1 })) : itemDescription(previewItem);
   const itemImage =
     item.type === "passive" ? renderSealSigil(previewItem, "shop-seal-sigil") : renderArtifactIcon(previewItem, "shop-artifact-icon");
   const imageClass = itemImage ? `has-item-icon ${item.type === "passive" ? "has-seal-sigil" : "has-artifact-icon"}` : "";
