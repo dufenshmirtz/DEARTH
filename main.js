@@ -10583,7 +10583,7 @@ const ITEMS = {
     id: "p70",
     type: "passive",
     name: "First Pentacle of the Moon",
-    price: 12,
+    price: 13,
     description:
       "Sacrificial Dagger deals 10 extra flat damage and appears twice as often in Devil's Offerings. ELITE multiplies the flat damage by x1.5 each level, rounded up."
   },
@@ -10883,7 +10883,7 @@ const ITEMS = {
     id: "p135",
     type: "passive",
     name: "Second Pentacle of the Moon",
-    price: 12,
+    price: 13,
     description:
       "Funeral Coin no longer pays you SIN: it spreads 6 to 16 BOUNTY randomly among the DAMNED instead, and appears twice as often in Devil's Offerings. ELITE adds +4 BOUNTY to the spread each level."
   },
@@ -10891,7 +10891,7 @@ const ITEMS = {
     id: "p136",
     type: "passive",
     name: "Third Pentacle of the Moon",
-    price: 12,
+    price: 13,
     description:
       "The DAMNED you pick with Inverted Cross also has its guess pushed away from the final TARGET by 1 for every MEMORY it has. Inverted Cross appears twice as often in Devil's Offerings. ELITE gives that DAMNED +3 MEMORY each level before it is pushed."
   },
@@ -10899,7 +10899,7 @@ const ITEMS = {
     id: "p137",
     type: "passive",
     name: "Fourth Pentacle of the Moon",
-    price: 12,
+    price: 13,
     description:
       "Every Cursed Chalice you use also makes your CRITICAL deal +12 damage this round, and Cursed Chalice appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 each level, rounded up."
   },
@@ -10907,7 +10907,7 @@ const ITEMS = {
     id: "p138",
     type: "passive",
     name: "Fifth Pentacle of the Moon",
-    price: 12,
+    price: 13,
     description:
       "Mummified Lamb can reveal BOSSES. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take 17 damage. Mummified Lamb appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 each level, rounded up."
   },
@@ -10915,7 +10915,7 @@ const ITEMS = {
     id: "p139",
     type: "passive",
     name: "Sixth Pentacle of the Moon",
-    price: 12,
+    price: 13,
     description:
       "Vial of Blood eliminates the first DAMNED instead, and the second overheals by the SOUL the first had left and becomes STUBBORN instead of copying its PERSONALITY. Vial of Blood appears twice as often in Devil's Offerings. ELITE gives the second DAMNED +5 BOUNTY each level."
   },
@@ -10925,7 +10925,7 @@ const ITEMS = {
     id: "p140",
     type: "passive",
     name: "First Pentacle of Mars",
-    price: 12,
+    price: 14,
     description:
       "At the start of every round, a random DAMNED gets 1 POISON for every 80 max SOUL it has (at least 1). Each POISON deals 5 damage at the end of every round. ELITE lowers the SOUL needed by 25% each level."
   },
@@ -10933,7 +10933,7 @@ const ITEMS = {
     id: "p141",
     type: "passive",
     name: "Second Pentacle of Mars",
-    price: 12,
+    price: 14,
     description:
       "At the start of every round, a random DAMNED gets 1 POISON for every 5 MEMORY it has. Each POISON deals 5 damage at the end of every round. ELITE gives that DAMNED +2 POISON each level."
   },
@@ -10941,7 +10941,7 @@ const ITEMS = {
     id: "p142",
     type: "passive",
     name: "Third Pentacle of Mars",
-    price: 12,
+    price: 14,
     description:
       "When you score a CRITICAL, every DAMNED gets 1 POISON. When a DAMNED with POISON is eliminated, half its POISON (rounded down) spreads randomly to the other DAMNED, BOSSES first. Each POISON deals 5 damage at the end of every round. ELITE adds +1 POISON to each DAMNED on your CRITICAL each level."
   },
@@ -10949,7 +10949,7 @@ const ITEMS = {
     id: "p143",
     type: "passive",
     name: "Fourth Pentacle of Mars",
-    price: 12,
+    price: 14,
     description:
       "At the start of every round, every revealed DAMNED gets 2 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +2 damage each level."
   },
@@ -10957,7 +10957,7 @@ const ITEMS = {
     id: "p144",
     type: "passive",
     name: "Fifth Pentacle of Mars",
-    price: 12,
+    price: 14,
     description:
       "Whenever a DAMNED gains BOUNTY, it gets 1 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +1 damage each level."
   },
@@ -10965,7 +10965,7 @@ const ITEMS = {
     id: "p145",
     type: "passive",
     name: "Sixth Pentacle of Mars",
-    price: 12,
+    price: 14,
     description:
       "At the end of every round, every STUBBORN DAMNED gets 1 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +1 damage each level."
   },
@@ -10973,7 +10973,7 @@ const ITEMS = {
     id: "p146",
     type: "passive",
     name: "Seventh Pentacle of Mars",
-    price: 12,
+    price: 14,
     description:
       "At the end of every round, the two DAMNED with the most POISON take 15 damage, lose 1 POISON, and give 1 POISON to each DAMNED beside them. If no DAMNED has POISON, two random DAMNED get 1 POISON instead. Each POISON deals 5 damage at the end of every round. ELITE: x1.5 damage each level."
   },

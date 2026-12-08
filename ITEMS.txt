@@ -341,47 +341,47 @@ Seals of Moon
 
 Each Pentacle of the Moon strengthens one ARTIFACT and makes it appear twice as often in Devil's Offerings.
 
-First Pentacle of the Moon (12 SIN)
+First Pentacle of the Moon (13 SIN)
 Sacrificial Dagger deals 10 extra flat damage and appears twice as often in Devil's Offerings. ELITE multiplies the flat damage by x1.5 each level, rounded up.
 
-Second Pentacle of the Moon (12 SIN)
+Second Pentacle of the Moon (13 SIN)
 Funeral Coin no longer pays you SIN: it spreads 6 to 16 BOUNTY randomly among the DAMNED instead, and appears twice as often in Devil's Offerings. ELITE adds +4 BOUNTY to the spread each level.
 
-Third Pentacle of the Moon (12 SIN)
+Third Pentacle of the Moon (13 SIN)
 The DAMNED you pick with Inverted Cross also has its guess pushed away from the final TARGET by 1 for every MEMORY it has. Inverted Cross appears twice as often in Devil's Offerings. ELITE gives that DAMNED +3 MEMORY each level before it is pushed.
 
-Fourth Pentacle of the Moon (12 SIN)
+Fourth Pentacle of the Moon (13 SIN)
 Every Cursed Chalice you use also makes your CRITICAL deal +12 damage this round, and Cursed Chalice appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 each level, rounded up.
 
-Fifth Pentacle of the Moon (12 SIN)
+Fifth Pentacle of the Moon (13 SIN)
 Mummified Lamb can reveal BOSSES. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take 17 damage. Mummified Lamb appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 each level, rounded up.
 
-Sixth Pentacle of the Moon (12 SIN)
+Sixth Pentacle of the Moon (13 SIN)
 Vial of Blood eliminates the first DAMNED instead, and the second overheals by the SOUL the first had left and becomes STUBBORN instead of copying its PERSONALITY. Vial of Blood appears twice as often in Devil's Offerings. ELITE gives the second DAMNED +5 BOUNTY each level.
 
 Seals of Mars
 
 Each Pentacle of Mars gives the DAMNED POISON. Every POISON a DAMNED carries deals 5 damage to it at the end of every round, before the end-of-round SEALS act. POISON stays until the DAMNED dies, and shows as a small skull next to its max SOUL (hover it to see the stacks, the damage each round and the POISON damage taken so far).
 
-First Pentacle of Mars (12 SIN)
+First Pentacle of Mars (14 SIN)
 At the start of every round, a random DAMNED gets 1 POISON for every 80 max SOUL it has (at least 1). Each POISON deals 5 damage at the end of every round. ELITE lowers the SOUL needed by 25% each level.
 
-Second Pentacle of Mars (12 SIN)
+Second Pentacle of Mars (14 SIN)
 At the start of every round, a random DAMNED gets 1 POISON for every 5 MEMORY it has. Each POISON deals 5 damage at the end of every round. ELITE gives that DAMNED +2 POISON each level.
 
-Third Pentacle of Mars (12 SIN)
+Third Pentacle of Mars (14 SIN)
 When you score a CRITICAL, every DAMNED gets 1 POISON. When a DAMNED with POISON is eliminated, half its POISON (rounded down) spreads randomly to the other DAMNED, BOSSES first. Each POISON deals 5 damage at the end of every round. ELITE adds +1 POISON to each DAMNED on your CRITICAL each level.
 
-Fourth Pentacle of Mars (12 SIN)
+Fourth Pentacle of Mars (14 SIN)
 At the start of every round, every revealed DAMNED gets 2 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +2 damage each level.
 
-Fifth Pentacle of Mars (12 SIN)
+Fifth Pentacle of Mars (14 SIN)
 Whenever a DAMNED gains BOUNTY, it gets 1 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +1 damage each level.
 
-Sixth Pentacle of Mars (12 SIN)
+Sixth Pentacle of Mars (14 SIN)
 At the end of every round, every STUBBORN DAMNED gets 1 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +1 damage each level.
 
-Seventh Pentacle of Mars (12 SIN)
+Seventh Pentacle of Mars (14 SIN)
 At the end of every round, the two DAMNED with the most POISON take 15 damage, lose 1 POISON, and give 1 POISON to each DAMNED beside them. If no DAMNED has POISON, two random DAMNED get 1 POISON instead. Each POISON deals 5 damage at the end of every round. ELITE: x1.5 damage each level.
 
 Unlockable Seals
