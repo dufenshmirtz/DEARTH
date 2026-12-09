@@ -10533,7 +10533,7 @@ const AUDIO_LOUDNESS = {
   "assets/audio/artifacts/lambCall.mp3": { m: -8.1, i: -12.9 },
   "assets/audio/artifacts/pentakill.mp3": { m: -6.1, i: -12.4 },
   "assets/audio/artifacts/skull.mp3": { m: -14.3, i: -16.1 },
-  "assets/audio/artifacts/spiritBoard.mp3": { m: -9.4, i: -12.9 },
+  "assets/audio/artifacts/spiritBoard.mp3": { m: -9.5, i: -13 },
   "assets/audio/artifacts/voodoo.mp3": { m: -8.2, i: -12.2 },
   "assets/audio/dragon-studio-evil-laughter-353177.mp3": { m: -12, i: -14.6 },
   "assets/audio/intro/intro-bell.mp3": { m: -12.4, i: -19.3 },
@@ -10547,11 +10547,11 @@ const AUDIO_LOUDNESS = {
   "assets/audio/intro/intro-pencil-5.mp3": { m: -25.5, i: -25.5 },
   "assets/audio/intro/intro-thunder.mp3": { m: -4.5, i: -12.2 },
   "assets/audio/music/hell-is-round-the-corner-placeholder.mp3": { m: -11.1, i: -15 },
+  "assets/audio/music/zigeunerweisen-menu-loop.mp3": { m: -9.3, i: -20.9 },
   "assets/audio/nextroundSound.mp3": { m: -5.1, i: -7.2 },
   "assets/audio/sfx/artifact-buy.mp3": { m: -17, i: -19.9 },
   "assets/audio/sfx/artifact-fail-808.mp3": { m: -8.8, i: -12.9 },
-  "assets/audio/sfx/artifact-fail.mp3": { m: -12.9, i: -17.5 },
-  "assets/audio/sfx/artifact-fizzle.mp3": { m: -18.6, i: -21 },
+  "assets/audio/sfx/artifact-fail.mp3": { m: -12.9, i: -17.6 },
   "assets/audio/sfx/boss-arrive.mp3": { m: -15.7, i: -18.1 },
   "assets/audio/sfx/bounty-down.mp3": { m: -21, i: -24.1 },
   "assets/audio/sfx/bounty-up.mp3": { m: -21, i: -23.5 },
@@ -10621,12 +10621,13 @@ function levelVolume(srcs, tier, trimDb = 0) {
   return Math.min(1, Math.round(Math.pow(10, (target - loudness) / 20) * 1000) / 1000);
 }
 
-// Two soundtracks: the main menu plays Zingaresca (a 1910 recording); a run and PvP play the game track.
+// Two soundtracks: the main menu plays Sarasate's Zigeunerweisen (Feret recording, CC BY-SA 4.0, looped by us);
+// a run and PvP play the game track. The earlier menu track, Zingaresca (1910), is still in assets/audio/.
 // Game track = PLACEHOLDER for the vibe (Tricky, "Hell Is Round the Corner" instrumental): not licensed, replace before release.
 // Each one is levelled on its own, so both sit at the "music" loudness at the same Music slider.
 const SOUNDTRACK_VOLUME = 0.55; // default position of the Music slider
 const SOUNDTRACKS = {
-  menu: { src: "assets/audio/Zingaresca_1910_loop.ogg" },
+  menu: { src: "assets/audio/music/zigeunerweisen-menu-loop.mp3" },
   game: { src: "assets/audio/music/hell-is-round-the-corner-placeholder.mp3" }
 };
 Object.values(SOUNDTRACKS).forEach((track) => {
@@ -37776,7 +37777,7 @@ const CREDITS_SECTIONS = [
   {
     heading: "Music",
     lines: [
-      { name: "Zingaresca", note: "Pablo de Sarasate · Jan Kubelík, 1910 recording" },
+      { name: "Zigeunerweisen, Op. 20", note: "Pablo de Sarasate · recording by Féret, CC BY-SA 4.0 · trimmed and looped" },
       { name: "Hell Is Round the Corner", note: "Tricky · placeholder for the playtest" }
     ]
   },

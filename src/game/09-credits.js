@@ -26,7 +26,7 @@ const CREDITS_SECTIONS = [
   {
     heading: "Music",
     lines: [
-      { name: "Zingaresca", note: "Pablo de Sarasate · Jan Kubelík, 1910 recording" },
+      { name: "Zigeunerweisen, Op. 20", note: "Pablo de Sarasate · recording by Féret, CC BY-SA 4.0 · trimmed and looped" },
       { name: "Hell Is Round the Corner", note: "Tricky · placeholder for the playtest" }
     ]
   },

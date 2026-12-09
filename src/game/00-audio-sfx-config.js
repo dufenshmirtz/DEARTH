@@ -33,12 +33,13 @@ function levelVolume(srcs, tier, trimDb = 0) {
   return Math.min(1, Math.round(Math.pow(10, (target - loudness) / 20) * 1000) / 1000);
 }
 
-// Two soundtracks: the main menu plays Zingaresca (a 1910 recording); a run and PvP play the game track.
+// Two soundtracks: the main menu plays Sarasate's Zigeunerweisen (Feret recording, CC BY-SA 4.0, looped by us);
+// a run and PvP play the game track. The earlier menu track, Zingaresca (1910), is still in assets/audio/.
 // Game track = PLACEHOLDER for the vibe (Tricky, "Hell Is Round the Corner" instrumental): not licensed, replace before release.
 // Each one is levelled on its own, so both sit at the "music" loudness at the same Music slider.
 const SOUNDTRACK_VOLUME = 0.55; // default position of the Music slider
 const SOUNDTRACKS = {
-  menu: { src: "assets/audio/Zingaresca_1910_loop.ogg" },
+  menu: { src: "assets/audio/music/zigeunerweisen-menu-loop.mp3" },
   game: { src: "assets/audio/music/hell-is-round-the-corner-placeholder.mp3" }
 };
 Object.values(SOUNDTRACKS).forEach((track) => {
