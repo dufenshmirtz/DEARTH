@@ -2,8 +2,13 @@ function masterVolume() {
   return Number.isFinite(state.sound.masterVolume) ? clamp(state.sound.masterVolume, 0, 1) : 1;
 }
 
-function musicVolume() {
-  return state.sound.muted ? 0 : clamp(state.sound.musicVolume * SOUNDTRACK_LEVEL * masterVolume(), 0, 1);
+function soundtrackKeyForMode() {
+  return state.mode === "menu" ? "menu" : "game";
+}
+
+function musicVolume(key = soundtrackTrackKey || soundtrackKeyForMode()) {
+  const level = SOUNDTRACKS[key]?.level ?? 1;
+  return state.sound.muted ? 0 : clamp(state.sound.musicVolume * level * masterVolume(), 0, 1);
 }
 
 function sfxVolume(baseVolume) {
@@ -840,13 +845,69 @@ function loadAudioElement(audio) {
   return audio;
 }
 
+function ensureSoundtrackTrack(key) {
+  if (soundtrackTracks[key]) return soundtrackTracks[key];
+  const audio = new Audio(SOUNDTRACKS[key].src);
+  audio.loop = true;
+  audio.preload = "auto";
+  audio.volume = musicVolume(key);
+  soundtrackTracks[key] = audio;
+  return loadAudioElement(audio);
+}
+
 function ensureSoundtrack() {
-  if (soundtrackAudio) return soundtrackAudio;
-  soundtrackAudio = new Audio(SOUNDTRACK_SRC);
-  soundtrackAudio.loop = true;
-  soundtrackAudio.preload = "auto";
-  soundtrackAudio.volume = musicVolume();
-  return loadAudioElement(soundtrackAudio);
+  if (!soundtrackAudio) {
+    soundtrackTrackKey = soundtrackKeyForMode();
+    soundtrackAudio = ensureSoundtrackTrack(soundtrackTrackKey);
+  }
+  return soundtrackAudio;
+}
+
+function stopSoundtrackFade(audio) {
+  clearInterval(soundtrackFadeTimers.get(audio));
+  soundtrackFadeTimers.delete(audio);
+}
+
+function fadeSoundtrack(audio, fadeIn) {
+  stopSoundtrackFade(audio);
+  const from = audio.volume;
+  const start = performance.now();
+  const timer = setInterval(() => {
+    const t = Math.min(1, (performance.now() - start) / SOUNDTRACK_FADE_MS);
+    // the fade-in aims at the live Music level, so the slider still works meanwhile
+    audio.volume = fadeIn ? musicVolume() * t : from * (1 - t);
+    if (t < 1) return;
+    stopSoundtrackFade(audio);
+    if (!fadeIn) pauseAudioElement(audio);
+  }, 40);
+  soundtrackFadeTimers.set(audio, timer);
+}
+
+// The main menu (with Collection, Records, Jesus' Gifts...) has its own track; a run and PvP keep the game track.
+// Called by render(): when the screen's track changes, the old one fades out and the new one fades in from its start.
+function syncSoundtrackToMode() {
+  if (!soundtrackAudio) return;
+  const key = soundtrackKeyForMode();
+  if (key === soundtrackTrackKey) return;
+  const previous = soundtrackAudio;
+  const wasPlaying = !previous.paused;
+  clearTimeout(musicDuckTimer);
+  if (wasPlaying) fadeSoundtrack(previous, false);
+  else {
+    stopSoundtrackFade(previous);
+    pauseAudioElement(previous);
+  }
+  soundtrackTrackKey = key;
+  soundtrackAudio = ensureSoundtrackTrack(key);
+  stopSoundtrackFade(soundtrackAudio);
+  pauseAudioElement(soundtrackAudio);
+  try {
+    soundtrackAudio.currentTime = 0;
+  } catch (error) {}
+  soundtrackAudio.volume = wasPlaying ? 0 : musicVolume();
+  if (!wasPlaying) return;
+  playSoundtrack();
+  fadeSoundtrack(soundtrackAudio, true);
 }
 
 function playSoundtrack() {
@@ -914,7 +975,7 @@ function pauseGameAudioForBackground() {
   soundtrackPausedByAppBackground =
     soundtrackPausedByAppBackground || Boolean(soundtrackAudio && !soundtrackAudio.paused);
   [
-    soundtrackAudio,
+    ...Object.values(soundtrackTracks),
     sealPurchaseSfx,
     guessSfx,
     readySfx,
@@ -1151,6 +1212,7 @@ function installGameButtonTickSfx() {
 
 function installSoundtrack() {
   ensureSoundtrack();
+  Object.keys(SOUNDTRACKS).forEach(ensureSoundtrackTrack);
   ensureSealPurchaseSfx();
   ensureButtonSfx("guess");
   ensureButtonSfx("ready");

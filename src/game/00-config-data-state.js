@@ -2335,7 +2335,10 @@ let pvpClockTimer = null; // the PvP phase clock's ticker (08-pvp.js)
 let pvpLastClockSecond = null;
 // the last command applied from each phone (08-pvp.js, pvpImportCommands)
 const pvpHandledCommandSeq = new Map();
-let soundtrackAudio = null;
+let soundtrackAudio = null; // the track that belongs to the current screen (menu or game)
+let soundtrackTrackKey = null;
+const soundtrackTracks = {};
+const soundtrackFadeTimers = new Map();
 let sealPurchaseSfx = null;
 let guessSfx = null;
 let readySfx = null;

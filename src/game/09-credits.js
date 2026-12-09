@@ -25,7 +25,10 @@ const CREDITS_SECTIONS = [
   },
   {
     heading: "Music",
-    lines: [{ name: "Hell Is Round the Corner", note: "Tricky · placeholder for the playtest" }]
+    lines: [
+      { name: "Zingaresca", note: "Pablo de Sarasate · Jan Kubelík, 1910 recording" },
+      { name: "Hell Is Round the Corner", note: "Tricky · placeholder for the playtest" }
+    ]
   },
   {
     heading: "Sound",

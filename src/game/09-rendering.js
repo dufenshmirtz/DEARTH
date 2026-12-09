@@ -110,6 +110,7 @@ function render() {
     if (state.mode === "arcade" && activeMoment && activeMoment.until > performance.now()) app.insertAdjacentHTML("beforeend", renderMoment());
   }
   lastRenderedMode = state.mode;
+  syncSoundtrackToMode();
   bindEvents();
   afterRenderEffects();
   scheduleFitTexts();

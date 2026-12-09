@@ -33,11 +33,18 @@ function levelVolume(srcs, tier, trimDb = 0) {
   return Math.min(1, Math.round(Math.pow(10, (target - loudness) / 20) * 1000) / 1000);
 }
 
-// PLACEHOLDER for the vibe (Tricky, "Hell Is Round the Corner" instrumental): not licensed, replace before release.
-// The previous track is still in assets/audio/Zingaresca_1910_loop.ogg.
-const SOUNDTRACK_SRC = "assets/audio/music/hell-is-round-the-corner-placeholder.mp3";
+// Two soundtracks: the main menu plays Zingaresca (a 1910 recording); a run and PvP play the game track.
+// Game track = PLACEHOLDER for the vibe (Tricky, "Hell Is Round the Corner" instrumental): not licensed, replace before release.
+// Each one is levelled on its own, so both sit at the "music" loudness at the same Music slider.
 const SOUNDTRACK_VOLUME = 0.55; // default position of the Music slider
-const SOUNDTRACK_LEVEL = levelVolume(SOUNDTRACK_SRC, "music") / SOUNDTRACK_VOLUME;
+const SOUNDTRACKS = {
+  menu: { src: "assets/audio/Zingaresca_1910_loop.ogg" },
+  game: { src: "assets/audio/music/hell-is-round-the-corner-placeholder.mp3" }
+};
+Object.values(SOUNDTRACKS).forEach((track) => {
+  track.level = levelVolume(track.src, "music") / SOUNDTRACK_VOLUME;
+});
+const SOUNDTRACK_FADE_MS = 800; // crossfade when the menu and the game swap tracks
 
 const SEAL_PURCHASE_SFX_SRC = "assets/audio/dragon-studio-evil-laughter-353177.mp3";
 const GUESS_SFX_SRC = "assets/audio/Guess.mp3";
