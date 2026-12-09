@@ -55,6 +55,7 @@ function loadDisplaySettings() {
       if (Number.isFinite(saved.textSize)) state.display.textSize = clamp(Math.round(saved.textSize), 0, 1);
       if (Number.isFinite(saved.guideText)) state.display.guideText = clamp(Math.round(saved.guideText), 0, 1);
       if (Number.isFinite(saved.slotMachine)) state.display.slotMachine = clamp(Math.round(saved.slotMachine), 0, 1);
+      if (Number.isFinite(saved.cursor)) state.display.cursor = clamp(Math.round(saved.cursor), 0, CURSOR_STYLES.length - 1);
     }
   } catch (error) {}
   applyDisplaySettings();
@@ -76,6 +77,24 @@ function applyDisplaySettings() {
   document.body.classList.toggle("text-large", Boolean(state.display.textSize));
   document.body.classList.toggle("hide-guide-text", state.display.guideText === 0);
   document.body.dataset.animSpeed = String(animSpeed());
+  applyCursorStyle();
+}
+
+// Settings > Display > Cursor: the cross, the old quill or the Ouija planchette (all drawn by installGameCursor;
+// styles.css shows the quill's and planchette's pictures as system cursors until the mouse first moves),
+// or the system's own cursor
+const CURSOR_STYLES = ["cross", "quill", "planchette", "system"];
+function cursorStyle() {
+  return CURSOR_STYLES[clamp(Math.round(Number(state.display.cursor) || 0), 0, CURSOR_STYLES.length - 1)];
+}
+function applyCursorStyle() {
+  const root = document.documentElement;
+  const style = cursorStyle();
+  if (root.dataset.cursor === style) return;
+  root.dataset.cursor = style;
+  // another cursor: hide the drawn one until the next mouse move draws the new one (System: the system's own)
+  root.classList.remove("game-cursor-on");
+  document.querySelector(".game-cursor")?.classList.remove("is-shown");
 }
 
 // ---------- iPhone: the hand-drawn lines tremble like the outlines ----------

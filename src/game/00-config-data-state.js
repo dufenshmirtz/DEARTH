@@ -2250,7 +2250,8 @@ const state = {
     flashes: 1,
     textSize: 0,
     guideText: 1, // 0 hides the guide lines: "Pick a number...", "Ready applies penalties.", "Penalties are locked in..." and "Satan's bets pay FAVOR." (body.hide-guide-text)
-    slotMachine: 0 // the slot machine's look: 0 Default, 1 Fancy (old machine with a lever)
+    slotMachine: 0, // the slot machine's look: 0 Default, 1 Fancy (old machine with a lever)
+    cursor: 0 // the mouse cursor: 0 Cross, 1 Quill, 2 Planchette, 3 System (CURSOR_STYLES, html[data-cursor])
   },
   settingsTab: "audio",
   pauseOpen: false,
