@@ -25,13 +25,15 @@
   --ink: #fff;
   --shadow: 0 18px 50px rgba(0, 0, 0, 0.7);
   --radius: 8px;
-  /* Custom cursor: the raven quill, red over anything clickable, the writing quill on text
-     (the owner's pick on the "DEARTH Cursor Lab" page; drawings in assets/ui/cursor/, the .svg files are the sources) */
-  --cursor-default: image-set(url("assets/ui/cursor/cursor.png") 1x, url("assets/ui/cursor/cursor@2x.png") 2x) 2 2, auto;
-  --cursor-pointer: image-set(url("assets/ui/cursor/cursor-pointer.png") 1x, url("assets/ui/cursor/cursor-pointer@2x.png") 2x) 2 2, pointer;
-  --cursor-help: image-set(url("assets/ui/cursor/cursor-help.png") 1x, url("assets/ui/cursor/cursor-help@2x.png") 2x) 2 2, help;
-  --cursor-locked: image-set(url("assets/ui/cursor/cursor-locked.png") 1x, url("assets/ui/cursor/cursor-locked@2x.png") 2x) 2 2, not-allowed;
-  --cursor-text: image-set(url("assets/ui/cursor/cursor-text.png") 1x, url("assets/ui/cursor/cursor-text@2x.png") 2x) 2 30, text;
+  /* Cursor (Settings > Display > Cursor, html[data-cursor]): each kind of place is named once here and the
+     chosen cursor's pictures come in below. The keyword at the end says the kind (the cross reads it):
+     pointer = clickable (red), help = shows info (eye), not-allowed = locked (grey, stop mark), text = text field.
+     As written here they are the system's own cursors ("System"). */
+  --cursor-default: default;
+  --cursor-pointer: pointer;
+  --cursor-help: help;
+  --cursor-locked: not-allowed;
+  --cursor-text: text;
   font-family:
     "Razor Keen", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
@@ -59,6 +61,36 @@ body {
 html,
 body {
   cursor: var(--cursor-default);
+}
+
+/* the old raven quill, red over anything clickable, the writing quill on text (drawings in assets/ui/cursor/,
+   the .svg files are the sources) */
+html[data-cursor="quill"] {
+  --cursor-default: image-set(url("assets/ui/cursor/cursor.png") 1x, url("assets/ui/cursor/cursor@2x.png") 2x) 2 2, auto;
+  --cursor-pointer: image-set(url("assets/ui/cursor/cursor-pointer.png") 1x, url("assets/ui/cursor/cursor-pointer@2x.png") 2x) 2 2, pointer;
+  --cursor-help: image-set(url("assets/ui/cursor/cursor-help.png") 1x, url("assets/ui/cursor/cursor-help@2x.png") 2x) 2 2, help;
+  --cursor-locked: image-set(url("assets/ui/cursor/cursor-locked.png") 1x, url("assets/ui/cursor/cursor-locked@2x.png") 2x) 2 2, not-allowed;
+  --cursor-text: image-set(url("assets/ui/cursor/cursor-text.png") 1x, url("assets/ui/cursor/cursor-text@2x.png") 2x) 2 30, text;
+}
+
+/* the Ouija planchette with the POISON skull in its window, pointing with its tip (the same kinds as the quill;
+   on text it stays the plain planchette) */
+html[data-cursor="planchette"] {
+  --cursor-default: image-set(url("assets/ui/cursor/planchette.png") 1x, url("assets/ui/cursor/planchette@2x.png") 2x) 2 2, auto;
+  --cursor-pointer: image-set(url("assets/ui/cursor/planchette-pointer.png") 1x, url("assets/ui/cursor/planchette-pointer@2x.png") 2x) 2 2, pointer;
+  --cursor-help: image-set(url("assets/ui/cursor/planchette-help.png") 1x, url("assets/ui/cursor/planchette-help@2x.png") 2x) 2 2, help;
+  --cursor-locked: image-set(url("assets/ui/cursor/planchette-locked.png") 1x, url("assets/ui/cursor/planchette-locked@2x.png") 2x) 2 2, not-allowed;
+  --cursor-text: image-set(url("assets/ui/cursor/planchette.png") 1x, url("assets/ui/cursor/planchette@2x.png") 2x) 2 2, text;
+}
+
+/* the game is drawing the cursor (installGameCursor): the system cursor turns invisible (a 1px see-through
+   image), keeping each kind's keyword */
+html.game-cursor-on[data-cursor] {
+  --cursor-default: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=") 0 0, default;
+  --cursor-pointer: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=") 0 0, pointer;
+  --cursor-help: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=") 0 0, help;
+  --cursor-locked: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=") 0 0, not-allowed;
+  --cursor-text: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=") 0 0, text;
 }
 
 input:not([type]),
@@ -17091,8 +17123,8 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
   }
 }
 
-/* Click drip: a drop of blood falls from wherever the mouse presses, except on text fields
-   (where the writing quill shows; installClickDrip in 10-events-bootstrap.js) */
+/* Click drip: a drop of blood falls where the mouse presses on empty space, never on buttons or text fields
+   (installClickDrip in 10-events-bootstrap.js) */
 .click-drip {
   position: fixed;
   left: 0;
@@ -17345,4 +17377,58 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
 /* ---------- the console at the bottom ---------- */
 #app .arena.pvp-arena .pvp-console {
   flex: 0 0 auto;
+}
+
+/* The drawn cursor (installGameCursor in 10-events-bootstrap.js): .game-cursor sits on the mouse's click point;
+   the cross (turned and coloured by the script, its click point where the bars cross) or the chosen picture
+   (its click point at its tip; the red one faded in by the script) is placed around it */
+.game-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483647;
+  display: none;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.game-cursor.is-shown {
+  display: block;
+}
+.cross-cursor-body,
+.cross-cursor-badge,
+.picture-cursor {
+  position: absolute;
+  display: none;
+  overflow: visible;
+}
+.picture-cursor {
+  width: 32px;
+  height: 32px;
+  max-width: none;
+  opacity: 0;
+}
+.game-cursor[data-style="cross"] .cross-cursor-body,
+.game-cursor[data-style="cross"][data-kind="help"] .cross-cursor-eye,
+.game-cursor[data-style="cross"][data-kind="locked"] .cross-cursor-stop,
+.game-cursor[data-style="quill"] .picture-cursor[data-style="quill"],
+.game-cursor[data-style="planchette"] .picture-cursor[data-style="planchette"] {
+  display: block;
+}
+
+/* Menu buttons with a mouse: they are only words (no boxes), so each one is clickable just around its word
+   instead of across the whole 360px column, and the cross turns only on the word. The margins keep the
+   words exactly where they were. Phones keep the wide buttons, easier to tap. */
+@media (pointer: fine) {
+  #app .main-menu .main-menu-panel .menu-button {
+    justify-self: center;
+    width: auto;
+    min-height: 0;
+    padding: 2px 10px;
+    margin-block: 5px;
+  }
+  #app .main-menu .main-menu-panel .secondary-menu-button {
+    margin-block: 8px;
+  }
 }

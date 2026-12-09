@@ -274,6 +274,11 @@ LOCALES.en = {
   "settings.slotMachine": "Slot machine",
   "settings.slotMachine.0": "Default",
   "settings.slotMachine.1": "Fancy",
+  "settings.cursor": "Cursor",
+  "settings.cursor.0": "Cross",
+  "settings.cursor.1": "Quill",
+  "settings.cursor.2": "Planchette",
+  "settings.cursor.3": "System",
   "settings.animSpeed": "Animation speed",
   "settings.animSpeed.value": "x{value}",
   "settings.animSpeedNote": "Speeds up SEAL triggers and the READY reveal.",
@@ -1724,6 +1729,11 @@ LOCALES["el"] = {
   "settings.screenShake.2": "Πλήρες",
   "settings.slotMachine": "Κουλοχέρης",
   "settings.slotMachine.0": "Προεπιλογή",
+  "settings.cursor": "Δείκτης",
+  "settings.cursor.0": "Σταυρός",
+  "settings.cursor.1": "Φτερό",
+  "settings.cursor.2": "Πλανσέτα",
+  "settings.cursor.3": "Συστήματος",
   "settings.tab.audio": "Ήχος",
   "settings.tab.display": "Εμφάνιση",
   "settings.tab.gameplay": "Παιχνίδι",
@@ -3661,6 +3671,11 @@ LOCALES["de"] = {
   "settings.screenShake.2": "Voll",
   "settings.slotMachine": "Spielautomat",
   "settings.slotMachine.0": "Standard",
+  "settings.cursor": "Mauszeiger",
+  "settings.cursor.0": "Kreuz",
+  "settings.cursor.1": "Feder",
+  "settings.cursor.2": "Planchette",
+  "settings.cursor.3": "System",
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Anzeige",
   "settings.tab.gameplay": "Gameplay",
@@ -5599,6 +5614,11 @@ LOCALES["es"] = {
   "settings.screenShake.2": "Completo",
   "settings.slotMachine": "Tragaperras",
   "settings.slotMachine.0": "Por defecto",
+  "settings.cursor": "Cursor",
+  "settings.cursor.0": "Cruz",
+  "settings.cursor.1": "Pluma",
+  "settings.cursor.2": "Planchette",
+  "settings.cursor.3": "Sistema",
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Pantalla",
   "settings.tab.gameplay": "Jugabilidad",
@@ -7629,6 +7649,11 @@ LOCALES["zh-Hans"] = {
   "settings.screenShake.2": "完整",
   "settings.slotMachine": "老虎机",
   "settings.slotMachine.0": "默认",
+  "settings.cursor": "光标",
+  "settings.cursor.0": "十字架",
+  "settings.cursor.1": "羽毛",
+  "settings.cursor.2": "通灵板指针",
+  "settings.cursor.3": "系统",
   "settings.tab.audio": "音频",
   "settings.tab.display": "显示",
   "settings.tab.gameplay": "玩法",
@@ -12973,7 +12998,8 @@ const state = {
     flashes: 1,
     textSize: 0,
     guideText: 1, // 0 hides the guide lines: "Pick a number...", "Ready applies penalties.", "Penalties are locked in..." and "Satan's bets pay FAVOR." (body.hide-guide-text)
-    slotMachine: 0 // the slot machine's look: 0 Default, 1 Fancy (old machine with a lever)
+    slotMachine: 0, // the slot machine's look: 0 Default, 1 Fancy (old machine with a lever)
+    cursor: 0 // the mouse cursor: 0 Cross, 1 Quill, 2 Planchette, 3 System (CURSOR_STYLES, html[data-cursor])
   },
   settingsTab: "audio",
   pauseOpen: false,
@@ -13166,6 +13192,7 @@ function loadDisplaySettings() {
       if (Number.isFinite(saved.textSize)) state.display.textSize = clamp(Math.round(saved.textSize), 0, 1);
       if (Number.isFinite(saved.guideText)) state.display.guideText = clamp(Math.round(saved.guideText), 0, 1);
       if (Number.isFinite(saved.slotMachine)) state.display.slotMachine = clamp(Math.round(saved.slotMachine), 0, 1);
+      if (Number.isFinite(saved.cursor)) state.display.cursor = clamp(Math.round(saved.cursor), 0, CURSOR_STYLES.length - 1);
     }
   } catch (error) {}
   applyDisplaySettings();
@@ -13187,6 +13214,24 @@ function applyDisplaySettings() {
   document.body.classList.toggle("text-large", Boolean(state.display.textSize));
   document.body.classList.toggle("hide-guide-text", state.display.guideText === 0);
   document.body.dataset.animSpeed = String(animSpeed());
+  applyCursorStyle();
+}
+
+// Settings > Display > Cursor: the cross, the old quill or the Ouija planchette (all drawn by installGameCursor;
+// styles.css shows the quill's and planchette's pictures as system cursors until the mouse first moves),
+// or the system's own cursor
+const CURSOR_STYLES = ["cross", "quill", "planchette", "system"];
+function cursorStyle() {
+  return CURSOR_STYLES[clamp(Math.round(Number(state.display.cursor) || 0), 0, CURSOR_STYLES.length - 1)];
+}
+function applyCursorStyle() {
+  const root = document.documentElement;
+  const style = cursorStyle();
+  if (root.dataset.cursor === style) return;
+  root.dataset.cursor = style;
+  // another cursor: hide the drawn one until the next mouse move draws the new one (System: the system's own)
+  root.classList.remove("game-cursor-on");
+  document.querySelector(".game-cursor")?.classList.remove("is-shown");
 }
 
 // ---------- iPhone: the hand-drawn lines tremble like the outlines ----------
@@ -27031,6 +27076,14 @@ const SETTING_CHOICES = {
     set: (value) => { state.display.slotMachine = value; },
     text: (value) => t(`settings.slotMachine.${value}`)
   },
+  // the mouse cursor (CURSOR_STYLES): Cross, Quill, Planchette, System
+  cursor: {
+    label: "settings.cursor",
+    values: () => [0, 1, 2, 3],
+    get: () => clamp(Math.round(Number(state.display.cursor) || 0), 0, 3),
+    set: (value) => { state.display.cursor = value; },
+    text: (value) => t(`settings.cursor.${value}`)
+  },
   fullscreen: {
     label: "settings.window",
     values: () => [0, 1],
@@ -27143,7 +27196,8 @@ function renderSettingsPanel(prefix) {
       settingChoiceRow("flashes"),
       settingChoiceRow("textSize"),
       settingChoiceRow("guideText"),
-      settingChoiceRow("slotMachine")
+      settingChoiceRow("slotMachine"),
+      settingChoiceRow("cursor")
     ].join("");
   } else {
     const controls = isNativeArcadeApp()
@@ -29864,6 +29918,7 @@ function resetSettings() {
   state.display.textSize = 0;
   state.display.guideText = 1;
   state.display.slotMachine = 0;
+  state.display.cursor = 0;
   saveSoundSettings();
   applySoundSettings();
   saveDisplaySettings();
@@ -38674,15 +38729,16 @@ function installTabBlock() {
   );
 }
 
-// Click drip: a drop of blood falls from wherever the mouse presses, except on text, where the writing
-// quill shows (styles.css --cursor-text); the owner's pick on the "DEARTH Cursor Lab" page. Mouse only.
+// Click drip: a drop of blood falls where the mouse presses on empty space (the owner's pick on the
+// "DEARTH Cursor Lab" page); none on buttons, locked buttons or text fields (owner's ask, Dec 2026). Mouse only.
 function installClickDrip() {
   document.addEventListener(
     "pointerdown",
     (event) => {
       if (event.pointerType !== "mouse" || event.button !== 0) return;
       const target = event.target instanceof Element ? event.target : null;
-      if (!target || getComputedStyle(target).cursor.includes("cursor-text")) return;
+      const kind = target ? cursorKindOf(target) : "";
+      if (kind !== "default" && kind !== "help") return;
       const drip = document.createElement("div");
       drip.className = "click-drip";
       drip.setAttribute("aria-hidden", "true");
@@ -38694,6 +38750,218 @@ function installClickDrip() {
     },
     { capture: true, passive: true }
   );
+}
+
+// Which cursor a place wants, read from its CSS cursor's keyword (styles.css --cursor-*):
+// "pointer" (clickable), "help" (shows info), "locked" (disabled), "text" (text field) or "default"
+function cursorKindOf(element) {
+  if (!(element instanceof Element)) return "default";
+  const value = getComputedStyle(element).cursor || "";
+  const keyword = value.slice(value.lastIndexOf(",") + 1).trim();
+  if (keyword === "pointer") return "pointer";
+  if (keyword === "not-allowed") return "locked";
+  if (keyword === "help" || keyword === "text") return keyword;
+  return "default";
+}
+
+// Cursor (Settings > Display > Cursor): the game draws the cross, the quill and the planchette itself, because
+// a system cursor can neither turn nor fade; "System" leaves the system's own.
+// The cross (owner's design, Dec 2026): a white gothic cross. The click point is where its bars cross. Over anything clickable it turns upside down and red
+// in CROSS_CURSOR_TURN_MS and comes back twice as fast. Once it is fully upside down, it comes back by turning
+// on clockwise, all the way round; a turn left unfinished (a short pass over a button, or going back onto one
+// on the way round) turns back the way it came. Grey with a stop mark on locked buttons, an eye where hovering shows info, plain on text
+// fields. Under reduced motion it only changes colour. Mouse only: touch and pens keep the system cursors.
+// The quill and the planchette are pictures (assets/ui/cursor/, clicking with their tip): over anything clickable
+// their red picture fades in over PICTURE_CURSOR_FADE_MS and out twice as fast; the eye, the locked one and
+// the quill's writing nib on text simply take their place.
+const CROSS_CURSOR_TURN_MS = 540; // 3x the first 180 ms on the owner's ask; back in half that
+const CROSS_CURSOR_SCALE = 0.2935; // the drawing is 102.2 units tall: 30 px on screen
+const CROSS_CURSOR_COLORS = { white: [255, 255, 255], red: [220, 42, 47], grey: [141, 135, 124] };
+const PICTURE_CURSOR_FADE_MS = 260; // a bit gradual on the owner's ask, instead of an instant swap
+// each kind's picture (32px, @2x beside it) and its click point when not the tip at 2,2
+const PICTURE_CURSORS = {
+  quill: {
+    default: "cursor",
+    pointer: "cursor-pointer",
+    help: "cursor-help",
+    locked: "cursor-locked",
+    text: "cursor-text",
+    hot: { text: [2, 30] }
+  },
+  planchette: {
+    default: "planchette",
+    pointer: "planchette-pointer",
+    help: "planchette-help",
+    locked: "planchette-locked",
+    text: "planchette",
+    hot: {}
+  }
+};
+const CROSS_CURSOR_PATH =
+  "M -4.20 -4.20 L -4.20 -12.10 C -4.20 -16.47 -6.35 -20.34 -8.50 -21.80 C -4.00 -23.60 -1.20 -27.60 0.00 -31.60 " +
+  "C 1.20 -27.60 4.00 -23.60 8.50 -21.80 C 6.35 -20.34 4.20 -16.47 4.20 -12.10 L 4.20 -4.20 L 12.50 -4.20 " +
+  "C 16.87 -4.20 20.74 -6.35 22.20 -8.50 C 24.00 -4.00 28.00 -1.20 32.00 0.00 C 28.00 1.20 24.00 4.00 22.20 8.50 " +
+  "C 20.74 6.35 16.87 4.20 12.50 4.20 L 4.20 4.20 L 4.20 38.80 C 4.20 52.00 6.01 59.04 8.50 60.80 " +
+  "C 4.00 62.60 1.20 66.60 0.00 70.60 C -1.20 66.60 -4.00 62.60 -8.50 60.80 C -6.01 59.04 -4.20 52.00 -4.20 38.80 " +
+  "L -4.20 4.20 L -12.50 4.20 C -16.87 4.20 -20.74 6.35 -22.20 8.50 C -24.00 4.00 -28.00 1.20 -32.00 0.00 " +
+  "C -28.00 -1.20 -24.00 -4.00 -22.20 -8.50 C -20.74 -6.35 -16.87 -4.20 -12.50 -4.20 Z";
+
+function crossCursorMarkup() {
+  // the drawing spans x -32..32 and y -31.6..70.6 around the crossing; 5 units more on every side for the outline
+  const box = { x: -37, y: -36.6, width: 74, height: 112.2 };
+  const width = (box.width * CROSS_CURSOR_SCALE).toFixed(2);
+  const height = (box.height * CROSS_CURSOR_SCALE).toFixed(2);
+  const hotX = -box.x * CROSS_CURSOR_SCALE;
+  const hotY = -box.y * CROSS_CURSOR_SCALE;
+  // the quill's eye and stop mark (assets/ui/cursor/cursor-help.svg, cursor-locked.svg), up and right of the crossing
+  const badge = (className, inner) =>
+    `<svg class="cross-cursor-badge ${className}" width="14" height="12" viewBox="19.5 0 14 12" ` +
+    `style="left:3.5px;top:-12.5px">${inner}</svg>`;
+  return {
+    hotX,
+    hotY,
+    html:
+      `<svg class="cross-cursor-body" width="${width}" height="${height}" ` +
+      `viewBox="${box.x} ${box.y} ${box.width} ${box.height}" ` +
+      `style="left:${(-hotX).toFixed(2)}px;top:${(-hotY).toFixed(2)}px;transform-origin:${hotX.toFixed(2)}px ${hotY.toFixed(2)}px">` +
+      `<path d="${CROSS_CURSOR_PATH}" fill="#fff" stroke="#000" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/></svg>` +
+      badge(
+        "cross-cursor-eye",
+        '<path d="M21.2 6 Q26.5 1.6 31.4 6 Q26.5 10.4 21.2 6 Z" fill="#000" stroke="#000" stroke-width="3"/>' +
+          '<path d="M21.2 6 Q26.5 1.6 31.4 6 Q26.5 10.4 21.2 6 Z" fill="none" stroke="#fff" stroke-width="1.1"/>' +
+          '<circle cx="26.3" cy="6" r="1.5" fill="#fff"/>'
+      ) +
+      badge(
+        "cross-cursor-stop",
+        '<circle cx="26.5" cy="6" r="4" fill="#000" stroke="#000" stroke-width="3"/>' +
+          '<circle cx="26.5" cy="6" r="4" fill="none" stroke="#8d877c" stroke-width="1.1"/>' +
+          '<path d="M23.7 8.8 L29.3 3.2" stroke="#8d877c" stroke-width="1.1"/>'
+      ),
+  };
+}
+
+function pictureCursorMarkup() {
+  return Object.entries(PICTURE_CURSORS)
+    .map(([style, set]) =>
+      ["default", "help", "locked", "text", "pointer"]
+        .map((kind) => {
+          const [hotX, hotY] = set.hot[kind] || [2, 2];
+          const file = `assets/ui/cursor/${set[kind]}`;
+          return (
+            `<img class="picture-cursor" data-style="${style}" data-kind="${kind}" src="${file}.png" ` +
+            `srcset="${file}.png 1x, ${file}@2x.png 2x" width="32" height="32" alt="" draggable="false" ` +
+            `style="left:${-hotX}px;top:${-hotY}px">`
+          );
+        })
+        .join("")
+    )
+    .join("");
+}
+
+function installGameCursor() {
+  if (!document.body || !window.matchMedia?.("(any-pointer: fine)").matches) return;
+  const cursor = document.createElement("div");
+  cursor.className = "game-cursor";
+  cursor.setAttribute("aria-hidden", "true");
+  cursor.innerHTML = crossCursorMarkup().html + pictureCursorMarkup();
+  document.body.appendChild(cursor);
+  const body = cursor.querySelector(".cross-cursor-body");
+  const cross = body.querySelector("path");
+  const pictures = [...cursor.querySelectorAll(".picture-cursor")];
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const root = document.documentElement;
+  let x = 0;
+  let y = 0;
+  let kind = "default";
+  let under = null;
+  let turn = 0; // 0 upright / white .. 1 upside down / red
+  let fullTurn = false; // the cross reached upside down: the way back goes on clockwise (180 to 360 degrees)
+  let frame = 0;
+  let lastTime = 0;
+  const style = () => root.dataset.cursor || "cross";
+  const isShown = () => cursor.classList.contains("is-shown");
+
+  const draw = () => {
+    const eased = turn < 0.5 ? 4 * turn ** 3 : 1 - (-2 * turn + 2) ** 3 / 2;
+    cursor.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+    if (cursor.dataset.kind !== kind) cursor.dataset.kind = kind;
+    if (cursor.dataset.style !== style()) cursor.dataset.style = style();
+    if (style() === "cross") {
+      const angle = reducedMotion?.matches ? 0 : fullTurn ? 360 - 180 * eased : 180 * eased;
+      const base = kind === "locked" ? CROSS_CURSOR_COLORS.grey : CROSS_CURSOR_COLORS.white;
+      const color = base.map((value, index) => Math.round(value + (CROSS_CURSOR_COLORS.red[index] - value) * eased));
+      body.style.transform = angle ? `rotate(${angle.toFixed(2)}deg)` : "";
+      cross.style.fill = `rgb(${color.join(",")})`;
+      return;
+    }
+    // a picture: the place's own picture (the white one under the red), the red one fading over it
+    const below = kind === "pointer" ? "default" : kind;
+    pictures.forEach((picture) => {
+      if (picture.dataset.style !== style()) return;
+      const opacity = picture.dataset.kind === "pointer" ? eased : picture.dataset.kind === below ? 1 : 0;
+      picture.style.opacity = opacity ? String(Math.round(opacity * 1000) / 1000) : "0";
+    });
+  };
+  const step = (now) => {
+    frame = 0;
+    const elapsed = lastTime ? Math.min(64, now - lastTime) : 16;
+    const inMs = style() === "cross" ? CROSS_CURSOR_TURN_MS : PICTURE_CURSOR_FADE_MS;
+    const goal = kind === "pointer" ? 1 : 0;
+    if (turn < goal) turn = Math.min(goal, turn + elapsed / inMs);
+    else if (turn > goal) turn = Math.max(goal, turn - (2 * elapsed) / inMs);
+    if (turn === 1) fullTurn = true;
+    else if (turn === 0) fullTurn = false;
+    draw();
+    if (turn !== goal) {
+      lastTime = now;
+      frame = requestAnimationFrame(step);
+    } else {
+      lastTime = 0;
+    }
+  };
+  const wake = () => {
+    if (!frame) frame = requestAnimationFrame(step);
+  };
+  const look = (element) => {
+    under = element;
+    kind = cursorKindOf(element);
+    wake();
+  };
+  const hide = () => {
+    cursor.classList.remove("is-shown");
+  };
+
+  document.addEventListener(
+    "pointermove",
+    (event) => {
+      if (event.pointerType !== "mouse" || style() === "system") {
+        hide();
+        root.classList.remove("game-cursor-on");
+        return;
+      }
+      x = event.clientX;
+      y = event.clientY;
+      if (!isShown()) {
+        root.classList.add("game-cursor-on");
+        cursor.classList.add("is-shown");
+        turn = 0;
+        fullTurn = false;
+      }
+      if (event.target !== under) look(event.target);
+      else wake();
+    },
+    { capture: true, passive: true }
+  );
+  // leaving the window
+  document.addEventListener("mouseout", (event) => {
+    if (!event.relatedTarget) hide();
+  });
+  // the game redraws under a still mouse (a button appears, goes away or gets locked): look again now and then
+  window.setInterval(() => {
+    if (!isShown()) return;
+    const element = document.elementFromPoint(x, y);
+    if (element !== under || cursorKindOf(element) !== kind) look(element);
+  }, 120);
 }
 
 function installNativeSelectionGuards() {
@@ -38755,6 +39023,7 @@ installShiftTooltipMore();
 installNativeSelectionGuards();
 installTabBlock();
 installClickDrip();
+installGameCursor();
 updateFullscreenLayoutClass();
 if (!resumeNativeArcadeOnForeground()) {
   if (pvpShouldAutoStartFromHash()) {

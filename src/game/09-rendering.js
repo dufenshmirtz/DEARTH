@@ -727,6 +727,14 @@ const SETTING_CHOICES = {
     set: (value) => { state.display.slotMachine = value; },
     text: (value) => t(`settings.slotMachine.${value}`)
   },
+  // the mouse cursor (CURSOR_STYLES): Cross, Quill, Planchette, System
+  cursor: {
+    label: "settings.cursor",
+    values: () => [0, 1, 2, 3],
+    get: () => clamp(Math.round(Number(state.display.cursor) || 0), 0, 3),
+    set: (value) => { state.display.cursor = value; },
+    text: (value) => t(`settings.cursor.${value}`)
+  },
   fullscreen: {
     label: "settings.window",
     values: () => [0, 1],
@@ -839,7 +847,8 @@ function renderSettingsPanel(prefix) {
       settingChoiceRow("flashes"),
       settingChoiceRow("textSize"),
       settingChoiceRow("guideText"),
-      settingChoiceRow("slotMachine")
+      settingChoiceRow("slotMachine"),
+      settingChoiceRow("cursor")
     ].join("");
   } else {
     const controls = isNativeArcadeApp()
@@ -3560,6 +3569,7 @@ function resetSettings() {
   state.display.textSize = 0;
   state.display.guideText = 1;
   state.display.slotMachine = 0;
+  state.display.cursor = 0;
   saveSoundSettings();
   applySoundSettings();
   saveDisplaySettings();
