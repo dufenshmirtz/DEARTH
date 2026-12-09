@@ -158,15 +158,14 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Vassago",
     price: 13,
-    description:
-      "New non-boss DAMNED arrive with 3 MEMORY. The first time a non-boss DAMNED goes above 6 MEMORY, at end of round it deals 10 damage to every other DAMNED. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "New non-boss DAMNED arrive with 3 MEMORY. The first time a non-boss DAMNED goes above 6 MEMORY, at end of round they deal 10 damage to every other DAMNED. ELITE: x1.5 damage per level, rounded up."
   },
   p2: {
     id: "p2",
     type: "passive",
     name: "Seal of Paimon",
     price: 15,
-    description: "If your final guess is close to the TARGET, gain ladder SIN: 1 at +/-5, +1 per step closer, up to 5 at +/-1. On exact TARGET, gain 10 SIN. ELITE doubles all SIN gained."
+    description: "If your final guess is within 5 of the TARGET, gain 1 SIN, +1 for every step closer, up to 5 SIN within 1. On an exact guess, gain 10 SIN. ELITE: double SIN per level."
   },
   p3: {
     id: "p3",
@@ -194,14 +193,14 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Orias",
     price: 13,
-    description: "If you did not hit CRITICAL last round, your CRITICAL hit triggers when your guess is within 2 of the right integer. Hitting CRITICAL turns this off for the next round. ELITE widens the CRITICAL range by +1 each level."
+    description: "If you did not hit CRITICAL last round, your CRITICAL triggers within 2 of the TARGET. Hitting CRITICAL turns this off for the next round. ELITE: +1 CRITICAL range per level."
   },
   p7: {
     id: "p7",
     type: "passive",
     name: "Seal of Glasya-Labolas",
     price: 12,
-    description: "When you hit CRITICAL, it deals 15 damage to everyone else. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Your CRITICAL deals 15 damage to every DAMNED instead of 10% max-SOUL damage. ELITE: x1.5 damage per level, rounded up."
   },
   p8: {
     id: "p8",
@@ -215,7 +214,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Marbas",
     price: 12,
-    description: "Every DAMNED elimination spreads 3 SIN and 3 MEMORY randomly among the DAMNED of the next round. ELITE increases only the SIN spread by +20%."
+    description: "Every elimination spreads 3 SIN and 3 MEMORY randomly among the DAMNED of the next round. ELITE: +20% SIN per level."
   },
   p10: {
     id: "p10",
@@ -229,50 +228,49 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Valefor",
     price: 12,
-    description: "Every time a DAMNED is eliminated you get 1-2 ARTIFACTS with 0 sell value. ELITE increases the sell value of the ARTIFACTS by 2 SIN per ELITE level."
+    description: "Every elimination gives you 1-2 ARTIFACTS that sell for 0 SIN. ELITE: +2 sell value per level."
   },
   p12: {
     id: "p12",
     type: "passive",
     name: "Seal of Belial",
     price: 11,
-    description: "At end of round, for every 10 SIN you have, deal 2 damage to every DAMNED. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, deal 2 damage to every DAMNED for every 10 SIN you have. ELITE: x1.5 damage per level, rounded up."
   },
   p13: {
     id: "p13",
     type: "passive",
     name: "Seal of Bune",
     price: 14,
-    description: "If two or more DAMNED are eliminated in a round, gain 8 SIN. If two or more with the same personality were eliminated, gain 16 SIN. ELITE increases the payout by +20%."
+    description: "If 2 or more DAMNED are eliminated in a round, gain 8 SIN, or 16 SIN if 2 of them share a PERSONALITY. ELITE: +20% SIN per level, rounded up."
   },
   p14: {
     id: "p14",
     type: "passive",
     name: "Seal of Leraje",
     price: 12,
-    description: "When you hit READY, change a random DAMNED's personality to STUBBORN and deal 20 damage to them. ELITE increases the damage dealt by 1.5 times each level."
+    description: "When you press READY, a random DAMNED becomes STUBBORN and takes 20 damage. ELITE: x1.5 damage per level, rounded up."
   },
   p15: {
     id: "p15",
     type: "passive",
     name: "Seal of Bathin",
     price: 11,
-    description:
-      "Whenever MEMORY would be added to a DAMNED, add +1 extra MEMORY and deal 3 damage to that DAMNED. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Whenever MEMORY would be added to a DAMNED, add 1 extra MEMORY and deal 3 damage to them. ELITE: x1.5 damage per level, rounded up."
   },
   p16: {
     id: "p16",
     type: "passive",
     name: "Seal of Bael",
     price: 10,
-    description: "If a DAMNED's guess is less than 5 away from their previous guess, they take 10 damage. If it is exactly the same, they take 30 damage. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "If a DAMNED guesses less than 5 away from their previous guess, they take 10 damage, or 30 if it is the same guess. ELITE: x1.5 damage per level, rounded up."
   },
   p17: {
     id: "p17",
     type: "passive",
     name: "Seal of Dantalion",
     price: 15,
-    description: "At end of round, deal damage equal to the total MEMORY of all DAMNED on the board, including dead ones, to one random living DAMNED. If any BOSSES are active, hit all active BOSSES instead and exclude BOSS MEMORY from the sum. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, a random standing DAMNED takes damage equal to the total MEMORY of all DAMNED at the table, eliminated ones included. If BOSSES are active, all of them take it instead, and BOSS MEMORY is left out of the total. ELITE: x1.5 damage per level, rounded up."
   },
   p18: {
     id: "p18",
@@ -286,14 +284,14 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Sabnock",
     price: 13,
-    description: "Every time a DAMNED dies, deal 5 damage to every other DAMNED. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Every elimination deals 5 damage to every other DAMNED. ELITE: x1.5 damage per level, rounded up."
   },
   p20: {
     id: "p20",
     type: "passive",
     name: "Seal of Haagenti",
     price: 12,
-    description: "Devil's Offerings has one more ARTIFACT slot. Whenever you use an ARTIFACT, all DAMNED take damage equal to that ARTIFACT's purchase cost. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Devil's Offerings has 1 more ARTIFACT slot. Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price. ELITE: x1.5 damage per level, rounded up."
   },
   p21: {
     id: "p21",
@@ -314,7 +312,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Seere",
     price: 10,
-    description: "New non-boss DAMNED have a 33% chance to spawn with +6 BOUNTY. ELITE increases the spawn chance by +20% each level, capped at 100%."
+    description: "New non-boss DAMNED have a 33% chance to arrive with +6 BOUNTY. ELITE: +20% chance per level, up to 100%."
   },
   p24: {
     id: "p24",
@@ -335,7 +333,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Amdusias",
     price: 14,
-    description: "Once per ARTIFACT type each round, when you use two matching ARTIFACTS, deal 30 damage to all DAMNED. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Using 2 matching ARTIFACTS in a round deals 30 damage to every DAMNED, once per ARTIFACT type. ELITE: x1.5 damage per level, rounded up."
   },
   p27: {
     id: "p27",
@@ -363,42 +361,42 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Andrealphus",
     price: 9,
-    description: "Every time a DAMNED is eliminated, deal 10 damage to the DAMNED on its left and right. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Every elimination deals 10 damage to the DAMNED adjacent to the eliminated one. ELITE: x1.5 damage per level, rounded up."
   },
   p31: {
     id: "p31",
     type: "passive",
     name: "Seal of Murmur",
     price: 14,
-    description: "At end of round, two random DAMNED take damage equal to their BOUNTY. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, 2 random DAMNED take damage equal to their BOUNTY. ELITE: x1.5 damage per level, rounded up."
   },
   p32: {
     id: "p32",
     type: "passive",
     name: "Seal of Foras",
     price: 14,
-    description: "Every time a DAMNED dies, all other DAMNED gain +1 or +2 BOUNTY. ELITE increases the BOUNTY gain by +20% each level, rounded up."
+    description: "Every elimination gives each other standing DAMNED +1 or +2 BOUNTY. ELITE: +20% BOUNTY per level, rounded up."
   },
   p33: {
     id: "p33",
     type: "passive",
     name: "Seal of Marchosias",
     price: 17,
-    description: "Every time a DAMNED is eliminated, all other DAMNED take damage equal to that DAMNED's BOUNTY. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Every elimination deals damage to every other DAMNED equal to the eliminated DAMNED's BOUNTY. ELITE: x1.5 damage per level, rounded up."
   },
   p34: {
     id: "p34",
     type: "passive",
     name: "Seal of Gremory",
     price: 16,
-    description: "Whenever a DAMNED with 6 or more BOUNTY dies, deal 10 damage to the highest-SOUL enemy and give it +1 BOUNTY. ELITE multiplies the damage by x1.5 and increases the BOUNTY gain by +20%."
+    description: "Whenever a DAMNED with 6 or more BOUNTY is eliminated, the DAMNED with the most SOUL takes 10 damage and gains +1 BOUNTY. ELITE: x1.5 damage and +20% BOUNTY per level, rounded up."
   },
   p35: {
     id: "p35",
     type: "passive",
     name: "Seal of Forneus",
     price: 15,
-    description: "At end of round, the three highest BOUNTY DAMNED gain +1 BOUNTY. ELITE levels add +1 BOUNTY."
+    description: "At end of round, the 3 DAMNED with the most BOUNTY gain +1 BOUNTY. ELITE: +1 BOUNTY per level."
   },
   p36: {
     id: "p36",
@@ -433,7 +431,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Focalor",
     price: 14,
-    description: "At end of round, deal half the total BOUNTY of living DAMNED to every enemy. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, every DAMNED takes damage equal to half the total BOUNTY of the standing DAMNED. ELITE: x1.5 damage per level, rounded up."
   },
   p41: {
     id: "p41",
@@ -447,8 +445,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Stolas",
     price: 13,
-    description:
-      "When a DAMNED with 3 or less MEMORY dies, gain SIN equal to its MEMORY. If it had more than 3 MEMORY, split its MEMORY between the DAMNED on its left and right; with only one side, only half is transferred and the rest is lost. ELITE increases only the low-MEMORY SIN payout by +20%."
+    description: "When a DAMNED with 3 or less MEMORY is eliminated, gain SIN equal to their MEMORY. If they had more than 3 MEMORY, it is split between the adjacent DAMNED; with only 1 adjacent DAMNED, half goes over and the rest is lost. ELITE: +20% SIN per level."
   },
   p43: {
     id: "p43",
@@ -462,50 +459,49 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Andromalius",
     price: 15,
-    description: "At end of round, any non-boss DAMNED with 2 or less BOUNTY is eliminated. Its SIN goes to the living DAMNED with the highest BOUNTY. ELITE increases the BOUNTY limit by +1 each level."
+    description: "At end of round, every non-boss DAMNED with 2 or less BOUNTY is eliminated without paying you. Their BOUNTY goes to the standing DAMNED with the most BOUNTY. ELITE: +1 BOUNTY limit per level."
   },
   p45: {
     id: "p45",
     type: "passive",
     name: "Seal of Crocell",
     price: 11,
-    description: "DAMNED with 3 or less BOUNTY pay double BOUNTY SIN when eliminated. ELITE increases the payout multiplier by +20% each level."
+    description: "DAMNED with 3 or less BOUNTY pay double BOUNTY SIN when eliminated. ELITE: +20% payout multiplier per level."
   },
   p46: {
     id: "p46",
     type: "passive",
     name: "Seal of Barbatos",
     price: 12,
-    description:
-      "When 2 or more DAMNED have the same guess, each of them takes 20 damage. A DAMNED with the same guess as you takes it too. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "When 2 or more DAMNED make the same guess, each of them takes 20 damage. A DAMNED with the same guess as you takes it too. ELITE: x1.5 damage per level, rounded up."
   },
   p47: {
     id: "p47",
     type: "passive",
     name: "Seal of Ronove",
     price: 11,
-    description: "At end of round, a DAMNED loses half its BOUNTY and you gain double the SIN removed. ELITE adds one more DAMNED target each level."
+    description: "At end of round, a DAMNED loses half their BOUNTY and you gain double that as SIN. ELITE: +1 DAMNED per level."
   },
   p48: {
     id: "p48",
     type: "passive",
     name: "Seal of Cimejes",
     price: 11,
-    description: "At start of round, double a random DAMNED's BOUNTY for 1 round. ELITE levels double one extra random DAMNED."
+    description: "At start of round, double the BOUNTY of 1 random DAMNED for this round. ELITE: +1 DAMNED per level."
   },
   p49: {
     id: "p49",
     type: "passive",
     name: "Seal of Phenex",
     price: 16,
-    description: "Using an ARTIFACT that targets one or more DAMNED increases those DAMNED's BOUNTY by 3. ELITE increases the BOUNTY gain by +20% each level, rounded up."
+    description: "Using an ARTIFACT on DAMNED gives each of them +3 BOUNTY. ELITE: +20% BOUNTY per level, rounded up."
   },
   p50: {
     id: "p50",
     type: "passive",
     name: "Seal of Agares",
     price: 14,
-    description: "At end of round, 20% of SIN earned this round spreads among DAMNED, prioritizing highest BOUNTY. DAMNED take 5 damage per BOUNTY gained from this SEAL. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, 20% of the SIN earned this round spreads among the DAMNED, most BOUNTY first. They take 5 damage per BOUNTY gained this way. ELITE: x1.5 damage per level, rounded up."
   },
   p51: {
     id: "p51",
@@ -519,21 +515,21 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Decarabia",
     price: 12,
-    description: "At end of round, DAMNED take 3 damage per MEMORY. BOSSES take 1 damage per MEMORY instead. ELITE multiplies both per-MEMORY damage values by x1.5 each level, rounded up."
+    description: "At end of round, DAMNED take 3 damage per MEMORY, BOSSES 1 per MEMORY. ELITE: x1.5 damage per level, rounded up."
   },
   p53: {
     id: "p53",
     type: "passive",
     name: "Seal of Samigina",
     price: 11,
-    description: "When a non-boss DAMNED is eliminated, gain bonus SIN equal to its MEMORY. ELITE increases this SIN payout by +20% each level."
+    description: "When a non-boss DAMNED is eliminated, gain extra SIN equal to their MEMORY. ELITE: +20% SIN per level."
   },
   p54: {
     id: "p54",
     type: "passive",
     name: "Seal of Zepar",
     price: 12,
-    description: "If your guess is as close to the TARGET as a BOSS's guess or closer, that BOSS's guess is revealed next round. At end of round, revealed DAMNED take damage equal to the difference between their guess and yours. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "If your guess is as close to the TARGET as a BOSS's guess or closer, that BOSS's guess is revealed next round. At end of round, revealed DAMNED take damage equal to the difference between their guess and yours. ELITE: x1.5 damage per level, rounded up."
   },
   p55: {
     id: "p55",
@@ -555,40 +551,35 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Balam",
     price: 14,
-    description:
-      "When you press READY, every non-boss DAMNED with 15+ MEMORY and 15+ BOUNTY is eliminated. Half its max SOUL becomes damage spread to other DAMNED; if BOSSES are active, BOSSES take the damage. ELITE multiplies the collapse damage by x1.5 each level, rounded up."
+    description: "When you press READY, every non-boss DAMNED with 15+ MEMORY and 15+ BOUNTY is eliminated. Half their max SOUL is dealt as damage spread among the other DAMNED, or to the BOSSES if any are active. ELITE: x1.5 damage per level, rounded up."
   },
   p58: {
     id: "p58",
     type: "passive",
     name: "Seal of Ipos",
     price: 13,
-    description:
-      "The worst guess penalty hits the 3 furthest guesses. The furthest takes 20 damage, the next two take 10. ELITE multiplies both damage values by x1.5 each level, rounded up."
+    description: "The worst guess penalty hits the 3 furthest guesses: 20 damage to the furthest, 10 to the next 2. ELITE: x1.5 damage per level, rounded up."
   },
   p59: {
     id: "p59",
     type: "passive",
     name: "Seal of Amon",
     price: 12,
-    description:
-      "Reveal one extra DAMNED each round. Revealed DAMNED gain +2 BOUNTY and +2 MEMORY, and the gains stay even if they are not revealed next round. ELITE adds +1 BOUNTY to the reveal reward."
+    description: "Reveal 1 extra DAMNED each round. Revealed DAMNED gain +2 BOUNTY and +2 MEMORY permanently. ELITE: +1 BOUNTY per level."
   },
   p60: {
     id: "p60",
     type: "passive",
     name: "Seal of Gaap",
     price: 14,
-    description:
-      "Whenever you use an ARTIFACT, 50% chance to create a copy of it in your inventory and deal 5 damage to every DAMNED. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Whenever you use an ARTIFACT, 50% chance to copy it into your inventory and deal 5 damage to every DAMNED at end of round. ELITE: x1.5 damage per level, rounded up."
   },
   p61: {
     id: "p61",
     type: "passive",
     name: "Seal of Vepar",
     price: 13,
-    description:
-      "The first time each round the leftmost or rightmost DAMNED is revealed, reveal one more DAMNED. At end of round, each revealed DAMNED takes 8 damage for every adjacent revealed DAMNED. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "The first time each round the leftmost or rightmost DAMNED is revealed, reveal 1 more DAMNED. At end of round, each revealed DAMNED takes 8 damage per adjacent revealed DAMNED. ELITE: x1.5 damage per level, rounded up."
   },
   p62: {
     id: "p62",
@@ -602,23 +593,21 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Vual",
     price: 10,
-    description: "15% of the damage a revealed DAMNED takes is redirected to the DAMNED that are not revealed, split equally. If a BOSS is active, revealed or not, it takes all of it instead. ELITE redirects +5% more each level."
+    description: "15% of the damage a revealed DAMNED takes goes to the unrevealed DAMNED, split equally. If a BOSS is active, revealed or not, it takes all of it instead. ELITE: +5% per level."
   },
   p64: {
     id: "p64",
     type: "passive",
     name: "Seal of Vine",
     price: 10,
-    description:
-      "Each round, 50% chance to reveal one extra DAMNED. Revealed DAMNED pay double BOUNTY SIN when eliminated. ELITE raises the payout multiplier by +20%."
+    description: "Each round, 50% chance to reveal 1 extra DAMNED. Revealed DAMNED pay double BOUNTY SIN when eliminated. ELITE: +20% payout multiplier per level."
   },
   p65: {
     id: "p65",
     type: "passive",
     name: "Seal of Naberius",
     price: 12,
-    description:
-      "BOSS guesses can be revealed. At end of round, each revealed DAMNED with a guess lower than yours takes 15 damage, and each with a guess higher than yours gives you 2 SIN. ELITE multiplies only the damage by x1.5 each level, rounded up."
+    description: "BOSS guesses can be revealed. At end of round, each revealed DAMNED with a lower guess than yours takes 15 damage, and each with a higher guess gives you 2 SIN. ELITE: x1.5 damage per level, rounded up."
   },
   p66: {
     id: "p66",
@@ -632,15 +621,14 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Caim",
     price: 11,
-    description: "DAMNED with 8 or more MEMORY pay double BOUNTY SIN when eliminated. ELITE increases the payout multiplier by +20%."
+    description: "DAMNED with 8 or more MEMORY pay double BOUNTY SIN when eliminated. ELITE: +20% payout multiplier per level."
   },
   p68: {
     id: "p68",
     type: "passive",
     name: "Seal of Vapula",
     price: 13,
-    description:
-      "At end of round, every non-BOSS DAMNED with more than 8 MEMORY gains +1 BOUNTY and takes 10 damage. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, every non-boss DAMNED with more than 8 MEMORY gains +1 BOUNTY and takes 10 damage. ELITE: x1.5 damage per level, rounded up."
   },
   p69: {
     id: "p69",
@@ -657,80 +645,77 @@ const ITEMS = {
     type: "passive",
     name: "First Pentacle of the Moon",
     price: 13,
-    description:
-      "Sacrificial Dagger deals 10 extra flat damage and appears twice as often in Devil's Offerings. ELITE multiplies the flat damage by x1.5 each level, rounded up."
+    description: "Sacrificial Dagger deals 10 extra flat damage and appears twice as often in Devil's Offerings. ELITE: x1.5 damage per level, rounded up."
   },
   p71: {
     id: "p71",
     type: "passive",
     name: "Seal of Sallos",
     price: 14,
-    description:
-      "If 3 or more DAMNED are eliminated in one round, deal 20 damage split equally among the DAMNED that remain. If a BOSS is alive, all of it goes to the BOSS instead. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "If 3 or more DAMNED are eliminated in a round, 20 damage is split equally among the standing DAMNED, or all of it goes to the BOSS if one is standing. ELITE: x1.5 damage per level, rounded up."
   },
   p72: {
     id: "p72",
     type: "passive",
     name: "Seal of Furcas",
     price: 11,
-    description:
-      "Every round, if the previous TARGET was below 40, one random non-boss DAMNED guess becomes 100. If it was above 40, one random DAMNED guess becomes 0. ELITE deals 5 damage per level to the selected DAMNED."
+    description: "Each round, if the previous TARGET was below 40, a random non-boss DAMNED's guess becomes 100; if it was above 40, a random DAMNED's guess becomes 0. ELITE: that DAMNED takes 5 damage per level."
   },
   p73: {
     id: "p73",
     type: "passive",
     name: "Seal of Asmoday",
     price: 12,
-    description: "When a DAMNED dies from excess damage, up to twice per round, that excess damage is distributed equally amongst all other living DAMNED. ELITE multiplies the excess damage split by x1.5 each level, rounded up."
+    description: "When a DAMNED is eliminated with excess damage, up to twice per round, that excess is split equally among the other standing DAMNED. ELITE: x1.5 damage per level, rounded up."
   },
   p74: {
     id: "p74",
     type: "passive",
     name: "Seal of the White Horse",
     price: 20,
-    description: "DAMNED with 10 or more BOUNTY take x1.5 damage from all sources. ELITE adds +0.2 to the multiplier."
+    description: "DAMNED with 10 or more BOUNTY take x1.5 damage from all sources. ELITE: +0.2 to the multiplier per level."
   },
   p75: {
     id: "p75",
     type: "passive",
     name: "Seal of the Red Horse",
     price: 20,
-    description: "Each round, every revealed DAMNED has a 50% chance to take x1.5 damage from all sources. ELITE adds +0.2 to the multiplier."
+    description: "Each round, every revealed DAMNED has a 50% chance to take x1.5 damage from all sources. ELITE: +0.2 to the multiplier per level."
   },
   p76: {
     id: "p76",
     type: "passive",
     name: "Seal of the Black Horse",
     price: 20,
-    description: "Non-boss DAMNED with 10 or more MEMORY take x1.5 damage from all sources. If a BOSS is active, this SEAL's damage is dealt to that BOSS instead. ELITE adds +0.2 to the multiplier."
+    description: "Non-boss DAMNED with 10 or more MEMORY take x1.5 damage from all sources. If a BOSS is active, this SEAL's damage goes to the BOSS instead. ELITE: +0.2 to the multiplier per level."
   },
   p77: {
     id: "p77",
     type: "passive",
     name: "Seal of the Pale Horse",
     price: 20,
-    description: "If you score CRITICAL this round, DAMNED take x1.5 damage from all sources next round. ELITE adds +0.2 to the multiplier."
+    description: "If you hit CRITICAL this round, DAMNED take x1.5 damage from all sources next round. ELITE: +0.2 to the multiplier per level."
   },
   p78: {
     id: "p78",
     type: "passive",
     name: "Seal of the Souls of Martyrs",
     price: 20,
-    description: "DAMNED with the STUBBORN personality take x1.5 damage from all sources. ELITE adds +0.2 to the multiplier."
+    description: "STUBBORN DAMNED take x1.5 damage from all sources. ELITE: +0.2 to the multiplier per level."
   },
   p79: {
     id: "p79",
     type: "passive",
     name: "Seal of Creation Uncreated",
     price: 20,
-    description: "DAMNED take x1.5 damage from all sources if an ARTIFACT was used on them this round. ELITE adds +0.2 to the multiplier."
+    description: "DAMNED take x1.5 damage from all sources if an ARTIFACT was used on them this round. ELITE: +0.2 to the multiplier per level."
   },
   p80: {
     id: "p80",
     type: "passive",
     name: "Seal of Silence in Heaven",
     price: 20,
-    description: "If 2 or more DAMNED are eliminated in a round, at the end of the round the DAMNED still standing take x1.5 of all the damage they took that round. ELITE adds +0.2 to the multiplier."
+    description: "If 2 or more DAMNED are eliminated in a round, at end of round the standing DAMNED take x1.5 of all the damage they took that round. ELITE: +0.2 to the multiplier per level."
   },
   p81: {
     id: "p81",
@@ -751,112 +736,112 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Astaroth",
     price: 13,
-    description: "At end of round, every revealed DAMNED makes each adjacent DAMNED take damage equal to that revealed DAMNED's TARGET-difference damage this round. Worst guess penalty counts as TARGET-difference damage. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, each DAMNED adjacent to a revealed DAMNED takes damage equal to the TARGET-difference damage that revealed DAMNED took this round, worst guess penalty included. ELITE: x1.5 damage per level, rounded up."
   },
   p85: {
     id: "p85",
     type: "passive",
     name: "Seal of Berith",
     price: 14,
-    description: "At end of round, each DAMNED takes 10 damage for every other living DAMNED with the same personality. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, each DAMNED takes 10 damage for every other standing DAMNED with the same PERSONALITY. ELITE: x1.5 damage per level, rounded up."
   },
   p86: {
     id: "p86",
     type: "passive",
     name: "Seal of Haures",
     price: 14,
-    description: "When a DAMNED is eliminated, 50% chance the replacement arrives with the same personality, MEMORY, name, and number. ELITE: whenever that happens, gain 4 SIN for each ELITE level."
+    description: "When a DAMNED is eliminated, 50% chance their replacement inherits their PERSONALITY, MEMORY, name and number. ELITE: +4 SIN per level whenever this happens."
   },
   p87: {
     id: "p87",
     type: "passive",
     name: "Seal of Purson",
     price: 13,
-    description: "When a DAMNED is eliminated, deal 30 damage to each other living DAMNED with the same personality. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "When a DAMNED is eliminated, each other standing DAMNED with the same PERSONALITY takes 30 damage. ELITE: x1.5 damage per level, rounded up."
   },
   p88: {
     id: "p88",
     type: "passive",
     name: "Seal of Raum",
     price: 16,
-    description: "When a DAMNED dies, half of their BOUNTY is added to each other living DAMNED with the same personality. You gain that dead DAMNED's BOUNTY. ELITE increases the added and gained SIN by +20%."
+    description: "When a DAMNED is eliminated, half their BOUNTY is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY. ELITE: +20% added BOUNTY and gained SIN per level."
   },
   p89: {
     id: "p89",
     type: "passive",
     name: "Seal of Marax",
     price: 16,
-    description: "DAMNED can only have two personalities: ANALYST or STUBBORN. At end of round, a DAMNED takes 5 damage if both adjacent DAMNED have the same personality. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "DAMNED can only be ANALYST or STUBBORN. At end of round, a DAMNED takes 5 damage if both adjacent DAMNED have the same PERSONALITY. ELITE: x1.5 damage per level, rounded up."
   },
   p90: {
     id: "p90",
     type: "passive",
     name: "Seal of Bifrons",
     price: 15,
-    description: "Whenever a DAMNED's personality is altered by a SEAL or ARTIFACT, they take 10 damage. At the end of each round, one DAMNED has their personality altered to the most prevalent personality. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Whenever a SEAL or ARTIFACT changes a DAMNED's PERSONALITY, they take 10 damage. At end of round, a DAMNED changes to the most prevalent PERSONALITY. ELITE: x1.5 damage per level, rounded up."
   },
   p91: {
     id: "p91",
     type: "passive",
     name: "Seal of Aim",
     price: 14,
-    description: "Scoring CRITICAL increases your CRITICAL range by +1, up to +2. If you do not score CRITICAL in a round, this resets. ELITE adds +5 CRITICAL damage."
+    description: "Hitting CRITICAL gives you +1 CRITICAL range, up to +2. A round without CRITICAL resets it. ELITE: +5 CRITICAL damage per level."
   },
   p92: {
     id: "p92",
     type: "passive",
     name: "Third Pentacle of Saturn",
     price: 16,
-    description: "At reveal, 15% chance to change the TARGET to your guess. ELITE adds +5% chance, capped at 80%."
+    description: "At reveal, 15% chance to change the TARGET to your guess. ELITE: +5% chance per level, up to 80%."
   },
   p93: {
     id: "p93",
     type: "passive",
     name: "Second Pentacle of Saturn",
     price: 16,
-    description: "When you press READY, 30% chance to multiply every DAMNED BOUNTY by x1.5. ELITE adds +5% chance, capped at 80%."
+    description: "When you press READY, 30% chance to multiply every DAMNED's BOUNTY by x1.5. ELITE: +5% chance per level, up to 80%."
   },
   p94: {
     id: "p94",
     type: "passive",
     name: "Sixth Pentacle of Saturn",
     price: 16,
-    description: "At reveal, 30% chance to give 5 random temporary ARTIFACTS usable only this round. ELITE adds +5% chance, capped at 80%."
+    description: "At reveal, 30% chance to get 5 random temporary ARTIFACTS, usable only this round. ELITE: +5% chance per level, up to 80%."
   },
   p95: {
     id: "p95",
     type: "passive",
     name: "Fourth Pentacle of Saturn",
     price: 16,
-    description: "When you press READY, 30% chance that all revealed DAMNED take 10 damage for every revealed DAMNED. ELITE adds +5% chance, capped at 80%."
+    description: "When you press READY, 30% chance that every revealed DAMNED takes 10 damage per revealed DAMNED. ELITE: +5% chance per level, up to 80%."
   },
   p96: {
     id: "p96",
     type: "passive",
     name: "Seventh Pentacle of Saturn",
     price: 16,
-    description: "When you press READY, 30% chance to make every personality STUBBORN. DAMNED already STUBBORN take 25% extra damage this round. ELITE adds +5% chance, capped at 80%."
+    description: "When you press READY, 30% chance to make every PERSONALITY STUBBORN. DAMNED already STUBBORN take 25% extra damage this round. ELITE: +5% chance per level, up to 80%."
   },
   p97: {
     id: "p97",
     type: "passive",
     name: "First Pentacle of Saturn",
     price: 16,
-    description: "When you press READY, 30% chance for all DAMNED to gain up to the highest living non-boss DAMNED MEMORY and take damage equal to their original MEMORY. ELITE adds +5% chance, capped at 80%."
+    description: "When you press READY, 30% chance that every DAMNED's MEMORY rises to the highest MEMORY of a standing non-boss DAMNED, and each takes damage equal to their original MEMORY. ELITE: +5% chance per level, up to 80%."
   },
   p110: {
     id: "p110",
     type: "passive",
     name: "Fifth Pentacle of Saturn",
     price: 16,
-    description: "When you press READY, 30% chance to remove all MEMORY and BOUNTY from all DAMNED, then each DAMNED takes damage equal to the total removed MEMORY and BOUNTY. ELITE adds +5% chance, capped at 80%."
+    description: "When you press READY, 30% chance to remove all MEMORY and BOUNTY from every DAMNED, then every DAMNED takes damage equal to the total MEMORY and BOUNTY removed. ELITE: +5% chance per level, up to 80%."
   },
   p121: {
     id: "p121",
     type: "passive",
     name: "Seal of Zilon",
     price: 16,
-    description: "40% of a BOSS's BOSS BOUNTY becomes regular BOUNTY on that BOSS, and the rest is randomly distributed among the other DAMNED as BOUNTY. ELITE adds +5% to the converted share."
+    description: "40% of a BOSS's BOSS BOUNTY becomes regular BOUNTY on that BOSS, and the rest is spread randomly among the other DAMNED as BOUNTY. ELITE: +5% converted share per level."
   },
   p122: {
     id: "p122",
@@ -870,56 +855,56 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Pyros",
     price: 16,
-    description: "At the start of every round, reveal one DAMNED, even one that is already revealed. DAMNED can be revealed more than once a round; each reveal adds a reveal stack, and effects on revealed DAMNED affect them once per stack. ELITE reveals +1 more DAMNED each round."
+    description: "At start of round, reveal 1 DAMNED, even if already revealed. DAMNED can be revealed more than once a round; each reveal adds a reveal stack, and effects on revealed DAMNED affect them once per stack. ELITE: +1 reveal per level."
   },
   p124: {
     id: "p124",
     type: "passive",
     name: "Seal of Padma",
     price: 16,
-    description: "All non-boss DAMNED are bipolar: they have two PERSONALITIES at once and guess the average of both. An effect that changes a PERSONALITY changes only one of the two. A DAMNED with the same PERSONALITY twice is affected twice by effects that target that PERSONALITY. Cannot be upgraded."
+    description: "All non-boss DAMNED are bipolar: they have 2 PERSONALITIES at once and guess the average of both. An effect that changes a PERSONALITY changes only 1 of the 2. A DAMNED with the same PERSONALITY twice is affected twice by effects that target that PERSONALITY. Cannot be upgraded."
   },
   p125: {
     id: "p125",
     type: "passive",
     name: "Seal of Petros-Pavlos",
     price: 16,
-    description: "Half of MEMORY gained by a DAMNED is converted to BOUNTY, rounded down. Half of BOUNTY gained by a DAMNED is converted to MEMORY, rounded down. Converted amounts are not converted again. ELITE gives +1 free MEMORY or BOUNTY with every conversion each level."
+    description: "Half of the MEMORY a DAMNED gains becomes BOUNTY, and half of the BOUNTY they gain becomes MEMORY, rounded down. Converted amounts are not converted again. ELITE: +1 free MEMORY or BOUNTY per conversion per level."
   },
   p126: {
     id: "p126",
     type: "passive",
     name: "Seal of Serafeim",
     price: 16,
-    description: "Gain +1 ARTIFACT use per round and +1 ARTIFACT inventory slot. Each ELITE level adds +1 more to both."
+    description: "Gain +1 ARTIFACT use per round and +1 ARTIFACT inventory slot. ELITE: +1 to both per level."
   },
   p127: {
     id: "p127",
     type: "passive",
     name: "Seal of Threon",
     price: 16,
-    description: "Excess MEMORY that would be added to a DAMNED becomes 4 damage per excess MEMORY to that DAMNED. ELITE doubles this damage each level."
+    description: "Excess MEMORY that would be added to a DAMNED becomes 4 damage per excess MEMORY to them. ELITE: double damage per level."
   },
   p128: {
     id: "p128",
     type: "passive",
     name: "Seal of Dantre",
     price: 16,
-    description: "Whenever a DAMNED hits CRITICAL, gain 1 SIN and that DAMNED takes 10 damage. When you hit CRITICAL, other CRITICALS can't hurt you that round. ELITE multiplies the damage by x1.5 and increases the SIN gained by +20% each level, rounded up."
+    description: "Whenever a DAMNED hits CRITICAL, gain 1 SIN and that DAMNED takes 10 damage. When you hit CRITICAL, other CRITICALS can't hurt you that round. ELITE: x1.5 damage and +20% SIN per level, rounded up."
   },
   p129: {
     id: "p129",
     type: "passive",
     name: "Seal of Gusion",
     price: 14,
-    description: "At end of round, if every DAMNED next to a BOSS is revealed, that BOSS takes 15 damage and its guess is revealed next round. If no BOSS is at the table, each revealed DAMNED gives you 2 SIN at end of round. ELITE multiplies the damage by x1.5 and increases the SIN gained by +20% each level, rounded up."
+    description: "At end of round, if every DAMNED adjacent to a BOSS is revealed, that BOSS takes 15 damage and its guess is revealed next round. If no BOSS is at the table, each revealed DAMNED gives you 2 SIN. ELITE: x1.5 damage and +20% SIN per level, rounded up."
   },
   p130: {
     id: "p130",
     type: "passive",
     name: "Seal of Valac",
     price: 15,
-    description: "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40 damage. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "If 4 DAMNED are eliminated in a round, the last one standing is eliminated too. If it is a BOSS, it takes 40 damage instead. ELITE: x1.5 damage per level, rounded up."
   },
   // the Trinity SEALS: sold apart, but every one you own shares a single SEAL slot (see TRINITY_SEAL_IDS)
   p131: {
@@ -927,21 +912,21 @@ const ITEMS = {
     type: "passive",
     name: "Seal of the Father",
     price: 33,
-    description: "When you press READY, one of three is cast at random for the round: every DAMNED takes its TARGET difference as % of its max SOUL instead of flat damage; or a random DAMNED takes 20% max-SOUL damage at end of round; or you deal double damage. Shares one SEAL slot with the other Trinity SEALS (together, the Seal of God). Cannot be upgraded."
+    description: "When you press READY, 1 of 3 is cast at random for the round: every DAMNED takes their TARGET-difference damage as % of their max SOUL instead of flat damage; or a random DAMNED takes 20% max-SOUL damage at end of round; or you deal double damage. Shares 1 SEAL slot with the other Trinity SEALS (the Seal of God). Cannot be upgraded."
   },
   p132: {
     id: "p132",
     type: "passive",
     name: "Seal of the Son",
     price: 33,
-    description: "When you press READY, one of three is cast at random: double SIN from every source this round; or +8 SIN; or 4 free rerolls until the end of next round. Shares one SEAL slot with the other Trinity SEALS (together, the Seal of God). Cannot be upgraded."
+    description: "When you press READY, 1 of 3 is cast at random: double SIN from every source this round; or +8 SIN; or 4 free rerolls until the end of next round. Shares 1 SEAL slot with the other Trinity SEALS (the Seal of God). Cannot be upgraded."
   },
   p133: {
     id: "p133",
     type: "passive",
     name: "Seal of the Holy Spirit",
     price: 33,
-    description: "When you press READY, one of ten is cast at random: +5 MEMORY to every DAMNED; double 2 random BOUNTIES; reveal 4 DAMNED guesses next round; 3 copies of one ARTIFACT; your guess is CRITICAL; 4 DAMNED turn STUBBORN; the next SEAL offer is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or a 50% chance the next offerings hold one of the Trinity SEALS you are missing (with all three: heal 3 SOUL). Shares one SEAL slot with the other Trinity SEALS (together, the Seal of God). Cannot be upgraded."
+    description: "When you press READY, 1 of 10 is cast at random: +5 MEMORY to every DAMNED; double 2 random BOUNTIES; reveal 4 DAMNED guesses next round; 3 copies of 1 ARTIFACT; your guess is CRITICAL; 4 DAMNED become STUBBORN; the SEAL in the next Devil's Offerings is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or 50% chance that the next Devil's Offerings hold a Trinity SEAL you are missing (with all 3: heal 3 SOUL). Shares 1 SEAL slot with the other Trinity SEALS (the Seal of God). Cannot be upgraded."
   },
   // Seal of Amy: the Goetic SEAL of the demon Amy (its old Sacrificial Dagger effect is now the First Pentacle of the Moon)
   p134: {
@@ -949,48 +934,42 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Amy",
     price: 14,
-    description:
-      "At the start of every round, this SEAL gains the effect of a random Goetic SEAL as an ELITE SEAL until the round ends. ELITE makes the copied effect 2 ELITE levels stronger each level."
+    description: "At start of round, this SEAL gains the effect of a random Goetic SEAL as an ELITE SEAL until end of round. ELITE: the copied SEAL gets +2 ELITE levels per level."
   },
   p135: {
     id: "p135",
     type: "passive",
     name: "Second Pentacle of the Moon",
     price: 13,
-    description:
-      "Funeral Coin no longer pays you SIN: it spreads 6 to 16 BOUNTY randomly among the DAMNED instead, and appears twice as often in Devil's Offerings. ELITE adds +4 BOUNTY to the spread each level."
+    description: "Funeral Coin no longer pays you SIN: instead it spreads 6 to 16 BOUNTY randomly among the DAMNED, and appears twice as often in Devil's Offerings. ELITE: +4 BOUNTY to the spread per level."
   },
   p136: {
     id: "p136",
     type: "passive",
     name: "Third Pentacle of the Moon",
     price: 13,
-    description:
-      "The DAMNED you pick with Inverted Cross also has its guess pushed away from the final TARGET by 1 for every MEMORY it has. Inverted Cross appears twice as often in Devil's Offerings. ELITE gives that DAMNED +3 MEMORY each level before it is pushed."
+    description: "The DAMNED you pick with Inverted Cross also has their guess pushed away from the final TARGET by 1 per MEMORY they have. Inverted Cross appears twice as often in Devil's Offerings. ELITE: that DAMNED gains +3 MEMORY per level before the push."
   },
   p137: {
     id: "p137",
     type: "passive",
     name: "Fourth Pentacle of the Moon",
     price: 13,
-    description:
-      "Every Cursed Chalice you use also makes your CRITICAL deal +12 damage this round, and Cursed Chalice appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Every Cursed Chalice you use also adds +12 damage to your CRITICAL this round. Cursed Chalice appears twice as often in Devil's Offerings. ELITE: x1.5 damage per level, rounded up."
   },
   p138: {
     id: "p138",
     type: "passive",
     name: "Fifth Pentacle of the Moon",
     price: 13,
-    description:
-      "Mummified Lamb can reveal BOSSES. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take 17 damage. Mummified Lamb appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Mummified Lamb can reveal BOSSES. If the DAMNED you picked with Mummified Lamb this round is revealed this round, they take 17 damage. Mummified Lamb appears twice as often in Devil's Offerings. ELITE: x1.5 damage per level, rounded up."
   },
   p139: {
     id: "p139",
     type: "passive",
     name: "Sixth Pentacle of the Moon",
     price: 13,
-    description:
-      "Vial of Blood eliminates the first DAMNED instead, and the second overheals by the SOUL the first had left and becomes STUBBORN instead of copying its PERSONALITY. Vial of Blood appears twice as often in Devil's Offerings. ELITE gives the second DAMNED +5 BOUNTY each level."
+    description: "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left and becomes STUBBORN instead of copying their PERSONALITY. Vial of Blood appears twice as often in Devil's Offerings. ELITE: the second DAMNED gains +5 BOUNTY per level."
   },
   // the Poison SEALS (Pentacles of Mars): they give the DAMNED POISON (bot.poisonCounters), which deals
   // POISON_DAMAGE_PER_STACK damage per stack at the end of every round, before the end-of-round SEALS act (applyPoisonDamage)
@@ -999,238 +978,231 @@ const ITEMS = {
     type: "passive",
     name: "First Pentacle of Mars",
     price: 14,
-    description:
-      "At the start of every round, a random DAMNED gets 1 POISON for every 80 max SOUL it has (at least 1). Each POISON deals 5 damage at the end of every round. ELITE lowers the SOUL needed by 25% each level."
+    description: "At start of round, a random DAMNED gets 1 POISON per 80 max SOUL they have (at least 1). Each POISON deals 5 damage at end of round. ELITE: -25% SOUL needed per level."
   },
   p141: {
     id: "p141",
     type: "passive",
     name: "Second Pentacle of Mars",
     price: 14,
-    description:
-      "At the start of every round, a random DAMNED gets 1 POISON for every 5 MEMORY it has. Each POISON deals 5 damage at the end of every round. ELITE gives that DAMNED +2 POISON each level."
+    description: "At start of round, a random DAMNED gets 1 POISON per 5 MEMORY they have. Each POISON deals 5 damage at end of round. ELITE: +2 POISON per level."
   },
   p142: {
     id: "p142",
     type: "passive",
     name: "Third Pentacle of Mars",
     price: 14,
-    description:
-      "When you score a CRITICAL, every DAMNED gets 1 POISON. When a DAMNED with POISON is eliminated, half its POISON (rounded down) spreads randomly to the other DAMNED, BOSSES first. Each POISON deals 5 damage at the end of every round. ELITE adds +1 POISON to each DAMNED on your CRITICAL each level."
+    description: "When you hit CRITICAL, every DAMNED gets 1 POISON. When a DAMNED with POISON is eliminated, half their POISON (rounded down) spreads randomly to the other DAMNED, BOSSES first. Each POISON deals 5 damage at end of round. ELITE: +1 POISON on your CRITICAL per level."
   },
   p143: {
     id: "p143",
     type: "passive",
     name: "Fourth Pentacle of Mars",
     price: 14,
-    description:
-      "At the start of every round, every revealed DAMNED gets 2 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +2 damage each level."
+    description: "At start of round, every revealed DAMNED gets 2 POISON. Each POISON deals 5 damage at end of round. ELITE: +2 POISON damage per level."
   },
   p144: {
     id: "p144",
     type: "passive",
     name: "Fifth Pentacle of Mars",
     price: 14,
-    description:
-      "Whenever a DAMNED gains BOUNTY, it gets 1 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +1 damage each level."
+    description: "Whenever a DAMNED gains BOUNTY, they get 1 POISON. Each POISON deals 5 damage at end of round. ELITE: +1 POISON damage per level."
   },
   p145: {
     id: "p145",
     type: "passive",
     name: "Sixth Pentacle of Mars",
     price: 14,
-    description:
-      "At the end of every round, every STUBBORN DAMNED gets 1 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +1 damage each level."
+    description: "At end of round, every STUBBORN DAMNED gets 1 POISON. Each POISON deals 5 damage at end of round. ELITE: +1 POISON damage per level."
   },
   p146: {
     id: "p146",
     type: "passive",
     name: "Seventh Pentacle of Mars",
     price: 14,
-    description:
-      "At the end of every round, the two DAMNED with the most POISON take 15 damage, lose 1 POISON, and give 1 POISON to each DAMNED beside them. If no DAMNED has POISON, two random DAMNED get 1 POISON instead. Each POISON deals 5 damage at the end of every round. ELITE: x1.5 damage each level."
+    description: "At end of round, the 2 DAMNED with the most POISON take 15 damage, lose 1 POISON and give 1 POISON to each adjacent DAMNED. If no DAMNED has POISON, 2 random DAMNED get 1 POISON instead. Each POISON deals 5 damage at end of round. ELITE: x1.5 damage per level, rounded up."
   },
   p111: {
     id: "p111",
     type: "passive",
     name: "Seal of Satan",
     price: 40,
-    description: "Takes 2 SEAL slots. At end of round, divide 666 by a random number from 1 to 100 and deal the result as damage to every DAMNED. ELITE multiplies the max divisor by x0.8 each level. Its damage can't be multiplied by any SEAL or effect."
+    description: "Takes 2 SEAL slots. At end of round, every DAMNED takes 666 divided by a random number from 1 to 100 as damage. ELITE: x0.8 max divisor per level. Its damage can't be multiplied by any SEAL or effect."
   },
   p98: {
     id: "p98",
     type: "passive",
     name: "Seal of Gabriel",
     price: 15,
-    description: "Whenever you hit CRITICAL, this SEAL gains +3 damage, then your CRITICAL hits deal its current damage as extra damage. Cannot be upgraded."
+    description: "Whenever you hit CRITICAL, this SEAL gains +3 damage, then your CRITICAL deals its current damage as extra damage. Cannot be upgraded."
   },
   p99: {
     id: "p99",
     type: "passive",
     name: "Seal of Michael",
     price: 15,
-    description: "Whenever a non-boss DAMNED exceeds 10 MEMORY, this SEAL gains +2 damage, then that DAMNED takes its current damage. Cannot be upgraded."
+    description: "Whenever a non-boss DAMNED goes above 10 MEMORY, this SEAL gains +2 damage, then that DAMNED takes its current damage. Cannot be upgraded."
   },
   p100: {
     id: "p100",
     type: "passive",
     name: "Seal of Sachiel",
     price: 15,
-    description: "At end of round, if the regular BOUNTY of the 5 DAMNED in the slots (dead ones included, BOSS BOUNTY not counted) adds up to more than 40, this SEAL gains +1 damage, then all living DAMNED take its current damage. Cannot be upgraded."
+    description: "At end of round, if the regular BOUNTY of the 5 DAMNED in the slots (eliminated ones included, BOSS BOUNTY not counted) adds up to more than 40, this SEAL gains +1 damage, then every standing DAMNED takes its current damage. Cannot be upgraded."
   },
   p101: {
     id: "p101",
     type: "passive",
     name: "Seal of Raphael",
     price: 15,
-    description: "Whenever you make a MASSACRE, this SEAL gains +20 damage, then its current damage is dealt to all DAMNED at the next end of round. Cannot be upgraded."
+    description: "Whenever you make a MASSACRE, this SEAL gains +20 damage, then every DAMNED takes its current damage at the next end of round. Cannot be upgraded."
   },
   p102: {
     id: "p102",
     type: "passive",
     name: "Seal of Cassiel",
     price: 15,
-    description: "If a DAMNED died last round, reveal one extra DAMNED. Whenever a revealed DAMNED dies, this SEAL gains +1 damage, then adjacent DAMNED take its current damage. Cannot be upgraded."
+    description: "If a DAMNED was eliminated last round, reveal 1 extra DAMNED. Whenever a revealed DAMNED is eliminated, this SEAL gains +1 damage, then the adjacent DAMNED take its current damage. Cannot be upgraded."
   },
   p103: {
     id: "p103",
     type: "passive",
     name: "Seal of Anael",
     price: 15,
-    description: "Every 14 ARTIFACTS used, this SEAL gains +1 damage. After that, every ARTIFACT used deals its current damage to all DAMNED. Cannot be upgraded."
+    description: "Every 14 ARTIFACTS used, this SEAL gains +1 damage. After that, every ARTIFACT used deals its current damage to every DAMNED. Cannot be upgraded."
   },
   p104: {
     id: "p104",
     type: "passive",
     name: "Seal of Alloces",
     price: 13,
-    description: "At end of round, STUBBORN DAMNED gain +1 additional MEMORY and +1 BOUNTY. When a DAMNED is revealed, their personality changes to STUBBORN. ELITE adds +1 to both end-of-round gains."
+    description: "At end of round, STUBBORN DAMNED gain +1 extra MEMORY and +1 BOUNTY. Revealed DAMNED become STUBBORN. ELITE: +1 to both per level."
   },
   p105: {
     id: "p105",
     type: "passive",
     name: "Seal of Andras",
     price: 13,
-    description: "Using an ARTIFACT on a DAMNED has a 50% chance to change their personality to STUBBORN. At end of round, BOSSES take 5 damage for every STUBBORN DAMNED. ELITE adds +10% chance and multiplies the BOSS damage by x1.5 each level, rounded up."
+    description: "Using an ARTIFACT on a DAMNED has a 50% chance to make them STUBBORN. At end of round, BOSSES take 5 damage per STUBBORN DAMNED. ELITE: +10% chance and x1.5 damage per level, rounded up."
   },
   p106: {
     id: "p106",
     type: "passive",
     name: "Seal of Zagan",
     price: 15,
-    description: "At end of round, DAMNED with the most prevalent personality take 5 damage for every DAMNED with that personality. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, DAMNED with the most prevalent PERSONALITY take 5 damage per DAMNED with that PERSONALITY. ELITE: x1.5 damage per level, rounded up."
   },
   p107: {
     id: "p107",
     type: "passive",
     name: "Seal of Ose",
     price: 14,
-    description: "STUBBORN DAMNED guesses can only be up to 2 away from their previous guess. At the end of every round, one random DAMNED personality changes to STUBBORN. ELITE deals 5 damage to every STUBBORN DAMNED per ELITE level."
+    description: "STUBBORN DAMNED can only guess up to 2 away from their previous guess. At end of round, a random DAMNED becomes STUBBORN. ELITE: at end of round, every STUBBORN DAMNED takes 5 damage per level."
   },
   p108: {
     id: "p108",
     type: "passive",
     name: "Seal of Orobas",
     price: 14,
-    description: "When a STUBBORN DAMNED dies, all BOSSES take 30 damage. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "When a STUBBORN DAMNED is eliminated, every BOSS takes 30 damage. ELITE: x1.5 damage per level, rounded up."
   },
   p109: {
     id: "p109",
     type: "passive",
     name: "Seal of Samael",
     price: 15,
-    description: "Whenever a STUBBORN DAMNED dies, this SEAL gains +1 damage, then all non-STUBBORN DAMNED take its current damage. Cannot be upgraded."
+    description: "Whenever a STUBBORN DAMNED is eliminated, this SEAL gains +1 damage, then every non-STUBBORN DAMNED takes its current damage. Cannot be upgraded."
   },
   p112: {
     id: "p112",
     type: "passive",
     name: "Seal of Furfur",
     price: 12,
-    description: "At end of round, DAMNED whose guesses are multiples of 2 take 2 damage, multiples of 3 take 3 damage, multiples of 5 take 5 damage, and multiples of 7 take 14 damage. Matching effects add together. ELITE multiplies each damage value by x1.5 each level, rounded up."
+    description: "At end of round, DAMNED whose guess is a multiple of 2 take 2 damage, of 3 take 3, of 5 take 5 and of 7 take 14. These add up. ELITE: x1.5 damage per level, rounded up."
   },
   p113: {
     id: "p113",
     type: "passive",
     name: "Seal of Halphas",
     price: 12,
-    description: "At end of round, each DAMNED independently has a 30% chance to take 5 damage and a separate 10% chance to take 10 damage. ELITE multiplies both damage values by x1.5 each level, rounded up."
+    description: "At end of round, each DAMNED has a 30% chance to take 5 damage and a separate 10% chance to take 10 damage. ELITE: x1.5 damage per level, rounded up."
   },
   p114: {
     id: "p114",
     type: "passive",
     name: "Seal of Buer",
     price: 12,
-    description: "Once per DAMNED per round, when it takes more than 20% of its max SOUL as damage, gain 2 SIN. ELITE increases the SIN gained by +20% each level, rounded up."
+    description: "Once per DAMNED per round, when they take more than 20% of their max SOUL as damage, gain 2 SIN. ELITE: +20% SIN per level, rounded up."
   },
   p115: {
     id: "p115",
     type: "passive",
     name: "Seal of Botis",
     price: 12,
-    description: "At end of round, each DAMNED whose guess is within +/-5 of the TARGET takes 4 damage and gives you 2 SIN. ELITE multiplies the damage by x1.5 and increases the SIN gained by +20% each level, rounded up."
+    description: "At end of round, each DAMNED whose guess is within 5 of the TARGET takes 4 damage and gives you 2 SIN. ELITE: x1.5 damage and +20% SIN per level, rounded up."
   },
   p116: {
     id: "p116",
     type: "passive",
     name: "Seal of Beleth",
     price: 12,
-    description: "When you hit CRITICAL, the 2 DAMNED with the best guesses take 22 extra damage. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "When you hit CRITICAL, the 2 DAMNED with the best guesses take 22 extra damage. ELITE: x1.5 damage per level, rounded up."
   },
   p117: {
     id: "p117",
     type: "passive",
     name: "Seal of Shax",
     price: 11,
-    description: "In a round where you hit CRITICAL, every DAMNED that dies gives you 3 extra SIN. ELITE increases the SIN by +20% each level, rounded up."
+    description: "In a round where you hit CRITICAL, every elimination gives you 3 extra SIN. ELITE: +20% SIN per level, rounded up."
   },
   p118: {
     id: "p118",
     type: "passive",
     name: "Seal of Malphas",
     price: 13,
-    description: "At end of round, each DAMNED takes 3 damage for every round it has been alive. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, each DAMNED takes 3 damage for every round they have been at the table. ELITE: x1.5 damage per level, rounded up."
   },
   p119: {
     id: "p119",
     type: "passive",
     name: "Seal of Eligos",
     price: 14,
-    description: "If your guess is exactly the TARGET when it is revealed (before ARTIFACTS change it), your next CRITICAL deals 20% max-SOUL damage instead of 10%. ELITE gains +5 SIN each level whenever this happens."
+    description: "If your guess is exactly the TARGET at reveal (before ARTIFACTS change it), your next CRITICAL deals 20% max-SOUL damage instead of 10%. ELITE: +5 SIN per level whenever this happens."
   },
   p120: {
     id: "p120",
     type: "passive",
     name: "Seal of Sitri",
     price: 13,
-    description: "The non-boss DAMNED with the most MEMORY gets double SOUL and +1 MEMORY at the end of every round. Only when it dies does another DAMNED take its place. ELITE adds +1 MEMORY each round per level."
+    description: "The non-boss DAMNED with the most MEMORY gets double SOUL and +1 MEMORY at end of round. Only when they are eliminated does another DAMNED take their place. ELITE: +1 MEMORY per level."
   },
   a28: {
     id: "a28",
     type: "active",
     name: "Engraved Skull",
     price: 3,
-    description: "Pick a DAMNED. It gains 6 MEMORY, 6 SIN, and heals 6% max SOUL."
+    description: "Pick a DAMNED. They gain 6 MEMORY and 6 SIN, and heal 6% max SOUL."
   },
   a14: {
     id: "a14",
     type: "active",
     name: "Spirit Board", // was the Black Candle (same effect; only the name, picture and sound changed)
     price: 3,
-    description: "During reveal, reduce the TARGET by 10."
+    description: "At reveal, reduce the TARGET by 10. The TARGET can go below 0."
   },
   a15: {
     id: "a15",
     type: "active",
     name: "Sacrificial Dagger",
     price: 3,
-    description: "Pick a DAMNED. Deal 20% max-SOUL damage to non-boss DAMNED, or 10% to BOSSES."
+    description: "Pick a DAMNED: they take 20% max-SOUL damage, or 10% if they are a BOSS."
   },
   a6: {
     id: "a6",
     type: "active",
     name: "Ceremonial Altar",
     price: 3,
-    description: "During reveal, add 20 to the TARGET."
+    description: "At reveal, add 20 to the TARGET."
   },
   a7: {
     id: "a7",
@@ -1244,14 +1216,14 @@ const ITEMS = {
     type: "active",
     name: "Goat Head",
     price: 2,
-    description: "Pick a DAMNED; their guess counts five times for the TARGET average."
+    description: "Pick a DAMNED; their guess counts 5 times for the TARGET average."
   },
   a9: {
     id: "a9",
     type: "active",
     name: "Inverted Cross",
     price: 2,
-    description: "Pick a DAMNED; remove their guess from the TARGET average, though they still take damage."
+    description: "Pick a DAMNED; their guess is removed from the TARGET average, but they still take damage."
   },
   a10: {
     id: "a10",
@@ -1265,14 +1237,14 @@ const ITEMS = {
     type: "active",
     name: "Vial of Blood",
     price: 2,
-    description: "Pick two DAMNED. The first, if they are not a BOSS, takes 30% max-SOUL damage. The second overheals 30% max SOUL and copies the first's PERSONALITY."
+    description: "Pick 2 DAMNED. The first, if not a BOSS, takes 30% max-SOUL damage. The second overheals 30% max SOUL and copies the first's PERSONALITY."
   },
   a12: {
     id: "a12",
     type: "active",
     name: "Dark Talisman",
     price: 3,
-    description: "You take 50% less damage this round, including CRITICAL damage. Multiple uses stack multiplicatively."
+    description: "You take 50% less damage this round, CRITICAL damage included. Multiple uses stack multiplicatively."
   },
   a13: {
     id: "a13",
@@ -1307,14 +1279,14 @@ const ITEMS = {
     type: "active",
     name: "Voodoo Doll",
     price: 3,
-    description: "This round, whenever you take damage, each DAMNED takes max-SOUL damage equal to the same percent of your max SOUL that you took."
+    description: "This round, whenever you take damage, each DAMNED takes damage equal to the same percent of their max SOUL as you took of yours."
   },
   a22: {
     id: "a22",
     type: "active",
     name: "Cursed Chalice",
     price: 6,
-    description: "+1 CRITICAL range for the round."
+    description: "+1 CRITICAL range this round."
   },
   a23: {
     id: "a23",
@@ -1328,7 +1300,7 @@ const ITEMS = {
     type: "active",
     name: "Mummified Lamb",
     price: 2,
-    description: "Pick a DAMNED. Next round, reveal its guess and give it +3 BOUNTY."
+    description: "Pick a DAMNED. Next round, reveal their guess and give them +3 BOUNTY."
   },
   a26: {
     id: "a26",

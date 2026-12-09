@@ -2106,7 +2106,211 @@ LOCALES["el"] = {
   "The host can start the next game with Play Again.": "Ο οικοδεσπότης μπορεί να ξεκινήσει το επόμενο παιχνίδι με το Ξαναπαίξε.",
   "You are out.": "Είσαι εκτός.",
   "Watch the table: the last soul standing wins.": "Κοίτα το τραπέζι: κερδίζει η τελευταία ΨΥΧΗ που μένει όρθια.",
-  "Waiting for the host...": "Περιμένουμε τον οικοδεσπότη..."
+  "Waiting for the host...": "Περιμένουμε τον οικοδεσπότη...",
+  // SEAL / ARTIFACT texts tidied (Dec 2026)
+  "+{n1} CRITICAL range this round.": "+{n1} εύρος CRITICAL αυτόν τον γύρο.",
+  "A round without CRITICAL resets it.": "Ένας γύρος χωρίς CRITICAL το μηδενίζει.",
+  "After that, every ARTIFACT used deals its current damage to every DAMNED.": "Από εκεί και πέρα, κάθε ΚΕΙΜΗΛΙΟ που χρησιμοποιείται κάνει την τρέχουσα ζημιά της σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
+  "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "Ένα εφέ που αλλάζει ΠΡΟΣΩΠΙΚΟΤΗΤΑ αλλάζει μόνο τη {n1} από τις {n2}.",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "Στο τέλος του γύρου, οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται {n1} ζημιά ανά ΜΝΗΜΗ, τα BOSS {n2} ανά ΜΝΗΜΗ.",
+  "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "Στο τέλος του γύρου, οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ με την πιο συχνή ΠΡΟΣΩΠΙΚΟΤΗΤΑ δέχονται {n1} ζημιά για κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ με αυτή την ΠΡΟΣΩΠΙΚΟΤΗΤΑ.",
+  "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "Στο τέλος του γύρου, ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ αλλάζει στην πιο συχνή ΠΡΟΣΩΠΙΚΟΤΗΤΑ.",
+  "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "Στο τέλος του γύρου, ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται {n1} ζημιά αν και οι δύο διπλανοί ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ έχουν την ίδια ΠΡΟΣΩΠΙΚΟΤΗΤΑ.",
+  "At end of round, a random DAMNED becomes STUBBORN.": "Στο τέλος του γύρου, ένας τυχαίος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ γίνεται ΠΕΙΣΜΑΤΑΡΗΣ.",
+  "At end of round, a random standing DAMNED takes damage equal to the total MEMORY of all DAMNED at the table, eliminated ones included, x{n1}.": "Στο τέλος του γύρου, ένας τυχαίος όρθιος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ζημιά ίση με τη συνολική ΜΝΗΜΗ όλων των ΚΑΤΑΔΙΚΑΣΜΕΝΩΝ στο τραπέζι, μαζί με τους εξοντωμένους, x{n1}.",
+  "At end of round, a random standing DAMNED takes damage equal to the total MEMORY of all DAMNED at the table, eliminated ones included.": "Στο τέλος του γύρου, ένας τυχαίος όρθιος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ζημιά ίση με τη συνολική ΜΝΗΜΗ όλων των ΚΑΤΑΔΙΚΑΣΜΕΝΩΝ στο τραπέζι, μαζί με τους εξοντωμένους.",
+  "At end of round, deal {n1} damage to every DAMNED for every {n2} SIN you have.": "Στο τέλος του γύρου, κάνε {n1} ζημιά σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ για κάθε {n2} ΑΜΑΡΤΙΑ που έχεις.",
+  "At end of round, each DAMNED adjacent to a revealed DAMNED takes damage equal to the TARGET-difference damage that revealed DAMNED took this round, worst guess penalty included, x{n1}.": "Στο τέλος του γύρου, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ διπλανός σε αποκαλυμμένο ΚΑΤΑΔΙΚΑΣΜΕΝΟ δέχεται ζημιά ίση με τη ζημιά διαφοράς από τον ΣΤΟΧΟ που δέχτηκε ο αποκαλυμμένος αυτόν τον γύρο, μαζί με την ποινή χειρότερης μαντεψιάς, x{n1}.",
+  "At end of round, each DAMNED adjacent to a revealed DAMNED takes damage equal to the TARGET-difference damage that revealed DAMNED took this round, worst guess penalty included.": "Στο τέλος του γύρου, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ διπλανός σε αποκαλυμμένο ΚΑΤΑΔΙΚΑΣΜΕΝΟ δέχεται ζημιά ίση με τη ζημιά διαφοράς από τον ΣΤΟΧΟ που δέχτηκε ο αποκαλυμμένος αυτόν τον γύρο, μαζί με την ποινή χειρότερης μαντεψιάς.",
+  "At end of round, each DAMNED takes {n1} damage for every other standing DAMNED with the same PERSONALITY.": "Στο τέλος του γύρου, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται {n1} ζημιά για κάθε άλλο όρθιο ΚΑΤΑΔΙΚΑΣΜΕΝΟ με την ίδια ΠΡΟΣΩΠΙΚΟΤΗΤΑ.",
+  "At end of round, each DAMNED takes {n1} damage for every round they have been at the table.": "Στο τέλος του γύρου, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται {n1} ζημιά για κάθε γύρο που είναι στο τραπέζι.",
+  "At end of round, each revealed DAMNED takes {n1} damage per adjacent revealed DAMNED.": "Στο τέλος του γύρου, κάθε αποκαλυμμένος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται {n1} ζημιά για κάθε διπλανό αποκαλυμμένο ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
+  "At end of round, every DAMNED takes damage equal to half the total BOUNTY of the standing DAMNED, x{n1}.": "Στο τέλος του γύρου, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ζημιά ίση με το μισό συνολικό ΦΟΡΤΙΟ των όρθιων ΚΑΤΑΔΙΚΑΣΜΕΝΩΝ, x{n1}.",
+  "At end of round, every DAMNED takes damage equal to half the total BOUNTY of the standing DAMNED.": "Στο τέλος του γύρου, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ζημιά ίση με το μισό συνολικό ΦΟΡΤΙΟ των όρθιων ΚΑΤΑΔΙΚΑΣΜΕΝΩΝ.",
+  "At end of round, every DAMNED takes {n1} divided by a random number from {n2} to {n3} as damage.": "Στο τέλος του γύρου, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ως ζημιά το {n1} διαιρεμένο με έναν τυχαίο αριθμό από {n2} έως {n3}.",
+  "At end of round, every STUBBORN DAMNED gets {n1} POISON.": "Στο τέλος του γύρου, κάθε ΠΕΙΣΜΑΤΑΡΗΣ ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει {n1} ΔΗΛΗΤΗΡΙΟ.",
+  "At end of round, every non-boss DAMNED with {n1} or less BOUNTY is eliminated without paying you.": "Στο τέλος του γύρου, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που δεν είναι BOSS με {n1} ή λιγότερο ΦΟΡΤΙΟ εξοντώνεται χωρίς να σε πληρώσει.",
+  "At end of round, if the regular BOUNTY of the {n1} DAMNED in the slots (eliminated ones included, BOSS BOUNTY not counted) adds up to more than {n2}, this SEAL gains +{n3} damage, then every standing DAMNED takes its current damage.": "Στο τέλος του γύρου, αν το κανονικό ΦΟΡΤΙΟ των {n1} ΚΑΤΑΔΙΚΑΣΜΕΝΩΝ στις θέσεις (μαζί με τους εξοντωμένους, χωρίς το ΦΟΡΤΙΟ BOSS) ξεπερνά συνολικά το {n2}, αυτή η ΣΦΡΑΓΙΔΑ παίρνει +{n3} ζημιά και μετά κάθε όρθιος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται την τρέχουσα ζημιά της.",
+  "At end of round, the {n1} DAMNED with the most BOUNTY gain +{n2} BOUNTY.": "Στο τέλος του γύρου, οι {n1} ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ με το περισσότερο ΦΟΡΤΙΟ παίρνουν +{n2} ΦΟΡΤΙΟ.",
+  "At end of round, {n1} random DAMNED take damage equal to their BOUNTY, x{n2}.": "Στο τέλος του γύρου, {n1} τυχαίοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται ζημιά ίση με το ΦΟΡΤΙΟ τους, x{n2}.",
+  "At end of round, {n1} random DAMNED take damage equal to their BOUNTY.": "Στο τέλος του γύρου, {n1} τυχαίοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται ζημιά ίση με το ΦΟΡΤΙΟ τους.",
+  "At end of round, {n1}% of the SIN earned this round spreads among the DAMNED, most BOUNTY first.": "Στο τέλος του γύρου, το {n1}% της ΑΜΑΡΤΙΑΣ που κερδήθηκε αυτόν τον γύρο μοιράζεται στους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ, πρώτα σε όσους έχουν το περισσότερο ΦΟΡΤΙΟ.",
+  "At reveal, add {n1} to the TARGET.": "Στην αποκάλυψη, πρόσθεσε {n1} στον ΣΤΟΧΟ.",
+  "At reveal, reduce the TARGET by {n1}.": "Στην αποκάλυψη, μείωσε τον ΣΤΟΧΟ κατά {n1}.",
+  "At reveal, {n1}% chance to get {n2} random temporary ARTIFACTS, usable only this round.": "Στην αποκάλυψη, {n1}% πιθανότητα να πάρεις {n2} τυχαία προσωρινά ΚΕΙΜΗΛΙΑ, που χρησιμοποιούνται μόνο αυτόν τον γύρο.",
+  "At start of round, a random DAMNED gets {n1} POISON per {n2} MEMORY they have, plus {n3}.": "Στην αρχή του γύρου, ένας τυχαίος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει {n1} ΔΗΛΗΤΗΡΙΟ ανά {n2} ΜΝΗΜΗ που έχει, συν {n3}.",
+  "At start of round, a random DAMNED gets {n1} POISON per {n2} MEMORY they have.": "Στην αρχή του γύρου, ένας τυχαίος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει {n1} ΔΗΛΗΤΗΡΙΟ ανά {n2} ΜΝΗΜΗ που έχει.",
+  "At start of round, a random DAMNED gets {n1} POISON per {n2} max SOUL they have (at least {n3}).": "Στην αρχή του γύρου, ένας τυχαίος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει {n1} ΔΗΛΗΤΗΡΙΟ ανά {n2} μέγιστη ΨΥΧΗ που έχει (τουλάχιστον {n3}).",
+  "At start of round, double the BOUNTY of {n1} random DAMNED for this round.": "Στην αρχή του γύρου, διπλασίασε το ΦΟΡΤΙΟ {n1} τυχαίων ΚΑΤΑΔΙΚΑΣΜΕΝΩΝ για αυτόν τον γύρο.",
+  "At start of round, every revealed DAMNED gets {n1} POISON.": "Στην αρχή του γύρου, κάθε αποκαλυμμένος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει {n1} ΔΗΛΗΤΗΡΙΟ.",
+  "At start of round, reveal {n1} DAMNED, even if already revealed.": "Στην αρχή του γύρου, αποκάλυψε {n1} ΚΑΤΑΔΙΚΑΣΜΕΝΟ, ακόμα κι αν είναι ήδη αποκαλυμμένος.",
+  "At start of round, this SEAL gains the effect of a random Goetic SEAL as an ELITE +{n1} SEAL until end of round.": "Στην αρχή του γύρου, αυτή η ΣΦΡΑΓΙΔΑ παίρνει το εφέ μιας τυχαίας Γοητικής ΣΦΡΑΓΙΔΑΣ ως ΣΦΡΑΓΙΔΑ ΕΛΙΤ +{n1} μέχρι το τέλος του γύρου.",
+  "At start of round, this SEAL gains the effect of a random Goetic SEAL as an ELITE SEAL until end of round.": "Στην αρχή του γύρου, αυτή η ΣΦΡΑΓΙΔΑ παίρνει το εφέ μιας τυχαίας Γοητικής ΣΦΡΑΓΙΔΑΣ ως ΣΦΡΑΓΙΔΑ ΕΛΙΤ μέχρι το τέλος του γύρου.",
+  "Cursed Chalice appears twice as often in Devil's Offerings.": "Το Καταραμένο Δισκοπότηρο εμφανίζεται διπλάσια συχνά στις Προσφορές του Διαβόλου.",
+  "DAMNED with {n1} or less BOUNTY pay x{n2} BOUNTY SIN when eliminated.": "Οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ με {n1} ή λιγότερο ΦΟΡΤΙΟ πληρώνουν x{n2} ΑΜΑΡΤΙΑ ΦΟΡΤΙΟΥ όταν εξοντώνονται.",
+  "DAMNED with {n1} or more MEMORY pay x{n2} BOUNTY SIN when eliminated.": "Οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ με {n1} ή περισσότερη ΜΝΗΜΗ πληρώνουν x{n2} ΑΜΑΡΤΙΑ ΦΟΡΤΙΟΥ όταν εξοντώνονται.",
+  "Devil's Offerings has {n1} more ARTIFACT slot.": "Οι Προσφορές του Διαβόλου έχουν {n1} θέση ΚΕΙΜΗΛΙΟΥ παραπάνω.",
+  "ELITE: +{n1} BOUNTY limit per level.": "ΕΛΙΤ: +{n1} στο όριο ΦΟΡΤΙΟΥ ανά επίπεδο.",
+  "ELITE: +{n1} BOUNTY per level.": "ΕΛΙΤ: +{n1} ΦΟΡΤΙΟ ανά επίπεδο.",
+  "ELITE: +{n1} BOUNTY to the spread per level.": "ΕΛΙΤ: +{n1} ΦΟΡΤΙΟ στο μοίρασμα ανά επίπεδο.",
+  "ELITE: +{n1} CRITICAL damage per level.": "ΕΛΙΤ: +{n1} ζημιά CRITICAL ανά επίπεδο.",
+  "ELITE: +{n1} CRITICAL damage.": "ΕΛΙΤ: +{n1} ζημιά CRITICAL.",
+  "ELITE: +{n1} CRITICAL range per level.": "ΕΛΙΤ: +{n1} εύρος CRITICAL ανά επίπεδο.",
+  "ELITE: +{n1} DAMNED per level.": "ΕΛΙΤ: +{n1} ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ ανά επίπεδο.",
+  "ELITE: +{n1} MEMORY per level.": "ΕΛΙΤ: +{n1} ΜΝΗΜΗ ανά επίπεδο.",
+  "ELITE: +{n1} POISON damage per level.": "ΕΛΙΤ: +{n1} ζημιά ΔΗΛΗΤΗΡΙΟΥ ανά επίπεδο.",
+  "ELITE: +{n1} POISON on your CRITICAL per level.": "ΕΛΙΤ: +{n1} ΔΗΛΗΤΗΡΙΟ στο CRITICAL σου ανά επίπεδο.",
+  "ELITE: +{n1} POISON per level.": "ΕΛΙΤ: +{n1} ΔΗΛΗΤΗΡΙΟ ανά επίπεδο.",
+  "ELITE: +{n1} SIN per level whenever this happens.": "ΕΛΙΤ: +{n1} ΑΜΑΡΤΙΑ ανά επίπεδο κάθε φορά που συμβαίνει αυτό.",
+  "ELITE: +{n1} free MEMORY or BOUNTY per conversion per level.": "ΕΛΙΤ: +{n1} δωρεάν ΜΝΗΜΗ ή ΦΟΡΤΙΟ ανά μετατροπή ανά επίπεδο.",
+  "ELITE: +{n1} reveal per level.": "ΕΛΙΤ: +{n1} αποκάλυψη ανά επίπεδο.",
+  "ELITE: +{n1} sell value per level.": "ΕΛΙΤ: +{n1} τιμή πώλησης ανά επίπεδο.",
+  "ELITE: +{n1} to both per level.": "ΕΛΙΤ: +{n1} και στα δύο ανά επίπεδο.",
+  "ELITE: +{n1} to the multiplier per level.": "ΕΛΙΤ: +{n1} στον πολλαπλασιαστή ανά επίπεδο.",
+  "ELITE: +{n1}% BOUNTY per level, rounded up.": "ΕΛΙΤ: +{n1}% ΦΟΡΤΙΟ ανά επίπεδο, με στρογγυλοποίηση προς τα πάνω.",
+  "ELITE: +{n1}% SIN per level, rounded up.": "ΕΛΙΤ: +{n1}% ΑΜΑΡΤΙΑ ανά επίπεδο, με στρογγυλοποίηση προς τα πάνω.",
+  "ELITE: +{n1}% SIN per level.": "ΕΛΙΤ: +{n1}% ΑΜΑΡΤΙΑ ανά επίπεδο.",
+  "ELITE: +{n1}% chance per level, up to {n2}%.": "ΕΛΙΤ: +{n1}% πιθανότητα ανά επίπεδο, έως {n2}%.",
+  "ELITE: +{n1}% converted share per level.": "ΕΛΙΤ: +{n1}% στο μερίδιο που μετατρέπεται ανά επίπεδο.",
+  "ELITE: +{n1}% payout multiplier per level.": "ΕΛΙΤ: +{n1}% στον πολλαπλασιαστή πληρωμής ανά επίπεδο.",
+  "ELITE: +{n1}% per level.": "ΕΛΙΤ: +{n1}% ανά επίπεδο.",
+  "ELITE: -{n1}% SOUL needed per level.": "ΕΛΙΤ: -{n1}% στην ΨΥΧΗ που χρειάζεται ανά επίπεδο.",
+  "ELITE: at end of round, every STUBBORN DAMNED takes {n1} damage per level.": "ΕΛΙΤ: στο τέλος του γύρου, κάθε ΠΕΙΣΜΑΤΑΡΗΣ ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται {n1} ζημιά ανά επίπεδο.",
+  "ELITE: double SIN per level.": "ΕΛΙΤ: διπλή ΑΜΑΡΤΙΑ ανά επίπεδο.",
+  "ELITE: double damage per level.": "ΕΛΙΤ: διπλή ζημιά ανά επίπεδο.",
+  "ELITE: that DAMNED gains +{n1} MEMORY per level before the push.": "ΕΛΙΤ: αυτός ο ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει +{n1} ΜΝΗΜΗ ανά επίπεδο πριν από το σπρώξιμο.",
+  "ELITE: that DAMNED takes {n1} damage per level.": "ΕΛΙΤ: αυτός ο ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται {n1} ζημιά ανά επίπεδο.",
+  "ELITE: the copied SEAL gets +{n1} ELITE levels per level.": "ΕΛΙΤ: η ΣΦΡΑΓΙΔΑ που αντιγράφεται παίρνει +{n1} επίπεδα ΕΛΙΤ ανά επίπεδο.",
+  "ELITE: the second DAMNED gains +{n1} BOUNTY per level.": "ΕΛΙΤ: ο δεύτερος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει +{n1} ΦΟΡΤΙΟ ανά επίπεδο.",
+  "ELITE: x{n1} damage per level, rounded up.": "ΕΛΙΤ: x{n1} ζημιά ανά επίπεδο, με στρογγυλοποίηση προς τα πάνω.",
+  "ELITE: x{n1} max divisor per level.": "ΕΛΙΤ: x{n1} στον μέγιστο διαιρέτη ανά επίπεδο.",
+  "Each POISON deals {n1} damage at end of round, +{n2} from this SEAL.": "Κάθε ΔΗΛΗΤΗΡΙΟ κάνει {n1} ζημιά στο τέλος του γύρου, +{n2} από αυτή τη ΣΦΡΑΓΙΔΑ.",
+  "Each POISON deals {n1} damage at end of round.": "Κάθε ΔΗΛΗΤΗΡΙΟ κάνει {n1} ζημιά στο τέλος του γύρου.",
+  "Each round, if the previous TARGET was below {n1}, a random non-boss DAMNED's guess becomes {n2}; if it was above {n3}, a random DAMNED's guess becomes {n4}.": "Κάθε γύρο, αν ο προηγούμενος ΣΤΟΧΟΣ ήταν κάτω από {n1}, η μαντεψιά ενός τυχαίου ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ που δεν είναι BOSS γίνεται {n2}· αν ήταν πάνω από {n3}, η μαντεψιά ενός τυχαίου ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ γίνεται {n4}.",
+  "Each round, {n1}% chance to reveal {n2} extra DAMNED.": "Κάθε γύρο, {n1}% πιθανότητα να αποκαλυφθεί {n2} ακόμα ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ.",
+  "Every Cursed Chalice you use also adds +{n1} damage to your CRITICAL this round.": "Κάθε Καταραμένο Δισκοπότηρο που χρησιμοποιείς προσθέτει επίσης +{n1} ζημιά στο CRITICAL σου αυτόν τον γύρο.",
+  "Every elimination deals damage to every other DAMNED equal to the eliminated DAMNED's BOUNTY, x{n1}.": "Κάθε εξόντωση κάνει σε κάθε άλλο ΚΑΤΑΔΙΚΑΣΜΕΝΟ ζημιά ίση με το ΦΟΡΤΙΟ του εξοντωμένου, x{n1}.",
+  "Every elimination deals damage to every other DAMNED equal to the eliminated DAMNED's BOUNTY.": "Κάθε εξόντωση κάνει σε κάθε άλλο ΚΑΤΑΔΙΚΑΣΜΕΝΟ ζημιά ίση με το ΦΟΡΤΙΟ του εξοντωμένου.",
+  "Every elimination deals {n1} damage to every other DAMNED.": "Κάθε εξόντωση κάνει {n1} ζημιά σε κάθε άλλο ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
+  "Every elimination deals {n1} damage to the DAMNED adjacent to the eliminated one.": "Κάθε εξόντωση κάνει {n1} ζημιά στους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ δίπλα στον εξοντωμένο.",
+  "Every elimination gives each other standing DAMNED +{n1} or +{n2} BOUNTY.": "Κάθε εξόντωση δίνει σε κάθε άλλο όρθιο ΚΑΤΑΔΙΚΑΣΜΕΝΟ +{n1} ή +{n2} ΦΟΡΤΙΟ.",
+  "Every elimination gives you {n1}-{n2} ARTIFACTS that sell for {n3} SIN.": "Κάθε εξόντωση σου δίνει {n1}-{n2} ΚΕΙΜΗΛΙΑ που πουλιούνται για {n3} ΑΜΑΡΤΙΑ.",
+  "Excess MEMORY that would be added to a DAMNED becomes {n1} damage per excess MEMORY to them.": "Η ΜΝΗΜΗ που θα προστεθεί πέρα από το όριο σε έναν ΚΑΤΑΔΙΚΑΣΜΕΝΟ γίνεται {n1} ζημιά σε αυτόν για κάθε ΜΝΗΜΗ πάνω από το όριο.",
+  "Half their max SOUL is dealt as damage spread among the other DAMNED, or to the BOSSES if any are active.": "Η μισή μέγιστη ΨΥΧΗ τους μοιράζεται ως ζημιά στους άλλους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ, ή πηγαίνει στα BOSS αν υπάρχουν ενεργά.",
+  "Half their max SOUL, x{n1}, is dealt as damage spread among the other DAMNED, or to the BOSSES if any are active.": "Η μισή μέγιστη ΨΥΧΗ τους, x{n1}, μοιράζεται ως ζημιά στους άλλους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ, ή πηγαίνει στα BOSS αν υπάρχουν ενεργά.",
+  "Hitting CRITICAL gives you +{n1} CRITICAL range, up to +{n2}.": "Κάθε CRITICAL σού δίνει +{n1} εύρος CRITICAL, έως +{n2}.",
+  "If a BOSS is active, this SEAL's damage goes to the BOSS instead.": "Αν υπάρχει ενεργό BOSS, η ζημιά αυτής της ΣΦΡΑΓΙΔΑΣ πηγαίνει στο BOSS.",
+  "If a DAMNED guesses less than {n1} away from their previous guess, they take {n2} damage, or {n3} if it is the same guess.": "Αν ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ μαντέψει λιγότερο από {n1} μακριά από την προηγούμενη μαντεψιά του, δέχεται {n2} ζημιά, ή {n3} αν είναι η ίδια μαντεψιά.",
+  "If a DAMNED was eliminated last round, reveal {n1} extra DAMNED.": "Αν εξοντώθηκε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ τον προηγούμενο γύρο, αποκάλυψε {n1} ακόμα ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
+  "If it is a BOSS, it takes {n1} damage instead.": "Αν είναι BOSS, δέχεται {n1} ζημιά αντί γι' αυτό.",
+  "If no BOSS is at the table, each revealed DAMNED gives you {n1} SIN.": "Αν δεν υπάρχει BOSS στο τραπέζι, κάθε αποκαλυμμένος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ σού δίνει {n1} ΑΜΑΡΤΙΑ.",
+  "If no DAMNED has POISON, {n1} random DAMNED get {n2} POISON instead.": "Αν κανένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δεν έχει ΔΗΛΗΤΗΡΙΟ, {n1} τυχαίοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ παίρνουν {n2} ΔΗΛΗΤΗΡΙΟ.",
+  "If the DAMNED you picked with Mummified Lamb this round is revealed this round, they take {n1} damage.": "Αν ο ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που διάλεξες με τον Μουμιοποιημένο Αμνό αυτόν τον γύρο αποκαλυφθεί αυτόν τον γύρο, δέχεται {n1} ζημιά.",
+  "If you did not hit CRITICAL last round, your CRITICAL triggers within {n1} of the TARGET.": "Αν δεν έκανες CRITICAL τον προηγούμενο γύρο, το CRITICAL σου ενεργοποιείται σε απόσταση έως {n1} από τον ΣΤΟΧΟ.",
+  "If you hit CRITICAL this round, DAMNED take x{n1} damage from all sources next round.": "Αν κάνεις CRITICAL αυτόν τον γύρο, οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται x{n1} ζημιά από κάθε πηγή τον επόμενο γύρο.",
+  "If your final guess is within {n1} of the TARGET, gain {n2} SIN, +{n3} for every step closer, up to {n4} SIN within {n5}.": "Αν η τελική μαντεψιά σου είναι σε απόσταση έως {n1} από τον ΣΤΟΧΟ, κέρδισε {n2} ΑΜΑΡΤΙΑ, +{n3} για κάθε βήμα πιο κοντά, έως {n4} ΑΜΑΡΤΙΑ σε απόσταση {n5}.",
+  "If your guess is exactly the TARGET at reveal (before ARTIFACTS change it), your next CRITICAL deals {n1}% max-SOUL damage instead of {n2}%.": "Αν η μαντεψιά σου είναι ακριβώς ο ΣΤΟΧΟΣ στην αποκάλυψη (πριν τον αλλάξουν τα ΚΕΙΜΗΛΙΑ), το επόμενο CRITICAL σου κάνει ζημιά {n1}% της μέγιστης ΨΥΧΗΣ αντί για {n2}%.",
+  "If {n1} DAMNED are eliminated in a round, the last one standing is eliminated too.": "Αν εξοντωθούν {n1} ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ σε έναν γύρο, εξοντώνεται και ο τελευταίος όρθιος.",
+  "If {n1} or more DAMNED are eliminated in a round, at end of round the standing DAMNED take x{n2} of all the damage they took that round.": "Αν εξοντωθούν {n1} ή περισσότεροι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ σε έναν γύρο, στο τέλος του γύρου οι όρθιοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται x{n2} όλης της ζημιάς που δέχτηκαν αυτόν τον γύρο.",
+  "If {n1} or more DAMNED are eliminated in a round, gain {n2} SIN, or {n3} SIN if {n4} of them share a PERSONALITY.": "Αν εξοντωθούν {n1} ή περισσότεροι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ σε έναν γύρο, κέρδισε {n2} ΑΜΑΡΤΙΑ, ή {n3} ΑΜΑΡΤΙΑ αν {n4} από αυτούς έχουν την ίδια ΠΡΟΣΩΠΙΚΟΤΗΤΑ.",
+  "If {n1} or more DAMNED are eliminated in a round, {n2} damage is split equally among the standing DAMNED, or all of it goes to the BOSS if one is standing.": "Αν εξοντωθούν {n1} ή περισσότεροι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ σε έναν γύρο, {n2} ζημιά μοιράζεται εξίσου στους όρθιους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ, ή πηγαίνει όλη στο BOSS αν είναι όρθιο.",
+  "In a round where you hit CRITICAL, every elimination gives you {n1} extra SIN.": "Σε γύρο που κάνεις CRITICAL, κάθε εξόντωση σού δίνει {n1} επιπλέον ΑΜΑΡΤΙΑ.",
+  "New non-boss DAMNED have a {n1}% chance to arrive with +{n2} BOUNTY.": "Οι νέοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ που δεν είναι BOSS έχουν {n1}% πιθανότητα να έρθουν με +{n2} ΦΟΡΤΙΟ.",
+  "On an exact guess, gain {n1} SIN.": "Με ακριβή μαντεψιά, κέρδισε {n1} ΑΜΑΡΤΙΑ.",
+  "Once per DAMNED per round, when they take more than {n1}% of their max SOUL as damage, gain {n2} SIN.": "Μία φορά ανά ΚΑΤΑΔΙΚΑΣΜΕΝΟ ανά γύρο, όταν δεχτεί ζημιά πάνω από {n1}% της μέγιστης ΨΥΧΗΣ του, κέρδισε {n2} ΑΜΑΡΤΙΑ.",
+  "Only when they are eliminated does another DAMNED take their place.": "Μόνο όταν εξοντωθεί παίρνει άλλος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ τη θέση του.",
+  "Pick a DAMNED: they take {n1}% max-SOUL damage, or {n2}% if they are a BOSS.": "Διάλεξε έναν ΚΑΤΑΔΙΚΑΣΜΕΝΟ: δέχεται ζημιά {n1}% της μέγιστης ΨΥΧΗΣ του, ή {n2}% αν είναι BOSS.",
+  "Pick a DAMNED; their guess is removed from the TARGET average, but they still take damage.": "Διάλεξε έναν ΚΑΤΑΔΙΚΑΣΜΕΝΟ· η μαντεψιά του βγαίνει από τον μέσο όρο του ΣΤΟΧΟΥ, αλλά δέχεται ζημιά κανονικά.",
+  "Pick {n1} DAMNED.": "Διάλεξε {n1} ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ.",
+  "Reveal {n1} extra DAMNED each round.": "Αποκάλυψε {n1} ακόμα ΚΑΤΑΔΙΚΑΣΜΕΝΟ κάθε γύρο.",
+  "Revealed DAMNED pay x{n1} BOUNTY SIN when eliminated.": "Οι αποκαλυμμένοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ πληρώνουν x{n1} ΑΜΑΡΤΙΑ ΦΟΡΤΙΟΥ όταν εξοντώνονται.",
+  "STUBBORN DAMNED can only guess up to {n1} away from their previous guess.": "Οι ΠΕΙΣΜΑΤΑΡΗΔΕΣ ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ μπορούν να μαντέψουν μόνο έως {n1} μακριά από την προηγούμενη μαντεψιά τους.",
+  "Shares {n1} SEAL slot with the other Trinity SEALS (the SEAL of God).": "Μοιράζεται {n1} θέση ΣΦΡΑΓΙΔΑΣ με τις άλλες ΣΦΡΑΓΙΔΕΣ της Τριάδας (η ΣΦΡΑΓΙΔΑ του Θεού).",
+  "That DAMNED takes {n1} damage.": "Αυτός ο ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται {n1} ζημιά.",
+  "The DAMNED you pick with Inverted Cross also has their guess pushed away from the final TARGET by {n1} per MEMORY they have.": "Του ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ που διαλέγεις με τον Ανάποδο Σταυρό σπρώχνεται επίσης η μαντεψιά μακριά από τον τελικό ΣΤΟΧΟ κατά {n1} ανά ΜΝΗΜΗ που έχει.",
+  "The DAMNED you pick with Inverted Cross gains {n1} MEMORY, then has their guess pushed away from the final TARGET by {n2} per MEMORY they have.": "Ο ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που διαλέγεις με τον Ανάποδο Σταυρό παίρνει {n1} ΜΝΗΜΗ και μετά η μαντεψιά του σπρώχνεται μακριά από τον τελικό ΣΤΟΧΟ κατά {n2} ανά ΜΝΗΜΗ που έχει.",
+  "The TARGET can go below {n1}.": "Ο ΣΤΟΧΟΣ μπορεί να πέσει κάτω από {n1}.",
+  "The first time a non-boss DAMNED goes above {n1} MEMORY, at end of round they deal {n2} damage to every other DAMNED.": "Την πρώτη φορά που ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που δεν είναι BOSS ξεπερνά τις {n1} ΜΝΗΜΗ, στο τέλος του γύρου κάνει {n2} ζημιά σε κάθε άλλο ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
+  "The first time each round the leftmost or rightmost DAMNED is revealed, reveal {n1} more DAMNED.": "Την πρώτη φορά κάθε γύρο που αποκαλύπτεται ο αριστερότερος ή ο δεξιότερος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, αποκάλυψε {n1} ακόμα ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
+  "The first, if not a BOSS, takes {n1}% max-SOUL damage.": "Ο πρώτος, αν δεν είναι BOSS, δέχεται ζημιά {n1}% της μέγιστης ΨΥΧΗΣ του.",
+  "The worst guess penalty hits the {n1} furthest guesses: {n2} damage to the furthest, {n3} to the next {n4}.": "Η ποινή της χειρότερης μαντεψιάς χτυπά τις {n1} πιο μακρινές μαντεψιές: {n2} ζημιά στην πιο μακρινή, {n3} στις επόμενες {n4}.",
+  "Their BOUNTY goes to the standing DAMNED with the most BOUNTY.": "Το ΦΟΡΤΙΟ του πηγαίνει στον όρθιο ΚΑΤΑΔΙΚΑΣΜΕΝΟ με το περισσότερο ΦΟΡΤΙΟ.",
+  "These add up.": "Αυτά αθροίζονται.",
+  "They take {n1} damage per BOUNTY gained this way.": "Δέχονται {n1} ζημιά για κάθε ΦΟΡΤΙΟ που παίρνουν έτσι.",
+  "This round, whenever you take damage, each DAMNED takes damage equal to the same percent of their max SOUL as you took of yours.": "Αυτόν τον γύρο, κάθε φορά που δέχεσαι ζημιά, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ζημιά ίση με το ίδιο ποσοστό της μέγιστης ΨΥΧΗΣ του που έχασες εσύ από τη δική σου.",
+  "Using an ARTIFACT on DAMNED gives each of them +{n1} BOUNTY.": "Η χρήση ΚΕΙΜΗΛΙΟΥ σε ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ δίνει στον καθένα τους +{n1} ΦΟΡΤΙΟ.",
+  "Using {n1} matching ARTIFACTS in a round deals {n2} damage to every DAMNED, once per ARTIFACT type.": "Η χρήση {n1} ίδιων ΚΕΙΜΗΛΙΩΝ σε έναν γύρο κάνει {n2} ζημιά σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ, μία φορά ανά είδος ΚΕΙΜΗΛΙΟΥ.",
+  "When a DAMNED is eliminated with excess damage, up to twice per round, that excess is split equally among the other standing DAMNED.": "Όταν ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ εξοντώνεται με περίσσια ζημιά, έως δύο φορές ανά γύρο, η περίσσια μοιράζεται εξίσου στους άλλους όρθιους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ.",
+  "When a DAMNED is eliminated with excess damage, up to twice per round, that excess, x{n1}, is split equally among the other standing DAMNED.": "Όταν ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ εξοντώνεται με περίσσια ζημιά, έως δύο φορές ανά γύρο, η περίσσια, x{n1}, μοιράζεται εξίσου στους άλλους όρθιους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ.",
+  "When a DAMNED is eliminated, each other standing DAMNED with the same PERSONALITY takes {n1} damage.": "Όταν εξοντώνεται ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, κάθε άλλος όρθιος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ με την ίδια ΠΡΟΣΩΠΙΚΟΤΗΤΑ δέχεται {n1} ζημιά.",
+  "When a DAMNED with POISON is eliminated, half their POISON (rounded down) spreads randomly to the other DAMNED, BOSSES first.": "Όταν εξοντώνεται ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ με ΔΗΛΗΤΗΡΙΟ, το μισό ΔΗΛΗΤΗΡΙΟ του (στρογγυλεμένο προς τα κάτω) μοιράζεται τυχαία στους άλλους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ, πρώτα στα BOSS.",
+  "When a DAMNED with {n1} or less MEMORY is eliminated, gain SIN equal to their MEMORY, x{n2}.": "Όταν εξοντώνεται ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ με {n1} ή λιγότερη ΜΝΗΜΗ, κέρδισε ΑΜΑΡΤΙΑ ίση με τη ΜΝΗΜΗ του, x{n2}.",
+  "When a DAMNED with {n1} or less MEMORY is eliminated, gain SIN equal to their MEMORY.": "Όταν εξοντώνεται ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ με {n1} ή λιγότερη ΜΝΗΜΗ, κέρδισε ΑΜΑΡΤΙΑ ίση με τη ΜΝΗΜΗ του.",
+  "When a STUBBORN DAMNED is eliminated, every BOSS takes {n1} damage.": "Όταν εξοντώνεται ΠΕΙΣΜΑΤΑΡΗΣ ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, κάθε BOSS δέχεται {n1} ζημιά.",
+  "When a non-boss DAMNED is eliminated, gain extra SIN equal to their MEMORY, x{n1}.": "Όταν εξοντώνεται ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που δεν είναι BOSS, κέρδισε επιπλέον ΑΜΑΡΤΙΑ ίση με τη ΜΝΗΜΗ του, x{n1}.",
+  "When a non-boss DAMNED is eliminated, gain extra SIN equal to their MEMORY.": "Όταν εξοντώνεται ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που δεν είναι BOSS, κέρδισε επιπλέον ΑΜΑΡΤΙΑ ίση με τη ΜΝΗΜΗ του.",
+  "When you hit CRITICAL, every DAMNED gets {n1} POISON.": "Όταν κάνεις CRITICAL, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει {n1} ΔΗΛΗΤΗΡΙΟ.",
+  "When you press READY, {n1} of {n2} is cast at random for the round: every DAMNED takes their TARGET-difference damage as % of their max SOUL instead of flat damage; or a random DAMNED takes {n3}% max-SOUL damage at end of round; or you deal double damage.": "Όταν πατάς ΕΤΟΙΜΟΣ, ενεργοποιείται τυχαία {n1} από {n2} για τον γύρο: κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται τη ζημιά διαφοράς από τον ΣΤΟΧΟ ως % της μέγιστης ΨΥΧΗΣ του αντί για σταθερή ζημιά· ή ένας τυχαίος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ζημιά {n3}% της μέγιστης ΨΥΧΗΣ του στο τέλος του γύρου· ή κάνεις διπλή ζημιά.",
+  "When you press READY, {n1} of {n2} is cast at random: +{n3} MEMORY to every DAMNED; double {n4} random BOUNTIES; reveal {n5} DAMNED guesses next round; {n6} copies of {n7} ARTIFACT; your guess is CRITICAL; {n8} DAMNED become STUBBORN; the SEAL in the next Devil's Offerings is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or {n9}% chance that the next Devil's Offerings hold a Trinity SEAL you are missing (with all {n10}: heal {n11} SOUL).": "Όταν πατάς ΕΤΟΙΜΟΣ, ενεργοποιείται τυχαία {n1} από {n2}: +{n3} ΜΝΗΜΗ σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ· διπλασιασμός {n4} τυχαίων ΦΟΡΤΙΩΝ· αποκάλυψη {n5} μαντεψιών ΚΑΤΑΔΙΚΑΣΜΕΝΩΝ τον επόμενο γύρο· {n6} αντίγραφα {n7} ΚΕΙΜΗΛΙΟΥ· η μαντεψιά σου είναι CRITICAL· {n8} ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ γίνονται ΠΕΙΣΜΑΤΑΡΗΔΕΣ· η ΣΦΡΑΓΙΔΑ στις επόμενες Προσφορές του Διαβόλου είναι ΕΛΙΤ· ένας τυχαίος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ εξοντώνεται· δεν δέχεσαι ζημιά διαφοράς από τον ΣΤΟΧΟ αυτόν τον γύρο· ή {n9}% πιθανότητα οι επόμενες Προσφορές του Διαβόλου να έχουν μια ΣΦΡΑΓΙΔΑ της Τριάδας που σου λείπει (με όλες τις {n10}: θεραπεία {n11} ΨΥΧΗΣ).",
+  "When you press READY, {n1} of {n2} is cast at random: double SIN from every source this round; or +{n3} SIN; or {n4} free rerolls until the end of next round.": "Όταν πατάς ΕΤΟΙΜΟΣ, ενεργοποιείται τυχαία {n1} από {n2}: διπλή ΑΜΑΡΤΙΑ από κάθε πηγή αυτόν τον γύρο· ή +{n3} ΑΜΑΡΤΙΑ· ή {n4} δωρεάν reroll μέχρι το τέλος του επόμενου γύρου.",
+  "When you press READY, {n1}% chance that every revealed DAMNED takes {n2} damage per revealed DAMNED.": "Όταν πατάς ΕΤΟΙΜΟΣ, {n1}% πιθανότητα κάθε αποκαλυμμένος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ να δεχτεί {n2} ζημιά για κάθε αποκαλυμμένο ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
+  "When you press READY, {n1}% chance to make every PERSONALITY STUBBORN.": "Όταν πατάς ΕΤΟΙΜΟΣ, {n1}% πιθανότητα να γίνει κάθε ΠΡΟΣΩΠΙΚΟΤΗΤΑ ΠΕΙΣΜΑΤΑΡΗΣ.",
+  "When you press READY, {n1}% chance to multiply every DAMNED's BOUNTY by x{n2}.": "Όταν πατάς ΕΤΟΙΜΟΣ, {n1}% πιθανότητα να πολλαπλασιαστεί το ΦΟΡΤΙΟ κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ επί x{n2}.",
+  "When {n1} or more DAMNED make the same guess, each of them takes {n2} damage.": "Όταν {n1} ή περισσότεροι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ κάνουν την ίδια μαντεψιά, ο καθένας τους δέχεται {n2} ζημιά.",
+  "Whenever a DAMNED gains BOUNTY, they get {n1} POISON.": "Κάθε φορά που ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ παίρνει ΦΟΡΤΙΟ, παίρνει {n1} ΔΗΛΗΤΗΡΙΟ.",
+  "Whenever a SEAL or ARTIFACT changes a DAMNED's PERSONALITY, they take {n1} damage.": "Κάθε φορά που μια ΣΦΡΑΓΙΔΑ ή ένα ΚΕΙΜΗΛΙΟ αλλάζει την ΠΡΟΣΩΠΙΚΟΤΗΤΑ ενός ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ, αυτός δέχεται {n1} ζημιά.",
+  "Whenever a STUBBORN DAMNED is eliminated, this SEAL gains +{n1} damage, then every non-STUBBORN DAMNED takes its current damage.": "Κάθε φορά που εξοντώνεται ΠΕΙΣΜΑΤΑΡΗΣ ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, αυτή η ΣΦΡΑΓΙΔΑ παίρνει +{n1} ζημιά και μετά κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που δεν είναι ΠΕΙΣΜΑΤΑΡΗΣ δέχεται την τρέχουσα ζημιά της.",
+  "Whenever a non-boss DAMNED goes above {n1} MEMORY, this SEAL gains +{n2} damage, then that DAMNED takes its current damage.": "Κάθε φορά που ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που δεν είναι BOSS ξεπερνά τις {n1} ΜΝΗΜΗ, αυτή η ΣΦΡΑΓΙΔΑ παίρνει +{n2} ζημιά και μετά αυτός ο ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται την τρέχουσα ζημιά της.",
+  "Whenever a revealed DAMNED is eliminated, this SEAL gains +{n1} damage, then the adjacent DAMNED take its current damage.": "Κάθε φορά που εξοντώνεται αποκαλυμμένος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, αυτή η ΣΦΡΑΓΙΔΑ παίρνει +{n1} ζημιά και μετά οι διπλανοί ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται την τρέχουσα ζημιά της.",
+  "Whenever you hit CRITICAL, this SEAL gains +{n1} damage, then your CRITICAL deals its current damage as extra damage.": "Κάθε φορά που κάνεις CRITICAL, αυτή η ΣΦΡΑΓΙΔΑ παίρνει +{n1} ζημιά και μετά το CRITICAL σου κάνει την τρέχουσα ζημιά της ως επιπλέον ζημιά.",
+  "Whenever you make a MASSACRE, this SEAL gains +{n1} damage, then every DAMNED takes its current damage at the next end of round.": "Κάθε φορά που κάνεις ΜΑΚΕΛΕΙΟ, αυτή η ΣΦΡΑΓΙΔΑ παίρνει +{n1} ζημιά και μετά κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται την τρέχουσα ζημιά της στο επόμενο τέλος γύρου.",
+  "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price, x{n1}.": "Κάθε φορά που χρησιμοποιείς ΚΕΙΜΗΛΙΟ, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ζημιά ίση με την τιμή αυτού του ΚΕΙΜΗΛΙΟΥ, x{n1}.",
+  "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price.": "Κάθε φορά που χρησιμοποιείς ΚΕΙΜΗΛΙΟ, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ζημιά ίση με την τιμή αυτού του ΚΕΙΜΗΛΙΟΥ.",
+  "You take {n1}% less damage this round, CRITICAL damage included.": "Δέχεσαι {n1}% λιγότερη ζημιά αυτόν τον γύρο, μαζί και τη ζημιά CRITICAL.",
+  "Your CRITICAL deals {n1} damage to every DAMNED instead of {n2}% max-SOUL damage.": "Το CRITICAL σου κάνει {n1} ζημιά σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ αντί για ζημιά {n2}% της μέγιστης ΨΥΧΗΣ.",
+  "{n1}% of the damage a revealed DAMNED takes goes to the unrevealed DAMNED, split equally.": "Το {n1}% της ζημιάς που δέχεται ένας αποκαλυμμένος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ πηγαίνει στους μη αποκαλυμμένους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ, μοιρασμένο εξίσου.",
+  // more SEAL / ARTIFACT texts (sentences with and, the Moon ARTIFACT texts)
+  "+{n1} CRITICAL range this round, and your CRITICAL deals +{n2} damage ({seal}).": "+{n1} εύρος CRITICAL αυτόν τον γύρο, και το CRITICAL σου κάνει +{n2} ζημιά ({seal}).",
+  "All non-boss DAMNED are bipolar: they have {n1} PERSONALITIES at once and guess the average of both.": "Όλοι οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ εκτός από τα BOSS είναι διπολικοί: έχουν {n1} ΠΡΟΣΩΠΙΚΟΤΗΤΕΣ μαζί και μαντεύουν τον μέσο όρο τους.",
+  "At end of round, DAMNED whose guess is a multiple of {n1} take {n2} damage, of {n3} take {n4}, of {n5} take {n6} and of {n7} take {n8}.": "Στο τέλος του γύρου, οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ με μαντεψιά πολλαπλάσιο του {n1} δέχονται {n2} ζημιά, του {n3} {n4}, του {n5} {n6} και του {n7} {n8}.",
+  "At end of round, STUBBORN DAMNED gain +{n1} extra MEMORY and +{n2} BOUNTY.": "Στο τέλος του γύρου, οι ΠΕΙΣΜΑΤΑΡΗΔΕΣ ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ παίρνουν +{n1} επιπλέον ΜΝΗΜΗ και +{n2} ΦΟΡΤΙΟ.",
+  "At end of round, a DAMNED loses half their BOUNTY and you gain double that as SIN.": "Στο τέλος του γύρου, ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ χάνει το μισό ΦΟΡΤΙΟ του και εσύ κερδίζεις τα διπλά σε ΑΜΑΡΤΙΑ.",
+  "At end of round, a random DAMNED becomes STUBBORN and every STUBBORN DAMNED takes {n1} damage.": "Στο τέλος του γύρου, ένας τυχαίος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ γίνεται ΠΕΙΣΜΑΤΑΡΗΣ και κάθε ΠΕΙΣΜΑΤΑΡΗΣ ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται {n1} ζημιά.",
+  "At end of round, each DAMNED has a {n1}% chance to take {n2} damage and a separate {n3}% chance to take {n4} damage.": "Στο τέλος του γύρου, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ έχει {n1}% πιθανότητα να δεχτεί {n2} ζημιά και ξεχωριστή {n3}% πιθανότητα να δεχτεί {n4} ζημιά.",
+  "At end of round, each DAMNED whose guess is within {n1} of the TARGET takes {n2} damage and gives you {n3} SIN.": "Στο τέλος του γύρου, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ με μαντεψιά σε απόσταση έως {n1} από τον ΣΤΟΧΟ δέχεται {n2} ζημιά και σού δίνει {n3} ΑΜΑΡΤΙΑ.",
+  "At end of round, each revealed DAMNED with a lower guess than yours takes {n1} damage, and each with a higher guess gives you {n2} SIN.": "Στο τέλος του γύρου, κάθε αποκαλυμμένος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ με μικρότερη μαντεψιά από τη δική σου δέχεται {n1} ζημιά, και κάθε ένας με μεγαλύτερη σού δίνει {n2} ΑΜΑΡΤΙΑ.",
+  "At end of round, every non-boss DAMNED with more than {n1} MEMORY gains +{n2} BOUNTY and takes {n3} damage.": "Στο τέλος του γύρου, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που δεν είναι BOSS με περισσότερη από {n1} ΜΝΗΜΗ παίρνει +{n2} ΦΟΡΤΙΟ και δέχεται {n3} ζημιά.",
+  "At end of round, if every DAMNED adjacent to a BOSS is revealed, that BOSS takes {n1} damage and its guess is revealed next round.": "Στο τέλος του γύρου, αν κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ διπλανός σε ένα BOSS είναι αποκαλυμμένος, αυτό το BOSS δέχεται {n1} ζημιά και η μαντεψιά του αποκαλύπτεται τον επόμενο γύρο.",
+  "At end of round, revealed DAMNED take damage equal to the difference between their guess and yours, x{n1}.": "Στο τέλος του γύρου, οι αποκαλυμμένοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται ζημιά ίση με τη διαφορά της μαντεψιάς τους από τη δική σου, x{n1}.",
+  "At end of round, the {n1} DAMNED with the most POISON take {n2} damage, lose {n3} POISON and give {n4} POISON to each adjacent DAMNED.": "Στο τέλος του γύρου, οι {n1} ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ με το περισσότερο ΔΗΛΗΤΗΡΙΟ δέχονται {n2} ζημιά, χάνουν {n3} ΔΗΛΗΤΗΡΙΟ και δίνουν {n4} ΔΗΛΗΤΗΡΙΟ σε κάθε διπλανό ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
+  "At end of round, {n1} DAMNED lose half their BOUNTY and you gain double that as SIN.": "Στο τέλος του γύρου, {n1} ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ χάνουν το μισό ΦΟΡΤΙΟ τους και εσύ κερδίζεις τα διπλά σε ΑΜΑΡΤΙΑ.",
+  "ELITE: +{n1}% added BOUNTY and gained SIN per level.": "ΕΛΙΤ: +{n1}% στο ΦΟΡΤΙΟ που προστίθεται και στην ΑΜΑΡΤΙΑ που κερδίζεις ανά επίπεδο.",
+  "Every elimination spreads {n1} SIN and {n2} MEMORY randomly among the DAMNED of the next round.": "Κάθε εξόντωση μοιράζει τυχαία {n1} ΑΜΑΡΤΙΑ και {n2} ΜΝΗΜΗ στους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ του επόμενου γύρου.",
+  "Funeral Coin no longer pays you SIN: instead it spreads {n1} to {n2} BOUNTY randomly among the DAMNED, and appears twice as often in Devil's Offerings.": "Το Νόμισμα της Κηδείας δεν σου δίνει πια ΑΜΑΡΤΙΑ: αντί γι' αυτό μοιράζει τυχαία {n1} έως {n2} ΦΟΡΤΙΟ στους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ, και εμφανίζεται διπλάσια συχνά στις Προσφορές του Διαβόλου.",
+  "Half of the MEMORY a DAMNED gains becomes BOUNTY, and half of the BOUNTY they gain becomes MEMORY, rounded down.": "Η μισή ΜΝΗΜΗ που παίρνει ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ γίνεται ΦΟΡΤΙΟ, και το μισό ΦΟΡΤΙΟ που παίρνει γίνεται ΜΝΗΜΗ, με στρογγυλοποίηση προς τα κάτω.",
+  "If BOSSES are active, all of them take it instead, and BOSS MEMORY is left out of the total.": "Αν υπάρχουν ενεργά BOSS, τη δέχονται όλα αυτά αντί γι' αυτό, και η ΜΝΗΜΗ των BOSS δεν μετράει στο σύνολο.",
+  "If they are revealed this round, they also take {n1} damage ({seal}).": "Αν αποκαλυφθεί αυτόν τον γύρο, δέχεται επίσης {n1} ζημιά ({seal}).",
+  "If they had more than {n1} MEMORY, it is split between the adjacent DAMNED; with only {n2} adjacent DAMNED, half goes over and the rest is lost.": "Αν είχε περισσότερη από {n1} ΜΝΗΜΗ, αυτή μοιράζεται στους διπλανούς ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ· με μόνο {n2} διπλανό ΚΑΤΑΔΙΚΑΣΜΕΝΟ, περνάει η μισή και η υπόλοιπη χάνεται.",
+  "Spread {n1} to {n2} BOUNTY randomly among the DAMNED ({seal}).": "Μοίρασε τυχαία {n1} έως {n2} ΦΟΡΤΙΟ στους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ ({seal}).",
+  "The first, if not a BOSS, is eliminated.": "Ο πρώτος, αν δεν είναι BOSS, εξοντώνεται.",
+  "The non-boss DAMNED with the most MEMORY gets double SOUL and +{n1} MEMORY at end of round.": "Ο ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ που δεν είναι BOSS με την περισσότερη ΜΝΗΜΗ παίρνει διπλή ΨΥΧΗ και +{n1} ΜΝΗΜΗ στο τέλος του γύρου.",
+  "The second overheals by the SOUL the first had left and becomes STUBBORN ({seal}).": "Ο δεύτερος θεραπεύεται πέρα από το όριο κατά την ΨΥΧΗ που είχε μείνει στον πρώτο και γίνεται ΠΕΙΣΜΑΤΑΡΗΣ ({seal}).",
+  "The second overheals by the SOUL the first had left and becomes STUBBORN, and gains {n1} BOUNTY ({seal}).": "Ο δεύτερος θεραπεύεται πέρα από το όριο κατά την ΨΥΧΗ που είχε μείνει στον πρώτο, γίνεται ΠΕΙΣΜΑΤΑΡΗΣ και παίρνει {n1} ΦΟΡΤΙΟ ({seal}).",
+  "Their guess is pushed away from the final TARGET by {n1} per MEMORY ({seal}).": "Η μαντεψιά του σπρώχνεται μακριά από τον τελικό ΣΤΟΧΟ κατά {n1} ανά ΜΝΗΜΗ ({seal}).",
+  "They gain {n1} MEMORY, then their guess is pushed away from the final TARGET by {n2} per MEMORY ({seal}).": "Παίρνει {n1} ΜΝΗΜΗ και μετά η μαντεψιά του σπρώχνεται μακριά από τον τελικό ΣΤΟΧΟ κατά {n2} ανά ΜΝΗΜΗ ({seal}).",
+  "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left and becomes STUBBORN instead of copying their PERSONALITY.": "Το Φιαλίδιο Αίματος εξοντώνει αντί γι' αυτό τον πρώτο ΚΑΤΑΔΙΚΑΣΜΕΝΟ· ο δεύτερος θεραπεύεται πέρα από το όριο κατά την ΨΥΧΗ που είχε μείνει στον πρώτο και γίνεται ΠΕΙΣΜΑΤΑΡΗΣ αντί να αντιγράψει την ΠΡΟΣΩΠΙΚΟΤΗΤΑ του.",
+  "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left, becomes STUBBORN instead of copying their PERSONALITY, and gains {n1} BOUNTY.": "Το Φιαλίδιο Αίματος εξοντώνει αντί γι' αυτό τον πρώτο ΚΑΤΑΔΙΚΑΣΜΕΝΟ· ο δεύτερος θεραπεύεται πέρα από το όριο κατά την ΨΥΧΗ που είχε μείνει στον πρώτο, γίνεται ΠΕΙΣΜΑΤΑΡΗΣ αντί να αντιγράψει την ΠΡΟΣΩΠΙΚΟΤΗΤΑ του και παίρνει {n1} ΦΟΡΤΙΟ.",
+  "When a DAMNED is eliminated, half their BOUNTY is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY.": "Όταν εξοντώνεται ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, το μισό ΦΟΡΤΙΟ του προστίθεται σε κάθε άλλο όρθιο ΚΑΤΑΔΙΚΑΣΜΕΝΟ με την ίδια ΠΡΟΣΩΠΙΚΟΤΗΤΑ, και εσύ κερδίζεις ΑΜΑΡΤΙΑ ίση με το ΦΟΡΤΙΟ του.",
+  "When a DAMNED is eliminated, half their BOUNTY, x{n1}, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x{n2}.": "Όταν εξοντώνεται ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, το μισό ΦΟΡΤΙΟ του, x{n1}, προστίθεται σε κάθε άλλο όρθιο ΚΑΤΑΔΙΚΑΣΜΕΝΟ με την ίδια ΠΡΟΣΩΠΙΚΟΤΗΤΑ, και εσύ κερδίζεις ΑΜΑΡΤΙΑ ίση με το ΦΟΡΤΙΟ του, x{n2}.",
+  "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number, and you gain {n2} SIN.": "Όταν εξοντώνεται ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, {n1}% πιθανότητα ο αντικαταστάτης του να κληρονομήσει την ΠΡΟΣΩΠΙΚΟΤΗΤΑ, τη ΜΝΗΜΗ, το όνομα και τον αριθμό του, και εσύ κερδίζεις {n2} ΑΜΑΡΤΙΑ.",
+  "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number.": "Όταν εξοντώνεται ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, {n1}% πιθανότητα ο αντικαταστάτης του να κληρονομήσει την ΠΡΟΣΩΠΙΚΟΤΗΤΑ, τη ΜΝΗΜΗ, το όνομα και τον αριθμό του.",
+  "When you press READY, a random DAMNED becomes STUBBORN and takes {n1} damage.": "Όταν πατάς ΕΤΟΙΜΟΣ, ένας τυχαίος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ γίνεται ΠΕΙΣΜΑΤΑΡΗΣ και δέχεται {n1} ζημιά.",
+  "When you press READY, {n1}% chance that every DAMNED's MEMORY rises to the highest MEMORY of a standing non-boss DAMNED, and each takes damage equal to their original MEMORY.": "Όταν πατάς ΕΤΟΙΜΟΣ, {n1}% πιθανότητα η ΜΝΗΜΗ κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ να ανέβει στην υψηλότερη ΜΝΗΜΗ όρθιου ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ που δεν είναι BOSS, και ο καθένας να δεχτεί ζημιά ίση με την αρχική ΜΝΗΜΗ του.",
+  "When you press READY, {n1}% chance to remove all MEMORY and BOUNTY from every DAMNED, then every DAMNED takes damage equal to the total MEMORY and BOUNTY removed.": "Όταν πατάς ΕΤΟΙΜΟΣ, {n1}% πιθανότητα να αφαιρεθεί όλη η ΜΝΗΜΗ και όλο το ΦΟΡΤΙΟ από κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ, και μετά κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ζημιά ίση με τη συνολική ΜΝΗΜΗ και το ΦΟΡΤΙΟ που αφαιρέθηκαν.",
+  "Whenever MEMORY would be added to a DAMNED, add {n1} extra MEMORY and deal {n2} damage to them.": "Κάθε φορά που θα προστεθεί ΜΝΗΜΗ σε έναν ΚΑΤΑΔΙΚΑΣΜΕΝΟ, πρόσθεσε {n1} επιπλέον ΜΝΗΜΗ και κάνε του {n2} ζημιά.",
+  "Whenever a DAMNED with {n1} or more BOUNTY is eliminated, the DAMNED with the most SOUL takes {n2} damage and gains +{n3} BOUNTY.": "Κάθε φορά που εξοντώνεται ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ με {n1} ή περισσότερο ΦΟΡΤΙΟ, ο ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ με την περισσότερη ΨΥΧΗ δέχεται {n2} ζημιά και παίρνει +{n3} ΦΟΡΤΙΟ.",
+  "Whenever you use an ARTIFACT, {n1}% chance to copy it into your inventory and deal {n2} damage to every DAMNED at end of round.": "Κάθε φορά που χρησιμοποιείς ΚΕΙΜΗΛΙΟ, {n1}% πιθανότητα να αντιγραφεί στα αποθέματά σου και να γίνει {n2} ζημιά σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ στο τέλος του γύρου.",
+  "{n1}% of a BOSS's BOSS BOUNTY becomes regular BOUNTY on that BOSS, and the rest is spread randomly among the other DAMNED as BOUNTY.": "Το {n1}% του ΦΟΡΤΙΟΥ BOSS ενός BOSS γίνεται κανονικό ΦΟΡΤΙΟ πάνω του, και το υπόλοιπο μοιράζεται τυχαία στους άλλους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ ως ΦΟΡΤΙΟ."
 };
 // other forms of the terms, styled as keywords in texts (descriptionHtml)
 LOCALE_KEYWORDS["el"] = ["ΑΜΑΡΤΙΑΣ", "ΑΜΑΡΤΙΕΣ", "ΑΜΑΡΤΙΩΝ", "ΨΥΧΗΣ", "ΨΥΧΕΣ", "ΨΥΧΩΝ", "ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ", "ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ", "ΚΑΤΑΔΙΚΑΣΜΕΝΟ", "ΚΑΤΑΔΙΚΑΣΜΕΝΩΝ", "ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ", "ΚΑΤΑΔΙΚΑΣΜΕΝΗ", "ΚΑΤΑΔΙΚΑΣΜΕΝΗΣ", "ΣΦΡΑΓΙΔΑΣ", "ΣΦΡΑΓΙΔΩΝ", "ΚΕΙΜΗΛΙΟΥ", "ΚΕΙΜΗΛΙΩΝ", "ΣΤΟΧΟΥ", "ΣΤΟΧΟ", "ΜΝΗΜΗΣ", "ΜΝΗΜΕΣ", "ΦΟΡΤΙΟΥ", "ΦΟΡΤΙΑ", "ΦΟΡΤΙΩΝ", "ΔΗΛΗΤΗΡΙΟΥ", "ΔΗΛΗΤΗΡΙΑ", "ΕΥΝΟΙΑΣ", "ΜΑΚΕΛΕΙΟΥ", "ΜΑΚΕΛΕΙΑ"];
@@ -3839,7 +4043,211 @@ LOCALES["de"] = {
   "The host can start the next game with Play Again.": "Der Gastgeber kann mit Nochmal spielen das nächste Spiel starten.",
   "You are out.": "Du bist raus.",
   "Watch the table: the last soul standing wins.": "Sieh auf den Tisch: die letzte SEELE, die noch steht, gewinnt.",
-  "Waiting for the host...": "Warte auf den Gastgeber..."
+  "Waiting for the host...": "Warte auf den Gastgeber...",
+  // SEAL / ARTIFACT texts tidied (Dec 2026)
+  "+{n1} CRITICAL range this round.": "+{n1} CRITICAL-Reichweite in dieser Runde.",
+  "A round without CRITICAL resets it.": "Eine Runde ohne CRITICAL setzt es zurück.",
+  "After that, every ARTIFACT used deals its current damage to every DAMNED.": "Danach fügt jedes benutzte ARTEFAKT jedem VERURTEILTEN seinen aktuellen Schaden zu.",
+  "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "Ein Effekt, der eine PERSÖNLICHKEIT ändert, ändert nur {n1} der {n2}.",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "Am Rundenende erleiden VERURTEILTE {n1} Schaden pro GEDÄCHTNIS, BOSSE {n2} pro GEDÄCHTNIS.",
+  "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "Am Rundenende erleiden VERURTEILTE mit der häufigsten PERSÖNLICHKEIT {n1} Schaden pro VERURTEILTEM mit dieser PERSÖNLICHKEIT.",
+  "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "Am Rundenende wechselt ein VERURTEILTER zur häufigsten PERSÖNLICHKEIT.",
+  "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "Am Rundenende erleidet ein VERURTEILTER {n1} Schaden, wenn beide benachbarten VERURTEILTEN dieselbe PERSÖNLICHKEIT haben.",
+  "At end of round, a random DAMNED becomes STUBBORN.": "Am Rundenende wird ein zufälliger VERURTEILTER STUR.",
+  "At end of round, a random standing DAMNED takes damage equal to the total MEMORY of all DAMNED at the table, eliminated ones included, x{n1}.": "Am Rundenende erleidet ein zufälliger verbleibender VERURTEILTER Schaden in Höhe des gesamten GEDÄCHTNISSES aller VERURTEILTEN am Tisch, ausgeschiedene eingeschlossen, x{n1}.",
+  "At end of round, a random standing DAMNED takes damage equal to the total MEMORY of all DAMNED at the table, eliminated ones included.": "Am Rundenende erleidet ein zufälliger verbleibender VERURTEILTER Schaden in Höhe des gesamten GEDÄCHTNISSES aller VERURTEILTEN am Tisch, ausgeschiedene eingeschlossen.",
+  "At end of round, deal {n1} damage to every DAMNED for every {n2} SIN you have.": "Am Rundenende füge jedem VERURTEILTEN {n1} Schaden für je {n2} SÜNDE zu, die du hast.",
+  "At end of round, each DAMNED adjacent to a revealed DAMNED takes damage equal to the TARGET-difference damage that revealed DAMNED took this round, worst guess penalty included, x{n1}.": "Am Rundenende erleidet jeder VERURTEILTE neben einem aufgedeckten VERURTEILTEN Schaden in Höhe des ZIEL-Abstandsschadens, den dieser aufgedeckte VERURTEILTE diese Runde erlitten hat, Strafe für den schlechtesten Tipp eingeschlossen, x{n1}.",
+  "At end of round, each DAMNED adjacent to a revealed DAMNED takes damage equal to the TARGET-difference damage that revealed DAMNED took this round, worst guess penalty included.": "Am Rundenende erleidet jeder VERURTEILTE neben einem aufgedeckten VERURTEILTEN Schaden in Höhe des ZIEL-Abstandsschadens, den dieser aufgedeckte VERURTEILTE diese Runde erlitten hat, Strafe für den schlechtesten Tipp eingeschlossen.",
+  "At end of round, each DAMNED takes {n1} damage for every other standing DAMNED with the same PERSONALITY.": "Am Rundenende erleidet jeder VERURTEILTE {n1} Schaden für jeden anderen verbleibenden VERURTEILTEN mit derselben PERSÖNLICHKEIT.",
+  "At end of round, each DAMNED takes {n1} damage for every round they have been at the table.": "Am Rundenende erleidet jeder VERURTEILTE {n1} Schaden für jede Runde, die er schon am Tisch sitzt.",
+  "At end of round, each revealed DAMNED takes {n1} damage per adjacent revealed DAMNED.": "Am Rundenende erleidet jeder aufgedeckte VERURTEILTE {n1} Schaden pro benachbartem aufgedecktem VERURTEILTEN.",
+  "At end of round, every DAMNED takes damage equal to half the total BOUNTY of the standing DAMNED, x{n1}.": "Am Rundenende erleidet jeder VERURTEILTE Schaden in Höhe der halben gesamten LADUNG der verbleibenden VERURTEILTEN, x{n1}.",
+  "At end of round, every DAMNED takes damage equal to half the total BOUNTY of the standing DAMNED.": "Am Rundenende erleidet jeder VERURTEILTE Schaden in Höhe der halben gesamten LADUNG der verbleibenden VERURTEILTEN.",
+  "At end of round, every DAMNED takes {n1} divided by a random number from {n2} to {n3} as damage.": "Am Rundenende erleidet jeder VERURTEILTE {n1} geteilt durch eine Zufallszahl von {n2} bis {n3} als Schaden.",
+  "At end of round, every STUBBORN DAMNED gets {n1} POISON.": "Am Rundenende erhält jeder STURE VERURTEILTE {n1} GIFT.",
+  "At end of round, every non-boss DAMNED with {n1} or less BOUNTY is eliminated without paying you.": "Am Rundenende scheidet jeder VERURTEILTE, der kein BOSS ist, mit {n1} oder weniger LADUNG aus, ohne dich zu bezahlen.",
+  "At end of round, if the regular BOUNTY of the {n1} DAMNED in the slots (eliminated ones included, BOSS BOUNTY not counted) adds up to more than {n2}, this SEAL gains +{n3} damage, then every standing DAMNED takes its current damage.": "Am Rundenende: Ergibt die normale LADUNG der {n1} VERURTEILTEN auf den Plätzen (ausgeschiedene eingeschlossen, BOSS-LADUNG nicht mitgezählt) mehr als {n2}, erhält dieses SIEGEL +{n3} Schaden, dann erleidet jeder verbleibende VERURTEILTE seinen aktuellen Schaden.",
+  "At end of round, the {n1} DAMNED with the most BOUNTY gain +{n2} BOUNTY.": "Am Rundenende erhalten die {n1} VERURTEILTEN mit der meisten LADUNG +{n2} LADUNG.",
+  "At end of round, {n1} random DAMNED take damage equal to their BOUNTY, x{n2}.": "Am Rundenende erleiden {n1} zufällige VERURTEILTE Schaden in Höhe ihrer LADUNG, x{n2}.",
+  "At end of round, {n1} random DAMNED take damage equal to their BOUNTY.": "Am Rundenende erleiden {n1} zufällige VERURTEILTE Schaden in Höhe ihrer LADUNG.",
+  "At end of round, {n1}% of the SIN earned this round spreads among the DAMNED, most BOUNTY first.": "Am Rundenende verteilen sich {n1}% der in dieser Runde verdienten SÜNDE auf die VERURTEILTEN, die mit der meisten LADUNG zuerst.",
+  "At reveal, add {n1} to the TARGET.": "Beim Aufdecken füge dem ZIEL {n1} hinzu.",
+  "At reveal, reduce the TARGET by {n1}.": "Beim Aufdecken senke das ZIEL um {n1}.",
+  "At reveal, {n1}% chance to get {n2} random temporary ARTIFACTS, usable only this round.": "Beim Aufdecken {n1}% Chance auf {n2} zufällige vorübergehende ARTEFAKTE, nur in dieser Runde nutzbar.",
+  "At start of round, a random DAMNED gets {n1} POISON per {n2} MEMORY they have, plus {n3}.": "Zu Rundenbeginn erhält ein zufälliger VERURTEILTER {n1} GIFT pro {n2} GEDÄCHTNIS, das er hat, plus {n3}.",
+  "At start of round, a random DAMNED gets {n1} POISON per {n2} MEMORY they have.": "Zu Rundenbeginn erhält ein zufälliger VERURTEILTER {n1} GIFT pro {n2} GEDÄCHTNIS, das er hat.",
+  "At start of round, a random DAMNED gets {n1} POISON per {n2} max SOUL they have (at least {n3}).": "Zu Rundenbeginn erhält ein zufälliger VERURTEILTER {n1} GIFT pro {n2} maximaler SEELE, die er hat (mindestens {n3}).",
+  "At start of round, double the BOUNTY of {n1} random DAMNED for this round.": "Zu Rundenbeginn verdopple die LADUNG von {n1} zufälligen VERURTEILTEN für diese Runde.",
+  "At start of round, every revealed DAMNED gets {n1} POISON.": "Zu Rundenbeginn erhält jeder aufgedeckte VERURTEILTE {n1} GIFT.",
+  "At start of round, reveal {n1} DAMNED, even if already revealed.": "Zu Rundenbeginn decke {n1} VERURTEILTE auf, auch bereits aufgedeckte.",
+  "At start of round, this SEAL gains the effect of a random Goetic SEAL as an ELITE +{n1} SEAL until end of round.": "Zu Rundenbeginn erhält dieses SIEGEL bis Rundenende den Effekt eines zufälligen goetischen SIEGELS als ELITE +{n1} SIEGEL.",
+  "At start of round, this SEAL gains the effect of a random Goetic SEAL as an ELITE SEAL until end of round.": "Zu Rundenbeginn erhält dieses SIEGEL bis Rundenende den Effekt eines zufälligen goetischen SIEGELS als ELITE-SIEGEL.",
+  "Cursed Chalice appears twice as often in Devil's Offerings.": "Der Verfluchte Kelch erscheint in den Teufelsgaben doppelt so oft.",
+  "DAMNED with {n1} or less BOUNTY pay x{n2} BOUNTY SIN when eliminated.": "VERURTEILTE mit {n1} oder weniger LADUNG zahlen beim Ausscheiden x{n2} LADUNGS-SÜNDE.",
+  "DAMNED with {n1} or more MEMORY pay x{n2} BOUNTY SIN when eliminated.": "VERURTEILTE mit {n1} oder mehr GEDÄCHTNIS zahlen beim Ausscheiden x{n2} LADUNGS-SÜNDE.",
+  "Devil's Offerings has {n1} more ARTIFACT slot.": "Die Teufelsgaben haben {n1} ARTEFAKT-Platz mehr.",
+  "ELITE: +{n1} BOUNTY limit per level.": "ELITE: +{n1} LADUNGS-Grenze pro Stufe.",
+  "ELITE: +{n1} BOUNTY per level.": "ELITE: +{n1} LADUNG pro Stufe.",
+  "ELITE: +{n1} BOUNTY to the spread per level.": "ELITE: +{n1} LADUNG für die Verteilung pro Stufe.",
+  "ELITE: +{n1} CRITICAL damage per level.": "ELITE: +{n1} CRITICAL-Schaden pro Stufe.",
+  "ELITE: +{n1} CRITICAL damage.": "ELITE: +{n1} CRITICAL-Schaden.",
+  "ELITE: +{n1} CRITICAL range per level.": "ELITE: +{n1} CRITICAL-Reichweite pro Stufe.",
+  "ELITE: +{n1} DAMNED per level.": "ELITE: +{n1} VERURTEILTER pro Stufe.",
+  "ELITE: +{n1} MEMORY per level.": "ELITE: +{n1} GEDÄCHTNIS pro Stufe.",
+  "ELITE: +{n1} POISON damage per level.": "ELITE: +{n1} GIFT-Schaden pro Stufe.",
+  "ELITE: +{n1} POISON on your CRITICAL per level.": "ELITE: +{n1} GIFT bei deinem CRITICAL pro Stufe.",
+  "ELITE: +{n1} POISON per level.": "ELITE: +{n1} GIFT pro Stufe.",
+  "ELITE: +{n1} SIN per level whenever this happens.": "ELITE: +{n1} SÜNDE pro Stufe, jedes Mal wenn das passiert.",
+  "ELITE: +{n1} free MEMORY or BOUNTY per conversion per level.": "ELITE: +{n1} freies GEDÄCHTNIS oder freie LADUNG pro Umwandlung pro Stufe.",
+  "ELITE: +{n1} reveal per level.": "ELITE: +{n1} Aufdecken pro Stufe.",
+  "ELITE: +{n1} sell value per level.": "ELITE: +{n1} Verkaufswert pro Stufe.",
+  "ELITE: +{n1} to both per level.": "ELITE: +{n1} auf beides pro Stufe.",
+  "ELITE: +{n1} to the multiplier per level.": "ELITE: +{n1} auf den Multiplikator pro Stufe.",
+  "ELITE: +{n1}% BOUNTY per level, rounded up.": "ELITE: +{n1}% LADUNG pro Stufe, aufgerundet.",
+  "ELITE: +{n1}% SIN per level, rounded up.": "ELITE: +{n1}% SÜNDE pro Stufe, aufgerundet.",
+  "ELITE: +{n1}% SIN per level.": "ELITE: +{n1}% SÜNDE pro Stufe.",
+  "ELITE: +{n1}% chance per level, up to {n2}%.": "ELITE: +{n1}% Chance pro Stufe, bis zu {n2}%.",
+  "ELITE: +{n1}% converted share per level.": "ELITE: +{n1}% umgewandelter Anteil pro Stufe.",
+  "ELITE: +{n1}% payout multiplier per level.": "ELITE: +{n1}% Auszahlungsmultiplikator pro Stufe.",
+  "ELITE: +{n1}% per level.": "ELITE: +{n1}% pro Stufe.",
+  "ELITE: -{n1}% SOUL needed per level.": "ELITE: -{n1}% benötigte SEELE pro Stufe.",
+  "ELITE: at end of round, every STUBBORN DAMNED takes {n1} damage per level.": "ELITE: Am Rundenende erleidet jeder STURE VERURTEILTE {n1} Schaden pro Stufe.",
+  "ELITE: double SIN per level.": "ELITE: doppelte SÜNDE pro Stufe.",
+  "ELITE: double damage per level.": "ELITE: doppelter Schaden pro Stufe.",
+  "ELITE: that DAMNED gains +{n1} MEMORY per level before the push.": "ELITE: Dieser VERURTEILTE erhält vor dem Verschieben +{n1} GEDÄCHTNIS pro Stufe.",
+  "ELITE: that DAMNED takes {n1} damage per level.": "ELITE: Dieser VERURTEILTE erleidet {n1} Schaden pro Stufe.",
+  "ELITE: the copied SEAL gets +{n1} ELITE levels per level.": "ELITE: Das kopierte SIEGEL erhält +{n1} ELITE-Stufen pro Stufe.",
+  "ELITE: the second DAMNED gains +{n1} BOUNTY per level.": "ELITE: Der zweite VERURTEILTE erhält +{n1} LADUNG pro Stufe.",
+  "ELITE: x{n1} damage per level, rounded up.": "ELITE: x{n1} Schaden pro Stufe, aufgerundet.",
+  "ELITE: x{n1} max divisor per level.": "ELITE: x{n1} maximaler Teiler pro Stufe.",
+  "Each POISON deals {n1} damage at end of round, +{n2} from this SEAL.": "Jedes GIFT verursacht am Rundenende {n1} Schaden, +{n2} durch dieses SIEGEL.",
+  "Each POISON deals {n1} damage at end of round.": "Jedes GIFT verursacht am Rundenende {n1} Schaden.",
+  "Each round, if the previous TARGET was below {n1}, a random non-boss DAMNED's guess becomes {n2}; if it was above {n3}, a random DAMNED's guess becomes {n4}.": "Jede Runde: War das vorige ZIEL unter {n1}, wird der Tipp eines zufälligen VERURTEILTEN, der kein BOSS ist, zu {n2}; lag es über {n3}, wird der Tipp eines zufälligen VERURTEILTEN zu {n4}.",
+  "Each round, {n1}% chance to reveal {n2} extra DAMNED.": "Jede Runde {n1}% Chance, {n2} zusätzlichen VERURTEILTEN aufzudecken.",
+  "Every Cursed Chalice you use also adds +{n1} damage to your CRITICAL this round.": "Jeder Verfluchte Kelch, den du benutzt, gibt deinem CRITICAL in dieser Runde zusätzlich +{n1} Schaden.",
+  "Every elimination deals damage to every other DAMNED equal to the eliminated DAMNED's BOUNTY, x{n1}.": "Jedes Ausscheiden fügt jedem anderen VERURTEILTEN Schaden in Höhe der LADUNG des Ausgeschiedenen zu, x{n1}.",
+  "Every elimination deals damage to every other DAMNED equal to the eliminated DAMNED's BOUNTY.": "Jedes Ausscheiden fügt jedem anderen VERURTEILTEN Schaden in Höhe der LADUNG des Ausgeschiedenen zu.",
+  "Every elimination deals {n1} damage to every other DAMNED.": "Jedes Ausscheiden fügt jedem anderen VERURTEILTEN {n1} Schaden zu.",
+  "Every elimination deals {n1} damage to the DAMNED adjacent to the eliminated one.": "Jedes Ausscheiden fügt den VERURTEILTEN neben dem Ausgeschiedenen {n1} Schaden zu.",
+  "Every elimination gives each other standing DAMNED +{n1} or +{n2} BOUNTY.": "Jedes Ausscheiden gibt jedem anderen verbleibenden VERURTEILTEN +{n1} oder +{n2} LADUNG.",
+  "Every elimination gives you {n1}-{n2} ARTIFACTS that sell for {n3} SIN.": "Jedes Ausscheiden gibt dir {n1}-{n2} ARTEFAKTE, die für {n3} SÜNDE verkauft werden.",
+  "Excess MEMORY that would be added to a DAMNED becomes {n1} damage per excess MEMORY to them.": "Überschüssiges GEDÄCHTNIS, das ein VERURTEILTER erhalten würde, wird zu {n1} Schaden pro überschüssigem GEDÄCHTNIS an ihm.",
+  "Half their max SOUL is dealt as damage spread among the other DAMNED, or to the BOSSES if any are active.": "Die Hälfte ihrer maximalen SEELE wird als Schaden auf die anderen VERURTEILTEN verteilt, oder auf die BOSSE, falls welche aktiv sind.",
+  "Half their max SOUL, x{n1}, is dealt as damage spread among the other DAMNED, or to the BOSSES if any are active.": "Die Hälfte ihrer maximalen SEELE, x{n1}, wird als Schaden auf die anderen VERURTEILTEN verteilt, oder auf die BOSSE, falls welche aktiv sind.",
+  "Hitting CRITICAL gives you +{n1} CRITICAL range, up to +{n2}.": "Ein CRITICAL gibt dir +{n1} CRITICAL-Reichweite, bis zu +{n2}.",
+  "If a BOSS is active, this SEAL's damage goes to the BOSS instead.": "Ist ein BOSS aktiv, geht der Schaden dieses SIEGELS stattdessen an den BOSS.",
+  "If a DAMNED guesses less than {n1} away from their previous guess, they take {n2} damage, or {n3} if it is the same guess.": "Tippt ein VERURTEILTER weniger als {n1} von seinem vorigen Tipp entfernt, erleidet er {n2} Schaden, oder {n3}, wenn es derselbe Tipp ist.",
+  "If a DAMNED was eliminated last round, reveal {n1} extra DAMNED.": "Ist letzte Runde ein VERURTEILTER ausgeschieden, decke {n1} zusätzlichen VERURTEILTEN auf.",
+  "If it is a BOSS, it takes {n1} damage instead.": "Ist es ein BOSS, erleidet er stattdessen {n1} Schaden.",
+  "If no BOSS is at the table, each revealed DAMNED gives you {n1} SIN.": "Sitzt kein BOSS am Tisch, gibt dir jeder aufgedeckte VERURTEILTE {n1} SÜNDE.",
+  "If no DAMNED has POISON, {n1} random DAMNED get {n2} POISON instead.": "Hat kein VERURTEILTER GIFT, erhalten stattdessen {n1} zufällige VERURTEILTE {n2} GIFT.",
+  "If the DAMNED you picked with Mummified Lamb this round is revealed this round, they take {n1} damage.": "Wird der VERURTEILTE, den du diese Runde mit dem Mumifizierten Lamm gewählt hast, diese Runde aufgedeckt, erleidet er {n1} Schaden.",
+  "If you did not hit CRITICAL last round, your CRITICAL triggers within {n1} of the TARGET.": "Hast du letzte Runde kein CRITICAL erzielt, löst dein CRITICAL bis zu {n1} vom ZIEL entfernt aus.",
+  "If you hit CRITICAL this round, DAMNED take x{n1} damage from all sources next round.": "Erzielst du diese Runde ein CRITICAL, erleiden VERURTEILTE nächste Runde x{n1} Schaden aus allen Quellen.",
+  "If your final guess is within {n1} of the TARGET, gain {n2} SIN, +{n3} for every step closer, up to {n4} SIN within {n5}.": "Liegt dein endgültiger Tipp bis zu {n1} vom ZIEL entfernt, erhalte {n2} SÜNDE, +{n3} für jeden Schritt näher, bis zu {n4} SÜNDE bei {n5} Abstand.",
+  "If your guess is exactly the TARGET at reveal (before ARTIFACTS change it), your next CRITICAL deals {n1}% max-SOUL damage instead of {n2}%.": "Ist dein Tipp beim Aufdecken genau das ZIEL (bevor ARTEFAKTE es ändern), verursacht dein nächstes CRITICAL {n1}% der maximalen SEELE als Schaden statt {n2}%.",
+  "If {n1} DAMNED are eliminated in a round, the last one standing is eliminated too.": "Scheiden in einer Runde {n1} VERURTEILTE aus, scheidet auch der letzte verbleibende aus.",
+  "If {n1} or more DAMNED are eliminated in a round, at end of round the standing DAMNED take x{n2} of all the damage they took that round.": "Scheiden in einer Runde {n1} oder mehr VERURTEILTE aus, erleiden die verbleibenden VERURTEILTEN am Rundenende x{n2} des gesamten Schadens, den sie diese Runde erlitten haben.",
+  "If {n1} or more DAMNED are eliminated in a round, gain {n2} SIN, or {n3} SIN if {n4} of them share a PERSONALITY.": "Scheiden in einer Runde {n1} oder mehr VERURTEILTE aus, erhalte {n2} SÜNDE, oder {n3} SÜNDE, wenn {n4} von ihnen dieselbe PERSÖNLICHKEIT haben.",
+  "If {n1} or more DAMNED are eliminated in a round, {n2} damage is split equally among the standing DAMNED, or all of it goes to the BOSS if one is standing.": "Scheiden in einer Runde {n1} oder mehr VERURTEILTE aus, werden {n2} Schaden gleichmäßig auf die verbleibenden VERURTEILTEN verteilt, oder alles geht an den BOSS, falls einer übrig ist.",
+  "In a round where you hit CRITICAL, every elimination gives you {n1} extra SIN.": "In einer Runde, in der du ein CRITICAL erzielst, gibt dir jedes Ausscheiden {n1} zusätzliche SÜNDE.",
+  "New non-boss DAMNED have a {n1}% chance to arrive with +{n2} BOUNTY.": "Neue VERURTEILTE, die keine BOSSE sind, kommen mit {n1}% Chance mit +{n2} LADUNG.",
+  "On an exact guess, gain {n1} SIN.": "Bei einem exakten Tipp erhalte {n1} SÜNDE.",
+  "Once per DAMNED per round, when they take more than {n1}% of their max SOUL as damage, gain {n2} SIN.": "Einmal pro VERURTEILTEM und Runde: Erleidet er mehr als {n1}% seiner maximalen SEELE als Schaden, erhalte {n2} SÜNDE.",
+  "Only when they are eliminated does another DAMNED take their place.": "Erst wenn er ausscheidet, nimmt ein anderer VERURTEILTER seinen Platz ein.",
+  "Pick a DAMNED: they take {n1}% max-SOUL damage, or {n2}% if they are a BOSS.": "Wähle einen VERURTEILTEN: Er erleidet {n1}% seiner maximalen SEELE als Schaden, oder {n2}%, wenn er ein BOSS ist.",
+  "Pick a DAMNED; their guess is removed from the TARGET average, but they still take damage.": "Wähle einen VERURTEILTEN; sein Tipp wird aus dem ZIEL-Durchschnitt genommen, aber er erleidet trotzdem Schaden.",
+  "Pick {n1} DAMNED.": "Wähle {n1} VERURTEILTE.",
+  "Reveal {n1} extra DAMNED each round.": "Decke jede Runde {n1} zusätzlichen VERURTEILTEN auf.",
+  "Revealed DAMNED pay x{n1} BOUNTY SIN when eliminated.": "Aufgedeckte VERURTEILTE zahlen beim Ausscheiden x{n1} LADUNGS-SÜNDE.",
+  "STUBBORN DAMNED can only guess up to {n1} away from their previous guess.": "STURE VERURTEILTE können nur bis zu {n1} von ihrem vorigen Tipp entfernt tippen.",
+  "Shares {n1} SEAL slot with the other Trinity SEALS (the SEAL of God).": "Teilt sich {n1} SIEGEL-Platz mit den anderen SIEGELN der Dreifaltigkeit (das SIEGEL Gottes).",
+  "That DAMNED takes {n1} damage.": "Dieser VERURTEILTE erleidet {n1} Schaden.",
+  "The DAMNED you pick with Inverted Cross also has their guess pushed away from the final TARGET by {n1} per MEMORY they have.": "Beim VERURTEILTEN, den du mit dem Umgekehrten Kreuz wählst, wird zusätzlich der Tipp um {n1} pro GEDÄCHTNIS, das er hat, vom endgültigen ZIEL weggeschoben.",
+  "The DAMNED you pick with Inverted Cross gains {n1} MEMORY, then has their guess pushed away from the final TARGET by {n2} per MEMORY they have.": "Der VERURTEILTE, den du mit dem Umgekehrten Kreuz wählst, erhält {n1} GEDÄCHTNIS, dann wird sein Tipp um {n2} pro GEDÄCHTNIS, das er hat, vom endgültigen ZIEL weggeschoben.",
+  "The TARGET can go below {n1}.": "Das ZIEL kann unter {n1} fallen.",
+  "The first time a non-boss DAMNED goes above {n1} MEMORY, at end of round they deal {n2} damage to every other DAMNED.": "Wenn ein VERURTEILTER, der kein BOSS ist, zum ersten Mal über {n1} GEDÄCHTNIS kommt, fügt er am Rundenende jedem anderen VERURTEILTEN {n2} Schaden zu.",
+  "The first time each round the leftmost or rightmost DAMNED is revealed, reveal {n1} more DAMNED.": "Wird zum ersten Mal in einer Runde der VERURTEILTE ganz links oder ganz rechts aufgedeckt, decke {n1} weiteren VERURTEILTEN auf.",
+  "The first, if not a BOSS, takes {n1}% max-SOUL damage.": "Der erste erleidet, wenn er kein BOSS ist, {n1}% seiner maximalen SEELE als Schaden.",
+  "The worst guess penalty hits the {n1} furthest guesses: {n2} damage to the furthest, {n3} to the next {n4}.": "Die Strafe für den schlechtesten Tipp trifft die {n1} entferntesten Tipps: {n2} Schaden für den entferntesten, {n3} für die nächsten {n4}.",
+  "Their BOUNTY goes to the standing DAMNED with the most BOUNTY.": "Seine LADUNG geht an den verbleibenden VERURTEILTEN mit der meisten LADUNG.",
+  "These add up.": "Diese addieren sich.",
+  "They take {n1} damage per BOUNTY gained this way.": "Sie erleiden {n1} Schaden pro so erhaltener LADUNG.",
+  "This round, whenever you take damage, each DAMNED takes damage equal to the same percent of their max SOUL as you took of yours.": "In dieser Runde erleidet jedes Mal, wenn du Schaden erleidest, jeder VERURTEILTE Schaden in Höhe desselben Prozentsatzes seiner maximalen SEELE, den du von deiner verloren hast.",
+  "Using an ARTIFACT on DAMNED gives each of them +{n1} BOUNTY.": "Ein ARTEFAKT auf VERURTEILTE gibt jedem von ihnen +{n1} LADUNG.",
+  "Using {n1} matching ARTIFACTS in a round deals {n2} damage to every DAMNED, once per ARTIFACT type.": "{n1} gleiche ARTEFAKTE in einer Runde fügen jedem VERURTEILTEN {n2} Schaden zu, einmal pro ARTEFAKT-Art.",
+  "When a DAMNED is eliminated with excess damage, up to twice per round, that excess is split equally among the other standing DAMNED.": "Scheidet ein VERURTEILTER mit überschüssigem Schaden aus, höchstens zweimal pro Runde, wird der Überschuss gleichmäßig auf die anderen verbleibenden VERURTEILTEN verteilt.",
+  "When a DAMNED is eliminated with excess damage, up to twice per round, that excess, x{n1}, is split equally among the other standing DAMNED.": "Scheidet ein VERURTEILTER mit überschüssigem Schaden aus, höchstens zweimal pro Runde, wird der Überschuss, x{n1}, gleichmäßig auf die anderen verbleibenden VERURTEILTEN verteilt.",
+  "When a DAMNED is eliminated, each other standing DAMNED with the same PERSONALITY takes {n1} damage.": "Scheidet ein VERURTEILTER aus, erleidet jeder andere verbleibende VERURTEILTE mit derselben PERSÖNLICHKEIT {n1} Schaden.",
+  "When a DAMNED with POISON is eliminated, half their POISON (rounded down) spreads randomly to the other DAMNED, BOSSES first.": "Scheidet ein VERURTEILTER mit GIFT aus, verteilt sich die Hälfte seines GIFTS (abgerundet) zufällig auf die anderen VERURTEILTEN, BOSSE zuerst.",
+  "When a DAMNED with {n1} or less MEMORY is eliminated, gain SIN equal to their MEMORY, x{n2}.": "Scheidet ein VERURTEILTER mit {n1} oder weniger GEDÄCHTNIS aus, erhalte SÜNDE in Höhe seines GEDÄCHTNISSES, x{n2}.",
+  "When a DAMNED with {n1} or less MEMORY is eliminated, gain SIN equal to their MEMORY.": "Scheidet ein VERURTEILTER mit {n1} oder weniger GEDÄCHTNIS aus, erhalte SÜNDE in Höhe seines GEDÄCHTNISSES.",
+  "When a STUBBORN DAMNED is eliminated, every BOSS takes {n1} damage.": "Scheidet ein STURER VERURTEILTER aus, erleidet jeder BOSS {n1} Schaden.",
+  "When a non-boss DAMNED is eliminated, gain extra SIN equal to their MEMORY, x{n1}.": "Scheidet ein VERURTEILTER aus, der kein BOSS ist, erhalte zusätzliche SÜNDE in Höhe seines GEDÄCHTNISSES, x{n1}.",
+  "When a non-boss DAMNED is eliminated, gain extra SIN equal to their MEMORY.": "Scheidet ein VERURTEILTER aus, der kein BOSS ist, erhalte zusätzliche SÜNDE in Höhe seines GEDÄCHTNISSES.",
+  "When you hit CRITICAL, every DAMNED gets {n1} POISON.": "Wenn du ein CRITICAL erzielst, erhält jeder VERURTEILTE {n1} GIFT.",
+  "When you press READY, {n1} of {n2} is cast at random for the round: every DAMNED takes their TARGET-difference damage as % of their max SOUL instead of flat damage; or a random DAMNED takes {n3}% max-SOUL damage at end of round; or you deal double damage.": "Wenn du BEREIT drückst, wirkt zufällig {n1} von {n2} für die Runde: Jeder VERURTEILTE erleidet seinen ZIEL-Abstandsschaden als % seiner maximalen SEELE statt als festen Schaden; oder ein zufälliger VERURTEILTER erleidet am Rundenende {n3}% seiner maximalen SEELE als Schaden; oder du verursachst doppelten Schaden.",
+  "When you press READY, {n1} of {n2} is cast at random: +{n3} MEMORY to every DAMNED; double {n4} random BOUNTIES; reveal {n5} DAMNED guesses next round; {n6} copies of {n7} ARTIFACT; your guess is CRITICAL; {n8} DAMNED become STUBBORN; the SEAL in the next Devil's Offerings is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or {n9}% chance that the next Devil's Offerings hold a Trinity SEAL you are missing (with all {n10}: heal {n11} SOUL).": "Wenn du BEREIT drückst, wirkt zufällig {n1} von {n2}: +{n3} GEDÄCHTNIS für jeden VERURTEILTEN; {n4} zufällige LADUNGEN verdoppeln; nächste Runde {n5} Tipps von VERURTEILTEN aufdecken; {n6} Kopien von {n7} ARTEFAKT; dein Tipp ist CRITICAL; {n8} VERURTEILTE werden STUR; das SIEGEL in den nächsten Teufelsgaben ist ELITE; ein zufälliger VERURTEILTER scheidet aus; du erleidest diese Runde keinen ZIEL-Abstandsschaden; oder {n9}% Chance, dass die nächsten Teufelsgaben ein SIEGEL der Dreifaltigkeit enthalten, das dir fehlt (mit allen {n10}: heile {n11} SEELE).",
+  "When you press READY, {n1} of {n2} is cast at random: double SIN from every source this round; or +{n3} SIN; or {n4} free rerolls until the end of next round.": "Wenn du BEREIT drückst, wirkt zufällig {n1} von {n2}: doppelte SÜNDE aus jeder Quelle in dieser Runde; oder +{n3} SÜNDE; oder {n4} kostenlose Neuwürfe bis zum Ende der nächsten Runde.",
+  "When you press READY, {n1}% chance that every revealed DAMNED takes {n2} damage per revealed DAMNED.": "Wenn du BEREIT drückst, {n1}% Chance, dass jeder aufgedeckte VERURTEILTE {n2} Schaden pro aufgedecktem VERURTEILTEN erleidet.",
+  "When you press READY, {n1}% chance to make every PERSONALITY STUBBORN.": "Wenn du BEREIT drückst, {n1}% Chance, jede PERSÖNLICHKEIT STUR zu machen.",
+  "When you press READY, {n1}% chance to multiply every DAMNED's BOUNTY by x{n2}.": "Wenn du BEREIT drückst, {n1}% Chance, die LADUNG jedes VERURTEILTEN mit x{n2} zu multiplizieren.",
+  "When {n1} or more DAMNED make the same guess, each of them takes {n2} damage.": "Tippen {n1} oder mehr VERURTEILTE dasselbe, erleidet jeder von ihnen {n2} Schaden.",
+  "Whenever a DAMNED gains BOUNTY, they get {n1} POISON.": "Jedes Mal, wenn ein VERURTEILTER LADUNG erhält, bekommt er {n1} GIFT.",
+  "Whenever a SEAL or ARTIFACT changes a DAMNED's PERSONALITY, they take {n1} damage.": "Jedes Mal, wenn ein SIEGEL oder ARTEFAKT die PERSÖNLICHKEIT eines VERURTEILTEN ändert, erleidet er {n1} Schaden.",
+  "Whenever a STUBBORN DAMNED is eliminated, this SEAL gains +{n1} damage, then every non-STUBBORN DAMNED takes its current damage.": "Jedes Mal, wenn ein STURER VERURTEILTER ausscheidet, erhält dieses SIEGEL +{n1} Schaden, dann erleidet jeder nicht STURE VERURTEILTE seinen aktuellen Schaden.",
+  "Whenever a non-boss DAMNED goes above {n1} MEMORY, this SEAL gains +{n2} damage, then that DAMNED takes its current damage.": "Jedes Mal, wenn ein VERURTEILTER, der kein BOSS ist, über {n1} GEDÄCHTNIS kommt, erhält dieses SIEGEL +{n2} Schaden, dann erleidet dieser VERURTEILTE seinen aktuellen Schaden.",
+  "Whenever a revealed DAMNED is eliminated, this SEAL gains +{n1} damage, then the adjacent DAMNED take its current damage.": "Jedes Mal, wenn ein aufgedeckter VERURTEILTER ausscheidet, erhält dieses SIEGEL +{n1} Schaden, dann erleiden die benachbarten VERURTEILTEN seinen aktuellen Schaden.",
+  "Whenever you hit CRITICAL, this SEAL gains +{n1} damage, then your CRITICAL deals its current damage as extra damage.": "Jedes Mal, wenn du ein CRITICAL erzielst, erhält dieses SIEGEL +{n1} Schaden, dann verursacht dein CRITICAL seinen aktuellen Schaden als Zusatzschaden.",
+  "Whenever you make a MASSACRE, this SEAL gains +{n1} damage, then every DAMNED takes its current damage at the next end of round.": "Jedes Mal, wenn du ein MASSAKER anrichtest, erhält dieses SIEGEL +{n1} Schaden, dann erleidet jeder VERURTEILTE am nächsten Rundenende seinen aktuellen Schaden.",
+  "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price, x{n1}.": "Jedes Mal, wenn du ein ARTEFAKT benutzt, erleidet jeder VERURTEILTE Schaden in Höhe des Preises dieses ARTEFAKTS, x{n1}.",
+  "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price.": "Jedes Mal, wenn du ein ARTEFAKT benutzt, erleidet jeder VERURTEILTE Schaden in Höhe des Preises dieses ARTEFAKTS.",
+  "You take {n1}% less damage this round, CRITICAL damage included.": "Du erleidest in dieser Runde {n1}% weniger Schaden, CRITICAL-Schaden eingeschlossen.",
+  "Your CRITICAL deals {n1} damage to every DAMNED instead of {n2}% max-SOUL damage.": "Dein CRITICAL fügt jedem VERURTEILTEN {n1} Schaden zu statt {n2}% der maximalen SEELE.",
+  "{n1}% of the damage a revealed DAMNED takes goes to the unrevealed DAMNED, split equally.": "{n1}% des Schadens, den ein aufgedeckter VERURTEILTER erleidet, geht gleichmäßig verteilt an die nicht aufgedeckten VERURTEILTEN.",
+  // more SEAL / ARTIFACT texts (sentences with and, the Moon ARTIFACT texts)
+  "+{n1} CRITICAL range this round, and your CRITICAL deals +{n2} damage ({seal}).": "+{n1} CRITICAL-Reichweite in dieser Runde, und dein CRITICAL verursacht +{n2} Schaden ({seal}).",
+  "All non-boss DAMNED are bipolar: they have {n1} PERSONALITIES at once and guess the average of both.": "Alle VERURTEILTEN, die keine BOSSE sind, sind bipolar: Sie haben {n1} PERSÖNLICHKEITEN zugleich und tippen den Durchschnitt beider.",
+  "At end of round, DAMNED whose guess is a multiple of {n1} take {n2} damage, of {n3} take {n4}, of {n5} take {n6} and of {n7} take {n8}.": "Am Rundenende erleiden VERURTEILTE, deren Tipp ein Vielfaches von {n1} ist, {n2} Schaden, von {n3} {n4}, von {n5} {n6} und von {n7} {n8}.",
+  "At end of round, STUBBORN DAMNED gain +{n1} extra MEMORY and +{n2} BOUNTY.": "Am Rundenende erhalten STURE VERURTEILTE +{n1} zusätzliches GEDÄCHTNIS und +{n2} LADUNG.",
+  "At end of round, a DAMNED loses half their BOUNTY and you gain double that as SIN.": "Am Rundenende verliert ein VERURTEILTER die Hälfte seiner LADUNG, und du erhältst das Doppelte davon als SÜNDE.",
+  "At end of round, a random DAMNED becomes STUBBORN and every STUBBORN DAMNED takes {n1} damage.": "Am Rundenende wird ein zufälliger VERURTEILTER STUR, und jeder STURE VERURTEILTE erleidet {n1} Schaden.",
+  "At end of round, each DAMNED has a {n1}% chance to take {n2} damage and a separate {n3}% chance to take {n4} damage.": "Am Rundenende hat jeder VERURTEILTE {n1}% Chance auf {n2} Schaden und eine eigene {n3}% Chance auf {n4} Schaden.",
+  "At end of round, each DAMNED whose guess is within {n1} of the TARGET takes {n2} damage and gives you {n3} SIN.": "Am Rundenende erleidet jeder VERURTEILTE, dessen Tipp bis zu {n1} vom ZIEL entfernt ist, {n2} Schaden und gibt dir {n3} SÜNDE.",
+  "At end of round, each revealed DAMNED with a lower guess than yours takes {n1} damage, and each with a higher guess gives you {n2} SIN.": "Am Rundenende erleidet jeder aufgedeckte VERURTEILTE mit einem niedrigeren Tipp als deinem {n1} Schaden, und jeder mit einem höheren gibt dir {n2} SÜNDE.",
+  "At end of round, every non-boss DAMNED with more than {n1} MEMORY gains +{n2} BOUNTY and takes {n3} damage.": "Am Rundenende erhält jeder VERURTEILTE, der kein BOSS ist, mit mehr als {n1} GEDÄCHTNIS +{n2} LADUNG und erleidet {n3} Schaden.",
+  "At end of round, if every DAMNED adjacent to a BOSS is revealed, that BOSS takes {n1} damage and its guess is revealed next round.": "Am Rundenende: Ist jeder VERURTEILTE neben einem BOSS aufgedeckt, erleidet dieser BOSS {n1} Schaden und sein Tipp wird nächste Runde aufgedeckt.",
+  "At end of round, revealed DAMNED take damage equal to the difference between their guess and yours, x{n1}.": "Am Rundenende erleiden aufgedeckte VERURTEILTE Schaden in Höhe des Abstands zwischen ihrem Tipp und deinem, x{n1}.",
+  "At end of round, the {n1} DAMNED with the most POISON take {n2} damage, lose {n3} POISON and give {n4} POISON to each adjacent DAMNED.": "Am Rundenende erleiden die {n1} VERURTEILTEN mit dem meisten GIFT {n2} Schaden, verlieren {n3} GIFT und geben jedem benachbarten VERURTEILTEN {n4} GIFT.",
+  "At end of round, {n1} DAMNED lose half their BOUNTY and you gain double that as SIN.": "Am Rundenende verlieren {n1} VERURTEILTE die Hälfte ihrer LADUNG, und du erhältst das Doppelte davon als SÜNDE.",
+  "ELITE: +{n1}% added BOUNTY and gained SIN per level.": "ELITE: +{n1}% zugefügte LADUNG und erhaltene SÜNDE pro Stufe.",
+  "Every elimination spreads {n1} SIN and {n2} MEMORY randomly among the DAMNED of the next round.": "Jedes Ausscheiden verteilt {n1} SÜNDE und {n2} GEDÄCHTNIS zufällig auf die VERURTEILTEN der nächsten Runde.",
+  "Funeral Coin no longer pays you SIN: instead it spreads {n1} to {n2} BOUNTY randomly among the DAMNED, and appears twice as often in Devil's Offerings.": "Die Totenmünze zahlt dir keine SÜNDE mehr: Stattdessen verteilt sie {n1} bis {n2} LADUNG zufällig auf die VERURTEILTEN und erscheint in den Teufelsgaben doppelt so oft.",
+  "Half of the MEMORY a DAMNED gains becomes BOUNTY, and half of the BOUNTY they gain becomes MEMORY, rounded down.": "Die Hälfte des GEDÄCHTNISSES, das ein VERURTEILTER erhält, wird zu LADUNG, und die Hälfte der LADUNG, die er erhält, wird zu GEDÄCHTNIS, abgerundet.",
+  "If BOSSES are active, all of them take it instead, and BOSS MEMORY is left out of the total.": "Sind BOSSE aktiv, erleiden stattdessen alle von ihnen den Schaden, und BOSS-GEDÄCHTNIS zählt nicht zur Summe.",
+  "If they are revealed this round, they also take {n1} damage ({seal}).": "Wird er diese Runde aufgedeckt, erleidet er zusätzlich {n1} Schaden ({seal}).",
+  "If they had more than {n1} MEMORY, it is split between the adjacent DAMNED; with only {n2} adjacent DAMNED, half goes over and the rest is lost.": "Hatte er mehr als {n1} GEDÄCHTNIS, wird es auf die benachbarten VERURTEILTEN aufgeteilt; mit nur {n2} benachbartem VERURTEILTEN geht die Hälfte über und der Rest verfällt.",
+  "Spread {n1} to {n2} BOUNTY randomly among the DAMNED ({seal}).": "Verteile {n1} bis {n2} LADUNG zufällig auf die VERURTEILTEN ({seal}).",
+  "The first, if not a BOSS, is eliminated.": "Der erste scheidet aus, wenn er kein BOSS ist.",
+  "The non-boss DAMNED with the most MEMORY gets double SOUL and +{n1} MEMORY at end of round.": "Der VERURTEILTE, der kein BOSS ist, mit dem meisten GEDÄCHTNIS erhält doppelte SEELE und am Rundenende +{n1} GEDÄCHTNIS.",
+  "The second overheals by the SOUL the first had left and becomes STUBBORN ({seal}).": "Der zweite wird um die SEELE, die der erste noch hatte, überheilt und wird STUR ({seal}).",
+  "The second overheals by the SOUL the first had left and becomes STUBBORN, and gains {n1} BOUNTY ({seal}).": "Der zweite wird um die SEELE, die der erste noch hatte, überheilt, wird STUR und erhält {n1} LADUNG ({seal}).",
+  "Their guess is pushed away from the final TARGET by {n1} per MEMORY ({seal}).": "Sein Tipp wird um {n1} pro GEDÄCHTNIS vom endgültigen ZIEL weggeschoben ({seal}).",
+  "They gain {n1} MEMORY, then their guess is pushed away from the final TARGET by {n2} per MEMORY ({seal}).": "Er erhält {n1} GEDÄCHTNIS, dann wird sein Tipp um {n2} pro GEDÄCHTNIS vom endgültigen ZIEL weggeschoben ({seal}).",
+  "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left and becomes STUBBORN instead of copying their PERSONALITY.": "Die Blutphiole lässt stattdessen den ersten VERURTEILTEN ausscheiden; der zweite wird um die SEELE, die der erste noch hatte, überheilt und wird STUR, statt dessen PERSÖNLICHKEIT zu kopieren.",
+  "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left, becomes STUBBORN instead of copying their PERSONALITY, and gains {n1} BOUNTY.": "Die Blutphiole lässt stattdessen den ersten VERURTEILTEN ausscheiden; der zweite wird um die SEELE, die der erste noch hatte, überheilt, wird STUR, statt dessen PERSÖNLICHKEIT zu kopieren, und erhält {n1} LADUNG.",
+  "When a DAMNED is eliminated, half their BOUNTY is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY.": "Scheidet ein VERURTEILTER aus, wird die Hälfte seiner LADUNG jedem anderen verbleibenden VERURTEILTEN mit derselben PERSÖNLICHKEIT zugefügt, und du erhältst SÜNDE in Höhe seiner LADUNG.",
+  "When a DAMNED is eliminated, half their BOUNTY, x{n1}, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x{n2}.": "Scheidet ein VERURTEILTER aus, wird die Hälfte seiner LADUNG, x{n1}, jedem anderen verbleibenden VERURTEILTEN mit derselben PERSÖNLICHKEIT zugefügt, und du erhältst SÜNDE in Höhe seiner LADUNG, x{n2}.",
+  "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number, and you gain {n2} SIN.": "Scheidet ein VERURTEILTER aus, {n1}% Chance, dass sein Nachfolger seine PERSÖNLICHKEIT, sein GEDÄCHTNIS, seinen Namen und seine Nummer erbt, und du erhältst {n2} SÜNDE.",
+  "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number.": "Scheidet ein VERURTEILTER aus, {n1}% Chance, dass sein Nachfolger seine PERSÖNLICHKEIT, sein GEDÄCHTNIS, seinen Namen und seine Nummer erbt.",
+  "When you press READY, a random DAMNED becomes STUBBORN and takes {n1} damage.": "Wenn du BEREIT drückst, wird ein zufälliger VERURTEILTER STUR und erleidet {n1} Schaden.",
+  "When you press READY, {n1}% chance that every DAMNED's MEMORY rises to the highest MEMORY of a standing non-boss DAMNED, and each takes damage equal to their original MEMORY.": "Wenn du BEREIT drückst, {n1}% Chance, dass das GEDÄCHTNIS jedes VERURTEILTEN auf das höchste GEDÄCHTNIS eines verbleibenden VERURTEILTEN, der kein BOSS ist, steigt und jeder Schaden in Höhe seines ursprünglichen GEDÄCHTNISSES erleidet.",
+  "When you press READY, {n1}% chance to remove all MEMORY and BOUNTY from every DAMNED, then every DAMNED takes damage equal to the total MEMORY and BOUNTY removed.": "Wenn du BEREIT drückst, {n1}% Chance, jedem VERURTEILTEN alles GEDÄCHTNIS und alle LADUNG zu nehmen; dann erleidet jeder VERURTEILTE Schaden in Höhe des insgesamt entfernten GEDÄCHTNISSES und der LADUNG.",
+  "Whenever MEMORY would be added to a DAMNED, add {n1} extra MEMORY and deal {n2} damage to them.": "Jedes Mal, wenn ein VERURTEILTER GEDÄCHTNIS erhalten würde, füge {n1} zusätzliches GEDÄCHTNIS hinzu und füge ihm {n2} Schaden zu.",
+  "Whenever a DAMNED with {n1} or more BOUNTY is eliminated, the DAMNED with the most SOUL takes {n2} damage and gains +{n3} BOUNTY.": "Jedes Mal, wenn ein VERURTEILTER mit {n1} oder mehr LADUNG ausscheidet, erleidet der VERURTEILTE mit der meisten SEELE {n2} Schaden und erhält +{n3} LADUNG.",
+  "Whenever you use an ARTIFACT, {n1}% chance to copy it into your inventory and deal {n2} damage to every DAMNED at end of round.": "Jedes Mal, wenn du ein ARTEFAKT benutzt, {n1}% Chance, es in dein Inventar zu kopieren und jedem VERURTEILTEN am Rundenende {n2} Schaden zuzufügen.",
+  "{n1}% of a BOSS's BOSS BOUNTY becomes regular BOUNTY on that BOSS, and the rest is spread randomly among the other DAMNED as BOUNTY.": "{n1}% der BOSS-LADUNG eines BOSSES wird zu normaler LADUNG auf diesem BOSS, der Rest wird zufällig als LADUNG auf die anderen VERURTEILTEN verteilt."
 };
 // other forms of the terms, styled as keywords in texts (descriptionHtml)
 LOCALE_KEYWORDS["de"] = ["SÜNDEN", "SEELEN", "VERURTEILTEN", "VERURTEILTER", "VERURTEILTEM", "SIEGELS", "ARTEFAKTEN", "ARTEFAKTS", "BOSSEN", "BOSSES", "ZIELS", "ZIELE", "LADUNGEN", "GIFTS", "STURE", "STUREN", "STURER", "STUREM"];
@@ -5573,7 +5981,211 @@ LOCALES["es"] = {
   "The host can start the next game with Play Again.": "El anfitrión puede empezar la siguiente partida con Jugar otra vez.",
   "You are out.": "Estás fuera.",
   "Watch the table: the last soul standing wins.": "Mira la mesa: gana la última ALMA en pie.",
-  "Waiting for the host...": "Esperando al anfitrión..."
+  "Waiting for the host...": "Esperando al anfitrión...",
+  // SEAL / ARTIFACT texts tidied (Dec 2026)
+  "+{n1} CRITICAL range this round.": "+{n1} de alcance de CRITICAL esta ronda.",
+  "A round without CRITICAL resets it.": "Una ronda sin CRITICAL lo reinicia.",
+  "After that, every ARTIFACT used deals its current damage to every DAMNED.": "A partir de ahí, cada ARTEFACTO usado inflige su daño actual a cada CONDENADO.",
+  "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "Un efecto que cambia una PERSONALIDAD cambia solo {n1} de las {n2}.",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "Al final de la ronda, los CONDENADOS reciben {n1} de daño por MEMORIA, los BOSS {n2} por MEMORIA.",
+  "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "Al final de la ronda, los CONDENADOS con la PERSONALIDAD más común reciben {n1} de daño por cada CONDENADO con esa PERSONALIDAD.",
+  "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "Al final de la ronda, un CONDENADO cambia a la PERSONALIDAD más común.",
+  "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "Al final de la ronda, un CONDENADO recibe {n1} de daño si sus dos CONDENADOS adyacentes tienen la misma PERSONALIDAD.",
+  "At end of round, a random DAMNED becomes STUBBORN.": "Al final de la ronda, un CONDENADO al azar se vuelve TERCO.",
+  "At end of round, a random standing DAMNED takes damage equal to the total MEMORY of all DAMNED at the table, eliminated ones included, x{n1}.": "Al final de la ronda, un CONDENADO en pie al azar recibe un daño igual a la MEMORIA total de todos los CONDENADOS de la mesa, eliminados incluidos, x{n1}.",
+  "At end of round, a random standing DAMNED takes damage equal to the total MEMORY of all DAMNED at the table, eliminated ones included.": "Al final de la ronda, un CONDENADO en pie al azar recibe un daño igual a la MEMORIA total de todos los CONDENADOS de la mesa, eliminados incluidos.",
+  "At end of round, deal {n1} damage to every DAMNED for every {n2} SIN you have.": "Al final de la ronda, inflige {n1} de daño a cada CONDENADO por cada {n2} de PECADO que tengas.",
+  "At end of round, each DAMNED adjacent to a revealed DAMNED takes damage equal to the TARGET-difference damage that revealed DAMNED took this round, worst guess penalty included, x{n1}.": "Al final de la ronda, cada CONDENADO adyacente a un CONDENADO revelado recibe un daño igual al daño por distancia al OBJETIVO que ese CONDENADO revelado recibió esta ronda, penalización por peor intento incluida, x{n1}.",
+  "At end of round, each DAMNED adjacent to a revealed DAMNED takes damage equal to the TARGET-difference damage that revealed DAMNED took this round, worst guess penalty included.": "Al final de la ronda, cada CONDENADO adyacente a un CONDENADO revelado recibe un daño igual al daño por distancia al OBJETIVO que ese CONDENADO revelado recibió esta ronda, penalización por peor intento incluida.",
+  "At end of round, each DAMNED takes {n1} damage for every other standing DAMNED with the same PERSONALITY.": "Al final de la ronda, cada CONDENADO recibe {n1} de daño por cada otro CONDENADO en pie con la misma PERSONALIDAD.",
+  "At end of round, each DAMNED takes {n1} damage for every round they have been at the table.": "Al final de la ronda, cada CONDENADO recibe {n1} de daño por cada ronda que lleva en la mesa.",
+  "At end of round, each revealed DAMNED takes {n1} damage per adjacent revealed DAMNED.": "Al final de la ronda, cada CONDENADO revelado recibe {n1} de daño por cada CONDENADO revelado adyacente.",
+  "At end of round, every DAMNED takes damage equal to half the total BOUNTY of the standing DAMNED, x{n1}.": "Al final de la ronda, cada CONDENADO recibe un daño igual a la mitad de la CARGA total de los CONDENADOS en pie, x{n1}.",
+  "At end of round, every DAMNED takes damage equal to half the total BOUNTY of the standing DAMNED.": "Al final de la ronda, cada CONDENADO recibe un daño igual a la mitad de la CARGA total de los CONDENADOS en pie.",
+  "At end of round, every DAMNED takes {n1} divided by a random number from {n2} to {n3} as damage.": "Al final de la ronda, cada CONDENADO recibe como daño {n1} dividido entre un número al azar de {n2} a {n3}.",
+  "At end of round, every STUBBORN DAMNED gets {n1} POISON.": "Al final de la ronda, cada CONDENADO TERCO recibe {n1} de VENENO.",
+  "At end of round, every non-boss DAMNED with {n1} or less BOUNTY is eliminated without paying you.": "Al final de la ronda, cada CONDENADO que no es BOSS con {n1} o menos de CARGA es eliminado sin pagarte.",
+  "At end of round, if the regular BOUNTY of the {n1} DAMNED in the slots (eliminated ones included, BOSS BOUNTY not counted) adds up to more than {n2}, this SEAL gains +{n3} damage, then every standing DAMNED takes its current damage.": "Al final de la ronda, si la CARGA normal de los {n1} CONDENADOS de los puestos (eliminados incluidos, sin contar la CARGA de BOSS) suma más de {n2}, este SELLO gana +{n3} de daño y luego cada CONDENADO en pie recibe su daño actual.",
+  "At end of round, the {n1} DAMNED with the most BOUNTY gain +{n2} BOUNTY.": "Al final de la ronda, los {n1} CONDENADOS con más CARGA ganan +{n2} de CARGA.",
+  "At end of round, {n1} random DAMNED take damage equal to their BOUNTY, x{n2}.": "Al final de la ronda, {n1} CONDENADOS al azar reciben un daño igual a su CARGA, x{n2}.",
+  "At end of round, {n1} random DAMNED take damage equal to their BOUNTY.": "Al final de la ronda, {n1} CONDENADOS al azar reciben un daño igual a su CARGA.",
+  "At end of round, {n1}% of the SIN earned this round spreads among the DAMNED, most BOUNTY first.": "Al final de la ronda, el {n1}% del PECADO ganado esta ronda se reparte entre los CONDENADOS, primero los de más CARGA.",
+  "At reveal, add {n1} to the TARGET.": "Al revelar, suma {n1} al OBJETIVO.",
+  "At reveal, reduce the TARGET by {n1}.": "Al revelar, reduce el OBJETIVO en {n1}.",
+  "At reveal, {n1}% chance to get {n2} random temporary ARTIFACTS, usable only this round.": "Al revelar, {n1}% de probabilidad de obtener {n2} ARTEFACTOS temporales al azar, usables solo esta ronda.",
+  "At start of round, a random DAMNED gets {n1} POISON per {n2} MEMORY they have, plus {n3}.": "Al empezar la ronda, un CONDENADO al azar recibe {n1} de VENENO por cada {n2} de MEMORIA que tenga, más {n3}.",
+  "At start of round, a random DAMNED gets {n1} POISON per {n2} MEMORY they have.": "Al empezar la ronda, un CONDENADO al azar recibe {n1} de VENENO por cada {n2} de MEMORIA que tenga.",
+  "At start of round, a random DAMNED gets {n1} POISON per {n2} max SOUL they have (at least {n3}).": "Al empezar la ronda, un CONDENADO al azar recibe {n1} de VENENO por cada {n2} de ALMA máxima que tenga (al menos {n3}).",
+  "At start of round, double the BOUNTY of {n1} random DAMNED for this round.": "Al empezar la ronda, duplica la CARGA de {n1} CONDENADOS al azar durante esta ronda.",
+  "At start of round, every revealed DAMNED gets {n1} POISON.": "Al empezar la ronda, cada CONDENADO revelado recibe {n1} de VENENO.",
+  "At start of round, reveal {n1} DAMNED, even if already revealed.": "Al empezar la ronda, revela a {n1} CONDENADO, aunque ya esté revelado.",
+  "At start of round, this SEAL gains the effect of a random Goetic SEAL as an ELITE +{n1} SEAL until end of round.": "Al empezar la ronda, este SELLO obtiene el efecto de un SELLO goético al azar como SELLO ÉLITE +{n1} hasta el final de la ronda.",
+  "At start of round, this SEAL gains the effect of a random Goetic SEAL as an ELITE SEAL until end of round.": "Al empezar la ronda, este SELLO obtiene el efecto de un SELLO goético al azar como SELLO ÉLITE hasta el final de la ronda.",
+  "Cursed Chalice appears twice as often in Devil's Offerings.": "El Cáliz Maldito aparece el doble de veces en las Ofrendas del Diablo.",
+  "DAMNED with {n1} or less BOUNTY pay x{n2} BOUNTY SIN when eliminated.": "Los CONDENADOS con {n1} o menos de CARGA pagan x{n2} de PECADO de CARGA al ser eliminados.",
+  "DAMNED with {n1} or more MEMORY pay x{n2} BOUNTY SIN when eliminated.": "Los CONDENADOS con {n1} o más de MEMORIA pagan x{n2} de PECADO de CARGA al ser eliminados.",
+  "Devil's Offerings has {n1} more ARTIFACT slot.": "Las Ofrendas del Diablo tienen {n1} hueco de ARTEFACTO más.",
+  "ELITE: +{n1} BOUNTY limit per level.": "ÉLITE: +{n1} al límite de CARGA por nivel.",
+  "ELITE: +{n1} BOUNTY per level.": "ÉLITE: +{n1} de CARGA por nivel.",
+  "ELITE: +{n1} BOUNTY to the spread per level.": "ÉLITE: +{n1} de CARGA al reparto por nivel.",
+  "ELITE: +{n1} CRITICAL damage per level.": "ÉLITE: +{n1} de daño de CRITICAL por nivel.",
+  "ELITE: +{n1} CRITICAL damage.": "ÉLITE: +{n1} de daño de CRITICAL.",
+  "ELITE: +{n1} CRITICAL range per level.": "ÉLITE: +{n1} de alcance de CRITICAL por nivel.",
+  "ELITE: +{n1} DAMNED per level.": "ÉLITE: +{n1} CONDENADO por nivel.",
+  "ELITE: +{n1} MEMORY per level.": "ÉLITE: +{n1} de MEMORIA por nivel.",
+  "ELITE: +{n1} POISON damage per level.": "ÉLITE: +{n1} de daño de VENENO por nivel.",
+  "ELITE: +{n1} POISON on your CRITICAL per level.": "ÉLITE: +{n1} de VENENO en tu CRITICAL por nivel.",
+  "ELITE: +{n1} POISON per level.": "ÉLITE: +{n1} de VENENO por nivel.",
+  "ELITE: +{n1} SIN per level whenever this happens.": "ÉLITE: +{n1} de PECADO por nivel cada vez que ocurre.",
+  "ELITE: +{n1} free MEMORY or BOUNTY per conversion per level.": "ÉLITE: +{n1} de MEMORIA o CARGA gratis por conversión por nivel.",
+  "ELITE: +{n1} reveal per level.": "ÉLITE: +{n1} revelación por nivel.",
+  "ELITE: +{n1} sell value per level.": "ÉLITE: +{n1} de valor de venta por nivel.",
+  "ELITE: +{n1} to both per level.": "ÉLITE: +{n1} a ambos por nivel.",
+  "ELITE: +{n1} to the multiplier per level.": "ÉLITE: +{n1} al multiplicador por nivel.",
+  "ELITE: +{n1}% BOUNTY per level, rounded up.": "ÉLITE: +{n1}% de CARGA por nivel, redondeado hacia arriba.",
+  "ELITE: +{n1}% SIN per level, rounded up.": "ÉLITE: +{n1}% de PECADO por nivel, redondeado hacia arriba.",
+  "ELITE: +{n1}% SIN per level.": "ÉLITE: +{n1}% de PECADO por nivel.",
+  "ELITE: +{n1}% chance per level, up to {n2}%.": "ÉLITE: +{n1}% de probabilidad por nivel, hasta {n2}%.",
+  "ELITE: +{n1}% converted share per level.": "ÉLITE: +{n1}% de parte convertida por nivel.",
+  "ELITE: +{n1}% payout multiplier per level.": "ÉLITE: +{n1}% al multiplicador de pago por nivel.",
+  "ELITE: +{n1}% per level.": "ÉLITE: +{n1}% por nivel.",
+  "ELITE: -{n1}% SOUL needed per level.": "ÉLITE: -{n1}% de ALMA necesaria por nivel.",
+  "ELITE: at end of round, every STUBBORN DAMNED takes {n1} damage per level.": "ÉLITE: al final de la ronda, cada CONDENADO TERCO recibe {n1} de daño por nivel.",
+  "ELITE: double SIN per level.": "ÉLITE: el doble de PECADO por nivel.",
+  "ELITE: double damage per level.": "ÉLITE: el doble de daño por nivel.",
+  "ELITE: that DAMNED gains +{n1} MEMORY per level before the push.": "ÉLITE: ese CONDENADO gana +{n1} de MEMORIA por nivel antes del empujón.",
+  "ELITE: that DAMNED takes {n1} damage per level.": "ÉLITE: ese CONDENADO recibe {n1} de daño por nivel.",
+  "ELITE: the copied SEAL gets +{n1} ELITE levels per level.": "ÉLITE: el SELLO copiado gana +{n1} niveles ÉLITE por nivel.",
+  "ELITE: the second DAMNED gains +{n1} BOUNTY per level.": "ÉLITE: el segundo CONDENADO gana +{n1} de CARGA por nivel.",
+  "ELITE: x{n1} damage per level, rounded up.": "ÉLITE: x{n1} de daño por nivel, redondeado hacia arriba.",
+  "ELITE: x{n1} max divisor per level.": "ÉLITE: x{n1} al divisor máximo por nivel.",
+  "Each POISON deals {n1} damage at end of round, +{n2} from this SEAL.": "Cada VENENO inflige {n1} de daño al final de la ronda, +{n2} por este SELLO.",
+  "Each POISON deals {n1} damage at end of round.": "Cada VENENO inflige {n1} de daño al final de la ronda.",
+  "Each round, if the previous TARGET was below {n1}, a random non-boss DAMNED's guess becomes {n2}; if it was above {n3}, a random DAMNED's guess becomes {n4}.": "Cada ronda, si el OBJETIVO anterior fue menor que {n1}, el intento de un CONDENADO al azar que no es BOSS pasa a {n2}; si fue mayor que {n3}, el intento de un CONDENADO al azar pasa a {n4}.",
+  "Each round, {n1}% chance to reveal {n2} extra DAMNED.": "Cada ronda, {n1}% de probabilidad de revelar a {n2} CONDENADO extra.",
+  "Every Cursed Chalice you use also adds +{n1} damage to your CRITICAL this round.": "Cada Cáliz Maldito que usas también añade +{n1} de daño a tu CRITICAL esta ronda.",
+  "Every elimination deals damage to every other DAMNED equal to the eliminated DAMNED's BOUNTY, x{n1}.": "Cada eliminación inflige a cada otro CONDENADO un daño igual a la CARGA del eliminado, x{n1}.",
+  "Every elimination deals damage to every other DAMNED equal to the eliminated DAMNED's BOUNTY.": "Cada eliminación inflige a cada otro CONDENADO un daño igual a la CARGA del eliminado.",
+  "Every elimination deals {n1} damage to every other DAMNED.": "Cada eliminación inflige {n1} de daño a cada otro CONDENADO.",
+  "Every elimination deals {n1} damage to the DAMNED adjacent to the eliminated one.": "Cada eliminación inflige {n1} de daño a los CONDENADOS adyacentes al eliminado.",
+  "Every elimination gives each other standing DAMNED +{n1} or +{n2} BOUNTY.": "Cada eliminación da a cada otro CONDENADO en pie +{n1} o +{n2} de CARGA.",
+  "Every elimination gives you {n1}-{n2} ARTIFACTS that sell for {n3} SIN.": "Cada eliminación te da {n1}-{n2} ARTEFACTOS que se venden por {n3} de PECADO.",
+  "Excess MEMORY that would be added to a DAMNED becomes {n1} damage per excess MEMORY to them.": "La MEMORIA sobrante que se añadiría a un CONDENADO se convierte en {n1} de daño para él por cada MEMORIA sobrante.",
+  "Half their max SOUL is dealt as damage spread among the other DAMNED, or to the BOSSES if any are active.": "La mitad de su ALMA máxima se reparte como daño entre los otros CONDENADOS, o va a los BOSS si hay alguno activo.",
+  "Half their max SOUL, x{n1}, is dealt as damage spread among the other DAMNED, or to the BOSSES if any are active.": "La mitad de su ALMA máxima, x{n1}, se reparte como daño entre los otros CONDENADOS, o va a los BOSS si hay alguno activo.",
+  "Hitting CRITICAL gives you +{n1} CRITICAL range, up to +{n2}.": "Hacer CRITICAL te da +{n1} de alcance de CRITICAL, hasta +{n2}.",
+  "If a BOSS is active, this SEAL's damage goes to the BOSS instead.": "Si hay un BOSS activo, el daño de este SELLO va al BOSS.",
+  "If a DAMNED guesses less than {n1} away from their previous guess, they take {n2} damage, or {n3} if it is the same guess.": "Si un CONDENADO hace un intento a menos de {n1} de su intento anterior, recibe {n2} de daño, o {n3} si es el mismo intento.",
+  "If a DAMNED was eliminated last round, reveal {n1} extra DAMNED.": "Si un CONDENADO fue eliminado la ronda anterior, revela a {n1} CONDENADO extra.",
+  "If it is a BOSS, it takes {n1} damage instead.": "Si es un BOSS, recibe {n1} de daño en su lugar.",
+  "If no BOSS is at the table, each revealed DAMNED gives you {n1} SIN.": "Si no hay ningún BOSS en la mesa, cada CONDENADO revelado te da {n1} de PECADO.",
+  "If no DAMNED has POISON, {n1} random DAMNED get {n2} POISON instead.": "Si ningún CONDENADO tiene VENENO, {n1} CONDENADOS al azar reciben {n2} de VENENO en su lugar.",
+  "If the DAMNED you picked with Mummified Lamb this round is revealed this round, they take {n1} damage.": "Si el CONDENADO que elegiste con el Cordero Momificado esta ronda es revelado esta ronda, recibe {n1} de daño.",
+  "If you did not hit CRITICAL last round, your CRITICAL triggers within {n1} of the TARGET.": "Si no hiciste CRITICAL la ronda anterior, tu CRITICAL se activa a {n1} o menos del OBJETIVO.",
+  "If you hit CRITICAL this round, DAMNED take x{n1} damage from all sources next round.": "Si haces CRITICAL esta ronda, los CONDENADOS reciben x{n1} de daño de todas las fuentes la ronda siguiente.",
+  "If your final guess is within {n1} of the TARGET, gain {n2} SIN, +{n3} for every step closer, up to {n4} SIN within {n5}.": "Si tu intento final está a {n1} o menos del OBJETIVO, gana {n2} de PECADO, +{n3} por cada paso más cerca, hasta {n4} de PECADO a {n5}.",
+  "If your guess is exactly the TARGET at reveal (before ARTIFACTS change it), your next CRITICAL deals {n1}% max-SOUL damage instead of {n2}%.": "Si tu intento es exactamente el OBJETIVO al revelar (antes de que los ARTEFACTOS lo cambien), tu próximo CRITICAL inflige un {n1}% del ALMA máxima como daño en vez de un {n2}%.",
+  "If {n1} DAMNED are eliminated in a round, the last one standing is eliminated too.": "Si {n1} CONDENADOS son eliminados en una ronda, el último en pie también es eliminado.",
+  "If {n1} or more DAMNED are eliminated in a round, at end of round the standing DAMNED take x{n2} of all the damage they took that round.": "Si {n1} o más CONDENADOS son eliminados en una ronda, al final de la ronda los CONDENADOS en pie reciben x{n2} de todo el daño que recibieron esa ronda.",
+  "If {n1} or more DAMNED are eliminated in a round, gain {n2} SIN, or {n3} SIN if {n4} of them share a PERSONALITY.": "Si {n1} o más CONDENADOS son eliminados en una ronda, gana {n2} de PECADO, o {n3} de PECADO si {n4} de ellos comparten PERSONALIDAD.",
+  "If {n1} or more DAMNED are eliminated in a round, {n2} damage is split equally among the standing DAMNED, or all of it goes to the BOSS if one is standing.": "Si {n1} o más CONDENADOS son eliminados en una ronda, {n2} de daño se reparte por igual entre los CONDENADOS en pie, o va todo al BOSS si hay uno en pie.",
+  "In a round where you hit CRITICAL, every elimination gives you {n1} extra SIN.": "En una ronda en la que haces CRITICAL, cada eliminación te da {n1} de PECADO extra.",
+  "New non-boss DAMNED have a {n1}% chance to arrive with +{n2} BOUNTY.": "Los nuevos CONDENADOS que no son BOSS tienen un {n1}% de probabilidad de llegar con +{n2} de CARGA.",
+  "On an exact guess, gain {n1} SIN.": "Con un intento exacto, gana {n1} de PECADO.",
+  "Once per DAMNED per round, when they take more than {n1}% of their max SOUL as damage, gain {n2} SIN.": "Una vez por CONDENADO por ronda, cuando recibe más del {n1}% de su ALMA máxima como daño, gana {n2} de PECADO.",
+  "Only when they are eliminated does another DAMNED take their place.": "Solo cuando es eliminado ocupa otro CONDENADO su lugar.",
+  "Pick a DAMNED: they take {n1}% max-SOUL damage, or {n2}% if they are a BOSS.": "Elige a un CONDENADO: recibe un {n1}% de su ALMA máxima como daño, o un {n2}% si es un BOSS.",
+  "Pick a DAMNED; their guess is removed from the TARGET average, but they still take damage.": "Elige a un CONDENADO; su intento se quita de la media del OBJETIVO, pero sigue recibiendo daño.",
+  "Pick {n1} DAMNED.": "Elige a {n1} CONDENADOS.",
+  "Reveal {n1} extra DAMNED each round.": "Revela a {n1} CONDENADO extra cada ronda.",
+  "Revealed DAMNED pay x{n1} BOUNTY SIN when eliminated.": "Los CONDENADOS revelados pagan x{n1} de PECADO de CARGA al ser eliminados.",
+  "STUBBORN DAMNED can only guess up to {n1} away from their previous guess.": "Los CONDENADOS TERCOS solo pueden hacer intentos a {n1} o menos de su intento anterior.",
+  "Shares {n1} SEAL slot with the other Trinity SEALS (the SEAL of God).": "Comparte {n1} hueco de SELLO con los otros SELLOS de la Trinidad (el SELLO de Dios).",
+  "That DAMNED takes {n1} damage.": "Ese CONDENADO recibe {n1} de daño.",
+  "The DAMNED you pick with Inverted Cross also has their guess pushed away from the final TARGET by {n1} per MEMORY they have.": "Al CONDENADO que eliges con la Cruz Invertida también se le aleja el intento del OBJETIVO final en {n1} por cada MEMORIA que tenga.",
+  "The DAMNED you pick with Inverted Cross gains {n1} MEMORY, then has their guess pushed away from the final TARGET by {n2} per MEMORY they have.": "El CONDENADO que eliges con la Cruz Invertida gana {n1} de MEMORIA y luego su intento se aleja del OBJETIVO final en {n2} por cada MEMORIA que tenga.",
+  "The TARGET can go below {n1}.": "El OBJETIVO puede bajar de {n1}.",
+  "The first time a non-boss DAMNED goes above {n1} MEMORY, at end of round they deal {n2} damage to every other DAMNED.": "La primera vez que un CONDENADO que no es BOSS supera {n1} de MEMORIA, al final de la ronda inflige {n2} de daño a cada otro CONDENADO.",
+  "The first time each round the leftmost or rightmost DAMNED is revealed, reveal {n1} more DAMNED.": "La primera vez cada ronda que se revela al CONDENADO de más a la izquierda o de más a la derecha, revela a {n1} CONDENADO más.",
+  "The first, if not a BOSS, takes {n1}% max-SOUL damage.": "El primero, si no es un BOSS, recibe un {n1}% de su ALMA máxima como daño.",
+  "The worst guess penalty hits the {n1} furthest guesses: {n2} damage to the furthest, {n3} to the next {n4}.": "La penalización por peor intento golpea a los {n1} intentos más lejanos: {n2} de daño al más lejano, {n3} a los {n4} siguientes.",
+  "Their BOUNTY goes to the standing DAMNED with the most BOUNTY.": "Su CARGA pasa al CONDENADO en pie con más CARGA.",
+  "These add up.": "Se suman.",
+  "They take {n1} damage per BOUNTY gained this way.": "Reciben {n1} de daño por cada CARGA ganada así.",
+  "This round, whenever you take damage, each DAMNED takes damage equal to the same percent of their max SOUL as you took of yours.": "Esta ronda, cada vez que recibes daño, cada CONDENADO recibe un daño igual al mismo porcentaje de su ALMA máxima que tú perdiste de la tuya.",
+  "Using an ARTIFACT on DAMNED gives each of them +{n1} BOUNTY.": "Usar un ARTEFACTO sobre CONDENADOS da a cada uno +{n1} de CARGA.",
+  "Using {n1} matching ARTIFACTS in a round deals {n2} damage to every DAMNED, once per ARTIFACT type.": "Usar {n1} ARTEFACTOS iguales en una ronda inflige {n2} de daño a cada CONDENADO, una vez por tipo de ARTEFACTO.",
+  "When a DAMNED is eliminated with excess damage, up to twice per round, that excess is split equally among the other standing DAMNED.": "Cuando un CONDENADO es eliminado con daño sobrante, hasta dos veces por ronda, ese sobrante se reparte por igual entre los otros CONDENADOS en pie.",
+  "When a DAMNED is eliminated with excess damage, up to twice per round, that excess, x{n1}, is split equally among the other standing DAMNED.": "Cuando un CONDENADO es eliminado con daño sobrante, hasta dos veces por ronda, ese sobrante, x{n1}, se reparte por igual entre los otros CONDENADOS en pie.",
+  "When a DAMNED is eliminated, each other standing DAMNED with the same PERSONALITY takes {n1} damage.": "Cuando un CONDENADO es eliminado, cada otro CONDENADO en pie con la misma PERSONALIDAD recibe {n1} de daño.",
+  "When a DAMNED with POISON is eliminated, half their POISON (rounded down) spreads randomly to the other DAMNED, BOSSES first.": "Cuando un CONDENADO con VENENO es eliminado, la mitad de su VENENO (redondeado hacia abajo) se reparte al azar entre los otros CONDENADOS, primero los BOSS.",
+  "When a DAMNED with {n1} or less MEMORY is eliminated, gain SIN equal to their MEMORY, x{n2}.": "Cuando un CONDENADO con {n1} o menos de MEMORIA es eliminado, gana PECADO igual a su MEMORIA, x{n2}.",
+  "When a DAMNED with {n1} or less MEMORY is eliminated, gain SIN equal to their MEMORY.": "Cuando un CONDENADO con {n1} o menos de MEMORIA es eliminado, gana PECADO igual a su MEMORIA.",
+  "When a STUBBORN DAMNED is eliminated, every BOSS takes {n1} damage.": "Cuando un CONDENADO TERCO es eliminado, cada BOSS recibe {n1} de daño.",
+  "When a non-boss DAMNED is eliminated, gain extra SIN equal to their MEMORY, x{n1}.": "Cuando un CONDENADO que no es BOSS es eliminado, gana PECADO extra igual a su MEMORIA, x{n1}.",
+  "When a non-boss DAMNED is eliminated, gain extra SIN equal to their MEMORY.": "Cuando un CONDENADO que no es BOSS es eliminado, gana PECADO extra igual a su MEMORIA.",
+  "When you hit CRITICAL, every DAMNED gets {n1} POISON.": "Cuando haces CRITICAL, cada CONDENADO recibe {n1} de VENENO.",
+  "When you press READY, {n1} of {n2} is cast at random for the round: every DAMNED takes their TARGET-difference damage as % of their max SOUL instead of flat damage; or a random DAMNED takes {n3}% max-SOUL damage at end of round; or you deal double damage.": "Cuando pulsas LISTO, se lanza al azar {n1} de {n2} para la ronda: cada CONDENADO recibe su daño por distancia al OBJETIVO como % de su ALMA máxima en vez de daño fijo; o un CONDENADO al azar recibe un {n3}% de su ALMA máxima como daño al final de la ronda; o infliges el doble de daño.",
+  "When you press READY, {n1} of {n2} is cast at random: +{n3} MEMORY to every DAMNED; double {n4} random BOUNTIES; reveal {n5} DAMNED guesses next round; {n6} copies of {n7} ARTIFACT; your guess is CRITICAL; {n8} DAMNED become STUBBORN; the SEAL in the next Devil's Offerings is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or {n9}% chance that the next Devil's Offerings hold a Trinity SEAL you are missing (with all {n10}: heal {n11} SOUL).": "Cuando pulsas LISTO, se lanza al azar {n1} de {n2}: +{n3} de MEMORIA a cada CONDENADO; duplica {n4} CARGAS al azar; revela {n5} intentos de CONDENADOS la ronda siguiente; {n6} copias de {n7} ARTEFACTO; tu intento es CRITICAL; {n8} CONDENADOS se vuelven TERCOS; el SELLO de las próximas Ofrendas del Diablo es ÉLITE; un CONDENADO al azar es eliminado; no recibes daño por distancia al OBJETIVO esta ronda; o {n9}% de probabilidad de que las próximas Ofrendas del Diablo tengan un SELLO de la Trinidad que te falte (con los {n10}: cura {n11} de ALMA).",
+  "When you press READY, {n1} of {n2} is cast at random: double SIN from every source this round; or +{n3} SIN; or {n4} free rerolls until the end of next round.": "Cuando pulsas LISTO, se lanza al azar {n1} de {n2}: el doble de PECADO de cada fuente esta ronda; o +{n3} de PECADO; o {n4} renovaciones gratis hasta el final de la ronda siguiente.",
+  "When you press READY, {n1}% chance that every revealed DAMNED takes {n2} damage per revealed DAMNED.": "Cuando pulsas LISTO, {n1}% de probabilidad de que cada CONDENADO revelado reciba {n2} de daño por cada CONDENADO revelado.",
+  "When you press READY, {n1}% chance to make every PERSONALITY STUBBORN.": "Cuando pulsas LISTO, {n1}% de probabilidad de volver TERCA cada PERSONALIDAD.",
+  "When you press READY, {n1}% chance to multiply every DAMNED's BOUNTY by x{n2}.": "Cuando pulsas LISTO, {n1}% de probabilidad de multiplicar la CARGA de cada CONDENADO por x{n2}.",
+  "When {n1} or more DAMNED make the same guess, each of them takes {n2} damage.": "Cuando {n1} o más CONDENADOS hacen el mismo intento, cada uno recibe {n2} de daño.",
+  "Whenever a DAMNED gains BOUNTY, they get {n1} POISON.": "Cada vez que un CONDENADO gana CARGA, recibe {n1} de VENENO.",
+  "Whenever a SEAL or ARTIFACT changes a DAMNED's PERSONALITY, they take {n1} damage.": "Cada vez que un SELLO o ARTEFACTO cambia la PERSONALIDAD de un CONDENADO, este recibe {n1} de daño.",
+  "Whenever a STUBBORN DAMNED is eliminated, this SEAL gains +{n1} damage, then every non-STUBBORN DAMNED takes its current damage.": "Cada vez que un CONDENADO TERCO es eliminado, este SELLO gana +{n1} de daño y luego cada CONDENADO no TERCO recibe su daño actual.",
+  "Whenever a non-boss DAMNED goes above {n1} MEMORY, this SEAL gains +{n2} damage, then that DAMNED takes its current damage.": "Cada vez que un CONDENADO que no es BOSS supera {n1} de MEMORIA, este SELLO gana +{n2} de daño y luego ese CONDENADO recibe su daño actual.",
+  "Whenever a revealed DAMNED is eliminated, this SEAL gains +{n1} damage, then the adjacent DAMNED take its current damage.": "Cada vez que un CONDENADO revelado es eliminado, este SELLO gana +{n1} de daño y luego los CONDENADOS adyacentes reciben su daño actual.",
+  "Whenever you hit CRITICAL, this SEAL gains +{n1} damage, then your CRITICAL deals its current damage as extra damage.": "Cada vez que haces CRITICAL, este SELLO gana +{n1} de daño y luego tu CRITICAL inflige su daño actual como daño extra.",
+  "Whenever you make a MASSACRE, this SEAL gains +{n1} damage, then every DAMNED takes its current damage at the next end of round.": "Cada vez que haces una MASACRE, este SELLO gana +{n1} de daño y luego cada CONDENADO recibe su daño actual al siguiente final de ronda.",
+  "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price, x{n1}.": "Cada vez que usas un ARTEFACTO, cada CONDENADO recibe un daño igual al precio de ese ARTEFACTO, x{n1}.",
+  "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price.": "Cada vez que usas un ARTEFACTO, cada CONDENADO recibe un daño igual al precio de ese ARTEFACTO.",
+  "You take {n1}% less damage this round, CRITICAL damage included.": "Recibes un {n1}% menos de daño esta ronda, daño de CRITICAL incluido.",
+  "Your CRITICAL deals {n1} damage to every DAMNED instead of {n2}% max-SOUL damage.": "Tu CRITICAL inflige {n1} de daño a cada CONDENADO en vez de un {n2}% del ALMA máxima.",
+  "{n1}% of the damage a revealed DAMNED takes goes to the unrevealed DAMNED, split equally.": "El {n1}% del daño que recibe un CONDENADO revelado va a los CONDENADOS no revelados, repartido por igual.",
+  // more SEAL / ARTIFACT texts (sentences with and, the Moon ARTIFACT texts)
+  "+{n1} CRITICAL range this round, and your CRITICAL deals +{n2} damage ({seal}).": "+{n1} de alcance de CRITICAL esta ronda, y tu CRITICAL inflige +{n2} de daño ({seal}).",
+  "All non-boss DAMNED are bipolar: they have {n1} PERSONALITIES at once and guess the average of both.": "Todos los CONDENADOS que no son BOSS son bipolares: tienen {n1} PERSONALIDADES a la vez y hacen la media de ambas.",
+  "At end of round, DAMNED whose guess is a multiple of {n1} take {n2} damage, of {n3} take {n4}, of {n5} take {n6} and of {n7} take {n8}.": "Al final de la ronda, los CONDENADOS cuyo intento es múltiplo de {n1} reciben {n2} de daño, de {n3} {n4}, de {n5} {n6} y de {n7} {n8}.",
+  "At end of round, STUBBORN DAMNED gain +{n1} extra MEMORY and +{n2} BOUNTY.": "Al final de la ronda, los CONDENADOS TERCOS ganan +{n1} de MEMORIA extra y +{n2} de CARGA.",
+  "At end of round, a DAMNED loses half their BOUNTY and you gain double that as SIN.": "Al final de la ronda, un CONDENADO pierde la mitad de su CARGA y tú ganas el doble en PECADO.",
+  "At end of round, a random DAMNED becomes STUBBORN and every STUBBORN DAMNED takes {n1} damage.": "Al final de la ronda, un CONDENADO al azar se vuelve TERCO y cada CONDENADO TERCO recibe {n1} de daño.",
+  "At end of round, each DAMNED has a {n1}% chance to take {n2} damage and a separate {n3}% chance to take {n4} damage.": "Al final de la ronda, cada CONDENADO tiene un {n1}% de probabilidad de recibir {n2} de daño y otro {n3}% aparte de recibir {n4} de daño.",
+  "At end of round, each DAMNED whose guess is within {n1} of the TARGET takes {n2} damage and gives you {n3} SIN.": "Al final de la ronda, cada CONDENADO cuyo intento está a {n1} o menos del OBJETIVO recibe {n2} de daño y te da {n3} de PECADO.",
+  "At end of round, each revealed DAMNED with a lower guess than yours takes {n1} damage, and each with a higher guess gives you {n2} SIN.": "Al final de la ronda, cada CONDENADO revelado con un intento menor que el tuyo recibe {n1} de daño, y cada uno con uno mayor te da {n2} de PECADO.",
+  "At end of round, every non-boss DAMNED with more than {n1} MEMORY gains +{n2} BOUNTY and takes {n3} damage.": "Al final de la ronda, cada CONDENADO que no es BOSS con más de {n1} de MEMORIA gana +{n2} de CARGA y recibe {n3} de daño.",
+  "At end of round, if every DAMNED adjacent to a BOSS is revealed, that BOSS takes {n1} damage and its guess is revealed next round.": "Al final de la ronda, si cada CONDENADO adyacente a un BOSS está revelado, ese BOSS recibe {n1} de daño y su intento se revela la ronda siguiente.",
+  "At end of round, revealed DAMNED take damage equal to the difference between their guess and yours, x{n1}.": "Al final de la ronda, los CONDENADOS revelados reciben un daño igual a la diferencia entre su intento y el tuyo, x{n1}.",
+  "At end of round, the {n1} DAMNED with the most POISON take {n2} damage, lose {n3} POISON and give {n4} POISON to each adjacent DAMNED.": "Al final de la ronda, los {n1} CONDENADOS con más VENENO reciben {n2} de daño, pierden {n3} de VENENO y dan {n4} de VENENO a cada CONDENADO adyacente.",
+  "At end of round, {n1} DAMNED lose half their BOUNTY and you gain double that as SIN.": "Al final de la ronda, {n1} CONDENADOS pierden la mitad de su CARGA y tú ganas el doble en PECADO.",
+  "ELITE: +{n1}% added BOUNTY and gained SIN per level.": "ÉLITE: +{n1}% a la CARGA añadida y al PECADO ganado por nivel.",
+  "Every elimination spreads {n1} SIN and {n2} MEMORY randomly among the DAMNED of the next round.": "Cada eliminación reparte al azar {n1} de PECADO y {n2} de MEMORIA entre los CONDENADOS de la ronda siguiente.",
+  "Funeral Coin no longer pays you SIN: instead it spreads {n1} to {n2} BOUNTY randomly among the DAMNED, and appears twice as often in Devil's Offerings.": "La Moneda Funeraria ya no te paga PECADO: en su lugar reparte al azar de {n1} a {n2} de CARGA entre los CONDENADOS, y aparece el doble de veces en las Ofrendas del Diablo.",
+  "Half of the MEMORY a DAMNED gains becomes BOUNTY, and half of the BOUNTY they gain becomes MEMORY, rounded down.": "La mitad de la MEMORIA que gana un CONDENADO se convierte en CARGA, y la mitad de la CARGA que gana se convierte en MEMORIA, redondeando hacia abajo.",
+  "If BOSSES are active, all of them take it instead, and BOSS MEMORY is left out of the total.": "Si hay BOSS activos, todos ellos lo reciben en su lugar, y la MEMORIA de los BOSS no cuenta en el total.",
+  "If they are revealed this round, they also take {n1} damage ({seal}).": "Si es revelado esta ronda, también recibe {n1} de daño ({seal}).",
+  "If they had more than {n1} MEMORY, it is split between the adjacent DAMNED; with only {n2} adjacent DAMNED, half goes over and the rest is lost.": "Si tenía más de {n1} de MEMORIA, se reparte entre los CONDENADOS adyacentes; con solo {n2} CONDENADO adyacente, pasa la mitad y el resto se pierde.",
+  "Spread {n1} to {n2} BOUNTY randomly among the DAMNED ({seal}).": "Reparte al azar de {n1} a {n2} de CARGA entre los CONDENADOS ({seal}).",
+  "The first, if not a BOSS, is eliminated.": "El primero, si no es un BOSS, es eliminado.",
+  "The non-boss DAMNED with the most MEMORY gets double SOUL and +{n1} MEMORY at end of round.": "El CONDENADO que no es BOSS con más MEMORIA obtiene el doble de ALMA y +{n1} de MEMORIA al final de la ronda.",
+  "The second overheals by the SOUL the first had left and becomes STUBBORN ({seal}).": "El segundo se sobrecura con el ALMA que le quedaba al primero y se vuelve TERCO ({seal}).",
+  "The second overheals by the SOUL the first had left and becomes STUBBORN, and gains {n1} BOUNTY ({seal}).": "El segundo se sobrecura con el ALMA que le quedaba al primero, se vuelve TERCO y gana {n1} de CARGA ({seal}).",
+  "Their guess is pushed away from the final TARGET by {n1} per MEMORY ({seal}).": "Su intento se aleja del OBJETIVO final en {n1} por cada MEMORIA ({seal}).",
+  "They gain {n1} MEMORY, then their guess is pushed away from the final TARGET by {n2} per MEMORY ({seal}).": "Gana {n1} de MEMORIA y luego su intento se aleja del OBJETIVO final en {n2} por cada MEMORIA ({seal}).",
+  "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left and becomes STUBBORN instead of copying their PERSONALITY.": "El Vial de Sangre elimina en su lugar al primer CONDENADO; el segundo se sobrecura con el ALMA que le quedaba al primero y se vuelve TERCO en vez de copiar su PERSONALIDAD.",
+  "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left, becomes STUBBORN instead of copying their PERSONALITY, and gains {n1} BOUNTY.": "El Vial de Sangre elimina en su lugar al primer CONDENADO; el segundo se sobrecura con el ALMA que le quedaba al primero, se vuelve TERCO en vez de copiar su PERSONALIDAD y gana {n1} de CARGA.",
+  "When a DAMNED is eliminated, half their BOUNTY is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY.": "Cuando un CONDENADO es eliminado, la mitad de su CARGA se añade a cada otro CONDENADO en pie con la misma PERSONALIDAD, y tú ganas PECADO igual a su CARGA.",
+  "When a DAMNED is eliminated, half their BOUNTY, x{n1}, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x{n2}.": "Cuando un CONDENADO es eliminado, la mitad de su CARGA, x{n1}, se añade a cada otro CONDENADO en pie con la misma PERSONALIDAD, y tú ganas PECADO igual a su CARGA, x{n2}.",
+  "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number, and you gain {n2} SIN.": "Cuando un CONDENADO es eliminado, {n1}% de probabilidad de que su sustituto herede su PERSONALIDAD, MEMORIA, nombre y número, y tú ganas {n2} de PECADO.",
+  "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number.": "Cuando un CONDENADO es eliminado, {n1}% de probabilidad de que su sustituto herede su PERSONALIDAD, MEMORIA, nombre y número.",
+  "When you press READY, a random DAMNED becomes STUBBORN and takes {n1} damage.": "Cuando pulsas LISTO, un CONDENADO al azar se vuelve TERCO y recibe {n1} de daño.",
+  "When you press READY, {n1}% chance that every DAMNED's MEMORY rises to the highest MEMORY of a standing non-boss DAMNED, and each takes damage equal to their original MEMORY.": "Cuando pulsas LISTO, {n1}% de probabilidad de que la MEMORIA de cada CONDENADO suba a la MEMORIA más alta de un CONDENADO en pie que no es BOSS, y cada uno reciba un daño igual a su MEMORIA original.",
+  "When you press READY, {n1}% chance to remove all MEMORY and BOUNTY from every DAMNED, then every DAMNED takes damage equal to the total MEMORY and BOUNTY removed.": "Cuando pulsas LISTO, {n1}% de probabilidad de quitar toda la MEMORIA y CARGA a cada CONDENADO; luego cada CONDENADO recibe un daño igual al total de MEMORIA y CARGA quitadas.",
+  "Whenever MEMORY would be added to a DAMNED, add {n1} extra MEMORY and deal {n2} damage to them.": "Cada vez que se añadiría MEMORIA a un CONDENADO, añade {n1} de MEMORIA extra e inflígele {n2} de daño.",
+  "Whenever a DAMNED with {n1} or more BOUNTY is eliminated, the DAMNED with the most SOUL takes {n2} damage and gains +{n3} BOUNTY.": "Cada vez que un CONDENADO con {n1} o más de CARGA es eliminado, el CONDENADO con más ALMA recibe {n2} de daño y gana +{n3} de CARGA.",
+  "Whenever you use an ARTIFACT, {n1}% chance to copy it into your inventory and deal {n2} damage to every DAMNED at end of round.": "Cada vez que usas un ARTEFACTO, {n1}% de probabilidad de copiarlo en tu inventario e infligir {n2} de daño a cada CONDENADO al final de la ronda.",
+  "{n1}% of a BOSS's BOSS BOUNTY becomes regular BOUNTY on that BOSS, and the rest is spread randomly among the other DAMNED as BOUNTY.": "El {n1}% de la CARGA de BOSS de un BOSS se convierte en CARGA normal en ese BOSS, y el resto se reparte al azar entre los otros CONDENADOS como CARGA."
 };
 // other forms of the terms, styled as keywords in texts (descriptionHtml)
 LOCALE_KEYWORDS["es"] = ["PECADOS", "ALMAS", "CONDENADO", "CONDENADA", "CONDENADAS", "OBJETIVOS", "MEMORIAS", "CARGAS", "VENENOS", "MASACRES", "TERCOS", "TERCA", "TERCAS"];
@@ -7400,7 +8012,211 @@ LOCALES["zh-Hans"] = {
   "The host can start the next game with Play Again.": "主机可用“再玩一次”开始下一局。",
   "You are out.": "你出局了。",
   "Watch the table: the last soul standing wins.": "请看牌桌：最后存活的灵魂获胜。",
-  "Waiting for the host...": "等待主机..."
+  "Waiting for the host...": "等待主机...",
+  // SEAL / ARTIFACT texts tidied (Dec 2026)
+  "+{n1} CRITICAL range this round.": "本回合CRITICAL范围+{n1}。",
+  "A round without CRITICAL resets it.": "一回合没有CRITICAL就会重置。",
+  "After that, every ARTIFACT used deals its current damage to every DAMNED.": "此后，每使用一个法器，就对每个罪人造成此印记当前的伤害。",
+  "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "改变性格的效果只改变{n2}种中的{n1}种。",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "回合结束时，罪人每点记忆受到{n1}点伤害，BOSS每点记忆受到{n2}点。",
+  "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "回合结束时，拥有最常见性格的罪人，每有一个该性格的罪人就受到{n1}点伤害。",
+  "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "回合结束时，一名罪人变为最常见的性格。",
+  "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "回合结束时，若一名罪人两侧相邻的罪人性格相同，该罪人受到{n1}点伤害。",
+  "At end of round, a random DAMNED becomes STUBBORN.": "回合结束时，一名随机罪人变为固执者。",
+  "At end of round, a random standing DAMNED takes damage equal to the total MEMORY of all DAMNED at the table, eliminated ones included, x{n1}.": "回合结束时，一名随机在场罪人受到等同桌上所有罪人（含已淘汰者）记忆总和x{n1}的伤害。",
+  "At end of round, a random standing DAMNED takes damage equal to the total MEMORY of all DAMNED at the table, eliminated ones included.": "回合结束时，一名随机在场罪人受到等同桌上所有罪人（含已淘汰者）记忆总和的伤害。",
+  "At end of round, deal {n1} damage to every DAMNED for every {n2} SIN you have.": "回合结束时，你每有{n2}罪孽，就对每个罪人造成{n1}点伤害。",
+  "At end of round, each DAMNED adjacent to a revealed DAMNED takes damage equal to the TARGET-difference damage that revealed DAMNED took this round, worst guess penalty included, x{n1}.": "回合结束时，与已揭示罪人相邻的每个罪人，受到等同该已揭示罪人本回合目标差伤害（含最差猜测惩罚）x{n1}的伤害。",
+  "At end of round, each DAMNED adjacent to a revealed DAMNED takes damage equal to the TARGET-difference damage that revealed DAMNED took this round, worst guess penalty included.": "回合结束时，与已揭示罪人相邻的每个罪人，受到等同该已揭示罪人本回合目标差伤害（含最差猜测惩罚）的伤害。",
+  "At end of round, each DAMNED takes {n1} damage for every other standing DAMNED with the same PERSONALITY.": "回合结束时，每个罪人每有一个同性格的其他在场罪人，就受到{n1}点伤害。",
+  "At end of round, each DAMNED takes {n1} damage for every round they have been at the table.": "回合结束时，每个罪人每在桌上待过一回合，就受到{n1}点伤害。",
+  "At end of round, each revealed DAMNED takes {n1} damage per adjacent revealed DAMNED.": "回合结束时，每个已揭示罪人每有一个相邻的已揭示罪人，就受到{n1}点伤害。",
+  "At end of round, every DAMNED takes damage equal to half the total BOUNTY of the standing DAMNED, x{n1}.": "回合结束时，每个罪人受到等同在场罪人负担总和一半x{n1}的伤害。",
+  "At end of round, every DAMNED takes damage equal to half the total BOUNTY of the standing DAMNED.": "回合结束时，每个罪人受到等同在场罪人负担总和一半的伤害。",
+  "At end of round, every DAMNED takes {n1} divided by a random number from {n2} to {n3} as damage.": "回合结束时，每个罪人受到{n1}除以{n2}到{n3}之间随机数的伤害。",
+  "At end of round, every STUBBORN DAMNED gets {n1} POISON.": "回合结束时，每个固执者罪人获得{n1}毒素。",
+  "At end of round, every non-boss DAMNED with {n1} or less BOUNTY is eliminated without paying you.": "回合结束时，每个负担不超过{n1}的非BOSS罪人被淘汰，且不向你支付。",
+  "At end of round, if the regular BOUNTY of the {n1} DAMNED in the slots (eliminated ones included, BOSS BOUNTY not counted) adds up to more than {n2}, this SEAL gains +{n3} damage, then every standing DAMNED takes its current damage.": "回合结束时，若座位上{n1}名罪人（含已淘汰者，不计BOSS负担）的普通负担总和超过{n2}，此印记伤害+{n3}，然后每个在场罪人受到其当前伤害。",
+  "At end of round, the {n1} DAMNED with the most BOUNTY gain +{n2} BOUNTY.": "回合结束时，负担最多的{n1}名罪人获得+{n2}负担。",
+  "At end of round, {n1} random DAMNED take damage equal to their BOUNTY, x{n2}.": "回合结束时，{n1}名随机罪人受到等同自身负担x{n2}的伤害。",
+  "At end of round, {n1} random DAMNED take damage equal to their BOUNTY.": "回合结束时，{n1}名随机罪人受到等同自身负担的伤害。",
+  "At end of round, {n1}% of the SIN earned this round spreads among the DAMNED, most BOUNTY first.": "回合结束时，本回合获得罪孽的{n1}%分给罪人，负担最多者优先。",
+  "At reveal, add {n1} to the TARGET.": "揭示时，目标加{n1}。",
+  "At reveal, reduce the TARGET by {n1}.": "揭示时，目标减{n1}。",
+  "At reveal, {n1}% chance to get {n2} random temporary ARTIFACTS, usable only this round.": "揭示时，{n1}%概率获得{n2}个随机临时法器，仅限本回合使用。",
+  "At start of round, a random DAMNED gets {n1} POISON per {n2} MEMORY they have, plus {n3}.": "回合开始时，一名随机罪人每有{n2}记忆获得{n1}毒素，再加{n3}。",
+  "At start of round, a random DAMNED gets {n1} POISON per {n2} MEMORY they have.": "回合开始时，一名随机罪人每有{n2}记忆获得{n1}毒素。",
+  "At start of round, a random DAMNED gets {n1} POISON per {n2} max SOUL they have (at least {n3}).": "回合开始时，一名随机罪人每有{n2}最大灵魂获得{n1}毒素（至少{n3}）。",
+  "At start of round, double the BOUNTY of {n1} random DAMNED for this round.": "回合开始时，使{n1}名随机罪人的负担在本回合内翻倍。",
+  "At start of round, every revealed DAMNED gets {n1} POISON.": "回合开始时，每个已揭示罪人获得{n1}毒素。",
+  "At start of round, reveal {n1} DAMNED, even if already revealed.": "回合开始时，揭示{n1}名罪人，即使其已被揭示。",
+  "At start of round, this SEAL gains the effect of a random Goetic SEAL as an ELITE +{n1} SEAL until end of round.": "回合开始时，此印记获得一个随机所罗门印记的效果，作为精英+{n1}印记，直到回合结束。",
+  "At start of round, this SEAL gains the effect of a random Goetic SEAL as an ELITE SEAL until end of round.": "回合开始时，此印记获得一个随机所罗门印记的效果，作为精英印记，直到回合结束。",
+  "Cursed Chalice appears twice as often in Devil's Offerings.": "诅咒圣杯在恶魔献礼中出现的频率翻倍。",
+  "DAMNED with {n1} or less BOUNTY pay x{n2} BOUNTY SIN when eliminated.": "负担不超过{n1}的罪人被淘汰时支付x{n2}负担罪孽。",
+  "DAMNED with {n1} or more MEMORY pay x{n2} BOUNTY SIN when eliminated.": "记忆达到{n1}或以上的罪人被淘汰时支付x{n2}负担罪孽。",
+  "Devil's Offerings has {n1} more ARTIFACT slot.": "恶魔献礼多{n1}个法器栏位。",
+  "ELITE: +{n1} BOUNTY limit per level.": "精英：每级负担上限+{n1}。",
+  "ELITE: +{n1} BOUNTY per level.": "精英：每级负担+{n1}。",
+  "ELITE: +{n1} BOUNTY to the spread per level.": "精英：每级分配的负担+{n1}。",
+  "ELITE: +{n1} CRITICAL damage per level.": "精英：每级CRITICAL伤害+{n1}。",
+  "ELITE: +{n1} CRITICAL damage.": "精英：CRITICAL伤害+{n1}。",
+  "ELITE: +{n1} CRITICAL range per level.": "精英：每级CRITICAL范围+{n1}。",
+  "ELITE: +{n1} DAMNED per level.": "精英：每级+{n1}名罪人。",
+  "ELITE: +{n1} MEMORY per level.": "精英：每级记忆+{n1}。",
+  "ELITE: +{n1} POISON damage per level.": "精英：每级毒素伤害+{n1}。",
+  "ELITE: +{n1} POISON on your CRITICAL per level.": "精英：你的CRITICAL每级多给{n1}毒素。",
+  "ELITE: +{n1} POISON per level.": "精英：每级毒素+{n1}。",
+  "ELITE: +{n1} SIN per level whenever this happens.": "精英：每次发生时，每级获得+{n1}罪孽。",
+  "ELITE: +{n1} free MEMORY or BOUNTY per conversion per level.": "精英：每级每次转换额外免费+{n1}记忆或负担。",
+  "ELITE: +{n1} reveal per level.": "精英：每级多揭示{n1}名。",
+  "ELITE: +{n1} sell value per level.": "精英：每级售价+{n1}。",
+  "ELITE: +{n1} to both per level.": "精英：两者每级各+{n1}。",
+  "ELITE: +{n1} to the multiplier per level.": "精英：每级倍率+{n1}。",
+  "ELITE: +{n1}% BOUNTY per level, rounded up.": "精英：每级负担+{n1}%，向上取整。",
+  "ELITE: +{n1}% SIN per level, rounded up.": "精英：每级罪孽+{n1}%，向上取整。",
+  "ELITE: +{n1}% SIN per level.": "精英：每级罪孽+{n1}%。",
+  "ELITE: +{n1}% chance per level, up to {n2}%.": "精英：每级概率+{n1}%，最高{n2}%。",
+  "ELITE: +{n1}% converted share per level.": "精英：每级转换比例+{n1}%。",
+  "ELITE: +{n1}% payout multiplier per level.": "精英：每级支付倍率+{n1}%。",
+  "ELITE: +{n1}% per level.": "精英：每级+{n1}%。",
+  "ELITE: -{n1}% SOUL needed per level.": "精英：每级所需灵魂-{n1}%。",
+  "ELITE: at end of round, every STUBBORN DAMNED takes {n1} damage per level.": "精英：回合结束时，每个固执者罪人每级受到{n1}点伤害。",
+  "ELITE: double SIN per level.": "精英：每级罪孽翻倍。",
+  "ELITE: double damage per level.": "精英：每级伤害翻倍。",
+  "ELITE: that DAMNED gains +{n1} MEMORY per level before the push.": "精英：该罪人在被推离前每级获得+{n1}记忆。",
+  "ELITE: that DAMNED takes {n1} damage per level.": "精英：该罪人每级受到{n1}点伤害。",
+  "ELITE: the copied SEAL gets +{n1} ELITE levels per level.": "精英：被复制的印记每级+{n1}个精英等级。",
+  "ELITE: the second DAMNED gains +{n1} BOUNTY per level.": "精英：第二名罪人每级获得+{n1}负担。",
+  "ELITE: x{n1} damage per level, rounded up.": "精英：每级伤害x{n1}，向上取整。",
+  "ELITE: x{n1} max divisor per level.": "精英：每级最大除数x{n1}。",
+  "Each POISON deals {n1} damage at end of round, +{n2} from this SEAL.": "每层毒素在回合结束时造成{n1}点伤害，此印记再+{n2}。",
+  "Each POISON deals {n1} damage at end of round.": "每层毒素在回合结束时造成{n1}点伤害。",
+  "Each round, if the previous TARGET was below {n1}, a random non-boss DAMNED's guess becomes {n2}; if it was above {n3}, a random DAMNED's guess becomes {n4}.": "每回合，若上一个目标低于{n1}，一名随机非BOSS罪人的猜测变为{n2}；若高于{n3}，一名随机罪人的猜测变为{n4}。",
+  "Each round, {n1}% chance to reveal {n2} extra DAMNED.": "每回合有{n1}%概率额外揭示{n2}名罪人。",
+  "Every Cursed Chalice you use also adds +{n1} damage to your CRITICAL this round.": "你每使用一个诅咒圣杯，本回合你的CRITICAL伤害也+{n1}。",
+  "Every elimination deals damage to every other DAMNED equal to the eliminated DAMNED's BOUNTY, x{n1}.": "每次淘汰都对其他每个罪人造成等同被淘汰者负担x{n1}的伤害。",
+  "Every elimination deals damage to every other DAMNED equal to the eliminated DAMNED's BOUNTY.": "每次淘汰都对其他每个罪人造成等同被淘汰者负担的伤害。",
+  "Every elimination deals {n1} damage to every other DAMNED.": "每次淘汰都对其他每个罪人造成{n1}点伤害。",
+  "Every elimination deals {n1} damage to the DAMNED adjacent to the eliminated one.": "每次淘汰都对被淘汰者相邻的罪人造成{n1}点伤害。",
+  "Every elimination gives each other standing DAMNED +{n1} or +{n2} BOUNTY.": "每次淘汰使其他每个在场罪人获得+{n1}或+{n2}负担。",
+  "Every elimination gives you {n1}-{n2} ARTIFACTS that sell for {n3} SIN.": "每次淘汰给你{n1}-{n2}个售价{n3}罪孽的法器。",
+  "Excess MEMORY that would be added to a DAMNED becomes {n1} damage per excess MEMORY to them.": "将加给罪人的超额记忆，每点变为对其造成{n1}点伤害。",
+  "Half their max SOUL is dealt as damage spread among the other DAMNED, or to the BOSSES if any are active.": "其最大灵魂的一半作为伤害分给其他罪人；若有BOSS在场，则由BOSS承受。",
+  "Half their max SOUL, x{n1}, is dealt as damage spread among the other DAMNED, or to the BOSSES if any are active.": "其最大灵魂的一半x{n1}作为伤害分给其他罪人；若有BOSS在场，则由BOSS承受。",
+  "Hitting CRITICAL gives you +{n1} CRITICAL range, up to +{n2}.": "打出CRITICAL使你的CRITICAL范围+{n1}，最多+{n2}。",
+  "If a BOSS is active, this SEAL's damage goes to the BOSS instead.": "若有BOSS在场，此印记的伤害改由该BOSS承受。",
+  "If a DAMNED guesses less than {n1} away from their previous guess, they take {n2} damage, or {n3} if it is the same guess.": "若罪人的猜测与其上次猜测相差小于{n1}，受到{n2}点伤害；若完全相同，则受到{n3}点。",
+  "If a DAMNED was eliminated last round, reveal {n1} extra DAMNED.": "若上回合有罪人被淘汰，额外揭示{n1}名罪人。",
+  "If it is a BOSS, it takes {n1} damage instead.": "若其为BOSS，则改为受到{n1}点伤害。",
+  "If no BOSS is at the table, each revealed DAMNED gives you {n1} SIN.": "若桌上没有BOSS，每个已揭示罪人给你{n1}罪孽。",
+  "If no DAMNED has POISON, {n1} random DAMNED get {n2} POISON instead.": "若没有罪人带有毒素，则改为{n1}名随机罪人获得{n2}毒素。",
+  "If the DAMNED you picked with Mummified Lamb this round is revealed this round, they take {n1} damage.": "若你本回合用木乃伊羔羊选中的罪人在本回合被揭示，其受到{n1}点伤害。",
+  "If you did not hit CRITICAL last round, your CRITICAL triggers within {n1} of the TARGET.": "若你上回合没有打出CRITICAL，你的CRITICAL在距目标{n1}以内即可触发。",
+  "If you hit CRITICAL this round, DAMNED take x{n1} damage from all sources next round.": "若你本回合打出CRITICAL，下回合罪人受到所有来源的伤害x{n1}。",
+  "If your final guess is within {n1} of the TARGET, gain {n2} SIN, +{n3} for every step closer, up to {n4} SIN within {n5}.": "若你的最终猜测距目标{n1}以内，获得{n2}罪孽，每靠近一步+{n3}，距离{n5}时最多{n4}罪孽。",
+  "If your guess is exactly the TARGET at reveal (before ARTIFACTS change it), your next CRITICAL deals {n1}% max-SOUL damage instead of {n2}%.": "若揭示时你的猜测恰好等于目标（在法器改变它之前），你的下一次CRITICAL造成最大灵魂{n1}%的伤害，而不是{n2}%。",
+  "If {n1} DAMNED are eliminated in a round, the last one standing is eliminated too.": "若一回合内有{n1}名罪人被淘汰，最后一名在场者也被淘汰。",
+  "If {n1} or more DAMNED are eliminated in a round, at end of round the standing DAMNED take x{n2} of all the damage they took that round.": "若一回合内有{n1}名或以上罪人被淘汰，回合结束时在场罪人受到其本回合所受全部伤害的x{n2}。",
+  "If {n1} or more DAMNED are eliminated in a round, gain {n2} SIN, or {n3} SIN if {n4} of them share a PERSONALITY.": "若一回合内有{n1}名或以上罪人被淘汰，获得{n2}罪孽；若其中{n4}名性格相同，则获得{n3}罪孽。",
+  "If {n1} or more DAMNED are eliminated in a round, {n2} damage is split equally among the standing DAMNED, or all of it goes to the BOSS if one is standing.": "若一回合内有{n1}名或以上罪人被淘汰，{n2}点伤害平均分给在场罪人；若有BOSS在场，则全部由BOSS承受。",
+  "In a round where you hit CRITICAL, every elimination gives you {n1} extra SIN.": "在你打出CRITICAL的回合，每次淘汰额外给你{n1}罪孽。",
+  "New non-boss DAMNED have a {n1}% chance to arrive with +{n2} BOUNTY.": "新的非BOSS罪人有{n1}%概率带着+{n2}负担到来。",
+  "On an exact guess, gain {n1} SIN.": "猜中时，获得{n1}罪孽。",
+  "Once per DAMNED per round, when they take more than {n1}% of their max SOUL as damage, gain {n2} SIN.": "每回合每名罪人限一次：当其受到超过自身最大灵魂{n1}%的伤害时，获得{n2}罪孽。",
+  "Only when they are eliminated does another DAMNED take their place.": "只有当其被淘汰时，才会由另一名罪人取代。",
+  "Pick a DAMNED: they take {n1}% max-SOUL damage, or {n2}% if they are a BOSS.": "选择一名罪人：其受到最大灵魂{n1}%的伤害；若为BOSS则为{n2}%。",
+  "Pick a DAMNED; their guess is removed from the TARGET average, but they still take damage.": "选择一名罪人；其猜测不计入目标平均值，但其仍会受到伤害。",
+  "Pick {n1} DAMNED.": "选择{n1}名罪人。",
+  "Reveal {n1} extra DAMNED each round.": "每回合额外揭示{n1}名罪人。",
+  "Revealed DAMNED pay x{n1} BOUNTY SIN when eliminated.": "已揭示罪人被淘汰时支付x{n1}负担罪孽。",
+  "STUBBORN DAMNED can only guess up to {n1} away from their previous guess.": "固执者罪人的猜测只能与其上次猜测相差最多{n1}。",
+  "Shares {n1} SEAL slot with the other Trinity SEALS (the SEAL of God).": "与其他三位一体印记共用{n1}个印记栏位（神之印）。",
+  "That DAMNED takes {n1} damage.": "该罪人受到{n1}点伤害。",
+  "The DAMNED you pick with Inverted Cross also has their guess pushed away from the final TARGET by {n1} per MEMORY they have.": "你用倒十字架选中的罪人，其猜测还会因其每点记忆被推离最终目标{n1}。",
+  "The DAMNED you pick with Inverted Cross gains {n1} MEMORY, then has their guess pushed away from the final TARGET by {n2} per MEMORY they have.": "你用倒十字架选中的罪人获得{n1}记忆，然后其猜测因其每点记忆被推离最终目标{n2}。",
+  "The TARGET can go below {n1}.": "目标可以低于{n1}。",
+  "The first time a non-boss DAMNED goes above {n1} MEMORY, at end of round they deal {n2} damage to every other DAMNED.": "非BOSS罪人首次记忆超过{n1}时，回合结束时对其他每个罪人造成{n2}点伤害。",
+  "The first time each round the leftmost or rightmost DAMNED is revealed, reveal {n1} more DAMNED.": "每回合最左或最右的罪人首次被揭示时，再揭示{n1}名罪人。",
+  "The first, if not a BOSS, takes {n1}% max-SOUL damage.": "第一名若不是BOSS，受到最大灵魂{n1}%的伤害。",
+  "The worst guess penalty hits the {n1} furthest guesses: {n2} damage to the furthest, {n3} to the next {n4}.": "最差猜测的惩罚打击距离最远的{n1}个猜测：最远者{n2}点伤害，其后{n4}个各{n3}点。",
+  "Their BOUNTY goes to the standing DAMNED with the most BOUNTY.": "其负担转给负担最多的在场罪人。",
+  "These add up.": "这些伤害可叠加。",
+  "They take {n1} damage per BOUNTY gained this way.": "他们每以此获得1点负担，就受到{n1}点伤害。",
+  "This round, whenever you take damage, each DAMNED takes damage equal to the same percent of their max SOUL as you took of yours.": "本回合，你每次受到伤害时，每个罪人受到与你损失比例相同的其自身最大灵魂百分比伤害。",
+  "Using an ARTIFACT on DAMNED gives each of them +{n1} BOUNTY.": "对罪人使用法器时，其中每人获得+{n1}负担。",
+  "Using {n1} matching ARTIFACTS in a round deals {n2} damage to every DAMNED, once per ARTIFACT type.": "一回合内使用{n1}个相同法器，对每个罪人造成{n2}点伤害，每种法器限一次。",
+  "When a DAMNED is eliminated with excess damage, up to twice per round, that excess is split equally among the other standing DAMNED.": "当罪人因超额伤害被淘汰时（每回合最多两次），超出部分平均分给其他在场罪人。",
+  "When a DAMNED is eliminated with excess damage, up to twice per round, that excess, x{n1}, is split equally among the other standing DAMNED.": "当罪人因超额伤害被淘汰时（每回合最多两次），超出部分x{n1}平均分给其他在场罪人。",
+  "When a DAMNED is eliminated, each other standing DAMNED with the same PERSONALITY takes {n1} damage.": "当罪人被淘汰时，其他每个同性格的在场罪人受到{n1}点伤害。",
+  "When a DAMNED with POISON is eliminated, half their POISON (rounded down) spreads randomly to the other DAMNED, BOSSES first.": "带毒素的罪人被淘汰时，其一半毒素（向下取整）随机分给其他罪人，BOSS优先。",
+  "When a DAMNED with {n1} or less MEMORY is eliminated, gain SIN equal to their MEMORY, x{n2}.": "记忆不超过{n1}的罪人被淘汰时，获得等同其记忆x{n2}的罪孽。",
+  "When a DAMNED with {n1} or less MEMORY is eliminated, gain SIN equal to their MEMORY.": "记忆不超过{n1}的罪人被淘汰时，获得等同其记忆的罪孽。",
+  "When a STUBBORN DAMNED is eliminated, every BOSS takes {n1} damage.": "固执者罪人被淘汰时，每个BOSS受到{n1}点伤害。",
+  "When a non-boss DAMNED is eliminated, gain extra SIN equal to their MEMORY, x{n1}.": "非BOSS罪人被淘汰时，额外获得等同其记忆x{n1}的罪孽。",
+  "When a non-boss DAMNED is eliminated, gain extra SIN equal to their MEMORY.": "非BOSS罪人被淘汰时，额外获得等同其记忆的罪孽。",
+  "When you hit CRITICAL, every DAMNED gets {n1} POISON.": "当你打出CRITICAL时，每个罪人获得{n1}毒素。",
+  "When you press READY, {n1} of {n2} is cast at random for the round: every DAMNED takes their TARGET-difference damage as % of their max SOUL instead of flat damage; or a random DAMNED takes {n3}% max-SOUL damage at end of round; or you deal double damage.": "当你按下“就绪”时，本回合随机生效{n2}种之{n1}：每个罪人的目标差伤害改为按其最大灵魂百分比计算，而非固定伤害；或一名随机罪人在回合结束时受到最大灵魂{n3}%的伤害；或你造成双倍伤害。",
+  "When you press READY, {n1} of {n2} is cast at random: +{n3} MEMORY to every DAMNED; double {n4} random BOUNTIES; reveal {n5} DAMNED guesses next round; {n6} copies of {n7} ARTIFACT; your guess is CRITICAL; {n8} DAMNED become STUBBORN; the SEAL in the next Devil's Offerings is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or {n9}% chance that the next Devil's Offerings hold a Trinity SEAL you are missing (with all {n10}: heal {n11} SOUL).": "当你按下“就绪”时，随机生效{n2}种之{n1}：每个罪人记忆+{n3}；{n4}名随机罪人的负担翻倍；下回合揭示{n5}名罪人的猜测；获得{n7}个法器的{n6}份复制；你的猜测为CRITICAL；{n8}名罪人变为固执者；下一次恶魔献礼中的印记为精英；一名随机罪人被淘汰；本回合你不受目标差伤害；或{n9}%概率下一次恶魔献礼出现一个你缺少的三位一体印记（三个齐全{n10}时：回复{n11}灵魂）。",
+  "When you press READY, {n1} of {n2} is cast at random: double SIN from every source this round; or +{n3} SIN; or {n4} free rerolls until the end of next round.": "当你按下“就绪”时，随机生效{n2}种之{n1}：本回合所有来源的罪孽翻倍；或+{n3}罪孽；或{n4}次免费刷新，直到下回合结束。",
+  "When you press READY, {n1}% chance that every revealed DAMNED takes {n2} damage per revealed DAMNED.": "当你按下“就绪”时，有{n1}%概率使每个已揭示罪人每有一个已揭示罪人就受到{n2}点伤害。",
+  "When you press READY, {n1}% chance to make every PERSONALITY STUBBORN.": "当你按下“就绪”时，有{n1}%概率使所有性格变为固执者。",
+  "When you press READY, {n1}% chance to multiply every DAMNED's BOUNTY by x{n2}.": "当你按下“就绪”时，有{n1}%概率使每个罪人的负担x{n2}。",
+  "When {n1} or more DAMNED make the same guess, each of them takes {n2} damage.": "当{n1}名或以上罪人猜测相同时，他们每人受到{n2}点伤害。",
+  "Whenever a DAMNED gains BOUNTY, they get {n1} POISON.": "每当罪人获得负担时，其获得{n1}毒素。",
+  "Whenever a SEAL or ARTIFACT changes a DAMNED's PERSONALITY, they take {n1} damage.": "每当印记或法器改变罪人的性格时，该罪人受到{n1}点伤害。",
+  "Whenever a STUBBORN DAMNED is eliminated, this SEAL gains +{n1} damage, then every non-STUBBORN DAMNED takes its current damage.": "每当固执者罪人被淘汰时，此印记伤害+{n1}，然后每个非固执者罪人受到其当前伤害。",
+  "Whenever a non-boss DAMNED goes above {n1} MEMORY, this SEAL gains +{n2} damage, then that DAMNED takes its current damage.": "每当非BOSS罪人的记忆超过{n1}时，此印记伤害+{n2}，然后该罪人受到其当前伤害。",
+  "Whenever a revealed DAMNED is eliminated, this SEAL gains +{n1} damage, then the adjacent DAMNED take its current damage.": "每当已揭示罪人被淘汰时，此印记伤害+{n1}，然后相邻罪人受到其当前伤害。",
+  "Whenever you hit CRITICAL, this SEAL gains +{n1} damage, then your CRITICAL deals its current damage as extra damage.": "每当你打出CRITICAL时，此印记伤害+{n1}，然后你的CRITICAL额外造成其当前伤害。",
+  "Whenever you make a MASSACRE, this SEAL gains +{n1} damage, then every DAMNED takes its current damage at the next end of round.": "每当你造成屠杀时，此印记伤害+{n1}，然后在下一个回合结束时，每个罪人受到其当前伤害。",
+  "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price, x{n1}.": "每当你使用法器时，每个罪人受到等同该法器价格x{n1}的伤害。",
+  "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price.": "每当你使用法器时，每个罪人受到等同该法器价格的伤害。",
+  "You take {n1}% less damage this round, CRITICAL damage included.": "本回合你受到的伤害减少{n1}%，包括CRITICAL伤害。",
+  "Your CRITICAL deals {n1} damage to every DAMNED instead of {n2}% max-SOUL damage.": "你的CRITICAL对每个罪人造成{n1}点伤害，而不是最大灵魂{n2}%的伤害。",
+  "{n1}% of the damage a revealed DAMNED takes goes to the unrevealed DAMNED, split equally.": "已揭示罪人所受伤害的{n1}%平均转给未揭示的罪人。",
+  // more SEAL / ARTIFACT texts (sentences with and, the Moon ARTIFACT texts)
+  "+{n1} CRITICAL range this round, and your CRITICAL deals +{n2} damage ({seal}).": "本回合CRITICAL范围+{n1}，且你的CRITICAL伤害+{n2}（{seal}）。",
+  "All non-boss DAMNED are bipolar: they have {n1} PERSONALITIES at once and guess the average of both.": "所有非BOSS罪人都是双重人格：同时拥有{n1}种性格，并猜两者的平均值。",
+  "At end of round, DAMNED whose guess is a multiple of {n1} take {n2} damage, of {n3} take {n4}, of {n5} take {n6} and of {n7} take {n8}.": "回合结束时，猜测为{n1}的倍数的罪人受到{n2}点伤害，{n3}的倍数{n4}点，{n5}的倍数{n6}点，{n7}的倍数{n8}点。",
+  "At end of round, STUBBORN DAMNED gain +{n1} extra MEMORY and +{n2} BOUNTY.": "回合结束时，固执者罪人额外获得+{n1}记忆和+{n2}负担。",
+  "At end of round, a DAMNED loses half their BOUNTY and you gain double that as SIN.": "回合结束时，一名罪人失去一半负担，你获得其两倍的罪孽。",
+  "At end of round, a random DAMNED becomes STUBBORN and every STUBBORN DAMNED takes {n1} damage.": "回合结束时，一名随机罪人变为固执者，且每个固执者罪人受到{n1}点伤害。",
+  "At end of round, each DAMNED has a {n1}% chance to take {n2} damage and a separate {n3}% chance to take {n4} damage.": "回合结束时，每个罪人有{n1}%概率受到{n2}点伤害，另有独立的{n3}%概率受到{n4}点伤害。",
+  "At end of round, each DAMNED whose guess is within {n1} of the TARGET takes {n2} damage and gives you {n3} SIN.": "回合结束时，猜测距目标{n1}以内的每个罪人受到{n2}点伤害，并给你{n3}罪孽。",
+  "At end of round, each revealed DAMNED with a lower guess than yours takes {n1} damage, and each with a higher guess gives you {n2} SIN.": "回合结束时，猜测低于你的每个已揭示罪人受到{n1}点伤害，猜测高于你的每人给你{n2}罪孽。",
+  "At end of round, every non-boss DAMNED with more than {n1} MEMORY gains +{n2} BOUNTY and takes {n3} damage.": "回合结束时，记忆超过{n1}的每个非BOSS罪人获得+{n2}负担并受到{n3}点伤害。",
+  "At end of round, if every DAMNED adjacent to a BOSS is revealed, that BOSS takes {n1} damage and its guess is revealed next round.": "回合结束时，若与某BOSS相邻的罪人都已被揭示，该BOSS受到{n1}点伤害，且其猜测在下回合被揭示。",
+  "At end of round, revealed DAMNED take damage equal to the difference between their guess and yours, x{n1}.": "回合结束时，已揭示罪人受到等同其猜测与你猜测之差x{n1}的伤害。",
+  "At end of round, the {n1} DAMNED with the most POISON take {n2} damage, lose {n3} POISON and give {n4} POISON to each adjacent DAMNED.": "回合结束时，毒素最多的{n1}名罪人受到{n2}点伤害，失去{n3}毒素，并给每个相邻罪人{n4}毒素。",
+  "At end of round, {n1} DAMNED lose half their BOUNTY and you gain double that as SIN.": "回合结束时，{n1}名罪人失去一半负担，你获得其两倍的罪孽。",
+  "ELITE: +{n1}% added BOUNTY and gained SIN per level.": "精英：每级增加的负担和获得的罪孽+{n1}%。",
+  "Every elimination spreads {n1} SIN and {n2} MEMORY randomly among the DAMNED of the next round.": "每次淘汰将{n1}罪孽和{n2}记忆随机分给下回合的罪人。",
+  "Funeral Coin no longer pays you SIN: instead it spreads {n1} to {n2} BOUNTY randomly among the DAMNED, and appears twice as often in Devil's Offerings.": "葬礼硬币不再给你罪孽，而是将{n1}到{n2}负担随机分给罪人，且在恶魔献礼中出现的频率翻倍。",
+  "Half of the MEMORY a DAMNED gains becomes BOUNTY, and half of the BOUNTY they gain becomes MEMORY, rounded down.": "罪人获得的记忆有一半变为负担，获得的负担有一半变为记忆，向下取整。",
+  "If BOSSES are active, all of them take it instead, and BOSS MEMORY is left out of the total.": "若有BOSS在场，改为由所有BOSS承受，且总和不计BOSS的记忆。",
+  "If they are revealed this round, they also take {n1} damage ({seal}).": "若其本回合被揭示，还会受到{n1}点伤害（{seal}）。",
+  "If they had more than {n1} MEMORY, it is split between the adjacent DAMNED; with only {n2} adjacent DAMNED, half goes over and the rest is lost.": "若其记忆超过{n1}，则分给相邻罪人；若只有{n2}名相邻罪人，只转移一半，其余损失。",
+  "Spread {n1} to {n2} BOUNTY randomly among the DAMNED ({seal}).": "将{n1}到{n2}负担随机分给罪人（{seal}）。",
+  "The first, if not a BOSS, is eliminated.": "第一名若不是BOSS，则被淘汰。",
+  "The non-boss DAMNED with the most MEMORY gets double SOUL and +{n1} MEMORY at end of round.": "记忆最多的非BOSS罪人获得双倍灵魂，并在回合结束时获得+{n1}记忆。",
+  "The second overheals by the SOUL the first had left and becomes STUBBORN ({seal}).": "第二名获得第一名剩余灵魂的超额治疗并变为固执者（{seal}）。",
+  "The second overheals by the SOUL the first had left and becomes STUBBORN, and gains {n1} BOUNTY ({seal}).": "第二名获得第一名剩余灵魂的超额治疗，变为固执者，并获得{n1}负担（{seal}）。",
+  "Their guess is pushed away from the final TARGET by {n1} per MEMORY ({seal}).": "其猜测因每点记忆被推离最终目标{n1}（{seal}）。",
+  "They gain {n1} MEMORY, then their guess is pushed away from the final TARGET by {n2} per MEMORY ({seal}).": "其获得{n1}记忆，然后其猜测因每点记忆被推离最终目标{n2}（{seal}）。",
+  "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left and becomes STUBBORN instead of copying their PERSONALITY.": "血之小瓶改为淘汰第一名罪人；第二名获得第一名剩余灵魂的超额治疗，并变为固执者，而不是复制其性格。",
+  "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left, becomes STUBBORN instead of copying their PERSONALITY, and gains {n1} BOUNTY.": "血之小瓶改为淘汰第一名罪人；第二名获得第一名剩余灵魂的超额治疗，变为固执者而不是复制其性格，并获得{n1}负担。",
+  "When a DAMNED is eliminated, half their BOUNTY is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY.": "当罪人被淘汰时，其一半负担加给其他每个同性格的在场罪人，你获得等同其负担的罪孽。",
+  "When a DAMNED is eliminated, half their BOUNTY, x{n1}, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x{n2}.": "当罪人被淘汰时，其一半负担x{n1}加给其他每个同性格的在场罪人，你获得等同其负担x{n2}的罪孽。",
+  "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number, and you gain {n2} SIN.": "当罪人被淘汰时，有{n1}%概率其替补继承其性格、记忆、名字和编号，且你获得{n2}罪孽。",
+  "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number.": "当罪人被淘汰时，有{n1}%概率其替补继承其性格、记忆、名字和编号。",
+  "When you press READY, a random DAMNED becomes STUBBORN and takes {n1} damage.": "当你按下“就绪”时，一名随机罪人变为固执者，并受到{n1}点伤害。",
+  "When you press READY, {n1}% chance that every DAMNED's MEMORY rises to the highest MEMORY of a standing non-boss DAMNED, and each takes damage equal to their original MEMORY.": "当你按下“就绪”时，有{n1}%概率使每个罪人的记忆升至在场非BOSS罪人中的最高记忆，且每人受到等同其原有记忆的伤害。",
+  "When you press READY, {n1}% chance to remove all MEMORY and BOUNTY from every DAMNED, then every DAMNED takes damage equal to the total MEMORY and BOUNTY removed.": "当你按下“就绪”时，有{n1}%概率移除每个罪人的全部记忆和负担，然后每个罪人受到等同被移除记忆和负担总和的伤害。",
+  "Whenever MEMORY would be added to a DAMNED, add {n1} extra MEMORY and deal {n2} damage to them.": "每当罪人将获得记忆时，额外加{n1}记忆，并对其造成{n2}点伤害。",
+  "Whenever a DAMNED with {n1} or more BOUNTY is eliminated, the DAMNED with the most SOUL takes {n2} damage and gains +{n3} BOUNTY.": "每当负担达到{n1}或以上的罪人被淘汰时，灵魂最多的罪人受到{n2}点伤害并获得+{n3}负担。",
+  "Whenever you use an ARTIFACT, {n1}% chance to copy it into your inventory and deal {n2} damage to every DAMNED at end of round.": "每当你使用法器时，有{n1}%概率将其复制到你的物品栏，并在回合结束时对每个罪人造成{n2}点伤害。",
+  "{n1}% of a BOSS's BOSS BOUNTY becomes regular BOUNTY on that BOSS, and the rest is spread randomly among the other DAMNED as BOUNTY.": "BOSS的BOSS负担中{n1}%变为其身上的普通负担，其余作为负担随机分给其他罪人。"
 };
 // Vendored: qrcode-generator 2.0.4 (npm), MIT license, Copyright (c) 2009 Kazuhiko Arase. Only the global
 // `qrcode` is used (the PvP lobby's join code, pvpQrSvg in 08-pvp.js); the module wrapper at the end was left out.
@@ -10085,15 +10901,14 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Vassago",
     price: 13,
-    description:
-      "New non-boss DAMNED arrive with 3 MEMORY. The first time a non-boss DAMNED goes above 6 MEMORY, at end of round it deals 10 damage to every other DAMNED. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "New non-boss DAMNED arrive with 3 MEMORY. The first time a non-boss DAMNED goes above 6 MEMORY, at end of round they deal 10 damage to every other DAMNED. ELITE: x1.5 damage per level, rounded up."
   },
   p2: {
     id: "p2",
     type: "passive",
     name: "Seal of Paimon",
     price: 15,
-    description: "If your final guess is close to the TARGET, gain ladder SIN: 1 at +/-5, +1 per step closer, up to 5 at +/-1. On exact TARGET, gain 10 SIN. ELITE doubles all SIN gained."
+    description: "If your final guess is within 5 of the TARGET, gain 1 SIN, +1 for every step closer, up to 5 SIN within 1. On an exact guess, gain 10 SIN. ELITE: double SIN per level."
   },
   p3: {
     id: "p3",
@@ -10121,14 +10936,14 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Orias",
     price: 13,
-    description: "If you did not hit CRITICAL last round, your CRITICAL hit triggers when your guess is within 2 of the right integer. Hitting CRITICAL turns this off for the next round. ELITE widens the CRITICAL range by +1 each level."
+    description: "If you did not hit CRITICAL last round, your CRITICAL triggers within 2 of the TARGET. Hitting CRITICAL turns this off for the next round. ELITE: +1 CRITICAL range per level."
   },
   p7: {
     id: "p7",
     type: "passive",
     name: "Seal of Glasya-Labolas",
     price: 12,
-    description: "When you hit CRITICAL, it deals 15 damage to everyone else. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Your CRITICAL deals 15 damage to every DAMNED instead of 10% max-SOUL damage. ELITE: x1.5 damage per level, rounded up."
   },
   p8: {
     id: "p8",
@@ -10142,7 +10957,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Marbas",
     price: 12,
-    description: "Every DAMNED elimination spreads 3 SIN and 3 MEMORY randomly among the DAMNED of the next round. ELITE increases only the SIN spread by +20%."
+    description: "Every elimination spreads 3 SIN and 3 MEMORY randomly among the DAMNED of the next round. ELITE: +20% SIN per level."
   },
   p10: {
     id: "p10",
@@ -10156,50 +10971,49 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Valefor",
     price: 12,
-    description: "Every time a DAMNED is eliminated you get 1-2 ARTIFACTS with 0 sell value. ELITE increases the sell value of the ARTIFACTS by 2 SIN per ELITE level."
+    description: "Every elimination gives you 1-2 ARTIFACTS that sell for 0 SIN. ELITE: +2 sell value per level."
   },
   p12: {
     id: "p12",
     type: "passive",
     name: "Seal of Belial",
     price: 11,
-    description: "At end of round, for every 10 SIN you have, deal 2 damage to every DAMNED. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, deal 2 damage to every DAMNED for every 10 SIN you have. ELITE: x1.5 damage per level, rounded up."
   },
   p13: {
     id: "p13",
     type: "passive",
     name: "Seal of Bune",
     price: 14,
-    description: "If two or more DAMNED are eliminated in a round, gain 8 SIN. If two or more with the same personality were eliminated, gain 16 SIN. ELITE increases the payout by +20%."
+    description: "If 2 or more DAMNED are eliminated in a round, gain 8 SIN, or 16 SIN if 2 of them share a PERSONALITY. ELITE: +20% SIN per level, rounded up."
   },
   p14: {
     id: "p14",
     type: "passive",
     name: "Seal of Leraje",
     price: 12,
-    description: "When you hit READY, change a random DAMNED's personality to STUBBORN and deal 20 damage to them. ELITE increases the damage dealt by 1.5 times each level."
+    description: "When you press READY, a random DAMNED becomes STUBBORN and takes 20 damage. ELITE: x1.5 damage per level, rounded up."
   },
   p15: {
     id: "p15",
     type: "passive",
     name: "Seal of Bathin",
     price: 11,
-    description:
-      "Whenever MEMORY would be added to a DAMNED, add +1 extra MEMORY and deal 3 damage to that DAMNED. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Whenever MEMORY would be added to a DAMNED, add 1 extra MEMORY and deal 3 damage to them. ELITE: x1.5 damage per level, rounded up."
   },
   p16: {
     id: "p16",
     type: "passive",
     name: "Seal of Bael",
     price: 10,
-    description: "If a DAMNED's guess is less than 5 away from their previous guess, they take 10 damage. If it is exactly the same, they take 30 damage. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "If a DAMNED guesses less than 5 away from their previous guess, they take 10 damage, or 30 if it is the same guess. ELITE: x1.5 damage per level, rounded up."
   },
   p17: {
     id: "p17",
     type: "passive",
     name: "Seal of Dantalion",
     price: 15,
-    description: "At end of round, deal damage equal to the total MEMORY of all DAMNED on the board, including dead ones, to one random living DAMNED. If any BOSSES are active, hit all active BOSSES instead and exclude BOSS MEMORY from the sum. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, a random standing DAMNED takes damage equal to the total MEMORY of all DAMNED at the table, eliminated ones included. If BOSSES are active, all of them take it instead, and BOSS MEMORY is left out of the total. ELITE: x1.5 damage per level, rounded up."
   },
   p18: {
     id: "p18",
@@ -10213,14 +11027,14 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Sabnock",
     price: 13,
-    description: "Every time a DAMNED dies, deal 5 damage to every other DAMNED. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Every elimination deals 5 damage to every other DAMNED. ELITE: x1.5 damage per level, rounded up."
   },
   p20: {
     id: "p20",
     type: "passive",
     name: "Seal of Haagenti",
     price: 12,
-    description: "Devil's Offerings has one more ARTIFACT slot. Whenever you use an ARTIFACT, all DAMNED take damage equal to that ARTIFACT's purchase cost. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Devil's Offerings has 1 more ARTIFACT slot. Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price. ELITE: x1.5 damage per level, rounded up."
   },
   p21: {
     id: "p21",
@@ -10241,7 +11055,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Seere",
     price: 10,
-    description: "New non-boss DAMNED have a 33% chance to spawn with +6 BOUNTY. ELITE increases the spawn chance by +20% each level, capped at 100%."
+    description: "New non-boss DAMNED have a 33% chance to arrive with +6 BOUNTY. ELITE: +20% chance per level, up to 100%."
   },
   p24: {
     id: "p24",
@@ -10262,7 +11076,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Amdusias",
     price: 14,
-    description: "Once per ARTIFACT type each round, when you use two matching ARTIFACTS, deal 30 damage to all DAMNED. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Using 2 matching ARTIFACTS in a round deals 30 damage to every DAMNED, once per ARTIFACT type. ELITE: x1.5 damage per level, rounded up."
   },
   p27: {
     id: "p27",
@@ -10290,42 +11104,42 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Andrealphus",
     price: 9,
-    description: "Every time a DAMNED is eliminated, deal 10 damage to the DAMNED on its left and right. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Every elimination deals 10 damage to the DAMNED adjacent to the eliminated one. ELITE: x1.5 damage per level, rounded up."
   },
   p31: {
     id: "p31",
     type: "passive",
     name: "Seal of Murmur",
     price: 14,
-    description: "At end of round, two random DAMNED take damage equal to their BOUNTY. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, 2 random DAMNED take damage equal to their BOUNTY. ELITE: x1.5 damage per level, rounded up."
   },
   p32: {
     id: "p32",
     type: "passive",
     name: "Seal of Foras",
     price: 14,
-    description: "Every time a DAMNED dies, all other DAMNED gain +1 or +2 BOUNTY. ELITE increases the BOUNTY gain by +20% each level, rounded up."
+    description: "Every elimination gives each other standing DAMNED +1 or +2 BOUNTY. ELITE: +20% BOUNTY per level, rounded up."
   },
   p33: {
     id: "p33",
     type: "passive",
     name: "Seal of Marchosias",
     price: 17,
-    description: "Every time a DAMNED is eliminated, all other DAMNED take damage equal to that DAMNED's BOUNTY. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Every elimination deals damage to every other DAMNED equal to the eliminated DAMNED's BOUNTY. ELITE: x1.5 damage per level, rounded up."
   },
   p34: {
     id: "p34",
     type: "passive",
     name: "Seal of Gremory",
     price: 16,
-    description: "Whenever a DAMNED with 6 or more BOUNTY dies, deal 10 damage to the highest-SOUL enemy and give it +1 BOUNTY. ELITE multiplies the damage by x1.5 and increases the BOUNTY gain by +20%."
+    description: "Whenever a DAMNED with 6 or more BOUNTY is eliminated, the DAMNED with the most SOUL takes 10 damage and gains +1 BOUNTY. ELITE: x1.5 damage and +20% BOUNTY per level, rounded up."
   },
   p35: {
     id: "p35",
     type: "passive",
     name: "Seal of Forneus",
     price: 15,
-    description: "At end of round, the three highest BOUNTY DAMNED gain +1 BOUNTY. ELITE levels add +1 BOUNTY."
+    description: "At end of round, the 3 DAMNED with the most BOUNTY gain +1 BOUNTY. ELITE: +1 BOUNTY per level."
   },
   p36: {
     id: "p36",
@@ -10360,7 +11174,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Focalor",
     price: 14,
-    description: "At end of round, deal half the total BOUNTY of living DAMNED to every enemy. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, every DAMNED takes damage equal to half the total BOUNTY of the standing DAMNED. ELITE: x1.5 damage per level, rounded up."
   },
   p41: {
     id: "p41",
@@ -10374,8 +11188,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Stolas",
     price: 13,
-    description:
-      "When a DAMNED with 3 or less MEMORY dies, gain SIN equal to its MEMORY. If it had more than 3 MEMORY, split its MEMORY between the DAMNED on its left and right; with only one side, only half is transferred and the rest is lost. ELITE increases only the low-MEMORY SIN payout by +20%."
+    description: "When a DAMNED with 3 or less MEMORY is eliminated, gain SIN equal to their MEMORY. If they had more than 3 MEMORY, it is split between the adjacent DAMNED; with only 1 adjacent DAMNED, half goes over and the rest is lost. ELITE: +20% SIN per level."
   },
   p43: {
     id: "p43",
@@ -10389,50 +11202,49 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Andromalius",
     price: 15,
-    description: "At end of round, any non-boss DAMNED with 2 or less BOUNTY is eliminated. Its SIN goes to the living DAMNED with the highest BOUNTY. ELITE increases the BOUNTY limit by +1 each level."
+    description: "At end of round, every non-boss DAMNED with 2 or less BOUNTY is eliminated without paying you. Their BOUNTY goes to the standing DAMNED with the most BOUNTY. ELITE: +1 BOUNTY limit per level."
   },
   p45: {
     id: "p45",
     type: "passive",
     name: "Seal of Crocell",
     price: 11,
-    description: "DAMNED with 3 or less BOUNTY pay double BOUNTY SIN when eliminated. ELITE increases the payout multiplier by +20% each level."
+    description: "DAMNED with 3 or less BOUNTY pay double BOUNTY SIN when eliminated. ELITE: +20% payout multiplier per level."
   },
   p46: {
     id: "p46",
     type: "passive",
     name: "Seal of Barbatos",
     price: 12,
-    description:
-      "When 2 or more DAMNED have the same guess, each of them takes 20 damage. A DAMNED with the same guess as you takes it too. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "When 2 or more DAMNED make the same guess, each of them takes 20 damage. A DAMNED with the same guess as you takes it too. ELITE: x1.5 damage per level, rounded up."
   },
   p47: {
     id: "p47",
     type: "passive",
     name: "Seal of Ronove",
     price: 11,
-    description: "At end of round, a DAMNED loses half its BOUNTY and you gain double the SIN removed. ELITE adds one more DAMNED target each level."
+    description: "At end of round, a DAMNED loses half their BOUNTY and you gain double that as SIN. ELITE: +1 DAMNED per level."
   },
   p48: {
     id: "p48",
     type: "passive",
     name: "Seal of Cimejes",
     price: 11,
-    description: "At start of round, double a random DAMNED's BOUNTY for 1 round. ELITE levels double one extra random DAMNED."
+    description: "At start of round, double the BOUNTY of 1 random DAMNED for this round. ELITE: +1 DAMNED per level."
   },
   p49: {
     id: "p49",
     type: "passive",
     name: "Seal of Phenex",
     price: 16,
-    description: "Using an ARTIFACT that targets one or more DAMNED increases those DAMNED's BOUNTY by 3. ELITE increases the BOUNTY gain by +20% each level, rounded up."
+    description: "Using an ARTIFACT on DAMNED gives each of them +3 BOUNTY. ELITE: +20% BOUNTY per level, rounded up."
   },
   p50: {
     id: "p50",
     type: "passive",
     name: "Seal of Agares",
     price: 14,
-    description: "At end of round, 20% of SIN earned this round spreads among DAMNED, prioritizing highest BOUNTY. DAMNED take 5 damage per BOUNTY gained from this SEAL. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, 20% of the SIN earned this round spreads among the DAMNED, most BOUNTY first. They take 5 damage per BOUNTY gained this way. ELITE: x1.5 damage per level, rounded up."
   },
   p51: {
     id: "p51",
@@ -10446,21 +11258,21 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Decarabia",
     price: 12,
-    description: "At end of round, DAMNED take 3 damage per MEMORY. BOSSES take 1 damage per MEMORY instead. ELITE multiplies both per-MEMORY damage values by x1.5 each level, rounded up."
+    description: "At end of round, DAMNED take 3 damage per MEMORY, BOSSES 1 per MEMORY. ELITE: x1.5 damage per level, rounded up."
   },
   p53: {
     id: "p53",
     type: "passive",
     name: "Seal of Samigina",
     price: 11,
-    description: "When a non-boss DAMNED is eliminated, gain bonus SIN equal to its MEMORY. ELITE increases this SIN payout by +20% each level."
+    description: "When a non-boss DAMNED is eliminated, gain extra SIN equal to their MEMORY. ELITE: +20% SIN per level."
   },
   p54: {
     id: "p54",
     type: "passive",
     name: "Seal of Zepar",
     price: 12,
-    description: "If your guess is as close to the TARGET as a BOSS's guess or closer, that BOSS's guess is revealed next round. At end of round, revealed DAMNED take damage equal to the difference between their guess and yours. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "If your guess is as close to the TARGET as a BOSS's guess or closer, that BOSS's guess is revealed next round. At end of round, revealed DAMNED take damage equal to the difference between their guess and yours. ELITE: x1.5 damage per level, rounded up."
   },
   p55: {
     id: "p55",
@@ -10482,40 +11294,35 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Balam",
     price: 14,
-    description:
-      "When you press READY, every non-boss DAMNED with 15+ MEMORY and 15+ BOUNTY is eliminated. Half its max SOUL becomes damage spread to other DAMNED; if BOSSES are active, BOSSES take the damage. ELITE multiplies the collapse damage by x1.5 each level, rounded up."
+    description: "When you press READY, every non-boss DAMNED with 15+ MEMORY and 15+ BOUNTY is eliminated. Half their max SOUL is dealt as damage spread among the other DAMNED, or to the BOSSES if any are active. ELITE: x1.5 damage per level, rounded up."
   },
   p58: {
     id: "p58",
     type: "passive",
     name: "Seal of Ipos",
     price: 13,
-    description:
-      "The worst guess penalty hits the 3 furthest guesses. The furthest takes 20 damage, the next two take 10. ELITE multiplies both damage values by x1.5 each level, rounded up."
+    description: "The worst guess penalty hits the 3 furthest guesses: 20 damage to the furthest, 10 to the next 2. ELITE: x1.5 damage per level, rounded up."
   },
   p59: {
     id: "p59",
     type: "passive",
     name: "Seal of Amon",
     price: 12,
-    description:
-      "Reveal one extra DAMNED each round. Revealed DAMNED gain +2 BOUNTY and +2 MEMORY, and the gains stay even if they are not revealed next round. ELITE adds +1 BOUNTY to the reveal reward."
+    description: "Reveal 1 extra DAMNED each round. Revealed DAMNED gain +2 BOUNTY and +2 MEMORY permanently. ELITE: +1 BOUNTY per level."
   },
   p60: {
     id: "p60",
     type: "passive",
     name: "Seal of Gaap",
     price: 14,
-    description:
-      "Whenever you use an ARTIFACT, 50% chance to create a copy of it in your inventory and deal 5 damage to every DAMNED. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Whenever you use an ARTIFACT, 50% chance to copy it into your inventory and deal 5 damage to every DAMNED at end of round. ELITE: x1.5 damage per level, rounded up."
   },
   p61: {
     id: "p61",
     type: "passive",
     name: "Seal of Vepar",
     price: 13,
-    description:
-      "The first time each round the leftmost or rightmost DAMNED is revealed, reveal one more DAMNED. At end of round, each revealed DAMNED takes 8 damage for every adjacent revealed DAMNED. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "The first time each round the leftmost or rightmost DAMNED is revealed, reveal 1 more DAMNED. At end of round, each revealed DAMNED takes 8 damage per adjacent revealed DAMNED. ELITE: x1.5 damage per level, rounded up."
   },
   p62: {
     id: "p62",
@@ -10529,23 +11336,21 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Vual",
     price: 10,
-    description: "15% of the damage a revealed DAMNED takes is redirected to the DAMNED that are not revealed, split equally. If a BOSS is active, revealed or not, it takes all of it instead. ELITE redirects +5% more each level."
+    description: "15% of the damage a revealed DAMNED takes goes to the unrevealed DAMNED, split equally. If a BOSS is active, revealed or not, it takes all of it instead. ELITE: +5% per level."
   },
   p64: {
     id: "p64",
     type: "passive",
     name: "Seal of Vine",
     price: 10,
-    description:
-      "Each round, 50% chance to reveal one extra DAMNED. Revealed DAMNED pay double BOUNTY SIN when eliminated. ELITE raises the payout multiplier by +20%."
+    description: "Each round, 50% chance to reveal 1 extra DAMNED. Revealed DAMNED pay double BOUNTY SIN when eliminated. ELITE: +20% payout multiplier per level."
   },
   p65: {
     id: "p65",
     type: "passive",
     name: "Seal of Naberius",
     price: 12,
-    description:
-      "BOSS guesses can be revealed. At end of round, each revealed DAMNED with a guess lower than yours takes 15 damage, and each with a guess higher than yours gives you 2 SIN. ELITE multiplies only the damage by x1.5 each level, rounded up."
+    description: "BOSS guesses can be revealed. At end of round, each revealed DAMNED with a lower guess than yours takes 15 damage, and each with a higher guess gives you 2 SIN. ELITE: x1.5 damage per level, rounded up."
   },
   p66: {
     id: "p66",
@@ -10559,15 +11364,14 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Caim",
     price: 11,
-    description: "DAMNED with 8 or more MEMORY pay double BOUNTY SIN when eliminated. ELITE increases the payout multiplier by +20%."
+    description: "DAMNED with 8 or more MEMORY pay double BOUNTY SIN when eliminated. ELITE: +20% payout multiplier per level."
   },
   p68: {
     id: "p68",
     type: "passive",
     name: "Seal of Vapula",
     price: 13,
-    description:
-      "At end of round, every non-BOSS DAMNED with more than 8 MEMORY gains +1 BOUNTY and takes 10 damage. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, every non-boss DAMNED with more than 8 MEMORY gains +1 BOUNTY and takes 10 damage. ELITE: x1.5 damage per level, rounded up."
   },
   p69: {
     id: "p69",
@@ -10584,80 +11388,77 @@ const ITEMS = {
     type: "passive",
     name: "First Pentacle of the Moon",
     price: 13,
-    description:
-      "Sacrificial Dagger deals 10 extra flat damage and appears twice as often in Devil's Offerings. ELITE multiplies the flat damage by x1.5 each level, rounded up."
+    description: "Sacrificial Dagger deals 10 extra flat damage and appears twice as often in Devil's Offerings. ELITE: x1.5 damage per level, rounded up."
   },
   p71: {
     id: "p71",
     type: "passive",
     name: "Seal of Sallos",
     price: 14,
-    description:
-      "If 3 or more DAMNED are eliminated in one round, deal 20 damage split equally among the DAMNED that remain. If a BOSS is alive, all of it goes to the BOSS instead. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "If 3 or more DAMNED are eliminated in a round, 20 damage is split equally among the standing DAMNED, or all of it goes to the BOSS if one is standing. ELITE: x1.5 damage per level, rounded up."
   },
   p72: {
     id: "p72",
     type: "passive",
     name: "Seal of Furcas",
     price: 11,
-    description:
-      "Every round, if the previous TARGET was below 40, one random non-boss DAMNED guess becomes 100. If it was above 40, one random DAMNED guess becomes 0. ELITE deals 5 damage per level to the selected DAMNED."
+    description: "Each round, if the previous TARGET was below 40, a random non-boss DAMNED's guess becomes 100; if it was above 40, a random DAMNED's guess becomes 0. ELITE: that DAMNED takes 5 damage per level."
   },
   p73: {
     id: "p73",
     type: "passive",
     name: "Seal of Asmoday",
     price: 12,
-    description: "When a DAMNED dies from excess damage, up to twice per round, that excess damage is distributed equally amongst all other living DAMNED. ELITE multiplies the excess damage split by x1.5 each level, rounded up."
+    description: "When a DAMNED is eliminated with excess damage, up to twice per round, that excess is split equally among the other standing DAMNED. ELITE: x1.5 damage per level, rounded up."
   },
   p74: {
     id: "p74",
     type: "passive",
     name: "Seal of the White Horse",
     price: 20,
-    description: "DAMNED with 10 or more BOUNTY take x1.5 damage from all sources. ELITE adds +0.2 to the multiplier."
+    description: "DAMNED with 10 or more BOUNTY take x1.5 damage from all sources. ELITE: +0.2 to the multiplier per level."
   },
   p75: {
     id: "p75",
     type: "passive",
     name: "Seal of the Red Horse",
     price: 20,
-    description: "Each round, every revealed DAMNED has a 50% chance to take x1.5 damage from all sources. ELITE adds +0.2 to the multiplier."
+    description: "Each round, every revealed DAMNED has a 50% chance to take x1.5 damage from all sources. ELITE: +0.2 to the multiplier per level."
   },
   p76: {
     id: "p76",
     type: "passive",
     name: "Seal of the Black Horse",
     price: 20,
-    description: "Non-boss DAMNED with 10 or more MEMORY take x1.5 damage from all sources. If a BOSS is active, this SEAL's damage is dealt to that BOSS instead. ELITE adds +0.2 to the multiplier."
+    description: "Non-boss DAMNED with 10 or more MEMORY take x1.5 damage from all sources. If a BOSS is active, this SEAL's damage goes to the BOSS instead. ELITE: +0.2 to the multiplier per level."
   },
   p77: {
     id: "p77",
     type: "passive",
     name: "Seal of the Pale Horse",
     price: 20,
-    description: "If you score CRITICAL this round, DAMNED take x1.5 damage from all sources next round. ELITE adds +0.2 to the multiplier."
+    description: "If you hit CRITICAL this round, DAMNED take x1.5 damage from all sources next round. ELITE: +0.2 to the multiplier per level."
   },
   p78: {
     id: "p78",
     type: "passive",
     name: "Seal of the Souls of Martyrs",
     price: 20,
-    description: "DAMNED with the STUBBORN personality take x1.5 damage from all sources. ELITE adds +0.2 to the multiplier."
+    description: "STUBBORN DAMNED take x1.5 damage from all sources. ELITE: +0.2 to the multiplier per level."
   },
   p79: {
     id: "p79",
     type: "passive",
     name: "Seal of Creation Uncreated",
     price: 20,
-    description: "DAMNED take x1.5 damage from all sources if an ARTIFACT was used on them this round. ELITE adds +0.2 to the multiplier."
+    description: "DAMNED take x1.5 damage from all sources if an ARTIFACT was used on them this round. ELITE: +0.2 to the multiplier per level."
   },
   p80: {
     id: "p80",
     type: "passive",
     name: "Seal of Silence in Heaven",
     price: 20,
-    description: "If 2 or more DAMNED are eliminated in a round, at the end of the round the DAMNED still standing take x1.5 of all the damage they took that round. ELITE adds +0.2 to the multiplier."
+    description: "If 2 or more DAMNED are eliminated in a round, at end of round the standing DAMNED take x1.5 of all the damage they took that round. ELITE: +0.2 to the multiplier per level."
   },
   p81: {
     id: "p81",
@@ -10678,112 +11479,112 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Astaroth",
     price: 13,
-    description: "At end of round, every revealed DAMNED makes each adjacent DAMNED take damage equal to that revealed DAMNED's TARGET-difference damage this round. Worst guess penalty counts as TARGET-difference damage. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, each DAMNED adjacent to a revealed DAMNED takes damage equal to the TARGET-difference damage that revealed DAMNED took this round, worst guess penalty included. ELITE: x1.5 damage per level, rounded up."
   },
   p85: {
     id: "p85",
     type: "passive",
     name: "Seal of Berith",
     price: 14,
-    description: "At end of round, each DAMNED takes 10 damage for every other living DAMNED with the same personality. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, each DAMNED takes 10 damage for every other standing DAMNED with the same PERSONALITY. ELITE: x1.5 damage per level, rounded up."
   },
   p86: {
     id: "p86",
     type: "passive",
     name: "Seal of Haures",
     price: 14,
-    description: "When a DAMNED is eliminated, 50% chance the replacement arrives with the same personality, MEMORY, name, and number. ELITE: whenever that happens, gain 4 SIN for each ELITE level."
+    description: "When a DAMNED is eliminated, 50% chance their replacement inherits their PERSONALITY, MEMORY, name and number. ELITE: +4 SIN per level whenever this happens."
   },
   p87: {
     id: "p87",
     type: "passive",
     name: "Seal of Purson",
     price: 13,
-    description: "When a DAMNED is eliminated, deal 30 damage to each other living DAMNED with the same personality. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "When a DAMNED is eliminated, each other standing DAMNED with the same PERSONALITY takes 30 damage. ELITE: x1.5 damage per level, rounded up."
   },
   p88: {
     id: "p88",
     type: "passive",
     name: "Seal of Raum",
     price: 16,
-    description: "When a DAMNED dies, half of their BOUNTY is added to each other living DAMNED with the same personality. You gain that dead DAMNED's BOUNTY. ELITE increases the added and gained SIN by +20%."
+    description: "When a DAMNED is eliminated, half their BOUNTY is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY. ELITE: +20% added BOUNTY and gained SIN per level."
   },
   p89: {
     id: "p89",
     type: "passive",
     name: "Seal of Marax",
     price: 16,
-    description: "DAMNED can only have two personalities: ANALYST or STUBBORN. At end of round, a DAMNED takes 5 damage if both adjacent DAMNED have the same personality. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "DAMNED can only be ANALYST or STUBBORN. At end of round, a DAMNED takes 5 damage if both adjacent DAMNED have the same PERSONALITY. ELITE: x1.5 damage per level, rounded up."
   },
   p90: {
     id: "p90",
     type: "passive",
     name: "Seal of Bifrons",
     price: 15,
-    description: "Whenever a DAMNED's personality is altered by a SEAL or ARTIFACT, they take 10 damage. At the end of each round, one DAMNED has their personality altered to the most prevalent personality. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Whenever a SEAL or ARTIFACT changes a DAMNED's PERSONALITY, they take 10 damage. At end of round, a DAMNED changes to the most prevalent PERSONALITY. ELITE: x1.5 damage per level, rounded up."
   },
   p91: {
     id: "p91",
     type: "passive",
     name: "Seal of Aim",
     price: 14,
-    description: "Scoring CRITICAL increases your CRITICAL range by +1, up to +2. If you do not score CRITICAL in a round, this resets. ELITE adds +5 CRITICAL damage."
+    description: "Hitting CRITICAL gives you +1 CRITICAL range, up to +2. A round without CRITICAL resets it. ELITE: +5 CRITICAL damage per level."
   },
   p92: {
     id: "p92",
     type: "passive",
     name: "Third Pentacle of Saturn",
     price: 16,
-    description: "At reveal, 15% chance to change the TARGET to your guess. ELITE adds +5% chance, capped at 80%."
+    description: "At reveal, 15% chance to change the TARGET to your guess. ELITE: +5% chance per level, up to 80%."
   },
   p93: {
     id: "p93",
     type: "passive",
     name: "Second Pentacle of Saturn",
     price: 16,
-    description: "When you press READY, 30% chance to multiply every DAMNED BOUNTY by x1.5. ELITE adds +5% chance, capped at 80%."
+    description: "When you press READY, 30% chance to multiply every DAMNED's BOUNTY by x1.5. ELITE: +5% chance per level, up to 80%."
   },
   p94: {
     id: "p94",
     type: "passive",
     name: "Sixth Pentacle of Saturn",
     price: 16,
-    description: "At reveal, 30% chance to give 5 random temporary ARTIFACTS usable only this round. ELITE adds +5% chance, capped at 80%."
+    description: "At reveal, 30% chance to get 5 random temporary ARTIFACTS, usable only this round. ELITE: +5% chance per level, up to 80%."
   },
   p95: {
     id: "p95",
     type: "passive",
     name: "Fourth Pentacle of Saturn",
     price: 16,
-    description: "When you press READY, 30% chance that all revealed DAMNED take 10 damage for every revealed DAMNED. ELITE adds +5% chance, capped at 80%."
+    description: "When you press READY, 30% chance that every revealed DAMNED takes 10 damage per revealed DAMNED. ELITE: +5% chance per level, up to 80%."
   },
   p96: {
     id: "p96",
     type: "passive",
     name: "Seventh Pentacle of Saturn",
     price: 16,
-    description: "When you press READY, 30% chance to make every personality STUBBORN. DAMNED already STUBBORN take 25% extra damage this round. ELITE adds +5% chance, capped at 80%."
+    description: "When you press READY, 30% chance to make every PERSONALITY STUBBORN. DAMNED already STUBBORN take 25% extra damage this round. ELITE: +5% chance per level, up to 80%."
   },
   p97: {
     id: "p97",
     type: "passive",
     name: "First Pentacle of Saturn",
     price: 16,
-    description: "When you press READY, 30% chance for all DAMNED to gain up to the highest living non-boss DAMNED MEMORY and take damage equal to their original MEMORY. ELITE adds +5% chance, capped at 80%."
+    description: "When you press READY, 30% chance that every DAMNED's MEMORY rises to the highest MEMORY of a standing non-boss DAMNED, and each takes damage equal to their original MEMORY. ELITE: +5% chance per level, up to 80%."
   },
   p110: {
     id: "p110",
     type: "passive",
     name: "Fifth Pentacle of Saturn",
     price: 16,
-    description: "When you press READY, 30% chance to remove all MEMORY and BOUNTY from all DAMNED, then each DAMNED takes damage equal to the total removed MEMORY and BOUNTY. ELITE adds +5% chance, capped at 80%."
+    description: "When you press READY, 30% chance to remove all MEMORY and BOUNTY from every DAMNED, then every DAMNED takes damage equal to the total MEMORY and BOUNTY removed. ELITE: +5% chance per level, up to 80%."
   },
   p121: {
     id: "p121",
     type: "passive",
     name: "Seal of Zilon",
     price: 16,
-    description: "40% of a BOSS's BOSS BOUNTY becomes regular BOUNTY on that BOSS, and the rest is randomly distributed among the other DAMNED as BOUNTY. ELITE adds +5% to the converted share."
+    description: "40% of a BOSS's BOSS BOUNTY becomes regular BOUNTY on that BOSS, and the rest is spread randomly among the other DAMNED as BOUNTY. ELITE: +5% converted share per level."
   },
   p122: {
     id: "p122",
@@ -10797,56 +11598,56 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Pyros",
     price: 16,
-    description: "At the start of every round, reveal one DAMNED, even one that is already revealed. DAMNED can be revealed more than once a round; each reveal adds a reveal stack, and effects on revealed DAMNED affect them once per stack. ELITE reveals +1 more DAMNED each round."
+    description: "At start of round, reveal 1 DAMNED, even if already revealed. DAMNED can be revealed more than once a round; each reveal adds a reveal stack, and effects on revealed DAMNED affect them once per stack. ELITE: +1 reveal per level."
   },
   p124: {
     id: "p124",
     type: "passive",
     name: "Seal of Padma",
     price: 16,
-    description: "All non-boss DAMNED are bipolar: they have two PERSONALITIES at once and guess the average of both. An effect that changes a PERSONALITY changes only one of the two. A DAMNED with the same PERSONALITY twice is affected twice by effects that target that PERSONALITY. Cannot be upgraded."
+    description: "All non-boss DAMNED are bipolar: they have 2 PERSONALITIES at once and guess the average of both. An effect that changes a PERSONALITY changes only 1 of the 2. A DAMNED with the same PERSONALITY twice is affected twice by effects that target that PERSONALITY. Cannot be upgraded."
   },
   p125: {
     id: "p125",
     type: "passive",
     name: "Seal of Petros-Pavlos",
     price: 16,
-    description: "Half of MEMORY gained by a DAMNED is converted to BOUNTY, rounded down. Half of BOUNTY gained by a DAMNED is converted to MEMORY, rounded down. Converted amounts are not converted again. ELITE gives +1 free MEMORY or BOUNTY with every conversion each level."
+    description: "Half of the MEMORY a DAMNED gains becomes BOUNTY, and half of the BOUNTY they gain becomes MEMORY, rounded down. Converted amounts are not converted again. ELITE: +1 free MEMORY or BOUNTY per conversion per level."
   },
   p126: {
     id: "p126",
     type: "passive",
     name: "Seal of Serafeim",
     price: 16,
-    description: "Gain +1 ARTIFACT use per round and +1 ARTIFACT inventory slot. Each ELITE level adds +1 more to both."
+    description: "Gain +1 ARTIFACT use per round and +1 ARTIFACT inventory slot. ELITE: +1 to both per level."
   },
   p127: {
     id: "p127",
     type: "passive",
     name: "Seal of Threon",
     price: 16,
-    description: "Excess MEMORY that would be added to a DAMNED becomes 4 damage per excess MEMORY to that DAMNED. ELITE doubles this damage each level."
+    description: "Excess MEMORY that would be added to a DAMNED becomes 4 damage per excess MEMORY to them. ELITE: double damage per level."
   },
   p128: {
     id: "p128",
     type: "passive",
     name: "Seal of Dantre",
     price: 16,
-    description: "Whenever a DAMNED hits CRITICAL, gain 1 SIN and that DAMNED takes 10 damage. When you hit CRITICAL, other CRITICALS can't hurt you that round. ELITE multiplies the damage by x1.5 and increases the SIN gained by +20% each level, rounded up."
+    description: "Whenever a DAMNED hits CRITICAL, gain 1 SIN and that DAMNED takes 10 damage. When you hit CRITICAL, other CRITICALS can't hurt you that round. ELITE: x1.5 damage and +20% SIN per level, rounded up."
   },
   p129: {
     id: "p129",
     type: "passive",
     name: "Seal of Gusion",
     price: 14,
-    description: "At end of round, if every DAMNED next to a BOSS is revealed, that BOSS takes 15 damage and its guess is revealed next round. If no BOSS is at the table, each revealed DAMNED gives you 2 SIN at end of round. ELITE multiplies the damage by x1.5 and increases the SIN gained by +20% each level, rounded up."
+    description: "At end of round, if every DAMNED adjacent to a BOSS is revealed, that BOSS takes 15 damage and its guess is revealed next round. If no BOSS is at the table, each revealed DAMNED gives you 2 SIN. ELITE: x1.5 damage and +20% SIN per level, rounded up."
   },
   p130: {
     id: "p130",
     type: "passive",
     name: "Seal of Valac",
     price: 15,
-    description: "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40 damage. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "If 4 DAMNED are eliminated in a round, the last one standing is eliminated too. If it is a BOSS, it takes 40 damage instead. ELITE: x1.5 damage per level, rounded up."
   },
   // the Trinity SEALS: sold apart, but every one you own shares a single SEAL slot (see TRINITY_SEAL_IDS)
   p131: {
@@ -10854,21 +11655,21 @@ const ITEMS = {
     type: "passive",
     name: "Seal of the Father",
     price: 33,
-    description: "When you press READY, one of three is cast at random for the round: every DAMNED takes its TARGET difference as % of its max SOUL instead of flat damage; or a random DAMNED takes 20% max-SOUL damage at end of round; or you deal double damage. Shares one SEAL slot with the other Trinity SEALS (together, the Seal of God). Cannot be upgraded."
+    description: "When you press READY, 1 of 3 is cast at random for the round: every DAMNED takes their TARGET-difference damage as % of their max SOUL instead of flat damage; or a random DAMNED takes 20% max-SOUL damage at end of round; or you deal double damage. Shares 1 SEAL slot with the other Trinity SEALS (the Seal of God). Cannot be upgraded."
   },
   p132: {
     id: "p132",
     type: "passive",
     name: "Seal of the Son",
     price: 33,
-    description: "When you press READY, one of three is cast at random: double SIN from every source this round; or +8 SIN; or 4 free rerolls until the end of next round. Shares one SEAL slot with the other Trinity SEALS (together, the Seal of God). Cannot be upgraded."
+    description: "When you press READY, 1 of 3 is cast at random: double SIN from every source this round; or +8 SIN; or 4 free rerolls until the end of next round. Shares 1 SEAL slot with the other Trinity SEALS (the Seal of God). Cannot be upgraded."
   },
   p133: {
     id: "p133",
     type: "passive",
     name: "Seal of the Holy Spirit",
     price: 33,
-    description: "When you press READY, one of ten is cast at random: +5 MEMORY to every DAMNED; double 2 random BOUNTIES; reveal 4 DAMNED guesses next round; 3 copies of one ARTIFACT; your guess is CRITICAL; 4 DAMNED turn STUBBORN; the next SEAL offer is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or a 50% chance the next offerings hold one of the Trinity SEALS you are missing (with all three: heal 3 SOUL). Shares one SEAL slot with the other Trinity SEALS (together, the Seal of God). Cannot be upgraded."
+    description: "When you press READY, 1 of 10 is cast at random: +5 MEMORY to every DAMNED; double 2 random BOUNTIES; reveal 4 DAMNED guesses next round; 3 copies of 1 ARTIFACT; your guess is CRITICAL; 4 DAMNED become STUBBORN; the SEAL in the next Devil's Offerings is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or 50% chance that the next Devil's Offerings hold a Trinity SEAL you are missing (with all 3: heal 3 SOUL). Shares 1 SEAL slot with the other Trinity SEALS (the Seal of God). Cannot be upgraded."
   },
   // Seal of Amy: the Goetic SEAL of the demon Amy (its old Sacrificial Dagger effect is now the First Pentacle of the Moon)
   p134: {
@@ -10876,48 +11677,42 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Amy",
     price: 14,
-    description:
-      "At the start of every round, this SEAL gains the effect of a random Goetic SEAL as an ELITE SEAL until the round ends. ELITE makes the copied effect 2 ELITE levels stronger each level."
+    description: "At start of round, this SEAL gains the effect of a random Goetic SEAL as an ELITE SEAL until end of round. ELITE: the copied SEAL gets +2 ELITE levels per level."
   },
   p135: {
     id: "p135",
     type: "passive",
     name: "Second Pentacle of the Moon",
     price: 13,
-    description:
-      "Funeral Coin no longer pays you SIN: it spreads 6 to 16 BOUNTY randomly among the DAMNED instead, and appears twice as often in Devil's Offerings. ELITE adds +4 BOUNTY to the spread each level."
+    description: "Funeral Coin no longer pays you SIN: instead it spreads 6 to 16 BOUNTY randomly among the DAMNED, and appears twice as often in Devil's Offerings. ELITE: +4 BOUNTY to the spread per level."
   },
   p136: {
     id: "p136",
     type: "passive",
     name: "Third Pentacle of the Moon",
     price: 13,
-    description:
-      "The DAMNED you pick with Inverted Cross also has its guess pushed away from the final TARGET by 1 for every MEMORY it has. Inverted Cross appears twice as often in Devil's Offerings. ELITE gives that DAMNED +3 MEMORY each level before it is pushed."
+    description: "The DAMNED you pick with Inverted Cross also has their guess pushed away from the final TARGET by 1 per MEMORY they have. Inverted Cross appears twice as often in Devil's Offerings. ELITE: that DAMNED gains +3 MEMORY per level before the push."
   },
   p137: {
     id: "p137",
     type: "passive",
     name: "Fourth Pentacle of the Moon",
     price: 13,
-    description:
-      "Every Cursed Chalice you use also makes your CRITICAL deal +12 damage this round, and Cursed Chalice appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Every Cursed Chalice you use also adds +12 damage to your CRITICAL this round. Cursed Chalice appears twice as often in Devil's Offerings. ELITE: x1.5 damage per level, rounded up."
   },
   p138: {
     id: "p138",
     type: "passive",
     name: "Fifth Pentacle of the Moon",
     price: 13,
-    description:
-      "Mummified Lamb can reveal BOSSES. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take 17 damage. Mummified Lamb appears twice as often in Devil's Offerings. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "Mummified Lamb can reveal BOSSES. If the DAMNED you picked with Mummified Lamb this round is revealed this round, they take 17 damage. Mummified Lamb appears twice as often in Devil's Offerings. ELITE: x1.5 damage per level, rounded up."
   },
   p139: {
     id: "p139",
     type: "passive",
     name: "Sixth Pentacle of the Moon",
     price: 13,
-    description:
-      "Vial of Blood eliminates the first DAMNED instead, and the second overheals by the SOUL the first had left and becomes STUBBORN instead of copying its PERSONALITY. Vial of Blood appears twice as often in Devil's Offerings. ELITE gives the second DAMNED +5 BOUNTY each level."
+    description: "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left and becomes STUBBORN instead of copying their PERSONALITY. Vial of Blood appears twice as often in Devil's Offerings. ELITE: the second DAMNED gains +5 BOUNTY per level."
   },
   // the Poison SEALS (Pentacles of Mars): they give the DAMNED POISON (bot.poisonCounters), which deals
   // POISON_DAMAGE_PER_STACK damage per stack at the end of every round, before the end-of-round SEALS act (applyPoisonDamage)
@@ -10926,238 +11721,231 @@ const ITEMS = {
     type: "passive",
     name: "First Pentacle of Mars",
     price: 14,
-    description:
-      "At the start of every round, a random DAMNED gets 1 POISON for every 80 max SOUL it has (at least 1). Each POISON deals 5 damage at the end of every round. ELITE lowers the SOUL needed by 25% each level."
+    description: "At start of round, a random DAMNED gets 1 POISON per 80 max SOUL they have (at least 1). Each POISON deals 5 damage at end of round. ELITE: -25% SOUL needed per level."
   },
   p141: {
     id: "p141",
     type: "passive",
     name: "Second Pentacle of Mars",
     price: 14,
-    description:
-      "At the start of every round, a random DAMNED gets 1 POISON for every 5 MEMORY it has. Each POISON deals 5 damage at the end of every round. ELITE gives that DAMNED +2 POISON each level."
+    description: "At start of round, a random DAMNED gets 1 POISON per 5 MEMORY they have. Each POISON deals 5 damage at end of round. ELITE: +2 POISON per level."
   },
   p142: {
     id: "p142",
     type: "passive",
     name: "Third Pentacle of Mars",
     price: 14,
-    description:
-      "When you score a CRITICAL, every DAMNED gets 1 POISON. When a DAMNED with POISON is eliminated, half its POISON (rounded down) spreads randomly to the other DAMNED, BOSSES first. Each POISON deals 5 damage at the end of every round. ELITE adds +1 POISON to each DAMNED on your CRITICAL each level."
+    description: "When you hit CRITICAL, every DAMNED gets 1 POISON. When a DAMNED with POISON is eliminated, half their POISON (rounded down) spreads randomly to the other DAMNED, BOSSES first. Each POISON deals 5 damage at end of round. ELITE: +1 POISON on your CRITICAL per level."
   },
   p143: {
     id: "p143",
     type: "passive",
     name: "Fourth Pentacle of Mars",
     price: 14,
-    description:
-      "At the start of every round, every revealed DAMNED gets 2 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +2 damage each level."
+    description: "At start of round, every revealed DAMNED gets 2 POISON. Each POISON deals 5 damage at end of round. ELITE: +2 POISON damage per level."
   },
   p144: {
     id: "p144",
     type: "passive",
     name: "Fifth Pentacle of Mars",
     price: 14,
-    description:
-      "Whenever a DAMNED gains BOUNTY, it gets 1 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +1 damage each level."
+    description: "Whenever a DAMNED gains BOUNTY, they get 1 POISON. Each POISON deals 5 damage at end of round. ELITE: +1 POISON damage per level."
   },
   p145: {
     id: "p145",
     type: "passive",
     name: "Sixth Pentacle of Mars",
     price: 14,
-    description:
-      "At the end of every round, every STUBBORN DAMNED gets 1 POISON. Each POISON deals 5 damage at the end of every round. ELITE makes every POISON deal +1 damage each level."
+    description: "At end of round, every STUBBORN DAMNED gets 1 POISON. Each POISON deals 5 damage at end of round. ELITE: +1 POISON damage per level."
   },
   p146: {
     id: "p146",
     type: "passive",
     name: "Seventh Pentacle of Mars",
     price: 14,
-    description:
-      "At the end of every round, the two DAMNED with the most POISON take 15 damage, lose 1 POISON, and give 1 POISON to each DAMNED beside them. If no DAMNED has POISON, two random DAMNED get 1 POISON instead. Each POISON deals 5 damage at the end of every round. ELITE: x1.5 damage each level."
+    description: "At end of round, the 2 DAMNED with the most POISON take 15 damage, lose 1 POISON and give 1 POISON to each adjacent DAMNED. If no DAMNED has POISON, 2 random DAMNED get 1 POISON instead. Each POISON deals 5 damage at end of round. ELITE: x1.5 damage per level, rounded up."
   },
   p111: {
     id: "p111",
     type: "passive",
     name: "Seal of Satan",
     price: 40,
-    description: "Takes 2 SEAL slots. At end of round, divide 666 by a random number from 1 to 100 and deal the result as damage to every DAMNED. ELITE multiplies the max divisor by x0.8 each level. Its damage can't be multiplied by any SEAL or effect."
+    description: "Takes 2 SEAL slots. At end of round, every DAMNED takes 666 divided by a random number from 1 to 100 as damage. ELITE: x0.8 max divisor per level. Its damage can't be multiplied by any SEAL or effect."
   },
   p98: {
     id: "p98",
     type: "passive",
     name: "Seal of Gabriel",
     price: 15,
-    description: "Whenever you hit CRITICAL, this SEAL gains +3 damage, then your CRITICAL hits deal its current damage as extra damage. Cannot be upgraded."
+    description: "Whenever you hit CRITICAL, this SEAL gains +3 damage, then your CRITICAL deals its current damage as extra damage. Cannot be upgraded."
   },
   p99: {
     id: "p99",
     type: "passive",
     name: "Seal of Michael",
     price: 15,
-    description: "Whenever a non-boss DAMNED exceeds 10 MEMORY, this SEAL gains +2 damage, then that DAMNED takes its current damage. Cannot be upgraded."
+    description: "Whenever a non-boss DAMNED goes above 10 MEMORY, this SEAL gains +2 damage, then that DAMNED takes its current damage. Cannot be upgraded."
   },
   p100: {
     id: "p100",
     type: "passive",
     name: "Seal of Sachiel",
     price: 15,
-    description: "At end of round, if the regular BOUNTY of the 5 DAMNED in the slots (dead ones included, BOSS BOUNTY not counted) adds up to more than 40, this SEAL gains +1 damage, then all living DAMNED take its current damage. Cannot be upgraded."
+    description: "At end of round, if the regular BOUNTY of the 5 DAMNED in the slots (eliminated ones included, BOSS BOUNTY not counted) adds up to more than 40, this SEAL gains +1 damage, then every standing DAMNED takes its current damage. Cannot be upgraded."
   },
   p101: {
     id: "p101",
     type: "passive",
     name: "Seal of Raphael",
     price: 15,
-    description: "Whenever you make a MASSACRE, this SEAL gains +20 damage, then its current damage is dealt to all DAMNED at the next end of round. Cannot be upgraded."
+    description: "Whenever you make a MASSACRE, this SEAL gains +20 damage, then every DAMNED takes its current damage at the next end of round. Cannot be upgraded."
   },
   p102: {
     id: "p102",
     type: "passive",
     name: "Seal of Cassiel",
     price: 15,
-    description: "If a DAMNED died last round, reveal one extra DAMNED. Whenever a revealed DAMNED dies, this SEAL gains +1 damage, then adjacent DAMNED take its current damage. Cannot be upgraded."
+    description: "If a DAMNED was eliminated last round, reveal 1 extra DAMNED. Whenever a revealed DAMNED is eliminated, this SEAL gains +1 damage, then the adjacent DAMNED take its current damage. Cannot be upgraded."
   },
   p103: {
     id: "p103",
     type: "passive",
     name: "Seal of Anael",
     price: 15,
-    description: "Every 14 ARTIFACTS used, this SEAL gains +1 damage. After that, every ARTIFACT used deals its current damage to all DAMNED. Cannot be upgraded."
+    description: "Every 14 ARTIFACTS used, this SEAL gains +1 damage. After that, every ARTIFACT used deals its current damage to every DAMNED. Cannot be upgraded."
   },
   p104: {
     id: "p104",
     type: "passive",
     name: "Seal of Alloces",
     price: 13,
-    description: "At end of round, STUBBORN DAMNED gain +1 additional MEMORY and +1 BOUNTY. When a DAMNED is revealed, their personality changes to STUBBORN. ELITE adds +1 to both end-of-round gains."
+    description: "At end of round, STUBBORN DAMNED gain +1 extra MEMORY and +1 BOUNTY. Revealed DAMNED become STUBBORN. ELITE: +1 to both per level."
   },
   p105: {
     id: "p105",
     type: "passive",
     name: "Seal of Andras",
     price: 13,
-    description: "Using an ARTIFACT on a DAMNED has a 50% chance to change their personality to STUBBORN. At end of round, BOSSES take 5 damage for every STUBBORN DAMNED. ELITE adds +10% chance and multiplies the BOSS damage by x1.5 each level, rounded up."
+    description: "Using an ARTIFACT on a DAMNED has a 50% chance to make them STUBBORN. At end of round, BOSSES take 5 damage per STUBBORN DAMNED. ELITE: +10% chance and x1.5 damage per level, rounded up."
   },
   p106: {
     id: "p106",
     type: "passive",
     name: "Seal of Zagan",
     price: 15,
-    description: "At end of round, DAMNED with the most prevalent personality take 5 damage for every DAMNED with that personality. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, DAMNED with the most prevalent PERSONALITY take 5 damage per DAMNED with that PERSONALITY. ELITE: x1.5 damage per level, rounded up."
   },
   p107: {
     id: "p107",
     type: "passive",
     name: "Seal of Ose",
     price: 14,
-    description: "STUBBORN DAMNED guesses can only be up to 2 away from their previous guess. At the end of every round, one random DAMNED personality changes to STUBBORN. ELITE deals 5 damage to every STUBBORN DAMNED per ELITE level."
+    description: "STUBBORN DAMNED can only guess up to 2 away from their previous guess. At end of round, a random DAMNED becomes STUBBORN. ELITE: at end of round, every STUBBORN DAMNED takes 5 damage per level."
   },
   p108: {
     id: "p108",
     type: "passive",
     name: "Seal of Orobas",
     price: 14,
-    description: "When a STUBBORN DAMNED dies, all BOSSES take 30 damage. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "When a STUBBORN DAMNED is eliminated, every BOSS takes 30 damage. ELITE: x1.5 damage per level, rounded up."
   },
   p109: {
     id: "p109",
     type: "passive",
     name: "Seal of Samael",
     price: 15,
-    description: "Whenever a STUBBORN DAMNED dies, this SEAL gains +1 damage, then all non-STUBBORN DAMNED take its current damage. Cannot be upgraded."
+    description: "Whenever a STUBBORN DAMNED is eliminated, this SEAL gains +1 damage, then every non-STUBBORN DAMNED takes its current damage. Cannot be upgraded."
   },
   p112: {
     id: "p112",
     type: "passive",
     name: "Seal of Furfur",
     price: 12,
-    description: "At end of round, DAMNED whose guesses are multiples of 2 take 2 damage, multiples of 3 take 3 damage, multiples of 5 take 5 damage, and multiples of 7 take 14 damage. Matching effects add together. ELITE multiplies each damage value by x1.5 each level, rounded up."
+    description: "At end of round, DAMNED whose guess is a multiple of 2 take 2 damage, of 3 take 3, of 5 take 5 and of 7 take 14. These add up. ELITE: x1.5 damage per level, rounded up."
   },
   p113: {
     id: "p113",
     type: "passive",
     name: "Seal of Halphas",
     price: 12,
-    description: "At end of round, each DAMNED independently has a 30% chance to take 5 damage and a separate 10% chance to take 10 damage. ELITE multiplies both damage values by x1.5 each level, rounded up."
+    description: "At end of round, each DAMNED has a 30% chance to take 5 damage and a separate 10% chance to take 10 damage. ELITE: x1.5 damage per level, rounded up."
   },
   p114: {
     id: "p114",
     type: "passive",
     name: "Seal of Buer",
     price: 12,
-    description: "Once per DAMNED per round, when it takes more than 20% of its max SOUL as damage, gain 2 SIN. ELITE increases the SIN gained by +20% each level, rounded up."
+    description: "Once per DAMNED per round, when they take more than 20% of their max SOUL as damage, gain 2 SIN. ELITE: +20% SIN per level, rounded up."
   },
   p115: {
     id: "p115",
     type: "passive",
     name: "Seal of Botis",
     price: 12,
-    description: "At end of round, each DAMNED whose guess is within +/-5 of the TARGET takes 4 damage and gives you 2 SIN. ELITE multiplies the damage by x1.5 and increases the SIN gained by +20% each level, rounded up."
+    description: "At end of round, each DAMNED whose guess is within 5 of the TARGET takes 4 damage and gives you 2 SIN. ELITE: x1.5 damage and +20% SIN per level, rounded up."
   },
   p116: {
     id: "p116",
     type: "passive",
     name: "Seal of Beleth",
     price: 12,
-    description: "When you hit CRITICAL, the 2 DAMNED with the best guesses take 22 extra damage. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "When you hit CRITICAL, the 2 DAMNED with the best guesses take 22 extra damage. ELITE: x1.5 damage per level, rounded up."
   },
   p117: {
     id: "p117",
     type: "passive",
     name: "Seal of Shax",
     price: 11,
-    description: "In a round where you hit CRITICAL, every DAMNED that dies gives you 3 extra SIN. ELITE increases the SIN by +20% each level, rounded up."
+    description: "In a round where you hit CRITICAL, every elimination gives you 3 extra SIN. ELITE: +20% SIN per level, rounded up."
   },
   p118: {
     id: "p118",
     type: "passive",
     name: "Seal of Malphas",
     price: 13,
-    description: "At end of round, each DAMNED takes 3 damage for every round it has been alive. ELITE multiplies the damage by x1.5 each level, rounded up."
+    description: "At end of round, each DAMNED takes 3 damage for every round they have been at the table. ELITE: x1.5 damage per level, rounded up."
   },
   p119: {
     id: "p119",
     type: "passive",
     name: "Seal of Eligos",
     price: 14,
-    description: "If your guess is exactly the TARGET when it is revealed (before ARTIFACTS change it), your next CRITICAL deals 20% max-SOUL damage instead of 10%. ELITE gains +5 SIN each level whenever this happens."
+    description: "If your guess is exactly the TARGET at reveal (before ARTIFACTS change it), your next CRITICAL deals 20% max-SOUL damage instead of 10%. ELITE: +5 SIN per level whenever this happens."
   },
   p120: {
     id: "p120",
     type: "passive",
     name: "Seal of Sitri",
     price: 13,
-    description: "The non-boss DAMNED with the most MEMORY gets double SOUL and +1 MEMORY at the end of every round. Only when it dies does another DAMNED take its place. ELITE adds +1 MEMORY each round per level."
+    description: "The non-boss DAMNED with the most MEMORY gets double SOUL and +1 MEMORY at end of round. Only when they are eliminated does another DAMNED take their place. ELITE: +1 MEMORY per level."
   },
   a28: {
     id: "a28",
     type: "active",
     name: "Engraved Skull",
     price: 3,
-    description: "Pick a DAMNED. It gains 6 MEMORY, 6 SIN, and heals 6% max SOUL."
+    description: "Pick a DAMNED. They gain 6 MEMORY and 6 SIN, and heal 6% max SOUL."
   },
   a14: {
     id: "a14",
     type: "active",
     name: "Spirit Board", // was the Black Candle (same effect; only the name, picture and sound changed)
     price: 3,
-    description: "During reveal, reduce the TARGET by 10."
+    description: "At reveal, reduce the TARGET by 10. The TARGET can go below 0."
   },
   a15: {
     id: "a15",
     type: "active",
     name: "Sacrificial Dagger",
     price: 3,
-    description: "Pick a DAMNED. Deal 20% max-SOUL damage to non-boss DAMNED, or 10% to BOSSES."
+    description: "Pick a DAMNED: they take 20% max-SOUL damage, or 10% if they are a BOSS."
   },
   a6: {
     id: "a6",
     type: "active",
     name: "Ceremonial Altar",
     price: 3,
-    description: "During reveal, add 20 to the TARGET."
+    description: "At reveal, add 20 to the TARGET."
   },
   a7: {
     id: "a7",
@@ -11171,14 +11959,14 @@ const ITEMS = {
     type: "active",
     name: "Goat Head",
     price: 2,
-    description: "Pick a DAMNED; their guess counts five times for the TARGET average."
+    description: "Pick a DAMNED; their guess counts 5 times for the TARGET average."
   },
   a9: {
     id: "a9",
     type: "active",
     name: "Inverted Cross",
     price: 2,
-    description: "Pick a DAMNED; remove their guess from the TARGET average, though they still take damage."
+    description: "Pick a DAMNED; their guess is removed from the TARGET average, but they still take damage."
   },
   a10: {
     id: "a10",
@@ -11192,14 +11980,14 @@ const ITEMS = {
     type: "active",
     name: "Vial of Blood",
     price: 2,
-    description: "Pick two DAMNED. The first, if they are not a BOSS, takes 30% max-SOUL damage. The second overheals 30% max SOUL and copies the first's PERSONALITY."
+    description: "Pick 2 DAMNED. The first, if not a BOSS, takes 30% max-SOUL damage. The second overheals 30% max SOUL and copies the first's PERSONALITY."
   },
   a12: {
     id: "a12",
     type: "active",
     name: "Dark Talisman",
     price: 3,
-    description: "You take 50% less damage this round, including CRITICAL damage. Multiple uses stack multiplicatively."
+    description: "You take 50% less damage this round, CRITICAL damage included. Multiple uses stack multiplicatively."
   },
   a13: {
     id: "a13",
@@ -11234,14 +12022,14 @@ const ITEMS = {
     type: "active",
     name: "Voodoo Doll",
     price: 3,
-    description: "This round, whenever you take damage, each DAMNED takes max-SOUL damage equal to the same percent of your max SOUL that you took."
+    description: "This round, whenever you take damage, each DAMNED takes damage equal to the same percent of their max SOUL as you took of yours."
   },
   a22: {
     id: "a22",
     type: "active",
     name: "Cursed Chalice",
     price: 6,
-    description: "+1 CRITICAL range for the round."
+    description: "+1 CRITICAL range this round."
   },
   a23: {
     id: "a23",
@@ -11255,7 +12043,7 @@ const ITEMS = {
     type: "active",
     name: "Mummified Lamb",
     price: 2,
-    description: "Pick a DAMNED. Next round, reveal its guess and give it +3 BOUNTY."
+    description: "Pick a DAMNED. Next round, reveal their guess and give them +3 BOUNTY."
   },
   a26: {
     id: "a26",
@@ -15719,14 +16507,14 @@ function applyPassivePlayerHealForEntry(entry, baseHeal, reason) {
 
 function artifactDescription(item) {
   if (!item) return "";
-  if (item.id === "a6") return `During reveal, add ${artifactValue(20)} to the TARGET.`;
+  if (item.id === "a6") return `At reveal, add ${artifactValue(20)} to the TARGET.`;
   if (item.id === "a7") return "Pick a non-boss DAMNED and swap your effective guess with theirs.";
   if (item.id === "a8") return `Pick a DAMNED; their guess counts ${artifactCount(5)} times for the TARGET average.`;
   if (item.id === "a9") {
     const cross = artifactSealEntry("a9");
-    if (!cross) return "Pick a DAMNED; remove their guess from the TARGET average, though they still take damage.";
+    if (!cross) return "Pick a DAMNED; their guess is removed from the TARGET average, but they still take damage.";
     const memory = 3 * passiveEntryEliteLevels(cross);
-    return `Pick a DAMNED; remove their guess from the TARGET average, though they still take damage.${memory ? ` It gains ${memory} MEMORY, then` : " Its"} guess is pushed away from the final TARGET by 1 per MEMORY (${ITEMS.p136.name}).`;
+    return `Pick a DAMNED; their guess is removed from the TARGET average, but they still take damage.${memory ? ` They gain ${memory} MEMORY, then their` : " Their"} guess is pushed away from the final TARGET by 1 per MEMORY (${ITEMS.p136.name}).`;
   }
   if (item.id === "a10") {
     if (artifactSealEntry("a10")) {
@@ -15739,44 +16527,44 @@ function artifactDescription(item) {
     const vial = artifactSealEntry("a11");
     if (vial) {
       const bounty = 5 * passiveEntryEliteLevels(vial);
-      return `Pick two DAMNED. The first, if they are not a BOSS, is eliminated. The second overheals by the SOUL the first had left and becomes STUBBORN${bounty ? `, and gains ${bounty} BOUNTY` : ""} (${ITEMS.p139.name}).`;
+      return `Pick 2 DAMNED. The first, if not a BOSS, is eliminated. The second overheals by the SOUL the first had left and becomes STUBBORN${bounty ? `, and gains ${bounty} BOUNTY` : ""} (${ITEMS.p139.name}).`;
     }
-    return `Pick two DAMNED. The first, if they are not a BOSS, takes ${artifactPercentValue(30)}% max-SOUL damage. The second overheals ${artifactPercentValue(30)}% max SOUL and copies the first's PERSONALITY.`;
+    return `Pick 2 DAMNED. The first, if not a BOSS, takes ${artifactPercentValue(30)}% max-SOUL damage. The second overheals ${artifactPercentValue(30)}% max SOUL and copies the first's PERSONALITY.`;
   }
-  if (item.id === "a12") return `You take ${artifactPercentValue(50)}% less damage this round, including CRITICAL damage. Multiple uses stack multiplicatively.`;
+  if (item.id === "a12") return `You take ${artifactPercentValue(50)}% less damage this round, CRITICAL damage included. Multiple uses stack multiplicatively.`;
   if (item.id === "a13") {
     return "Removed.";
   }
-  if (item.id === "a14") return `During reveal, reduce the TARGET by ${artifactValue(10)}. The TARGET can go below zero.`;
+  if (item.id === "a14") return `At reveal, reduce the TARGET by ${artifactValue(10)}. The TARGET can go below 0.`;
   if (item.id === "a15") {
     const extra = sacrificialDaggerExtraDamage("p70");
-    return `Pick a target. Deal ${artifactPercentValue(20)}% max-SOUL damage to non-boss DAMNED, or ${artifactPercentValue(sacrificialDaggerBossPercent())}% to BOSSES${extra ? `, plus ${extra} flat damage from ${ITEMS.p70.name}` : ""}.`;
+    return `Pick a DAMNED: they take ${artifactPercentValue(20)}% max-SOUL damage, or ${artifactPercentValue(sacrificialDaggerBossPercent())}% if they are a BOSS${extra ? `, plus ${extra} flat damage (${ITEMS.p70.name})` : ""}.`;
   }
   if (item.id === "a16") return `Gain a random ${artifactValue(3)} to ${artifactValue(9)} SIN.`;
   if (item.id === "a18") {
     return `Instantly copy the effect of the last non-Crystal ARTIFACT you used. Last: ${lastUsedArtifactName()}.`;
   }
   if (item.id === "a21") {
-    return "This round, whenever you take damage, each DAMNED takes max-SOUL damage equal to the same percent of your max SOUL that you took.";
+    return "This round, whenever you take damage, each DAMNED takes damage equal to the same percent of their max SOUL as you took of yours.";
   }
   if (item.id === "a22") {
     const damage = moonChaliceCriticalDamage();
     return damage
-      ? `+1 CRITICAL range for the round, and your CRITICAL deals +${damage} damage (${ITEMS.p137.name}).`
-      : "+1 CRITICAL range for the round.";
+      ? `+1 CRITICAL range this round, and your CRITICAL deals +${damage} damage (${ITEMS.p137.name}).`
+      : "+1 CRITICAL range this round.";
   }
-  if (item.id === "a23") return `Double the ELITE chance for the Seal slot for the next ${SATANIC_BIBLE_ROLLS} Devil's Offerings rolls. Every cast doubles it again and counts its own ${SATANIC_BIBLE_ROLLS} rolls, up to ${Math.round(SHOP_ELITE_CHANCE_MAX * 100)}%.`;
+  if (item.id === "a23") return `Double the ELITE chance for the SEAL slot for the next ${SATANIC_BIBLE_ROLLS} Devil's Offerings rolls. Every cast doubles it again and counts its own ${SATANIC_BIBLE_ROLLS} rolls, up to ${Math.round(SHOP_ELITE_CHANCE_MAX * 100)}%.`;
   if (item.id === "a25") {
     const lamb = artifactSealEntry("a25");
-    if (!lamb) return "Pick a DAMNED. Next round, reveal its guess and give it +3 BOUNTY.";
-    return `Pick a DAMNED, BOSSES included. Next round, reveal its guess and give it +3 BOUNTY. If it is revealed this round, it also takes ${passiveEntryFlatDamage(lamb, MOON_LAMB_DAMAGE)} damage (${ITEMS.p138.name}).`;
+    if (!lamb) return "Pick a DAMNED. Next round, reveal their guess and give them +3 BOUNTY.";
+    return `Pick a DAMNED, BOSSES included. Next round, reveal their guess and give them +3 BOUNTY. If they are revealed this round, they also take ${passiveEntryFlatDamage(lamb, MOON_LAMB_DAMAGE)} damage (${ITEMS.p138.name}).`;
   }
   if (item.id === "a26") {
     return "Reserved for a future ARTIFACT.";
   }
   if (item.id === "a28") {
     const value = artifactValue(6);
-    return `Pick a DAMNED. It gains ${value} MEMORY, ${value} SIN, and heals ${artifactPercentValue(6)}% max SOUL.`;
+    return `Pick a DAMNED. They gain ${value} MEMORY and ${value} SIN, and heal ${artifactPercentValue(6)}% max SOUL.`;
   }
   return normalizeGameText((item.description || "").replace(/^One use\.\s*/i, ""));
 }
@@ -15799,13 +16587,13 @@ function itemDescription(item) {
       item.lastSatanDivisor && item.lastSatanMaxDivisor
         ? ` Last divisor: ${item.lastSatanDivisor}. Last damage: ${item.lastSatanDamage || 0}.`
         : "";
-    return `Takes 2 SEAL slots. At end of round, divide 666 by a random number from 1 to ${satanSealMaxDivisor(item)} and deal the result as damage to every DAMNED.${lastRoll}`;
+    return `Takes 2 SEAL slots. At end of round, every DAMNED takes 666 divided by a random number from 1 to ${satanSealMaxDivisor(item)} as damage. ${lastRoll}`;
   }
   if (item.id === "p119") {
     const levels = Math.max(0, stack - 1);
     const elite = levels ? ` Gain ${5 * levels} SIN whenever this happens.` : "";
     const charged = state.exactGuessCritCharged ? " Charged: your next CRITICAL deals 20%." : "";
-    return `If your guess is exactly the TARGET when it is revealed (before ARTIFACTS change it), your next CRITICAL deals 20% max-SOUL damage instead of 10%.${elite}${charged}`;
+    return `If your guess is exactly the TARGET at reveal (before ARTIFACTS change it), your next CRITICAL deals 20% max-SOUL damage instead of 10%.${elite}${charged}`;
   }
   if (item.id === AMY_SEAL_ID) return amySealDescription(item);
   // Seal of Aim: the SEAL you own always says how many stacks it has built up (one per CRITICAL in a row, up to AIM_MAX_CRIT_BONUS)
@@ -15813,272 +16601,273 @@ function itemDescription(item) {
     const rule =
       stack <= 1
         ? ITEMS.p91.description
-        : `Scoring CRITICAL increases your CRITICAL range by +1, up to +${AIM_MAX_CRIT_BONUS}. Missing CRITICAL resets it. ELITE adds +${eliteLevels(item) * 5} CRITICAL damage.`;
+        : `Hitting CRITICAL gives you +1 CRITICAL range, up to +${AIM_MAX_CRIT_BONUS}. A round without CRITICAL resets it. ELITE: +${eliteLevels(item) * 5} CRITICAL damage.`;
     if (!state.player?.passives?.includes(item)) return rule;
     const stacks = ascendingCritWindowBonus();
     // before the ELITE sentence: the tooltip keeps everything from "ELITE" on for Shift
     const { main, elite } = splitEliteDescription(rule);
     return `${main}\nCurrent stacks: ${stacks}/${AIM_MAX_CRIT_BONUS} (+${stacks} CRITICAL range).${elite ? ` ${elite}` : ""}`;
   }
-  if (stack <= 1) return ["p86", "p118", "p57", "p14", "p11", "p130", "p54", "p1", "p6", "p7", "p46", "p68", "p116", "p61", "p63", "p64", "p129", "p65", "p70", "p71", "p102", "p75", "p80", "p92", "p95", "p112", "p113", "p121", "p122", "p123", "p124", "p125", "p126", "p127", "p128", "p93", "p133", "p135", "p136", "p137", "p138", "p139", ...POISON_SEAL_IDS].includes(item.id) ? ITEMS[item.id].description : item.description;
+  // a saved run keeps a copy of the text: show the current one
+  if (stack <= 1) return ITEMS[item.id]?.description || item.description;
   const eliteLevelCount = stack - 1;
   // Poison SEALS (Pentacles of Mars)
-  const poisonRule = `Each POISON deals ${POISON_DAMAGE_PER_STACK} damage at the end of every round.`;
+  const poisonRule = `Each POISON deals ${POISON_DAMAGE_PER_STACK} damage at end of round.`;
   if (item.id === "p140") {
-    return `At the start of every round, a random DAMNED gets 1 POISON for every ${marsHealthPerPoison({ stack })} max SOUL it has (at least 1). ${poisonRule}`;
+    return `At start of round, a random DAMNED gets 1 POISON per ${marsHealthPerPoison({ stack })} max SOUL they have (at least 1). ${poisonRule}`;
   }
   if (item.id === "p141") {
-    return `At the start of every round, a random DAMNED gets 1 POISON for every 5 MEMORY it has, plus ${2 * eliteLevelCount}. ${poisonRule}`;
+    return `At start of round, a random DAMNED gets 1 POISON per 5 MEMORY they have, plus ${2 * eliteLevelCount}. ${poisonRule}`;
   }
   if (item.id === "p142") {
-    return `When you score a CRITICAL, every DAMNED gets ${1 + eliteLevelCount} POISON. When a DAMNED with POISON is eliminated, half its POISON (rounded down) spreads randomly to the other DAMNED, BOSSES first. ${poisonRule}`;
+    return `When you hit CRITICAL, every DAMNED gets ${1 + eliteLevelCount} POISON. When a DAMNED with POISON is eliminated, half their POISON (rounded down) spreads randomly to the other DAMNED, BOSSES first. ${poisonRule}`;
   }
   if (item.id === "p143") {
-    return `At the start of every round, every revealed DAMNED gets 2 POISON, and every POISON deals +${2 * eliteLevelCount} damage. ${poisonRule}`;
+    return `At start of round, every revealed DAMNED gets 2 POISON. Each POISON deals ${POISON_DAMAGE_PER_STACK} damage at end of round, +${2 * eliteLevelCount} from this SEAL.`;
   }
   if (item.id === "p144") {
-    return `Whenever a DAMNED gains BOUNTY, it gets 1 POISON, and every POISON deals +${eliteLevelCount} damage. ${poisonRule}`;
+    return `Whenever a DAMNED gains BOUNTY, they get 1 POISON. Each POISON deals ${POISON_DAMAGE_PER_STACK} damage at end of round, +${eliteLevelCount} from this SEAL.`;
   }
   if (item.id === "p145") {
-    return `At the end of every round, every STUBBORN DAMNED gets 1 POISON, and every POISON deals +${eliteLevelCount} damage. ${poisonRule}`;
+    return `At end of round, every STUBBORN DAMNED gets 1 POISON. Each POISON deals ${POISON_DAMAGE_PER_STACK} damage at end of round, +${eliteLevelCount} from this SEAL.`;
   }
   if (item.id === "p146") {
-    return `At the end of every round, the two DAMNED with the most POISON take ${passiveEntryFlatDamage({ stack }, 15)} damage, lose 1 POISON, and give 1 POISON to each DAMNED beside them. If no DAMNED has POISON, two random DAMNED get 1 POISON instead. ${poisonRule}`;
+    return `At end of round, the 2 DAMNED with the most POISON take ${passiveEntryFlatDamage({ stack }, 15)} damage, lose 1 POISON and give 1 POISON to each adjacent DAMNED. If no DAMNED has POISON, 2 random DAMNED get 1 POISON instead. ${poisonRule}`;
   }
   if (item.id === "p135") {
-    return `Funeral Coin no longer pays you SIN: it spreads ${6 + 4 * eliteLevelCount} to ${16 + 4 * eliteLevelCount} BOUNTY randomly among the DAMNED instead, and appears twice as often in Devil's Offerings.`;
+    return `Funeral Coin no longer pays you SIN: instead it spreads ${6 + 4 * eliteLevelCount} to ${16 + 4 * eliteLevelCount} BOUNTY randomly among the DAMNED, and appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p136") {
-    return `The DAMNED you pick with Inverted Cross gains ${3 * eliteLevelCount} MEMORY, then its guess is pushed away from the final TARGET by 1 for every MEMORY it has. Inverted Cross appears twice as often in Devil's Offerings.`;
+    return `The DAMNED you pick with Inverted Cross gains ${3 * eliteLevelCount} MEMORY, then has their guess pushed away from the final TARGET by 1 per MEMORY they have. Inverted Cross appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p137") {
-    return `Every Cursed Chalice you use also makes your CRITICAL deal +${flatDamageValue(item, 12)} damage this round, and Cursed Chalice appears twice as often in Devil's Offerings.`;
+    return `Every Cursed Chalice you use also adds +${flatDamageValue(item, 12)} damage to your CRITICAL this round. Cursed Chalice appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p138") {
-    return `Mummified Lamb can reveal BOSSES. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take ${flatDamageValue(item, MOON_LAMB_DAMAGE)} damage. Mummified Lamb appears twice as often in Devil's Offerings.`;
+    return `Mummified Lamb can reveal BOSSES. If the DAMNED you picked with Mummified Lamb this round is revealed this round, they take ${flatDamageValue(item, MOON_LAMB_DAMAGE)} damage. Mummified Lamb appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p139") {
-    return `Vial of Blood eliminates the first DAMNED instead, and the second overheals by the SOUL the first had left, becomes STUBBORN instead of copying its PERSONALITY, and gains ${5 * eliteLevelCount} BOUNTY. Vial of Blood appears twice as often in Devil's Offerings.`;
+    return `Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left, becomes STUBBORN instead of copying their PERSONALITY, and gains ${5 * eliteLevelCount} BOUNTY. Vial of Blood appears twice as often in Devil's Offerings.`;
   }
-  if (item.id === "p129") return `At end of round, if every DAMNED next to a BOSS is revealed, that BOSS takes ${flatDamageValue(item, GUSION_BOSS_DAMAGE)} damage and its guess is revealed next round. If no BOSS is at the table, each revealed DAMNED gives you ${scaledPassiveValueForItem(item, GUSION_REVEALED_SIN)} SIN at end of round.`;
-  if (item.id === "p130") return `If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes ${flatDamageValue(item, 40)} damage.`;
+  if (item.id === "p129") return `At end of round, if every DAMNED adjacent to a BOSS is revealed, that BOSS takes ${flatDamageValue(item, GUSION_BOSS_DAMAGE)} damage and its guess is revealed next round. If no BOSS is at the table, each revealed DAMNED gives you ${scaledPassiveValueForItem(item, GUSION_REVEALED_SIN)} SIN.`;
+  if (item.id === "p130") return `If 4 DAMNED are eliminated in a round, the last one standing is eliminated too. If it is a BOSS, it takes ${flatDamageValue(item, 40)} damage instead.`;
   if (item.id === "p1") {
-    return `New non-boss DAMNED arrive with 3 MEMORY. The first time a non-boss DAMNED goes above 6 MEMORY, at end of round it deals ${vassagoBurstDamage(item)} damage to every other DAMNED.`;
+    return `New non-boss DAMNED arrive with 3 MEMORY. The first time a non-boss DAMNED goes above 6 MEMORY, at end of round they deal ${vassagoBurstDamage(item)} damage to every other DAMNED.`;
   }
   if (item.id === "p2") {
-    return `Close guesses pay SIN: ${doubledStackValue(item, 1)} at +/-5, adding ${doubledStackValue(item, 1)} per step closer through ${doubledStackValue(item, 5)} at +/-1. On exact TARGET, gain ${doubledStackValue(item, 10)} SIN.`;
+    return `If your final guess is within 5 of the TARGET, gain ${doubledStackValue(item, 1)} SIN, +${doubledStackValue(item, 1)} for every step closer, up to ${doubledStackValue(item, 5)} SIN within 1. On an exact guess, gain ${doubledStackValue(item, 10)} SIN.`;
   }
   if (item.id === "p3") return `If the rounded TARGET is a multiple of 3, all DAMNED take ${divisibleVerdictDamage(item)} extra damage.`;
   if (item.id === "p4") {
     return `If your final effective guess is 0, 50, or 100, deal ${edgeGambitDamage(item)} damage to every DAMNED, take half TARGET-difference damage, and ignore worst guess penalty damage.`;
   }
   if (item.id === "p5") return `Whenever you take damage, all DAMNED take ${flatDamagePower(item)}x that damage as extra damage.`;
-  if (item.id === "p6") return `If you did not hit CRITICAL last round, your CRITICAL hit triggers within ${criticalCalipersWindow(item)} of the right integer. Hitting CRITICAL turns this off for the next round.`;
-  if (item.id === "p7") return `When you hit CRITICAL, it deals ${pressureSpikeDamage(item)} damage to everyone else.`;
+  if (item.id === "p6") return `If you did not hit CRITICAL last round, your CRITICAL triggers within ${criticalCalipersWindow(item)} of the TARGET. Hitting CRITICAL turns this off for the next round.`;
+  if (item.id === "p7") return `Your CRITICAL deals ${pressureSpikeDamage(item)} damage to every DAMNED instead of 10% max-SOUL damage.`;
   if (item.id === "p8") return `At end of round, gain ${slowRepairSin(item)} SIN.`;
-  if (item.id === "p9") return `Every DAMNED elimination spreads ${passiveConvertedSin(item, 3)} SIN and 3 MEMORY randomly among the DAMNED of the next round.`;
+  if (item.id === "p9") return `Every elimination spreads ${passiveConvertedSin(item, 3)} SIN and 3 MEMORY randomly among the DAMNED of the next round.`;
   if (item.id === "p125") {
     const bonus = eliteLevels(item);
-    return `Half of MEMORY gained by a DAMNED is converted to BOUNTY, rounded down. Half of BOUNTY gained by a DAMNED is converted to MEMORY, rounded down. Converted amounts are not converted again${bonus ? `. Every conversion also gives +${bonus} free MEMORY or BOUNTY` : ""}.`;
+    return `Half of the MEMORY a DAMNED gains becomes BOUNTY, and half of the BOUNTY they gain becomes MEMORY, rounded down. Converted amounts are not converted again${bonus ? `. Every conversion also gives +${bonus} free MEMORY or BOUNTY` : ""}.`;
   }
   if (item.id === "p11") {
-    return `Every time a DAMNED is eliminated you get 1-2 ARTIFACTS that sell for ${valeforSellValue(item)} SIN.`;
+    return `Every elimination gives you 1-2 ARTIFACTS that sell for ${valeforSellValue(item)} SIN.`;
   }
-  if (item.id === "p12") return `At end of round, for every 10 SIN you have, deal ${flatDamageValue(item, 2)} damage to every DAMNED.`;
+  if (item.id === "p12") return `At end of round, deal ${flatDamageValue(item, 2)} damage to every DAMNED for every 10 SIN you have.`;
   if (item.id === "p13") {
-    return `If two or more DAMNED are eliminated in a round, gain ${scaledPassiveValueForItem(item, 8)} SIN. If two or more share a personality, gain ${scaledPassiveValueForItem(item, 16)} SIN.`;
+    return `If 2 or more DAMNED are eliminated in a round, gain ${scaledPassiveValueForItem(item, 8)} SIN, or ${scaledPassiveValueForItem(item, 16)} SIN if 2 of them share a PERSONALITY.`;
   }
   if (item.id === "p14") {
-    return `When you hit READY, change a random DAMNED's personality to STUBBORN and deal ${flatDamageValue(item, 20)} damage to them.`;
+    return `When you press READY, a random DAMNED becomes STUBBORN and takes ${flatDamageValue(item, 20)} damage.`;
   }
   if (item.id === "p15") {
-    return `Whenever MEMORY would be added to a DAMNED, add +1 extra MEMORY and deal ${bathinMemoryDamage(item)} damage to that DAMNED.`;
+    return `Whenever MEMORY would be added to a DAMNED, add 1 extra MEMORY and deal ${bathinMemoryDamage(item)} damage to them.`;
   }
   if (item.id === "p16") {
-    return `If a DAMNED's guess is less than 5 away from their previous guess, they take ${flatDamageValue(item, 10)} damage. If it is exactly the same, they take ${flatDamageValue(item, 30)} damage.`;
+    return `If a DAMNED guesses less than 5 away from their previous guess, they take ${flatDamageValue(item, 10)} damage, or ${flatDamageValue(item, 30)} if it is the same guess.`;
   }
   if (item.id === "p17") {
-    return `At end of round, deal ${flatDamagePower(item)}x the total MEMORY of all DAMNED on the board, including dead ones, to one random living DAMNED. If BOSSES are active, hit all active BOSSES and exclude BOSS MEMORY from the sum.`;
+    return `At end of round, a random standing DAMNED takes damage equal to the total MEMORY of all DAMNED at the table, eliminated ones included, x${Number(flatDamagePower(item).toFixed(2))}. If BOSSES are active, all of them take it instead, and BOSS MEMORY is left out of the total.`;
   }
   if (item.id === "p18") return `At end of round, this SEAL's sell value increases by ${scaledPassiveValueForItem(item, 3)}.`;
-  if (item.id === "p19") return `Every time a DAMNED dies, deal ${flatDamageValue(item, 5)} damage to every other DAMNED.`;
-  if (item.id === "p20") return `Devil's Offerings has ${shopSlotCountForItem(item)} slots. Whenever you use an ARTIFACT, all DAMNED take ${flatDamagePower(item)}x that ARTIFACT's purchase cost as damage.`;
+  if (item.id === "p19") return `Every elimination deals ${flatDamageValue(item, 5)} damage to every other DAMNED.`;
+  if (item.id === "p20") return `Devil's Offerings has 1 more ARTIFACT slot. Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price, x${Number(flatDamagePower(item).toFixed(2))}.`;
   if (item.id === "p21") return `Every reroll makes all DAMNED take ${shaxRerollDamage(item, 1)} damage per SIN spent at end of round.`;
   if (item.id === "p22") return `Avoid 20% of damage you would take in a round, rounded down. The avoided damage becomes ${doubledStackPower(item)}x MEMORY for the living DAMNED with the most MEMORY.`;
-  if (item.id === "p23") return `New non-boss DAMNED have a ${Math.min(100, Math.round(33 * passivePower(item)))}% chance to spawn with +6 BOUNTY.`;
+  if (item.id === "p23") return `New non-boss DAMNED have a ${Math.min(100, Math.round(33 * passivePower(item)))}% chance to arrive with +6 BOUNTY.`;
   if (item.id === "p24") return `You can use only one ARTIFACT per round. All DAMNED pay ${bountyOathMultiplierForItem(item).toFixed(1)}x BOUNTY SIN when eliminated.`;
   if (item.id === "p126") return `Gain +${baseEditionBonus(item)} ARTIFACT ${baseEditionBonus(item) === 1 ? "use" : "uses"} per round and +${baseEditionBonus(item)} ARTIFACT inventory ${baseEditionBonus(item) === 1 ? "slot" : "slots"}.`;
-  if (item.id === "p26") return `Using two matching ARTIFACTS in a round deals ${twinDetonatorDamage(item)} damage to all DAMNED.`;
+  if (item.id === "p26") return `Using 2 matching ARTIFACTS in a round deals ${twinDetonatorDamage(item)} damage to every DAMNED, once per ARTIFACT type.`;
   if (item.id === "p27") return `Every ARTIFACT triggers one outcome: gain ${reactiveWarrantySin(item)} SIN, deal ${reactiveWarrantyDamage(item)} damage to a random DAMNED, or refund its purchase cost.`;
   if (item.id === "p29") return `For every 2 SIN spent this round, deal ${furfurDamage(item)} damage to the highest-SOUL DAMNED.`;
-  if (item.id === "p30") return `Every DAMNED elimination deals ${andrealphusDamage(item)} damage to the DAMNED on its left and right.`;
-  if (item.id === "p31") return `At end of round, two random DAMNED take ${flatDamagePower(item)}x their BOUNTY as damage.`;
-  if (item.id === "p32") return `Every DAMNED death gives each other living DAMNED +${Math.ceil(passivePower(item))} to +${Math.ceil(2 * passivePower(item))} BOUNTY.`;
-  if (item.id === "p33") return `Every DAMNED elimination makes all other DAMNED take ${flatDamagePower(item)}x that DAMNED's BOUNTY as damage.`;
+  if (item.id === "p30") return `Every elimination deals ${andrealphusDamage(item)} damage to the DAMNED adjacent to the eliminated one.`;
+  if (item.id === "p31") return `At end of round, 2 random DAMNED take damage equal to their BOUNTY, x${Number(flatDamagePower(item).toFixed(2))}.`;
+  if (item.id === "p32") return `Every elimination gives each other standing DAMNED +${Math.ceil(passivePower(item))} or +${Math.ceil(2 * passivePower(item))} BOUNTY.`;
+  if (item.id === "p33") return `Every elimination deals damage to every other DAMNED equal to the eliminated DAMNED's BOUNTY, x${Number(flatDamagePower(item).toFixed(2))}.`;
   if (item.id === "p34") {
-    return `When a DAMNED with 6 or more BOUNTY dies, deal ${flatDamageValue(item, 10)} damage to the highest-SOUL enemy and give it +${scaledPassiveValueForItem(item, 1)} BOUNTY.`;
+    return `Whenever a DAMNED with 6 or more BOUNTY is eliminated, the DAMNED with the most SOUL takes ${flatDamageValue(item, 10)} damage and gains +${scaledPassiveValueForItem(item, 1)} BOUNTY.`;
   }
-  if (item.id === "p35") return `At end of round, the three highest BOUNTY DAMNED gain +${stack} BOUNTY.`;
+  if (item.id === "p35") return `At end of round, the 3 DAMNED with the most BOUNTY gain +${stack} BOUNTY.`;
   if (item.id === "p36") return "Removed.";
   if (item.id === "p37") return `If you take 4 or less TARGET-difference damage in a round, gain ${lowProfileRewardSin(item)} SIN.`;
   if (item.id === "p38") return `Start each round by marking a DAMNED. If it dies, its BOUNTY payout becomes at least ${scaledPassiveValueForItem(item, 6)} SIN or ${Math.round(200 * passivePower(item))}% BOUNTY, and you gain ${passiveConvertedSin(item, 5)} SIN.`;
-  if (item.id === "p40") return `At end of round, deal ${flatDamagePower(item)}x half the total BOUNTY of living DAMNED to every enemy.`;
+  if (item.id === "p40") return `At end of round, every DAMNED takes damage equal to half the total BOUNTY of the standing DAMNED, x${Number(flatDamagePower(item).toFixed(2))}.`;
   if (item.id === "p41") return `If the rounded TARGET is a multiple of 7, gain SIN equal to ${Math.round(passivePower(item) * 100)}% of your current SIN.`;
   if (item.id === "p42") {
-    return `When a DAMNED with 3 or less MEMORY dies, gain ${Math.round(100 * passivePower(item))}% of its MEMORY as SIN. If it had more than 3 MEMORY, split its MEMORY between adjacent DAMNED.`;
+    return `When a DAMNED with 3 or less MEMORY is eliminated, gain SIN equal to their MEMORY, x${Number(passivePower(item).toFixed(2))}. If they had more than 3 MEMORY, it is split between the adjacent DAMNED; with only 1 adjacent DAMNED, half goes over and the rest is lost.`;
   }
   if (item.id === "p43") return `Whenever a DAMNED loses SIN, it takes ${flatDamageValue(item, 20)} damage. At end of round, all DAMNED lose 1 SIN.`;
-  if (item.id === "p44") return `At end of round, non-boss DAMNED with ${andromaliusBountyLimit(item)} or less BOUNTY are eliminated. Their SIN goes to the living DAMNED with the highest BOUNTY.`;
-  if (item.id === "p45") return `DAMNED with 3 or less BOUNTY pay ${Math.round(200 * passivePower(item))}% BOUNTY SIN when eliminated.`;
+  if (item.id === "p44") return `At end of round, every non-boss DAMNED with ${andromaliusBountyLimit(item)} or less BOUNTY is eliminated without paying you. Their BOUNTY goes to the standing DAMNED with the most BOUNTY.`;
+  if (item.id === "p45") return `DAMNED with 3 or less BOUNTY pay x${Number((2 * passivePower(item)).toFixed(2))} BOUNTY SIN when eliminated.`;
   if (item.id === "p46") {
-    return `When 2 or more DAMNED have the same guess, each of them takes ${barbatosDamage(item)} damage. A DAMNED with the same guess as you takes it too.`;
+    return `When 2 or more DAMNED make the same guess, each of them takes ${barbatosDamage(item)} damage. A DAMNED with the same guess as you takes it too.`;
   }
-  if (item.id === "p47") return `At end of round, ${stack} DAMNED lose half their BOUNTY and you gain double the SIN removed.`;
-  if (item.id === "p48") return `At start of round, double ${stack} random DAMNED ${stack === 1 ? "BOUNTY" : "BOUNTIES"} for 1 round.`;
-  if (item.id === "p49") return `Using an ARTIFACT that targets DAMNED gives each target +${scaledPassiveValueForItem(item, 3)} BOUNTY.`;
-  if (item.id === "p50") return `At end of round, 20% of SIN earned this round spreads among DAMNED, prioritizing highest BOUNTY. DAMNED take ${agaresDamagePerSin(item)} damage per BOUNTY gained from this SEAL.`;
+  if (item.id === "p47") return `At end of round, ${stack} DAMNED lose half their BOUNTY and you gain double that as SIN.`;
+  if (item.id === "p48") return `At start of round, double the BOUNTY of ${stack} random DAMNED for this round.`;
+  if (item.id === "p49") return `Using an ARTIFACT on DAMNED gives each of them +${scaledPassiveValueForItem(item, 3)} BOUNTY.`;
+  if (item.id === "p50") return `At end of round, 20% of the SIN earned this round spreads among the DAMNED, most BOUNTY first. They take ${agaresDamagePerSin(item)} damage per BOUNTY gained this way.`;
   if (item.id === "p51") return `Once each round per DAMNED, when that DAMNED has taken more than 30% max-SOUL damage, it gains +${scaledPassiveValueForItem(item, 4)} BOUNTY.`;
   if (item.id === "p52") {
-    return `At end of round, DAMNED take ${flatDamageValue(item, 3)} damage per MEMORY. BOSSES take ${flatDamageValue(item, 1)} damage per MEMORY instead.`;
+    return `At end of round, DAMNED take ${flatDamageValue(item, 3)} damage per MEMORY, BOSSES ${flatDamageValue(item, 1)} per MEMORY.`;
   }
-  if (item.id === "p53") return `When a non-boss DAMNED is eliminated, gain bonus SIN equal to ${Math.round(100 * passivePower(item))}% of its MEMORY.`;
+  if (item.id === "p53") return `When a non-boss DAMNED is eliminated, gain extra SIN equal to their MEMORY, x${Number(passivePower(item).toFixed(2))}.`;
   if (item.id === "p54") {
     const multiplier = Number(flatDamagePower(item).toFixed(2));
-    return `If your guess is as close to the TARGET as a BOSS's guess or closer, that BOSS's guess is revealed next round. At end of round, revealed DAMNED take damage equal to ${multiplier}x the difference between their guess and yours.`;
+    return `If your guess is as close to the TARGET as a BOSS's guess or closer, that BOSS's guess is revealed next round. At end of round, revealed DAMNED take damage equal to the difference between their guess and yours, x${multiplier}.`;
   }
   if (item.id === "p127") {
-    return `Excess MEMORY that would be added to a DAMNED becomes ${sitriExcessMemoryDamage(item)} damage per excess MEMORY to that DAMNED.`;
+    return `Excess MEMORY that would be added to a DAMNED becomes ${sitriExcessMemoryDamage(item)} damage per excess MEMORY to them.`;
   }
   if (item.id === "p56") {
     return `At end of round, spread ${halphasRoundBossDamage()} damage randomly among enemies. ELITE pays ${halphasEliteCredits(item)} SIN each round.`;
   }
   if (item.id === "p57") {
     const multiplier = Number(flatDamagePower(item).toFixed(2));
-    return `When you press READY, every non-boss DAMNED with ${BALAM_THRESHOLD}+ MEMORY and ${BALAM_THRESHOLD}+ BOUNTY is eliminated. Half its max SOUL x${multiplier} becomes damage spread to other DAMNED; if BOSSES are active, BOSSES take the damage.`;
+    return `When you press READY, every non-boss DAMNED with ${BALAM_THRESHOLD}+ MEMORY and ${BALAM_THRESHOLD}+ BOUNTY is eliminated. Half their max SOUL, x${multiplier}, is dealt as damage spread among the other DAMNED, or to the BOSSES if any are active.`;
   }
   if (item.id === "p58") {
-    return `The worst guess penalty hits the 3 furthest guesses. The furthest takes ${flatDamageValue(item, 20)} damage, and the next two take ${flatDamageValue(item, 10)}.`;
+    return `The worst guess penalty hits the 3 furthest guesses: ${flatDamageValue(item, 20)} damage to the furthest, ${flatDamageValue(item, 10)} to the next 2.`;
   }
   if (item.id === "p59") {
-    return `Reveal one extra DAMNED each round. Revealed DAMNED gain +${scaledPassiveValueForItem(item, 2)} BOUNTY and +2 MEMORY permanently.`;
+    return `Reveal 1 extra DAMNED each round. Revealed DAMNED gain +${scaledPassiveValueForItem(item, 2)} BOUNTY and +2 MEMORY permanently.`;
   }
   if (item.id === "p60") {
-    return `Whenever you use an ARTIFACT, 50% chance to create a copy of it in your inventory and deal ${gaapDamage(item)} damage to every DAMNED.`;
+    return `Whenever you use an ARTIFACT, 50% chance to copy it into your inventory and deal ${gaapDamage(item)} damage to every DAMNED at end of round.`;
   }
   if (item.id === "p61") {
-    return `The first time each round the leftmost or rightmost DAMNED is revealed, reveal one more DAMNED. At end of round, each revealed DAMNED takes ${veparAdjacentDamage(item)} damage for every adjacent revealed DAMNED.`;
+    return `The first time each round the leftmost or rightmost DAMNED is revealed, reveal 1 more DAMNED. At end of round, each revealed DAMNED takes ${veparAdjacentDamage(item)} damage per adjacent revealed DAMNED.`;
   }
   if (item.id === "p62") return `The first time each full-SOUL DAMNED takes damage in a round, it takes ${fullHealthExtraDamage(item)} extra damage.`;
   if (item.id === "p63") {
-    return `${vualRedirectPercent(item)}% of the damage a revealed DAMNED takes is redirected to the DAMNED that are not revealed, split equally. If a BOSS is active, revealed or not, it takes all of it instead.`;
+    return `${vualRedirectPercent(item)}% of the damage a revealed DAMNED takes goes to the unrevealed DAMNED, split equally. If a BOSS is active, revealed or not, it takes all of it instead.`;
   }
   if (item.id === "p64") {
-    return `Each round, 50% chance to reveal one extra DAMNED. Revealed DAMNED pay ${revealedBountyMultiplier(item).toFixed(1)}x BOUNTY SIN when eliminated.`;
+    return `Each round, 50% chance to reveal 1 extra DAMNED. Revealed DAMNED pay x${Number(revealedBountyMultiplier(item).toFixed(2))} BOUNTY SIN when eliminated.`;
   }
   if (item.id === "p65") {
-    return `BOSS guesses can be revealed. At end of round, each revealed DAMNED with a guess lower than yours takes ${naberiusLowerGuessDamage(item)} damage, and each with a guess higher than yours gives you ${NABERIUS_HIGHER_GUESS_SIN} SIN.`;
+    return `BOSS guesses can be revealed. At end of round, each revealed DAMNED with a lower guess than yours takes ${naberiusLowerGuessDamage(item)} damage, and each with a higher guess gives you ${NABERIUS_HIGHER_GUESS_SIN} SIN.`;
   }
   if (item.id === "p66") return `When the TARGET is a multiple of 5, eliminate one random non-boss DAMNED. If BOSSES are active, each active BOSS takes ${aimBossDamage(item)} damage.`;
-  if (item.id === "p67") return `DAMNED with 8 or more MEMORY pay ${memoryBountyMultiplier(item).toFixed(1)}x BOUNTY SIN when eliminated.`;
+  if (item.id === "p67") return `DAMNED with 8 or more MEMORY pay x${Number(memoryBountyMultiplier(item).toFixed(2))} BOUNTY SIN when eliminated.`;
   if (item.id === "p68") {
-    return `At end of round, every non-BOSS DAMNED with more than 8 MEMORY gains +1 BOUNTY and takes ${vapulaMemoryDamage(item)} damage.`;
+    return `At end of round, every non-boss DAMNED with more than 8 MEMORY gains +1 BOUNTY and takes ${vapulaMemoryDamage(item)} damage.`;
   }
   if (item.id === "p128") {
     return `Whenever a DAMNED hits CRITICAL, gain ${scaledPassiveValueForItem(item, 1)} SIN and that DAMNED takes ${dantreCriticalDamage(item)} damage. When you hit CRITICAL, other CRITICALS can't hurt you that round.`;
   }
-  if (item.id === "p121") return `${zilonConversionPercent(item)}% of a BOSS's BOSS BOUNTY becomes regular BOUNTY on that BOSS, and the rest is randomly distributed among the other DAMNED as BOUNTY.`;
+  if (item.id === "p121") return `${zilonConversionPercent(item)}% of a BOSS's BOSS BOUNTY becomes regular BOUNTY on that BOSS, and the rest is spread randomly among the other DAMNED as BOUNTY.`;
   if (item.id === "p123") {
     const reveals = 1 + eliteLevels(item);
-    return `At the start of every round, reveal ${reveals === 1 ? "one DAMNED" : `${reveals} DAMNED`}, even ones that are already revealed. DAMNED can be revealed more than once a round; each reveal adds a reveal stack, and effects on revealed DAMNED affect them once per stack.`;
+    return `At start of round, reveal ${reveals} DAMNED, even if already revealed. DAMNED can be revealed more than once a round; each reveal adds a reveal stack, and effects on revealed DAMNED affect them once per stack.`;
   }
-  if (item.id === "p112") return `At end of round, DAMNED whose guesses are multiples of 2 take ${flatDamageValue(item, 2)} damage, multiples of 3 take ${flatDamageValue(item, 3)} damage, multiples of 5 take ${flatDamageValue(item, 5)} damage, and multiples of 7 take ${flatDamageValue(item, 14)} damage. Matching effects add together.`;
+  if (item.id === "p112") return `At end of round, DAMNED whose guess is a multiple of 2 take ${flatDamageValue(item, 2)} damage, of 3 take ${flatDamageValue(item, 3)}, of 5 take ${flatDamageValue(item, 5)} and of 7 take ${flatDamageValue(item, 14)}. These add up.`;
   if (item.id === "p116") return `When you hit CRITICAL, the 2 DAMNED with the best guesses take ${flatDamageValue(item, 22)} extra damage.`;
-  if (item.id === "p117") return `In a round where you hit CRITICAL, every DAMNED that dies gives you ${scaledPassiveValueForItem(item, 3)} extra SIN.`;
-  if (item.id === "p118") return `At end of round, each DAMNED takes ${flatDamageValue(item, 3)} damage for every round it has been alive.`;
-  if (item.id === "p120") return `The non-boss DAMNED with the most MEMORY gets double SOUL and +${stack} MEMORY at the end of every round. Only when it dies does another DAMNED take its place.`;
-  if (item.id === "p113") return `At end of round, each DAMNED independently has a 30% chance to take ${flatDamageValue(item, 5)} damage and a separate 10% chance to take ${flatDamageValue(item, 10)} damage.`;
-  if (item.id === "p114") return `Once per DAMNED per round, when it takes more than 20% of its max SOUL as damage, gain ${scaledPassiveValueForItem(item, 2)} SIN.`;
-  if (item.id === "p115") return `At end of round, each DAMNED whose guess is within +/-5 of the TARGET takes ${flatDamageValue(item, 4)} damage and gives you ${scaledPassiveValueForItem(item, 2)} SIN.`;
+  if (item.id === "p117") return `In a round where you hit CRITICAL, every elimination gives you ${scaledPassiveValueForItem(item, 3)} extra SIN.`;
+  if (item.id === "p118") return `At end of round, each DAMNED takes ${flatDamageValue(item, 3)} damage for every round they have been at the table.`;
+  if (item.id === "p120") return `The non-boss DAMNED with the most MEMORY gets double SOUL and +${stack} MEMORY at end of round. Only when they are eliminated does another DAMNED take their place.`;
+  if (item.id === "p113") return `At end of round, each DAMNED has a 30% chance to take ${flatDamageValue(item, 5)} damage and a separate 10% chance to take ${flatDamageValue(item, 10)} damage.`;
+  if (item.id === "p114") return `Once per DAMNED per round, when they take more than 20% of their max SOUL as damage, gain ${scaledPassiveValueForItem(item, 2)} SIN.`;
+  if (item.id === "p115") return `At end of round, each DAMNED whose guess is within 5 of the TARGET takes ${flatDamageValue(item, 4)} damage and gives you ${scaledPassiveValueForItem(item, 2)} SIN.`;
   if (item.id === "p70") {
-    return `Sacrificial Dagger deals ${sacrificialDaggerExtraDamage(item)} extra flat damage and appears ${sacrificialDaggerShopWeight(item)}x as often in Devil's Offerings.`;
+    return `Sacrificial Dagger deals ${sacrificialDaggerExtraDamage(item)} extra flat damage and appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p71") {
-    return `If 3 or more DAMNED are eliminated in one round, deal ${flatDamageValue(item, 20)} damage split equally among the DAMNED that remain. If a BOSS is alive, all of it goes to the BOSS instead.`;
+    return `If 3 or more DAMNED are eliminated in a round, ${flatDamageValue(item, 20)} damage is split equally among the standing DAMNED, or all of it goes to the BOSS if one is standing.`;
   }
   if (item.id === "p72") {
-    return `Previous TARGET below 40 sets one non-boss DAMNED guess to 100; above 40 sets one DAMNED guess to 0. ELITE deals ${furcasSelectedDamage(item)} damage to the selected DAMNED.`;
+    return `Each round, if the previous TARGET was below 40, a random non-boss DAMNED's guess becomes 100; if it was above 40, a random DAMNED's guess becomes 0. That DAMNED takes ${furcasSelectedDamage(item)} damage.`;
   }
   if (item.id === "p73") {
-    return `When a DAMNED dies from excess damage, up to twice per round, ${flatDamagePower(item)}x that excess damage is distributed equally amongst all other living DAMNED.`;
+    return `When a DAMNED is eliminated with excess damage, up to twice per round, that excess, x${Number(flatDamagePower(item).toFixed(2))}, is split equally among the other standing DAMNED.`;
   }
-  if (item.id === "p74") return `DAMNED with 10 or more BOUNTY take x${specialSealBaseMultiplier(item, 1.5).toFixed(2)} damage from all sources.`;
-  if (item.id === "p75") return `Each round, every revealed DAMNED has a 50% chance to take x${specialSealBaseMultiplier(item, 1.5).toFixed(2)} damage from all sources.`;
+  if (item.id === "p74") return `DAMNED with 10 or more BOUNTY take x${Number(specialSealBaseMultiplier(item, 1.5).toFixed(2))} damage from all sources.`;
+  if (item.id === "p75") return `Each round, every revealed DAMNED has a 50% chance to take x${Number(specialSealBaseMultiplier(item, 1.5).toFixed(2))} damage from all sources.`;
   if (item.id === "p76") {
-    return `Non-boss DAMNED with 10 or more MEMORY take x${specialSealBaseMultiplier(item, 1.5).toFixed(2)} damage from all sources. If a BOSS is active, this SEAL's damage is dealt to that BOSS instead.`;
+    return `Non-boss DAMNED with 10 or more MEMORY take x${Number(specialSealBaseMultiplier(item, 1.5).toFixed(2))} damage from all sources. If a BOSS is active, this SEAL's damage goes to the BOSS instead.`;
   }
-  if (item.id === "p77") return `If you scored CRITICAL this round, DAMNED take x${specialSealBaseMultiplier(item, 1.5).toFixed(2)} damage from all sources next round.`;
+  if (item.id === "p77") return `If you hit CRITICAL this round, DAMNED take x${Number(specialSealBaseMultiplier(item, 1.5).toFixed(2))} damage from all sources next round.`;
   if (item.id === "p78") {
-    return `STUBBORN DAMNED take x${specialSealBaseMultiplier(item, 1.5).toFixed(2)} damage from all sources.`;
+    return `STUBBORN DAMNED take x${Number(specialSealBaseMultiplier(item, 1.5).toFixed(2))} damage from all sources.`;
   }
-  if (item.id === "p79") return `DAMNED take x${specialSealBaseMultiplier(item, 1.5).toFixed(2)} damage from all sources if an ARTIFACT was used on them this round.`;
+  if (item.id === "p79") return `DAMNED take x${Number(specialSealBaseMultiplier(item, 1.5).toFixed(2))} damage from all sources if an ARTIFACT was used on them this round.`;
   if (item.id === "p80") {
-    return `If 2 or more DAMNED are eliminated in a round, at the end of the round the DAMNED still standing take x${specialSealBaseMultiplier(item, 1.5).toFixed(2)} of all the damage they took that round.`;
+    return `If 2 or more DAMNED are eliminated in a round, at end of round the standing DAMNED take x${Number(specialSealBaseMultiplier(item, 1.5).toFixed(2))} of all the damage they took that round.`;
   }
   if (item.id === "p81") return "If a DAMNED has more than 16 MEMORY, their guess is revealed.";
   if (item.id === "p82") {
     return `Using an ARTIFACT on a DAMNED has a ${Math.round(Math.min(1, 0.5 + Math.max(0, stack - 1) * 0.1) * 100)}% chance to reveal their guess.`;
   }
   if (item.id === "p84") {
-    return `At end of round, every revealed DAMNED makes adjacent DAMNED take ${flatDamagePower(item)}x the TARGET-difference damage it took this round. Worst guess penalty counts.`;
+    return `At end of round, each DAMNED adjacent to a revealed DAMNED takes damage equal to the TARGET-difference damage that revealed DAMNED took this round, worst guess penalty included, x${Number(flatDamagePower(item).toFixed(2))}.`;
   }
   if (item.id === "p85") {
-    return `At end of round, each DAMNED takes ${flatDamageValue(item, 10)} damage for every other living DAMNED with the same personality.`;
+    return `At end of round, each DAMNED takes ${flatDamageValue(item, 10)} damage for every other standing DAMNED with the same PERSONALITY.`;
   }
   if (item.id === "p86") {
-    return `When a DAMNED is eliminated, 50% chance the replacement inherits its personality, MEMORY, name, and number, and you gain ${4 * Math.max(0, stack - 1)} SIN.`;
+    return `When a DAMNED is eliminated, 50% chance their replacement inherits their PERSONALITY, MEMORY, name and number, and you gain ${4 * Math.max(0, stack - 1)} SIN.`;
   }
   if (item.id === "p87") {
-    return `When a DAMNED is eliminated, deal ${flatDamageValue(item, 30)} damage to each other living DAMNED with the same personality.`;
+    return `When a DAMNED is eliminated, each other standing DAMNED with the same PERSONALITY takes ${flatDamageValue(item, 30)} damage.`;
   }
   if (item.id === "p88") {
-    return `When a DAMNED dies, ${scaledPassiveValueForItem(item, 50) / 100}x its BOUNTY is added to each other living DAMNED with the same personality, and you gain ${Math.round(passivePower(item) * 100)}% of its BOUNTY.`;
+    return `When a DAMNED is eliminated, half their BOUNTY, x${Number(passivePower(item).toFixed(2))}, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x${Number(passivePower(item).toFixed(2))}.`;
   }
   if (item.id === "p89") {
-    return `DAMNED can only be ANALYST or STUBBORN. At end of round, a DAMNED takes ${flatDamageValue(item, 5)} damage if both adjacent DAMNED have the same personality.`;
+    return `DAMNED can only be ANALYST or STUBBORN. At end of round, a DAMNED takes ${flatDamageValue(item, 5)} damage if both adjacent DAMNED have the same PERSONALITY.`;
   }
   if (item.id === "p90") {
-    return `Whenever a DAMNED's personality is altered by a SEAL or ARTIFACT, they take ${flatDamageValue(item, 10)} damage. At end of round, one DAMNED changes to the most prevalent personality.`;
+    return `Whenever a SEAL or ARTIFACT changes a DAMNED's PERSONALITY, they take ${flatDamageValue(item, 10)} damage. At end of round, a DAMNED changes to the most prevalent PERSONALITY.`;
   }
   if (item.id === "p104") {
     const amount = item.stack || 1;
-    return `At end of round, STUBBORN DAMNED gain +${amount} additional MEMORY and +${amount} BOUNTY. Revealed DAMNED become STUBBORN.`;
+    return `At end of round, STUBBORN DAMNED gain +${amount} extra MEMORY and +${amount} BOUNTY. Revealed DAMNED become STUBBORN.`;
   }
   if (item.id === "p105") {
     const chance = Math.round(stubbornArtifactChance(item) * 100);
     return `Using an ARTIFACT on a DAMNED has a ${chance}% chance to make them STUBBORN. At end of round, BOSSES take ${flatDamageValue(item, 5)} damage per STUBBORN DAMNED.`;
   }
   if (item.id === "p106") {
-    return `At end of round, DAMNED with the most prevalent personality take ${flatDamageValue(item, 5)} damage for every DAMNED with that personality.`;
+    return `At end of round, DAMNED with the most prevalent PERSONALITY take ${flatDamageValue(item, 5)} damage per DAMNED with that PERSONALITY.`;
   }
   if (item.id === "p107") {
     const eliteDamage = eliteLevels(item) * 5;
-    return `STUBBORN DAMNED guesses can only be up to 2 away from their previous guess. At end of round, one random DAMNED becomes STUBBORN${eliteDamage ? ` and every STUBBORN DAMNED takes ${eliteDamage} damage` : ""}.`;
+    return `STUBBORN DAMNED can only guess up to 2 away from their previous guess. At end of round, a random DAMNED becomes STUBBORN${eliteDamage ? ` and every STUBBORN DAMNED takes ${eliteDamage} damage` : ""}.`;
   }
   if (item.id === "p108") {
-    return `When a STUBBORN DAMNED dies, all BOSSES take ${flatDamageValue(item, 30)} damage.`;
+    return `When a STUBBORN DAMNED is eliminated, every BOSS takes ${flatDamageValue(item, 30)} damage.`;
   }
   if (item.id === "p92") return `At reveal, ${devSealChanceText(item)} chance to change the TARGET to your guess.`;
-  if (item.id === "p93") return `When you press READY, ${devSealChanceText(item)} chance to multiply every DAMNED BOUNTY by x1.5.`;
-  if (item.id === "p94") return `At reveal, ${devSealChanceText(item)} chance to give 5 random temporary ARTIFACTS usable only this round.`;
-  if (item.id === "p95") return `When you press READY, ${devSealChanceText(item)} chance that all revealed DAMNED take ${SATURN_FOURTH_DAMAGE} damage for every revealed DAMNED.`;
+  if (item.id === "p93") return `When you press READY, ${devSealChanceText(item)} chance to multiply every DAMNED's BOUNTY by x1.5.`;
+  if (item.id === "p94") return `At reveal, ${devSealChanceText(item)} chance to get 5 random temporary ARTIFACTS, usable only this round.`;
+  if (item.id === "p95") return `When you press READY, ${devSealChanceText(item)} chance that every revealed DAMNED takes ${SATURN_FOURTH_DAMAGE} damage per revealed DAMNED.`;
   if (item.id === "p96") {
-    return `When you press READY, ${devSealChanceText(item)} chance to make every personality STUBBORN. DAMNED already STUBBORN take 25% extra damage this round.`;
+    return `When you press READY, ${devSealChanceText(item)} chance to make every PERSONALITY STUBBORN. DAMNED already STUBBORN take 25% extra damage this round.`;
   }
   if (item.id === "p97") {
-    return `When you press READY, ${devSealChanceText(item)} chance for all DAMNED to gain up to the highest living non-boss DAMNED MEMORY and take damage equal to their original MEMORY.`;
+    return `When you press READY, ${devSealChanceText(item)} chance that every DAMNED's MEMORY rises to the highest MEMORY of a standing non-boss DAMNED, and each takes damage equal to their original MEMORY.`;
   }
   if (item.id === "p110") {
-    return `When you press READY, ${devSealChanceText(item)} chance to remove all MEMORY and BOUNTY from all DAMNED, then each DAMNED takes damage equal to the total removed MEMORY and BOUNTY.`;
+    return `When you press READY, ${devSealChanceText(item)} chance to remove all MEMORY and BOUNTY from every DAMNED, then every DAMNED takes damage equal to the total MEMORY and BOUNTY removed.`;
   }
   return item.description;
 }
@@ -16092,7 +16881,7 @@ function amySealDescription(item) {
   const main =
     stack <= 1
       ? parts.main
-      : `At the start of every round, this SEAL gains the effect of a random Goetic SEAL as an ${copiedLabel} SEAL until the round ends.`;
+      : `At start of round, this SEAL gains the effect of a random Goetic SEAL as an ${copiedLabel} SEAL until end of round.`;
   const copiedId = amyCopyThisRound(item);
   const copiedItem = copiedId ? { ...ITEMS[copiedId], stack: copiedStack } : null;
   const copyText = copiedItem

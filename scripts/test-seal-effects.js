@@ -125,9 +125,9 @@ test("new reveal text appears in saved-item and elite descriptions and the catal
   const run = game();
   const catalog = fs.readFileSync(path.join(root, "ITEMS.txt"), "utf8");
   const prefixes = {
-    p61: "The first time each round the leftmost or rightmost DAMNED is revealed, reveal one more DAMNED.",
-    p64: "Each round, 50% chance to reveal one extra DAMNED.",
-    p102: "If a DAMNED died last round, reveal one extra DAMNED."
+    p61: "The first time each round the leftmost or rightmost DAMNED is revealed, reveal 1 more DAMNED.",
+    p64: "Each round, 50% chance to reveal 1 extra DAMNED.",
+    p102: "If a DAMNED was eliminated last round, reveal 1 extra DAMNED."
   };
   for (const [id, prefix] of Object.entries(prefixes)) {
     const item = run(`ITEMS.${id}`);
@@ -146,8 +146,8 @@ test("Red Horse and the Fourth Pentacle of Saturn (p95) no longer add reveals; P
       assert.equal(revealedDamnedCount(), 1);
       applyGuessReveals();
       assert.equal(revealedDamnedCount(), 1);
-      assert.ok(!itemDescription({ ...ITEMS.${id}, stack: 1, description: "Old description" }).includes("Reveal one extra"));
-      assert.ok(!itemDescription({ ...ITEMS.${id}, stack: 2 }).includes("Reveal one extra"));
+      assert.ok(!itemDescription({ ...ITEMS.${id}, stack: 1, description: "Old description" }).includes("Reveal 1 extra"));
+      assert.ok(!itemDescription({ ...ITEMS.${id}, stack: 2 }).includes("Reveal 1 extra"));
     `);
   }
   game()(`
@@ -844,7 +844,7 @@ test("Seal of Sachiel (p100): counts only regular BOUNTY, of all 5 DAMNED in the
     assert.equal(state.bots[0].lastDamage, 0);
     assert.ok(state.bots.slice(1).every(b => b.lastDamage > 0));
     // an old save's copy of the text shows the new rule
-    assert.ok(itemDescription({ ...ITEMS.p100, description: "old text" }).includes("dead ones included"));
+    assert.ok(itemDescription({ ...ITEMS.p100, description: "old text" }).includes("eliminated ones included"));
   `);
 });
 
@@ -934,8 +934,8 @@ test("Glasya-Labolas: your CRITICAL deals 15 damage to everyone else (ELITE x1.5
   game()(`
     assert.equal(pressureSpikeDamage({ id: "p7", stack: 1 }), 15);
     assert.equal(pressureSpikeDamage({ id: "p7", stack: 2 }), 23);
-    assert.ok(ITEMS.p7.description.includes("deals 15 damage to everyone else"));
-    assert.ok(itemDescription({ ...ITEMS.p7, stack: 2 }).includes("deals 23 damage to everyone else"));
+    assert.ok(ITEMS.p7.description.includes("deals 15 damage to every DAMNED instead of 10% max-SOUL damage"));
+    assert.ok(itemDescription({ ...ITEMS.p7, stack: 2 }).includes("deals 23 damage to every DAMNED instead of 10% max-SOUL damage"));
   `);
   const damage = (stack) => {
     const run = game();
@@ -1441,7 +1441,7 @@ test("Gusion: a BOSS with every neighbour revealed takes 15 and is revealed next
   assert.equal(run("bossRevealAllowedBySeals()"), false);
   assert.ok(fs.readFileSync(path.join(root, "ITEMS.txt"), "utf8").includes(run("ITEMS.p129.description")));
   assert.ok(run(`itemDescription({ ...ITEMS.p129, stack: 1, description: "Old description" })`).includes("takes 15 damage"));
-  assert.equal(run(`itemDescription({ ...ITEMS.p129, stack: 3 })`), "At end of round, if every DAMNED next to a BOSS is revealed, that BOSS takes 35 damage and its guess is revealed next round. If no BOSS is at the table, each revealed DAMNED gives you 3 SIN at end of round.");
+  assert.equal(run(`itemDescription({ ...ITEMS.p129, stack: 3 })`), "At end of round, if every DAMNED adjacent to a BOSS is revealed, that BOSS takes 35 damage and its guess is revealed next round. If no BOSS is at the table, each revealed DAMNED gives you 3 SIN.");
 });
 
 test("Valac: after 4 eliminations the last DAMNED is eliminated too, a BOSS takes 40 damage instead; ELITE: x1.5 damage per level", () => {
@@ -1486,8 +1486,8 @@ test("Valac: after 4 eliminations the last DAMNED is eliminated too, a BOSS take
     state.bots.slice(0, 4).forEach(bot => { bot.hp = 0; });
     resolveEliminatedBots(state.bots.slice(0, 4));
     assert.equal(boss.hp, 810, "ELITE II: 40 x1.5 x1.5 = 90");
-    assert.equal(itemDescription({ ...ITEMS.p130, stack: 3 }), "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 90 damage.");
-    assert.equal(ITEMS.p130.description, "If 4 DAMNED are eliminated in a round, the last one is eliminated too. If it was a BOSS instead, it takes 40 damage. ELITE multiplies the damage by x1.5 each level, rounded up.");
+    assert.equal(itemDescription({ ...ITEMS.p130, stack: 3 }), "If 4 DAMNED are eliminated in a round, the last one standing is eliminated too. If it is a BOSS, it takes 90 damage instead.");
+    assert.equal(ITEMS.p130.description, "If 4 DAMNED are eliminated in a round, the last one standing is eliminated too. If it is a BOSS, it takes 40 damage instead. ELITE: x1.5 damage per level, rounded up.");
   `);
   game()(`
     fixture([["p130", 3]], [10, 20, 30, 40, 50]);
@@ -2037,8 +2037,8 @@ test("Naberius: revealed DAMNED below your guess take 15 (ELITE x1.5), above it 
   const run = game();
   assert.equal(run("ITEMS.p65.price"), 12);
   assert.ok(fs.readFileSync(path.join(root, "ITEMS.txt"), "utf8").includes(run("ITEMS.p65.description")));
-  assert.ok(run(`itemDescription({ ...ITEMS.p65, stack: 1, description: "Old description" })`).includes("lower than yours takes 15 damage"));
-  assert.ok(run(`itemDescription({ ...ITEMS.p65, stack: 2 })`).includes("takes 23 damage, and each with a guess higher than yours gives you 2 SIN"));
+  assert.ok(run(`itemDescription({ ...ITEMS.p65, stack: 1, description: "Old description" })`).includes("lower guess than yours takes 15 damage"));
+  assert.ok(run(`itemDescription({ ...ITEMS.p65, stack: 2 })`).includes("takes 23 damage, and each with a higher guess gives you 2 SIN"));
 });
 
 test("Seal of Cassiel (p102) reveals one extra DAMNED only if a DAMNED died last round", () => {
@@ -3597,7 +3597,7 @@ test("Fifth Pentacle of the Moon: Mummified Lamb deals 17 to a DAMNED revealed t
     applyPendingNextRoundLambReveals();
     assert.equal(boss.revealedByPassive, true, "the Lamb reveals the BOSS next round");
     assert.equal(botRegularBounty(boss) - before, 3, "ELITE no longer adds BOUNTY");
-    assert.equal(itemDescription({ ...ITEMS.p138, stack: 3 }), "Mummified Lamb can reveal BOSSES. If the DAMNED you picked this round with Mummified Lamb was revealed this round, they take 39 damage. Mummified Lamb appears twice as often in Devil's Offerings.");
+    assert.equal(itemDescription({ ...ITEMS.p138, stack: 3 }), "Mummified Lamb can reveal BOSSES. If the DAMNED you picked with Mummified Lamb this round is revealed this round, they take 39 damage. Mummified Lamb appears twice as often in Devil's Offerings.");
   `);
 });
 
@@ -4078,13 +4078,13 @@ test("Seal of Leraje: when you hit READY a random DAMNED, BOSSES included, turns
     assert.equal(hit.length, 1);
     assert.ok(personalityTypes(hit[0]).includes("Stubborn"));
     assert.ok(state.bots.filter((bot) => personalityTypes(bot).includes("Stubborn")).length >= Math.max(1, stubbornBefore));
-    assert.equal(ITEMS.p14.description, "When you hit READY, change a random DAMNED's personality to STUBBORN and deal 20 damage to them. ELITE increases the damage dealt by 1.5 times each level.");
+    assert.equal(ITEMS.p14.description, "When you press READY, a random DAMNED becomes STUBBORN and takes 20 damage. ELITE: x1.5 damage per level, rounded up.");
   `);
   game()(`
     fixture([["p14", 2]], [10, 20, 30, 40, 50]);
     applyLerajeAtReady();
     assert.equal(state.bots.filter((bot) => bot.maxHp - bot.hp === 30).length, 1, "ELITE: x1.5");
-    assert.equal(itemDescription({ ...ITEMS.p14, stack: 2 }), "When you hit READY, change a random DAMNED's personality to STUBBORN and deal 30 damage to them.");
+    assert.equal(itemDescription({ ...ITEMS.p14, stack: 2 }), "When you press READY, a random DAMNED becomes STUBBORN and takes 30 damage.");
   `);
   // a BOSS can be picked; it prefers one that can still turn STUBBORN
   game()(`
@@ -4318,7 +4318,7 @@ test("Seal of Silence in Heaven: after 2 eliminations in a round the rest take x
     state.bots[0].lastDamage = 10;
     applySilenceInHeaven();
     assert.equal(state.bots[0].lastDamage, 17);
-    assert.ok(itemDescription({ ...ITEMS.p80, stack: 2 }).includes("x1.70"));
+    assert.ok(itemDescription({ ...ITEMS.p80, stack: 2 }).includes("x1.7 "));
     assert.equal(itemDescription({ ...ITEMS.p80, stack: 1, description: "old text" }), ITEMS.p80.description);
   `);
   // a full round (applyPenalties runs the end-of-round too): the TARGET kills two, POISON hits a survivor, then the seal multiplies all of it
@@ -5188,7 +5188,7 @@ test("Seal of Balam: a DAMNED with 15 MEMORY and 15 BOUNTY is eliminated only wh
     assert.ok(itemDescription({ ...ITEMS.p57, stack: 2 }).includes("15+ MEMORY and 15+ BOUNTY"));
     assert.ok(state.roundState.roundEvents.some(line => line.includes(ITEMS.p57.name + " eliminated " + doomed.name)));
     assert.ok(state.roundState.roundEvents.some(line => line.includes("collapse damage")));
-    assert.ok(ITEMS.p57.description.includes("Half its max SOUL"));
+    assert.ok(ITEMS.p57.description.includes("Half their max SOUL"));
   `);
   // collapse damage: half of 1000 max SOUL = 500, ELITE x1.5 per level
   for (const [stack, expected] of [[1, 500], [2, 750]]) {
@@ -6292,8 +6292,8 @@ test("Vial of Blood can pick BOSSES: a BOSS first takes no damage and passes on 
     boss.maxHp = 2000;
     boss.hp = 1500;
     setBotPersonality(second, "Analyst", "", { triggerAlterationDamage: false });
-    assert.ok(itemDescription(ITEMS.a11).startsWith("Pick two DAMNED. The first, if they are not a BOSS, takes 30% max-SOUL damage."));
-    assert.equal(ITEMS.a11.description, "Pick two DAMNED. The first, if they are not a BOSS, takes 30% max-SOUL damage. The second overheals 30% max SOUL and copies the first's PERSONALITY.");
+    assert.ok(itemDescription(ITEMS.a11).startsWith("Pick 2 DAMNED. The first, if not a BOSS, takes 30% max-SOUL damage."));
+    assert.equal(ITEMS.a11.description, "Pick 2 DAMNED. The first, if not a BOSS, takes 30% max-SOUL damage. The second overheals 30% max SOUL and copies the first's PERSONALITY.");
     // a BOSS without a PERSONALITY first: no damage, nothing to pass on; the second still overheals
     state.player.actives = [{ ...ITEMS.a11, uid: "vial-1" }];
     state.pendingActive = { index: 0, uid: "vial-1", id: "a11", mode: "bot", step: "damage" };
@@ -6343,7 +6343,7 @@ test("Vial of Blood can pick BOSSES: a BOSS first takes no damage and passes on 
     boss.hp = 900;
     second.hp = 400;
     setBotPersonality(second, "Analyst", "", { triggerAlterationDamage: false });
-    assert.ok(itemDescription(ITEMS.a11).startsWith("Pick two DAMNED. The first, if they are not a BOSS, is eliminated."));
+    assert.ok(itemDescription(ITEMS.a11).startsWith("Pick 2 DAMNED. The first, if not a BOSS, is eliminated."));
     state.player.actives = [{ ...ITEMS.a11, uid: "vial-1" }];
     state.pendingActive = { index: 0, uid: "vial-1", id: "a11", mode: "bot", step: "damage" };
     resolveBloodVial(boss);
@@ -6416,15 +6416,15 @@ test("Devil's Offerings: an ELITE upgrade offer describes the SEAL as it will be
     state.shop = [{ item: { ...ITEMS.p7 } }];
     let html = renderShopSlot(state.shop[0], 0);
     assert.ok(html.includes("elite-offer"));
-    assert.ok(html.includes("it deals 23 damage to everyone else"), "ELITE I: 23 damage");
-    assert.ok(!html.includes("it deals 15 damage"));
+    assert.ok(html.includes("deals 23 damage to every DAMNED"), "ELITE I: 23 damage");
+    assert.ok(!html.includes("deals 15 damage"));
     state.player.passives[0].stack = 2;
     html = renderShopSlot(state.shop[0], 0);
-    assert.ok(html.includes("it deals 35 damage to everyone else"), "ELITE II: 35 damage");
+    assert.ok(html.includes("deals 35 damage to every DAMNED"), "ELITE II: 35 damage");
     // a SEAL you do not own still shows its first level
     state.player.passives = [];
     html = renderShopSlot(state.shop[0], 0);
-    assert.ok(html.includes("it deals 15 damage to everyone else"));
+    assert.ok(html.includes("deals 15 damage to every DAMNED"));
   `);
 });
 
@@ -6514,7 +6514,7 @@ test("Seal of Valefor: every elimination gives 1-2 ARTIFACTS with 0 sell value, 
     state.bots[0].hp = 0;
     resolveEliminatedBots([state.bots[0]]);
     assert.equal(state.player.actives.length, activeInventoryLimit());
-    assert.equal(ITEMS.p11.description, "Every time a DAMNED is eliminated you get 1-2 ARTIFACTS with 0 sell value. ELITE increases the sell value of the ARTIFACTS by 2 SIN per ELITE level.");
-    assert.equal(itemDescription({ ...ITEMS.p11, stack: 3 }), "Every time a DAMNED is eliminated you get 1-2 ARTIFACTS that sell for 4 SIN.");
+    assert.equal(ITEMS.p11.description, "Every elimination gives you 1-2 ARTIFACTS that sell for 0 SIN. ELITE: +2 sell value per level.");
+    assert.equal(itemDescription({ ...ITEMS.p11, stack: 3 }), "Every elimination gives you 1-2 ARTIFACTS that sell for 4 SIN.");
   `);
 });
