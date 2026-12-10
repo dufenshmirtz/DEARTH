@@ -5311,7 +5311,7 @@ body.mobile-arcade .passive-slot.wide-seal-slot .equipped-seal-sigil {
 }
 
 
-/* ---------- Animated main menu (rotating background, fixed doorway, glitching title) ---------- */
+/* ---------- Animated main menu (blood pouring from the top, fixed doorway, glitching title) ---------- */
 .main-menu,
 body.native-arcade .main-menu {
   background: #000;
@@ -5339,28 +5339,15 @@ body.native-arcade .main-menu {
   position: absolute;
 }
 
-/* 2200px square background centred on the circle behind the title (837, 312) */
-.menu-bg-spin {
-  left: -263px;
-  top: -788px;
-  width: 2200px;
-  height: 2200px;
-  transform-origin: 50% 50%;
-}
-
-.menu-bg-img {
-  display: block;
+/* blood pouring from the top of the screen (09-menu-blood.js); outside .menu-stage, so it hangs from the
+   screen's top edge, and under the stage, so the figures, doorway and logo cover it */
+.menu-blood {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  animation: menuBgSpin 240s linear infinite;
-  transform-origin: 50% 50%;
-  will-change: transform;
-}
-
-@keyframes menuBgSpin {
-  to {
-    transform: rotate(360deg);
-  }
+  display: block;
+  pointer-events: none;
 }
 
 @property --door-arch {
@@ -5436,11 +5423,6 @@ body.native-arcade .main-menu {
   text-shadow: 0 0 6px #000, 0 0 14px #000, 0 2px 3px #000;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .menu-bg-img {
-    animation: none;
-  }
-}
 
 /* Menu buttons sit centred on the menu anchor, with the doorway fitted around them (layoutMenuBackdrop) */
 .main-menu-panel.door-anchored {

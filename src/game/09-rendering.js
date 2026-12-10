@@ -3684,9 +3684,6 @@ function handlePauseAction(action) {
 // Layout is in artwork pixels (1672x941), scaled like background-size: cover.
 const MENU_ART_W = 1672;
 const MENU_ART_H = 941;
-const MENU_BG_PIVOT = { x: 837, y: 312 }; // centre of the circle behind the title
-const MENU_BG_COVER = 780; // radius around the pivot that menu-bg-spin.jpg fully covers
-const MENU_BG_SPIN_MS = 240000;
 // node: the live backdrop (background, doorway, figures, logo). It is built once and moved into each
 // re-rendered menu so clicking buttons never reloads or restarts it.
 const menuBackdropState = { startedAt: 0, resizeBound: false, glitchStarted: false, node: null };
@@ -3796,8 +3793,8 @@ function renderMenuBackdrop() {
           <filter id="menuGlitchRed" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.86 0 0 0 0  0.1 0 0 0 0  0.12 0 0 0 0  0 0 0 1 0"/></filter>
           <filter id="menuGlitchCyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.91 0 0 0 0  0.89 0 0 0 0  0.84 0 0 0 0  0 0 0 0.75 0"/></filter>
         </svg>
+        <canvas class="menu-blood"></canvas>
         <div class="menu-stage">
-          <div class="menu-bg-spin"><img class="menu-bg-img" src="assets/ui/menu/menu-bg-spin.jpg" alt=""></div>
           <div class="menu-door"></div>
           <div class="menu-logo-glow"></div>
           ${renderMenuFigure("jesus")}
@@ -3819,12 +3816,8 @@ function initMenuBackdrop() {
   const slot = document.querySelector(".menu-backdrop-slot");
   if (slot && menuBackdropState.node) slot.replaceWith(menuBackdropState.node);
   else menuBackdropState.node = document.querySelector(".menu-backdrop");
-  // keep the rotation continuous when the menu re-renders (switching screens)
-  const spinImg = document.querySelector(".menu-bg-img");
-  if (spinImg) {
-    const elapsed = (Date.now() - menuBackdropState.startedAt) % MENU_BG_SPIN_MS;
-    spinImg.style.animationDelay = `-${elapsed}ms`;
-  }
+  // the blood pouring from the top (09-menu-blood.js) carries on where it was
+  startMenuBlood();
   // CSS animations restart when the backdrop is moved into the new menu, so resume them where they were
   const crown = document.querySelector(".menu-fig .fig-crown-shimmer");
   if (crown) crown.style.animationDelay = `-${(Date.now() - menuBackdropState.startedAt) % 7500}ms`;
@@ -3853,18 +3846,6 @@ function layoutMenuBackdrop() {
   const ox = (vw - MENU_ART_W * s) / 2;
   const oy = (vh - MENU_ART_H * s) / 2;
   stage.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
-  // smallest zoom that keeps the visible screen covered at every angle of the spin
-  const x0 = Math.max(0, -ox / s);
-  const y0 = Math.max(0, -oy / s);
-  const x1 = Math.min(MENU_ART_W, (vw - ox) / s);
-  const y1 = Math.min(MENU_ART_H, (vh - oy) / s);
-  let far = 0;
-  for (const x of [x0, x1]) {
-    for (const y of [y0, y1]) far = Math.max(far, Math.hypot(x - MENU_BG_PIVOT.x, y - MENU_BG_PIVOT.y));
-  }
-  const zoom = Math.max(1, (far + 2) / MENU_BG_COVER);
-  const spin = stage.querySelector(".menu-bg-spin");
-  if (spin) spin.style.transform = `scale(${zoom.toFixed(4)})`;
   // centre the menu buttons on the anchor point, then fit the dark doorway around them
   const panel = document.querySelector(".main-menu-panel");
   const menu = document.querySelector(".main-menu");
