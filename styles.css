@@ -5371,7 +5371,7 @@ body.native-arcade .main-menu {
 }
 
 .menu-logo {
-  left: 548px;
+  left: 538px; /* 548 until Dec 2026: the Grymmoire logo fills its picture, so the box moved left to sit centred between Jesus and Satan */
   top: 118px;
   width: 600px;
 }
