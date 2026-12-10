@@ -10658,7 +10658,11 @@ const SOUNDTRACKS = {
 Object.values(SOUNDTRACKS).forEach((track) => {
   track.level = levelVolume(track.src, "music") / SOUNDTRACK_VOLUME;
 });
-const SOUNDTRACK_FADE_MS = 800; // crossfade when the menu and the game swap tracks
+// Crossfade when the menu and the game swap tracks: the old track fades out slowly, the new one starts
+// silent and rises after a short pause, so the two only overlap while both are quiet. Both fades ease in and out.
+const SOUNDTRACK_FADE_OUT_MS = 3000;
+const SOUNDTRACK_FADE_IN_MS = 4000;
+const SOUNDTRACK_FADE_IN_DELAY_MS = 1200; // after the old track starts fading
 
 const SEAL_PURCHASE_SFX_SRC = "assets/audio/dragon-studio-evil-laughter-353177.mp3";
 const GUESS_SFX_SRC = "assets/audio/Guess.mp3";
@@ -14015,23 +14019,40 @@ function ensureSoundtrack() {
 }
 
 function stopSoundtrackFade(audio) {
-  clearInterval(soundtrackFadeTimers.get(audio));
+  const fade = soundtrackFadeTimers.get(audio);
+  if (fade) {
+    clearTimeout(fade.delay);
+    clearInterval(fade.interval);
+  }
   soundtrackFadeTimers.delete(audio);
+}
+
+// starts and ends gently (smoothstep), so neither end of a fade is heard as a step
+function soundtrackFadeEase(t) {
+  return t * t * (3 - 2 * t);
 }
 
 function fadeSoundtrack(audio, fadeIn) {
   stopSoundtrackFade(audio);
   const from = audio.volume;
-  const start = performance.now();
-  const timer = setInterval(() => {
-    const t = Math.min(1, (performance.now() - start) / SOUNDTRACK_FADE_MS);
-    // the fade-in aims at the live Music level, so the slider still works meanwhile
-    audio.volume = fadeIn ? musicVolume() * t : from * (1 - t);
-    if (t < 1) return;
-    stopSoundtrackFade(audio);
-    if (!fadeIn) pauseAudioElement(audio);
-  }, 40);
-  soundtrackFadeTimers.set(audio, timer);
+  const duration = fadeIn ? SOUNDTRACK_FADE_IN_MS : SOUNDTRACK_FADE_OUT_MS;
+  const fade = {};
+  const run = () => {
+    const start = performance.now();
+    fade.interval = setInterval(() => {
+      const t = Math.min(1, (performance.now() - start) / duration);
+      const eased = soundtrackFadeEase(t);
+      // the fade-in aims at the live Music level, so the slider still works meanwhile
+      audio.volume = fadeIn ? musicVolume() * eased : from * (1 - eased);
+      if (t < 1) return;
+      stopSoundtrackFade(audio);
+      if (!fadeIn) pauseAudioElement(audio);
+    }, 40);
+  };
+  // the new track is already playing (silent) during the pause, so leaving the app meanwhile still resumes it
+  if (fadeIn && SOUNDTRACK_FADE_IN_DELAY_MS > 0) fade.delay = setTimeout(run, SOUNDTRACK_FADE_IN_DELAY_MS);
+  else run();
+  soundtrackFadeTimers.set(audio, fade);
 }
 
 // The main menu (with Collection, Records, Jesus' Gifts...) has its own track; a run and PvP keep the game track.

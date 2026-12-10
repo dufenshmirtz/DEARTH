@@ -45,7 +45,11 @@ const SOUNDTRACKS = {
 Object.values(SOUNDTRACKS).forEach((track) => {
   track.level = levelVolume(track.src, "music") / SOUNDTRACK_VOLUME;
 });
-const SOUNDTRACK_FADE_MS = 800; // crossfade when the menu and the game swap tracks
+// Crossfade when the menu and the game swap tracks: the old track fades out slowly, the new one starts
+// silent and rises after a short pause, so the two only overlap while both are quiet. Both fades ease in and out.
+const SOUNDTRACK_FADE_OUT_MS = 3000;
+const SOUNDTRACK_FADE_IN_MS = 4000;
+const SOUNDTRACK_FADE_IN_DELAY_MS = 1200; // after the old track starts fading
 
 const SEAL_PURCHASE_SFX_SRC = "assets/audio/dragon-studio-evil-laughter-353177.mp3";
 const GUESS_SFX_SRC = "assets/audio/Guess.mp3";
