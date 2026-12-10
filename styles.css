@@ -5390,7 +5390,7 @@ body.native-arcade .main-menu {
 }
 
 .menu-logo {
-  left: 548px;
+  left: 538px; /* 548 until Dec 2026: the Grymmoire logo fills its picture, so the box moved left to sit centred between Jesus and Satan */
   top: 118px;
   width: 600px;
 }
@@ -13741,9 +13741,9 @@ body.mobile-arcade #app .game-over-overlay .end-figure-right {
 
 /* Desktop and phone web: the saved-runs list is centred on the doorway. The panel was 360px wide
    with the 620px list hanging off its right side (and an old offset only partly pulling it back);
-   now the panel takes the list's width and the list has no offset. */
+   now the panel takes the list's width (520px, narrowed from 620 in Dec 2026 so the slots stop covering the art) and the list has no offset. */
 body:not(.native-arcade) #app .main-menu-panel.menu-screen-arcade-runs {
-  width: min(620px, 90vw);
+  width: min(520px, 90vw);
 }
 body:not(.native-arcade) #app .main-menu-panel.menu-screen-arcade-runs .run-menu {
   width: 100%;
