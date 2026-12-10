@@ -1349,7 +1349,7 @@ LOCALES["es"] = {
   "settings.cursor": "Cursor",
   "settings.cursor.0": "Cruz",
   "settings.cursor.1": "Pluma",
-  "settings.cursor.2": "Planchette",
+  "settings.cursor.2": "Flecha de tinta",
   "settings.cursor.3": "Sistema",
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Pantalla",

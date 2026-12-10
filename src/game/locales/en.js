@@ -38,7 +38,7 @@ LOCALES.en = {
   "settings.cursor": "Cursor",
   "settings.cursor.0": "Cross",
   "settings.cursor.1": "Quill",
-  "settings.cursor.2": "Planchette",
+  "settings.cursor.2": "Ink arrow",
   "settings.cursor.3": "System",
   "settings.animSpeed": "Animation speed",
   "settings.animSpeed.value": "x{value}",

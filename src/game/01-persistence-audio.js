@@ -85,10 +85,10 @@ function applyDisplaySettings() {
   applyCursorStyle();
 }
 
-// Settings > Display > Cursor: the cross, the old quill or the Ouija planchette (all drawn by installGameCursor;
-// styles.css shows the quill's and planchette's pictures as system cursors until the mouse first moves),
-// or the system's own cursor
-const CURSOR_STYLES = ["cross", "quill", "planchette", "system"];
+// Settings > Display > Cursor: the cross, the old quill or the ink arrow (all drawn by installGameCursor;
+// styles.css shows the quill's and the ink arrow's pictures as system cursors until the mouse first moves),
+// or the system's own cursor. The ink arrow took the Ouija planchette's place (owner, Dec 10 2026), so a saved 2 is it.
+const CURSOR_STYLES = ["cross", "quill", "ink", "system"];
 function cursorStyle() {
   return CURSOR_STYLES[clamp(Math.round(Number(state.display.cursor) || 0), 0, CURSOR_STYLES.length - 1)];
 }

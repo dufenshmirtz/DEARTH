@@ -727,7 +727,7 @@ const SETTING_CHOICES = {
     set: (value) => { state.display.slotMachine = value; },
     text: (value) => t(`settings.slotMachine.${value}`)
   },
-  // the mouse cursor (CURSOR_STYLES): Cross, Quill, Planchette, System
+  // the mouse cursor (CURSOR_STYLES): Cross, Quill, Ink arrow, System
   cursor: {
     label: "settings.cursor",
     values: () => [0, 1, 2, 3],

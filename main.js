@@ -277,7 +277,7 @@ LOCALES.en = {
   "settings.cursor": "Cursor",
   "settings.cursor.0": "Cross",
   "settings.cursor.1": "Quill",
-  "settings.cursor.2": "Planchette",
+  "settings.cursor.2": "Ink arrow",
   "settings.cursor.3": "System",
   "settings.animSpeed": "Animation speed",
   "settings.animSpeed.value": "x{value}",
@@ -1732,7 +1732,7 @@ LOCALES["el"] = {
   "settings.cursor": "Δείκτης",
   "settings.cursor.0": "Σταυρός",
   "settings.cursor.1": "Φτερό",
-  "settings.cursor.2": "Πλανσέτα",
+  "settings.cursor.2": "Μελανένιο βέλος",
   "settings.cursor.3": "Συστήματος",
   "settings.tab.audio": "Ήχος",
   "settings.tab.display": "Εμφάνιση",
@@ -3674,7 +3674,7 @@ LOCALES["de"] = {
   "settings.cursor": "Mauszeiger",
   "settings.cursor.0": "Kreuz",
   "settings.cursor.1": "Feder",
-  "settings.cursor.2": "Planchette",
+  "settings.cursor.2": "Tintenpfeil",
   "settings.cursor.3": "System",
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Anzeige",
@@ -5617,7 +5617,7 @@ LOCALES["es"] = {
   "settings.cursor": "Cursor",
   "settings.cursor.0": "Cruz",
   "settings.cursor.1": "Pluma",
-  "settings.cursor.2": "Planchette",
+  "settings.cursor.2": "Flecha de tinta",
   "settings.cursor.3": "Sistema",
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Pantalla",
@@ -7652,7 +7652,7 @@ LOCALES["zh-Hans"] = {
   "settings.cursor": "光标",
   "settings.cursor.0": "十字架",
   "settings.cursor.1": "羽毛",
-  "settings.cursor.2": "通灵板指针",
+  "settings.cursor.2": "墨水箭头",
   "settings.cursor.3": "系统",
   "settings.tab.audio": "音频",
   "settings.tab.display": "显示",
@@ -13003,7 +13003,7 @@ const state = {
     textSize: 0,
     guideText: 1, // 0 hides the guide lines: "Pick a number...", "Ready applies penalties.", "Penalties are locked in..." and "Satan's bets pay FAVOR." (body.hide-guide-text)
     slotMachine: 0, // the slot machine's look: 0 Default, 1 Fancy (old machine with a lever)
-    cursor: 0 // the mouse cursor: 0 Cross, 1 Quill, 2 Planchette, 3 System (CURSOR_STYLES, html[data-cursor])
+    cursor: 0 // the mouse cursor: 0 Cross, 1 Quill, 2 Ink arrow, 3 System (CURSOR_STYLES, html[data-cursor])
   },
   settingsTab: "audio",
   pauseOpen: false,
@@ -13221,10 +13221,10 @@ function applyDisplaySettings() {
   applyCursorStyle();
 }
 
-// Settings > Display > Cursor: the cross, the old quill or the Ouija planchette (all drawn by installGameCursor;
-// styles.css shows the quill's and planchette's pictures as system cursors until the mouse first moves),
-// or the system's own cursor
-const CURSOR_STYLES = ["cross", "quill", "planchette", "system"];
+// Settings > Display > Cursor: the cross, the old quill or the ink arrow (all drawn by installGameCursor;
+// styles.css shows the quill's and the ink arrow's pictures as system cursors until the mouse first moves),
+// or the system's own cursor. The ink arrow took the Ouija planchette's place (owner, Dec 10 2026), so a saved 2 is it.
+const CURSOR_STYLES = ["cross", "quill", "ink", "system"];
 function cursorStyle() {
   return CURSOR_STYLES[clamp(Math.round(Number(state.display.cursor) || 0), 0, CURSOR_STYLES.length - 1)];
 }
@@ -27097,7 +27097,7 @@ const SETTING_CHOICES = {
     set: (value) => { state.display.slotMachine = value; },
     text: (value) => t(`settings.slotMachine.${value}`)
   },
-  // the mouse cursor (CURSOR_STYLES): Cross, Quill, Planchette, System
+  // the mouse cursor (CURSOR_STYLES): Cross, Quill, Ink arrow, System
   cursor: {
     label: "settings.cursor",
     values: () => [0, 1, 2, 3],
@@ -38752,11 +38752,23 @@ function installTabBlock() {
 
 // Click drip: a drop of blood falls where the mouse presses on empty space (the owner's pick on the
 // "DEARTH Cursor Lab" page); none on buttons, locked buttons or text fields (owner's ask, Dec 2026). Mouse only.
+// With the ink arrow cursor, every click spreads a ring of ink instead, wherever it lands (owner, Dec 10 2026).
 function installClickDrip() {
   document.addEventListener(
     "pointerdown",
     (event) => {
       if (event.pointerType !== "mouse" || event.button !== 0) return;
+      if (document.documentElement.dataset.cursor === "ink") {
+        const ink = document.createElement("div");
+        ink.className = "click-ink";
+        ink.setAttribute("aria-hidden", "true");
+        ink.style.left = `${event.clientX}px`;
+        ink.style.top = `${event.clientY}px`;
+        ink.innerHTML = "<i></i><i></i>";
+        document.body.appendChild(ink);
+        window.setTimeout(() => ink.remove(), 700);
+        return;
+      }
       const target = event.target instanceof Element ? event.target : null;
       const kind = target ? cursorKindOf(target) : "";
       if (kind !== "default" && kind !== "help") return;
@@ -38785,21 +38797,21 @@ function cursorKindOf(element) {
   return "default";
 }
 
-// Cursor (Settings > Display > Cursor): the game draws the cross, the quill and the planchette itself, because
+// Cursor (Settings > Display > Cursor): the game draws the cross, the quill and the ink arrow itself, because
 // a system cursor can neither turn nor fade; "System" leaves the system's own.
 // The cross (owner's design, Dec 2026): a white gothic cross. The click point is where its bars cross. Over anything clickable it turns upside down and red
 // in CROSS_CURSOR_TURN_MS and comes back twice as fast. Once it is fully upside down, it comes back by turning
 // on clockwise, all the way round; a turn left unfinished (a short pass over a button, or going back onto one
 // on the way round) turns back the way it came. Grey with a stop mark on locked buttons, an eye where hovering shows info, plain on text
 // fields. Under reduced motion it only changes colour. Mouse only: touch and pens keep the system cursors.
-// The quill and the planchette are pictures (assets/ui/cursor/, clicking with their tip): over anything clickable
+// The quill and the ink arrow are pictures (assets/ui/cursor/, clicking with their tip): over anything clickable
 // their red picture fades in over PICTURE_CURSOR_FADE_MS and out twice as fast; the eye, the locked one and
-// the quill's writing nib on text simply take their place.
+// the writing nib on text simply take their place.
 const CROSS_CURSOR_TURN_MS = 540; // 3x the first 180 ms on the owner's ask; back in half that
 const CROSS_CURSOR_SCALE = 0.2935; // the drawing is 102.2 units tall: 30 px on screen
 const CROSS_CURSOR_COLORS = { white: [255, 255, 255], red: [220, 42, 47], grey: [141, 135, 124] };
 const PICTURE_CURSOR_FADE_MS = 260; // a bit gradual on the owner's ask, instead of an instant swap
-// each kind's picture (32px, @2x beside it) and its click point when not the tip at 2,2
+// each kind's picture (32px unless `size` says otherwise, @2x beside it) and its click point when not the tip at 2,2
 const PICTURE_CURSORS = {
   quill: {
     default: "cursor",
@@ -38809,13 +38821,16 @@ const PICTURE_CURSORS = {
     text: "cursor-text",
     hot: { text: [2, 30] }
   },
-  planchette: {
-    default: "planchette",
-    pointer: "planchette-pointer",
-    help: "planchette-help",
-    locked: "planchette-locked",
-    text: "planchette",
-    hot: {}
+  // the hand-inked arrow with the writing quill on text, 24px (the owner's pick on the "DEARTH Cursor Lab" page,
+  // Dec 10 2026: Μελανένιο βέλος, Φτερό γραφής, red on buttons, the ink ring on every click)
+  ink: {
+    default: "ink",
+    pointer: "ink-pointer",
+    help: "ink-help",
+    locked: "ink-locked",
+    text: "ink-text",
+    size: 24,
+    hot: { text: [2, 23] }
   }
 };
 const CROSS_CURSOR_PATH =
@@ -38867,11 +38882,12 @@ function pictureCursorMarkup() {
       ["default", "help", "locked", "text", "pointer"]
         .map((kind) => {
           const [hotX, hotY] = set.hot[kind] || [2, 2];
+          const size = set.size || 32;
           const file = `assets/ui/cursor/${set[kind]}`;
           return (
             `<img class="picture-cursor" data-style="${style}" data-kind="${kind}" src="${file}.png" ` +
-            `srcset="${file}.png 1x, ${file}@2x.png 2x" width="32" height="32" alt="" draggable="false" ` +
-            `style="left:${-hotX}px;top:${-hotY}px">`
+            `srcset="${file}.png 1x, ${file}@2x.png 2x" width="${size}" height="${size}" alt="" draggable="false" ` +
+            `style="left:${-hotX}px;top:${-hotY}px;width:${size}px;height:${size}px">`
           );
         })
         .join("")

@@ -1441,7 +1441,7 @@ LOCALES["zh-Hans"] = {
   "settings.cursor": "光标",
   "settings.cursor.0": "十字架",
   "settings.cursor.1": "羽毛",
-  "settings.cursor.2": "通灵板指针",
+  "settings.cursor.2": "墨水箭头",
   "settings.cursor.3": "系统",
   "settings.tab.audio": "音频",
   "settings.tab.display": "显示",

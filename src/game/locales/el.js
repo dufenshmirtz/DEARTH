@@ -1441,7 +1441,7 @@ LOCALES["el"] = {
   "settings.cursor": "Δείκτης",
   "settings.cursor.0": "Σταυρός",
   "settings.cursor.1": "Φτερό",
-  "settings.cursor.2": "Πλανσέτα",
+  "settings.cursor.2": "Μελανένιο βέλος",
   "settings.cursor.3": "Συστήματος",
   "settings.tab.audio": "Ήχος",
   "settings.tab.display": "Εμφάνιση",

@@ -73,14 +73,14 @@ html[data-cursor="quill"] {
   --cursor-text: image-set(url("assets/ui/cursor/cursor-text.png") 1x, url("assets/ui/cursor/cursor-text@2x.png") 2x) 2 30, text;
 }
 
-/* the Ouija planchette with the POISON skull in its window, pointing with its tip (the same kinds as the quill;
-   on text it stays the plain planchette) */
-html[data-cursor="planchette"] {
-  --cursor-default: image-set(url("assets/ui/cursor/planchette.png") 1x, url("assets/ui/cursor/planchette@2x.png") 2x) 2 2, auto;
-  --cursor-pointer: image-set(url("assets/ui/cursor/planchette-pointer.png") 1x, url("assets/ui/cursor/planchette-pointer@2x.png") 2x) 2 2, pointer;
-  --cursor-help: image-set(url("assets/ui/cursor/planchette-help.png") 1x, url("assets/ui/cursor/planchette-help@2x.png") 2x) 2 2, help;
-  --cursor-locked: image-set(url("assets/ui/cursor/planchette-locked.png") 1x, url("assets/ui/cursor/planchette-locked@2x.png") 2x) 2 2, not-allowed;
-  --cursor-text: image-set(url("assets/ui/cursor/planchette.png") 1x, url("assets/ui/cursor/planchette@2x.png") 2x) 2 2, text;
+/* the hand-inked arrow, 24px, red over anything clickable, the writing quill on text (the same kinds as the quill;
+   the owner's pick on the "DEARTH Cursor Lab" page, in the planchette's place) */
+html[data-cursor="ink"] {
+  --cursor-default: image-set(url("assets/ui/cursor/ink.png") 1x, url("assets/ui/cursor/ink@2x.png") 2x) 2 2, auto;
+  --cursor-pointer: image-set(url("assets/ui/cursor/ink-pointer.png") 1x, url("assets/ui/cursor/ink-pointer@2x.png") 2x) 2 2, pointer;
+  --cursor-help: image-set(url("assets/ui/cursor/ink-help.png") 1x, url("assets/ui/cursor/ink-help@2x.png") 2x) 2 2, help;
+  --cursor-locked: image-set(url("assets/ui/cursor/ink-locked.png") 1x, url("assets/ui/cursor/ink-locked@2x.png") 2x) 2 2, not-allowed;
+  --cursor-text: image-set(url("assets/ui/cursor/ink-text.png") 1x, url("assets/ui/cursor/ink-text@2x.png") 2x) 2 23, text;
 }
 
 /* the game is drawing the cursor (installGameCursor): the system cursor turns invisible (a 1px see-through
@@ -17169,6 +17169,48 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
   }
 }
 
+/* Click ink (the ink arrow cursor): a white ring of ink spreads from every click, a red one just after
+   (installClickDrip in 10-events-bootstrap.js) */
+.click-ink {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483000;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.click-ink i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: click-ink-ring 450ms ease-out forwards;
+}
+.click-ink i + i {
+  border-color: var(--blood-bright, #dc2a2f);
+  opacity: 0;
+  animation-name: click-ink-ring-red;
+  animation-delay: 60ms;
+}
+@keyframes click-ink-ring {
+  from { opacity: 0.95; }
+  to { width: 46px; height: 46px; opacity: 0; border-width: 0.5px; }
+}
+@keyframes click-ink-ring-red {
+  0% { opacity: 0.8; }
+  100% { width: 30px; height: 30px; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .click-ink {
+    display: none;
+  }
+}
+
 /* ==========================================================================
    PvP host screen: big seats. The top row is smaller, the seats take the
    room in the middle (about twice the old size; every size inside a seat
@@ -17413,7 +17455,7 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
 .game-cursor[data-style="cross"][data-kind="help"] .cross-cursor-eye,
 .game-cursor[data-style="cross"][data-kind="locked"] .cross-cursor-stop,
 .game-cursor[data-style="quill"] .picture-cursor[data-style="quill"],
-.game-cursor[data-style="planchette"] .picture-cursor[data-style="planchette"] {
+.game-cursor[data-style="ink"] .picture-cursor[data-style="ink"] {
   display: block;
 }
 

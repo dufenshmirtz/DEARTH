@@ -1348,7 +1348,7 @@ LOCALES["de"] = {
   "settings.cursor": "Mauszeiger",
   "settings.cursor.0": "Kreuz",
   "settings.cursor.1": "Feder",
-  "settings.cursor.2": "Planchette",
+  "settings.cursor.2": "Tintenpfeil",
   "settings.cursor.3": "System",
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Anzeige",
