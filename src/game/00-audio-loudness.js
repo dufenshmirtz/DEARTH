@@ -62,6 +62,7 @@ const AUDIO_LOUDNESS = {
   "assets/audio/sfx/ko.mp3": { m: -13.3, i: -19.3 },
   "assets/audio/sfx/memory-down.mp3": { m: -21, i: -22.7 },
   "assets/audio/sfx/memory-up.mp3": { m: -21, i: -24.5 },
+  "assets/audio/sfx/menu-glitch.mp3": { m: -14, i: -16.6 },
   "assets/audio/sfx/personality-change.mp3": { m: -21, i: -24.1 },
   "assets/audio/sfx/reroll.mp3": { m: -17.4, i: -20.2 },
   "assets/audio/sfx/seal-charge.mp3": { m: -14.7, i: -17 },

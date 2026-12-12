@@ -326,6 +326,7 @@ LOCALES["el"] = {
   "Cheating death, now that's my kind of deal.": "Να ξεγελάσεις τον θάνατο, να μια συμφωνία του γούστου μου.",
   "Clear the search": "Καθάρισε την αναζήτηση",
   "Close The Tab To Leave The Table.": "Κλείσε Την Καρτέλα Για Να Φύγεις Από Το Τραπέζι.",
+  "menu.soulsToday": "Ψυχές που έφτασαν σήμερα",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "Οι κοντινές μαντεψιές πληρώνουν ΑΜΑΡΤΙΑ: {n1} στο +/-{n2}, και {n3} παραπάνω για κάθε βήμα πιο κοντά, έως {n4} στο +/-{n5}.",
   "Close": "Κλείσιμο",
   "Codex": "Κώδικας",

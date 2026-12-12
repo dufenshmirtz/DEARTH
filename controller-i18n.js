@@ -240,6 +240,8 @@ function languageName(code) {
 /* English: the source text every other language is translated from (see 00-i18n.js).
    Keys are grouped by screen. Write {name} for a value the code fills in, and keep the same {names} in every language. */
 LOCALES.en = {
+  // ---- Main menu ----
+  "menu.soulsToday": "Souls arrived today",
   // ---- Settings (main menu Options > Settings, Pause > Settings) ----
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Display",
@@ -617,6 +619,7 @@ LOCALES["el"] = {
   "Cheating death, now that's my kind of deal.": "Να ξεγελάσεις τον θάνατο, να μια συμφωνία του γούστου μου.",
   "Clear the search": "Καθάρισε την αναζήτηση",
   "Close The Tab To Leave The Table.": "Κλείσε Την Καρτέλα Για Να Φύγεις Από Το Τραπέζι.",
+  "menu.soulsToday": "Ψυχές που έφτασαν σήμερα",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "Οι κοντινές μαντεψιές πληρώνουν ΑΜΑΡΤΙΑ: {n1} στο +/-{n2}, και {n3} παραπάνω για κάθε βήμα πιο κοντά, έως {n4} στο +/-{n5}.",
   "Close": "Κλείσιμο",
   "Codex": "Κώδικας",
@@ -2559,6 +2562,7 @@ LOCALES["de"] = {
   "Cheating death, now that's my kind of deal.": "Den Tod betrügen, das ist ein Deal nach meinem Geschmack.",
   "Clear the search": "Suche leeren",
   "Close The Tab To Leave The Table.": "Schließ Den Tab, Um Den Tisch Zu Verlassen.",
+  "menu.soulsToday": "Heute angekommene Seelen",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "Nahe Tipps zahlen SÜNDE: {n1} bei +/-{n2}, {n3} mehr pro Schritt näher, bis {n4} bei +/-{n5}.",
   "Close": "Schließen",
   "Codex": "Kodex",
@@ -4502,6 +4506,7 @@ LOCALES["es"] = {
   "Cheating death, now that's my kind of deal.": "Engañar a la muerte, ese sí es un trato de mi estilo.",
   "Clear the search": "Borrar la búsqueda",
   "Close The Tab To Leave The Table.": "Cierra La Pestaña Para Dejar La Mesa.",
+  "menu.soulsToday": "Almas llegadas hoy",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "Los intentos cercanos pagan PECADO: {n1} a +/-{n2}, {n3} más por cada paso más cerca, hasta {n4} a +/-{n5}.",
   "Close": "Cerrar",
   "Codex": "Códice",
@@ -6537,6 +6542,7 @@ LOCALES["zh-Hans"] = {
   "Cheating death, now that's my kind of deal.": "欺骗死亡，这才是我喜欢的交易。",
   "Clear the search": "清除搜索",
   "Close The Tab To Leave The Table.": "关闭标签页以离开牌桌。",
+  "menu.soulsToday": "今日到来的灵魂",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "接近的猜测支付罪孽：+/-{n2}时{n1}，每接近一步多{n3}，直到+/-{n5}时{n4}。",
   "Close": "关闭",
   "Codex": "法典",

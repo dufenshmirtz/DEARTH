@@ -234,6 +234,7 @@ LOCALES["es"] = {
   "Cheating death, now that's my kind of deal.": "Engañar a la muerte, ese sí es un trato de mi estilo.",
   "Clear the search": "Borrar la búsqueda",
   "Close The Tab To Leave The Table.": "Cierra La Pestaña Para Dejar La Mesa.",
+  "menu.soulsToday": "Almas llegadas hoy",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "Los intentos cercanos pagan PECADO: {n1} a +/-{n2}, {n3} más por cada paso más cerca, hasta {n4} a +/-{n5}.",
   "Close": "Cerrar",
   "Codex": "Códice",

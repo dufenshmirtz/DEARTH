@@ -143,6 +143,8 @@ const GAME_SFX = {
   introLaugh: { srcs: [SEAL_PURCHASE_SFX_SRC], tier: "big", rate: 0.84 },
   introBurn: { srcs: ["assets/audio/intro/intro-burn.mp3"], tier: "accent" },
   menuJesusFlash: { srcs: ["assets/audio/sfx/critical-bell.mp3"], tier: "accent" },
+  // the ΝΤΕΡΘ logo glitching in the menu (menuLogoGlitchBurst; the owner's file, Dec 12 2026), a background layer
+  menuGlitch: { srcs: ["assets/audio/sfx/menu-glitch.mp3"], tier: "quiet", pitch: 0.06 },
   // SEAL collection: a SEAL unlocked for good; Satan opening the collection from the menu
   sealUnlock: { srcs: ["assets/audio/sfx/seal-slam.mp3"], tier: "item" },
   // KARMA: gained (a rising rush, a boom and a dark bell; synthesised placeholder), and something unlocked

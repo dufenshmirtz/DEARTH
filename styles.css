@@ -5311,7 +5311,7 @@ body.mobile-arcade .passive-slot.wide-seal-slot .equipped-seal-sigil {
 }
 
 
-/* ---------- Animated main menu (blood pouring from the top, fixed doorway, glitching title) ---------- */
+/* ---------- Animated main menu (black background, fixed doorway, glitching title) ---------- */
 .main-menu,
 body.native-arcade .main-menu {
   background: #000;
@@ -5339,16 +5339,6 @@ body.native-arcade .main-menu {
   position: absolute;
 }
 
-/* blood pouring from the top of the screen (09-menu-blood.js); outside .menu-stage, so it hangs from the
-   screen's top edge, and under the stage, so the figures, doorway and logo cover it */
-.menu-blood {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
-}
 
 @property --door-arch {
   syntax: "<length>";
@@ -5367,6 +5357,73 @@ body.native-arcade .main-menu {
   border-radius: 50% 50% 46px 46px / var(--door-arch, 115px) var(--door-arch, 115px) 46px 46px;
   filter: blur(20px);
   pointer-events: none;
+}
+
+/* the faint door of light on word-button screens (09-menu-door.js sets its opacity every frame: candle flicker,
+   hover, the opening) */
+.menu-door.door-light {
+  background: #f4efe4;
+  filter: blur(31px);
+  opacity: 0.42;
+}
+
+/* dust floating in the door's light, drawn in art pixels over the whole stage */
+.menu-door-dust {
+  left: 0;
+  top: 0;
+  width: 1672px;
+  height: 941px;
+  pointer-events: none;
+}
+
+/* film grain and a vignette over the whole menu backdrop */
+.menu-vignette,
+.menu-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.menu-vignette {
+  background: radial-gradient(ellipse at 50% 55%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* "Souls arrived today" in the menu's top left corner (09-menu-door.js) */
+.menu-souls-count {
+  position: absolute;
+  left: 22px;
+  top: 18px;
+  font-family: "Razor Keen", sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: rgba(233, 227, 214, 0.38);
+  pointer-events: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#app .menu-backdrop .menu-souls-count b {
+  font-weight: 400;
+  color: rgba(220, 42, 47, 0.7) !important;
+}
+
+.menu-grain {
+  background-size: 256px 256px;
+  mix-blend-mode: screen;
+  opacity: 0.05;
+}
+
+/* black words on the light door; red on hover / keys, as everywhere */
+#app .main-menu.menu-door-light .main-menu-actions > .menu-button,
+#app .main-menu.menu-door-light .main-menu-actions > .quit-copy {
+  color: #0a0808 !important;
+  text-shadow: none !important;
+}
+
+#app .main-menu.menu-door-light .main-menu-actions > .menu-button:hover:not(:disabled),
+#app .main-menu.menu-door-light .main-menu-actions > .menu-button.nav-hover,
+#app .main-menu.menu-door-light .main-menu-actions > .menu-button:focus-visible {
+  color: var(--blood-bright) !important;
 }
 
 .menu-door.door-fitted {
@@ -8671,6 +8728,12 @@ body:not(.mobile-arcade) #app .active-panel .active-list {
 
 #app .main-menu .menu-button {
   min-height: 46px;
+}
+
+/* desktop: the main menu's word buttons a little bigger (27px until Dec 12 2026); phones keep their sizes */
+body:not(.native-arcade):not(.mobile-arcade) #app .main-menu .main-menu-actions > .menu-button {
+  font-size: 32px !important;
+  min-height: 54px;
 }
 
 /* ---------- Boss cards: pentagram mark, "Boss", a small seal whose tooltip tells the ability ---------- */

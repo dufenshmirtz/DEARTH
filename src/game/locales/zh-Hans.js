@@ -326,6 +326,7 @@ LOCALES["zh-Hans"] = {
   "Cheating death, now that's my kind of deal.": "欺骗死亡，这才是我喜欢的交易。",
   "Clear the search": "清除搜索",
   "Close The Tab To Leave The Table.": "关闭标签页以离开牌桌。",
+  "menu.soulsToday": "今日到来的灵魂",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "接近的猜测支付罪孽：+/-{n2}时{n1}，每接近一步多{n3}，直到+/-{n5}时{n4}。",
   "Close": "关闭",
   "Codex": "法典",

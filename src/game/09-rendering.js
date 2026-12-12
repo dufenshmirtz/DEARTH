@@ -3690,8 +3690,10 @@ const menuBackdropState = { startedAt: 0, resizeBound: false, glitchStarted: fal
 // the menu buttons are centred on this point (art pixels); the dark doorway (.menu-door, a black arch
 // drawn in CSS) is then fitted around whatever the screen shows: its width follows the widest button,
 // its height the number of buttons, and its visual centre sits on the buttons' centre
-const MENU_DOOR_ANCHOR = { cx: 837.5, cy: 697.5 };
+const MENU_DOOR_ANCHOR = { cx: 837.5, cy: 652 }; // cy 697.5 until Dec 12 2026: the DEARTH logo is shorter than the old ΝΤΕΡΘ, so the buttons came up to sit centred under it
 const MENU_DOOR_FIT = { padX: 60, padY: 58, minWidth: 230, maxArch: 150, footRadius: 46 };
+// the light door (09-menu-door.js) hugs the buttons closer (owner, Dec 12 2026: "a bit smaller")
+const MENU_DOOR_FIT_LIGHT = { padX: 44, padY: 40, minWidth: 196, maxArch: 130, footRadius: 40 };
 
 // visible part of the menu content in viewport px: text width for plain buttons and lines,
 // the element box for framed things (save slots, the Settings card, Records)
@@ -3737,10 +3739,11 @@ function menuDoorCentroidFromTop(width, height, arch, foot) {
 
 // ox, oy, s: the stage transform (viewport px = art px * s + offset)
 function fitMenuDoor(panel, ox, oy, s) {
+  applyMenuDoorMode(panel); // light door on word-button screens (09-menu-door.js)
   const door = document.querySelector(".menu-door");
   const content = panel && menuDoorContentRect(panel);
   if (!door || !content) return;
-  const fit = MENU_DOOR_FIT;
+  const fit = door.classList.contains("door-light") ? MENU_DOOR_FIT_LIGHT : MENU_DOOR_FIT;
   const left = (content.left - ox) / s;
   const right = (content.right - ox) / s;
   const top = (content.top - oy) / s;
@@ -3793,13 +3796,11 @@ function renderMenuBackdrop() {
           <filter id="menuGlitchRed" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.86 0 0 0 0  0.1 0 0 0 0  0.12 0 0 0 0  0 0 0 1 0"/></filter>
           <filter id="menuGlitchCyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.91 0 0 0 0  0.89 0 0 0 0  0.84 0 0 0 0  0 0 0 0.75 0"/></filter>
         </svg>
-        <canvas class="menu-blood"></canvas>
         <div class="menu-stage">
           <div class="menu-door"></div>
-          <div class="menu-logo-glow"></div>
+          <canvas class="menu-door-dust"></canvas>
           ${renderMenuFigure("jesus")}
           ${renderMenuFigure("satan")}
-          ${renderMenuEmbers()}
           <div class="menu-logo">
             <img class="logo-base" src="assets/ui/menu/menu-logo.webp" alt="">
             <img class="logo-red" src="assets/ui/menu/menu-logo.webp" alt="">
@@ -3808,6 +3809,9 @@ function renderMenuBackdrop() {
             <img class="logo-slice" src="assets/ui/menu/menu-logo.webp" alt=""><img class="logo-slice" src="assets/ui/menu/menu-logo.webp" alt=""><img class="logo-slice" src="assets/ui/menu/menu-logo.webp" alt="">
           </div>
         </div>
+        <div class="menu-vignette"></div>
+        <div class="menu-grain"></div>
+        <div class="menu-souls-count"><span></span> <b></b></div>
       </div>`;
 }
 
@@ -3816,8 +3820,6 @@ function initMenuBackdrop() {
   const slot = document.querySelector(".menu-backdrop-slot");
   if (slot && menuBackdropState.node) slot.replaceWith(menuBackdropState.node);
   else menuBackdropState.node = document.querySelector(".menu-backdrop");
-  // the blood pouring from the top (09-menu-blood.js) carries on where it was
-  startMenuBlood();
   // CSS animations restart when the backdrop is moved into the new menu, so resume them where they were
   const crown = document.querySelector(".menu-fig .fig-crown-shimmer");
   if (crown) crown.style.animationDelay = `-${(Date.now() - menuBackdropState.startedAt) % 7500}ms`;
@@ -3896,6 +3898,7 @@ function menuLogoGlitchBurst() {
   };
   const strength = Math.random() < 0.25 ? 1.6 : 1;
   const frames = Math.round(rnd(4, 9) * strength);
+  if (typeof playGameSfx === "function") playGameSfx("menuGlitch");
   let n = 0;
   const step = () => {
     if (!logo.isConnected) {

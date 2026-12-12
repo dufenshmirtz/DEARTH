@@ -240,6 +240,8 @@ function languageName(code) {
 /* English: the source text every other language is translated from (see 00-i18n.js).
    Keys are grouped by screen. Write {name} for a value the code fills in, and keep the same {names} in every language. */
 LOCALES.en = {
+  // ---- Main menu ----
+  "menu.soulsToday": "Souls arrived today",
   // ---- Settings (main menu Options > Settings, Pause > Settings) ----
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Display",
@@ -617,6 +619,7 @@ LOCALES["el"] = {
   "Cheating death, now that's my kind of deal.": "Να ξεγελάσεις τον θάνατο, να μια συμφωνία του γούστου μου.",
   "Clear the search": "Καθάρισε την αναζήτηση",
   "Close The Tab To Leave The Table.": "Κλείσε Την Καρτέλα Για Να Φύγεις Από Το Τραπέζι.",
+  "menu.soulsToday": "Ψυχές που έφτασαν σήμερα",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "Οι κοντινές μαντεψιές πληρώνουν ΑΜΑΡΤΙΑ: {n1} στο +/-{n2}, και {n3} παραπάνω για κάθε βήμα πιο κοντά, έως {n4} στο +/-{n5}.",
   "Close": "Κλείσιμο",
   "Codex": "Κώδικας",
@@ -2559,6 +2562,7 @@ LOCALES["de"] = {
   "Cheating death, now that's my kind of deal.": "Den Tod betrügen, das ist ein Deal nach meinem Geschmack.",
   "Clear the search": "Suche leeren",
   "Close The Tab To Leave The Table.": "Schließ Den Tab, Um Den Tisch Zu Verlassen.",
+  "menu.soulsToday": "Heute angekommene Seelen",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "Nahe Tipps zahlen SÜNDE: {n1} bei +/-{n2}, {n3} mehr pro Schritt näher, bis {n4} bei +/-{n5}.",
   "Close": "Schließen",
   "Codex": "Kodex",
@@ -4502,6 +4506,7 @@ LOCALES["es"] = {
   "Cheating death, now that's my kind of deal.": "Engañar a la muerte, ese sí es un trato de mi estilo.",
   "Clear the search": "Borrar la búsqueda",
   "Close The Tab To Leave The Table.": "Cierra La Pestaña Para Dejar La Mesa.",
+  "menu.soulsToday": "Almas llegadas hoy",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "Los intentos cercanos pagan PECADO: {n1} a +/-{n2}, {n3} más por cada paso más cerca, hasta {n4} a +/-{n5}.",
   "Close": "Cerrar",
   "Codex": "Códice",
@@ -6537,6 +6542,7 @@ LOCALES["zh-Hans"] = {
   "Cheating death, now that's my kind of deal.": "欺骗死亡，这才是我喜欢的交易。",
   "Clear the search": "清除搜索",
   "Close The Tab To Leave The Table.": "关闭标签页以离开牌桌。",
+  "menu.soulsToday": "今日到来的灵魂",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "接近的猜测支付罪孽：+/-{n2}时{n1}，每接近一步多{n3}，直到+/-{n5}时{n4}。",
   "Close": "关闭",
   "Codex": "法典",
@@ -10596,6 +10602,7 @@ const AUDIO_LOUDNESS = {
   "assets/audio/sfx/ko.mp3": { m: -13.3, i: -19.3 },
   "assets/audio/sfx/memory-down.mp3": { m: -21, i: -22.7 },
   "assets/audio/sfx/memory-up.mp3": { m: -21, i: -24.5 },
+  "assets/audio/sfx/menu-glitch.mp3": { m: -14, i: -16.6 },
   "assets/audio/sfx/personality-change.mp3": { m: -21, i: -24.1 },
   "assets/audio/sfx/reroll.mp3": { m: -17.4, i: -20.2 },
   "assets/audio/sfx/seal-charge.mp3": { m: -14.7, i: -17 },
@@ -10756,6 +10763,8 @@ const GAME_SFX = {
   introLaugh: { srcs: [SEAL_PURCHASE_SFX_SRC], tier: "big", rate: 0.84 },
   introBurn: { srcs: ["assets/audio/intro/intro-burn.mp3"], tier: "accent" },
   menuJesusFlash: { srcs: ["assets/audio/sfx/critical-bell.mp3"], tier: "accent" },
+  // the ΝΤΕΡΘ logo glitching in the menu (menuLogoGlitchBurst; the owner's file, Dec 12 2026), a background layer
+  menuGlitch: { srcs: ["assets/audio/sfx/menu-glitch.mp3"], tier: "quiet", pitch: 0.06 },
   // SEAL collection: a SEAL unlocked for good; Satan opening the collection from the menu
   sealUnlock: { srcs: ["assets/audio/sfx/seal-slam.mp3"], tier: "item" },
   // KARMA: gained (a rising rush, a boom and a dark bell; synthesised placeholder), and something unlocked
@@ -30060,8 +30069,10 @@ const menuBackdropState = { startedAt: 0, resizeBound: false, glitchStarted: fal
 // the menu buttons are centred on this point (art pixels); the dark doorway (.menu-door, a black arch
 // drawn in CSS) is then fitted around whatever the screen shows: its width follows the widest button,
 // its height the number of buttons, and its visual centre sits on the buttons' centre
-const MENU_DOOR_ANCHOR = { cx: 837.5, cy: 697.5 };
+const MENU_DOOR_ANCHOR = { cx: 837.5, cy: 652 }; // cy 697.5 until Dec 12 2026: the DEARTH logo is shorter than the old ΝΤΕΡΘ, so the buttons came up to sit centred under it
 const MENU_DOOR_FIT = { padX: 60, padY: 58, minWidth: 230, maxArch: 150, footRadius: 46 };
+// the light door (09-menu-door.js) hugs the buttons closer (owner, Dec 12 2026: "a bit smaller")
+const MENU_DOOR_FIT_LIGHT = { padX: 44, padY: 40, minWidth: 196, maxArch: 130, footRadius: 40 };
 
 // visible part of the menu content in viewport px: text width for plain buttons and lines,
 // the element box for framed things (save slots, the Settings card, Records)
@@ -30107,10 +30118,11 @@ function menuDoorCentroidFromTop(width, height, arch, foot) {
 
 // ox, oy, s: the stage transform (viewport px = art px * s + offset)
 function fitMenuDoor(panel, ox, oy, s) {
+  applyMenuDoorMode(panel); // light door on word-button screens (09-menu-door.js)
   const door = document.querySelector(".menu-door");
   const content = panel && menuDoorContentRect(panel);
   if (!door || !content) return;
-  const fit = MENU_DOOR_FIT;
+  const fit = door.classList.contains("door-light") ? MENU_DOOR_FIT_LIGHT : MENU_DOOR_FIT;
   const left = (content.left - ox) / s;
   const right = (content.right - ox) / s;
   const top = (content.top - oy) / s;
@@ -30163,13 +30175,11 @@ function renderMenuBackdrop() {
           <filter id="menuGlitchRed" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.86 0 0 0 0  0.1 0 0 0 0  0.12 0 0 0 0  0 0 0 1 0"/></filter>
           <filter id="menuGlitchCyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.91 0 0 0 0  0.89 0 0 0 0  0.84 0 0 0 0  0 0 0 0.75 0"/></filter>
         </svg>
-        <canvas class="menu-blood"></canvas>
         <div class="menu-stage">
           <div class="menu-door"></div>
-          <div class="menu-logo-glow"></div>
+          <canvas class="menu-door-dust"></canvas>
           ${renderMenuFigure("jesus")}
           ${renderMenuFigure("satan")}
-          ${renderMenuEmbers()}
           <div class="menu-logo">
             <img class="logo-base" src="assets/ui/menu/menu-logo.webp" alt="">
             <img class="logo-red" src="assets/ui/menu/menu-logo.webp" alt="">
@@ -30178,6 +30188,9 @@ function renderMenuBackdrop() {
             <img class="logo-slice" src="assets/ui/menu/menu-logo.webp" alt=""><img class="logo-slice" src="assets/ui/menu/menu-logo.webp" alt=""><img class="logo-slice" src="assets/ui/menu/menu-logo.webp" alt="">
           </div>
         </div>
+        <div class="menu-vignette"></div>
+        <div class="menu-grain"></div>
+        <div class="menu-souls-count"><span></span> <b></b></div>
       </div>`;
 }
 
@@ -30186,8 +30199,6 @@ function initMenuBackdrop() {
   const slot = document.querySelector(".menu-backdrop-slot");
   if (slot && menuBackdropState.node) slot.replaceWith(menuBackdropState.node);
   else menuBackdropState.node = document.querySelector(".menu-backdrop");
-  // the blood pouring from the top (09-menu-blood.js) carries on where it was
-  startMenuBlood();
   // CSS animations restart when the backdrop is moved into the new menu, so resume them where they were
   const crown = document.querySelector(".menu-fig .fig-crown-shimmer");
   if (crown) crown.style.animationDelay = `-${(Date.now() - menuBackdropState.startedAt) % 7500}ms`;
@@ -30266,6 +30277,7 @@ function menuLogoGlitchBurst() {
   };
   const strength = Math.random() < 0.25 ? 1.6 : 1;
   const frames = Math.round(rnd(4, 9) * strength);
+  if (typeof playGameSfx === "function") playGameSfx("menuGlitch");
   let n = 0;
   const step = () => {
     if (!logo.isConnected) {
@@ -30518,238 +30530,247 @@ function drawCloth(rig, t) {
   gl.uniform1f(s.uT, (t + (rig.name === "satan" ? 17.3 : 0)) * 0.4);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
-// ---------- Main menu blood (owner's pick, Dec 2026: replaces the spinning background) ----------
-// An all-black menu where flat red blood pours from the top of the screen into a mass with hanging lobes,
-// dark folds and splatter, and thin streams creep slowly straight down from the lobes (no drops, no round
-// tips; one seamless shape). Picked on the "DEARTH — αίμα στο μενού" page: colour "Κόκκινο ΝΤΕΡΘ", mass 0.30, streams 2.0x,
-// speed 0.3x, layout #7; then version D, "Λεπτή λωρίδα": a thin solid band with deeper lobes (top 0.3, lobes 1.25). Drawn on <canvas class="menu-blood"> in the menu backdrop, outside .menu-stage
-// so it hangs from the top of the screen whatever the stage's crop; the figures and logo sit on top of it.
-// Units: the screen is 1600 units wide (height follows the screen). The state lives here, so the pour plays
-// once per launch and the streams carry on between menu screens and runs.
-// top: thickness of the solid band at the very top, lobes: how deep the lobes hang (both x mass)
-const MENU_BLOOD = { color: "#c4161f", mass: 0.3, top: 0.3, lobes: 1.25, streams: 2, speed: 0.3, seed: 7, pourSeconds: 7, width: 1600 };
-const menuBloodState = { sim: null, running: false, last: 0, canvas: null };
+// ---------- Main menu: the faint door of light (owner's pick, Dec 12 2026) ----------
+// On the menu screens made only of word buttons (.main-menu-actions: main, Play, Arcade, Options, Quit) the dark
+// doorway behind the buttons turns into a faint, blurred door of white light ("Πιο αχνή" on the "DEARTH — το φως
+// στο τούνελ" page) and the buttons turn black (red on hover, as everywhere). Screens with framed content
+// (Settings, Records, Load Run...) keep the dark doorway so their text stays readable.
+// Effects picked on the "DEARTH — εφέ για την αχνή πόρτα" page: candle flicker (as on the page: the owner tried it
+// stronger and went back), fog drifting across the door, lit only while it is in front of it (the dust that floated in the light was taken out
+// again: the owner did not like the bright specks), an opening when the menu first shows (once per launch), a little more
+// light while a button is hovered, film grain and a vignette over the whole menu.
+const MENU_DOOR_LIGHT = { alpha: 0.42, flicker: 0.07, flickerFast: 0.04, dipFrom: 0.86, dipDepth: 2.2, hover: 0.32, introMs: 2600,
+  // fog, as picked on the "DEARTH — ομίχλη στο μενού" page: wisps across the door, amount 1.1x, strength 0.7x, speed 0.7x, size 0.8x, blur 0.8x
+  fog: 8, fogAlpha: 0.154, fogSpeed: 0.7, fogSize: 0.8, fogBlur: 17.6,
+  // souls, as picked on the "DEARTH — ψυχές προς την πόρτα" page: amount 70 (190 at first), speed 0.2x, pull 1.7x, swirl 0.4,
+  // size 2.4x, blur 2.75, brightness 0.45, no trail, flicker 0.55, bone, from everywhere, behind the figures;
+  // a soul dissolves as it reaches the door's edge, it is never seen over the light (owner)
+  souls: 70, soulSpeed: 0.2, soulPull: 1.7, soulSwirl: 0.4, soulSize: 2.4, soulBlur: 2.75, soulBright: 0.45, soulFlicker: 0.55 };
+const menuDoorFx = { running: false, last: 0, t: 0, intro: 1, introPlayed: false, hoverK: 0, fog: null, soulsLabel: "", soulsAt: 0, souls: null, soulLayer: null, grainAt: 0 };
 
-function menuBloodRng(a) {
-  return () => {
-    a |= 0; a = a + 0x6D2B79F5 | 0;
-    let t = Math.imul(a ^ a >>> 15, 1 | a);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
+// its own random numbers, so drawing the menu never moves the game's Math.random (seeded runs, text snapshot)
+let menuDoorSeed = 0x9e3779b9;
+function menuDoorRandom() {
+  menuDoorSeed = (menuDoorSeed + 0x6D2B79F5) | 0;
+  let t = Math.imul(menuDoorSeed ^ menuDoorSeed >>> 15, 1 | menuDoorSeed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  return ((t ^ t >>> 14) >>> 0) / 4294967296;
 }
-function menuBloodHash(x) { const s = Math.sin(x * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
-function menuBloodNoise(x) {
+function menuDoorEase(x) { return 1 - (1 - x) ** 3; }
+function menuDoorHash(x) { const s = Math.sin(x * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+function menuDoorNoise(x) {
   const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f);
-  return menuBloodHash(i) * (1 - u) + menuBloodHash(i + 1) * u;
+  return menuDoorHash(i) * (1 - u) + menuDoorHash(i + 1) * u;
 }
 
-function menuBloodBuild() {
-  const W = MENU_BLOOD.width;
-  const R = menuBloodRng(MENU_BLOOD.seed);
-  const rr = (a, b) => a + R() * (b - a);
-  const hangs = [];
-  for (let x = -60; x < W + 60; x += rr(105, 220)) hangs.push({ x, w: rr(60, 165), d: rr(25, 175) });
-  const sim = { t: 0, R, hangs, drips: [], specks: [], holes: [], folds: [], s1: rr(0, 50), s2: rr(0, 50) };
-  const n = Math.round(24 * MENU_BLOOD.streams);
-  // staggered starts, so the fronts never move down together: a few right after the pour, the rest over the next minute
-  for (let i = 0; i < n; i++) sim.drips.push(menuBloodNewDrip(sim, R() < 0.3 ? rr(0, 2) : rr(2, 22)));
-  // splatter just outside the edge (red) and holes just inside it (black)
-  for (let c = 0; c < 8; c++) {
-    const cx = rr(0, W), spread = rr(40, 140), cnt = Math.round(rr(18, 55));
-    for (let i = 0; i < cnt; i++) {
-      const dy = (R() ** 1.6) * rr(10, 95);
-      sim.specks.push({ x: cx + (R() - 0.5) * spread * 2, dy, r: rr(0.6, 3.6) * (1 - dy / 140) });
-      if (R() < 0.6) sim.holes.push({ x: cx + (R() - 0.5) * spread * 2, dy: -(R() ** 1.4) * rr(6, 70), r: rr(0.6, 3.4) });
-    }
+// light door on screens that are only word buttons; called from fitMenuDoor on every menu layout
+function applyMenuDoorMode(panel) {
+  const door = document.querySelector(".menu-door");
+  const menu = document.querySelector(".main-menu");
+  const root = panel && panel.firstElementChild;
+  const light = !!root && root.matches(".main-menu-actions");
+  if (door) door.classList.toggle("door-light", light);
+  if (menu) menu.classList.toggle("menu-door-light", light);
+  if (light && !menuDoorFx.introPlayed) {
+    menuDoorFx.introPlayed = true;
+    if (!menuReducedMotion()) menuDoorFx.intro = 0;
   }
-  // folds: tapered dark lines that run with the flow and end in the edge (y kept as a share of the mass depth)
-  for (let i = 0; i < 8; i++) {
-    let x = rr(0, W), f = rr(0.04, 0.45), a = (R() < 0.5 ? 1 : -1) * rr(0.35, 1.1);
-    const pts = [], bend = rr(-0.012, 0.012), wmax = rr(2.2, 5.2), df = rr(0.012, 0.03);
-    while (f < 0.97 && pts.length < 90) { pts.push([x, f]); a += bend; x += Math.sin(a) * 9; f += df * (0.6 + 0.4 * Math.cos(a)); }
-    const count = pts.length;
-    pts.forEach((q, j) => q.push(wmax * Math.sin(Math.PI * (j + 0.5) / count) ** 0.6 + 0.4));
-    sim.folds.push(pts);
+  if (door && light && menuReducedMotion()) door.style.opacity = String(MENU_DOOR_LIGHT.alpha);
+  startMenuDoorFx();
+}
+
+// film grain: one noise tile made once, moved about 24 times a second
+function menuGrainTile() {
+  if (menuDoorFx.grainUrl) return menuDoorFx.grainUrl;
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const x = c.getContext("2d"), im = x.createImageData(256, 256);
+  for (let i = 0; i < im.data.length; i += 4) {
+    const v = menuDoorRandom() < 0.6 ? 0 : menuDoorRandom() * 255;
+    im.data[i] = im.data[i + 1] = im.data[i + 2] = v;
+    im.data[i + 3] = 255;
   }
-  sim.R = Math.random; // later streams are free to differ
-  return sim;
+  x.putImageData(im, 0, 0);
+  menuDoorFx.grainUrl = c.toDataURL();
+  return menuDoorFx.grainUrl;
 }
 
-function menuBloodNewDrip(sim, wait) {
-  const R = sim.R, rr = (a, b) => a + R() * (b - a);
-  const h = R() < 0.9 ? sim.hangs[Math.floor(R() * sim.hangs.length)] : null;
-  const x = h ? h.x + (R() - 0.5) * h.w * 0.3 : rr(10, MENU_BLOOD.width - 10);
-  const w = rr(3, 10) * (R() < 0.15 ? 1.4 : 1);
-  return { x, w, len: 0, max: 30 + R() ** 1.7 * 640, v: rr(4, 20) * (R() < 0.25 ? 0.5 : 1), ph: rr(0, 50), st: "wait", wait, life: rr(25, 60), kw: 1 };
-}
-
-function menuBloodPour(t) { return 1 - (1 - Math.min(1, t / MENU_BLOOD.pourSeconds)) ** 3; }
-
-// bottom edge of the mass at x (smooth: no jitter, so the edge reads as one clean shape)
-function menuBloodEdge(sim, x) {
-  const t = sim.t;
-  const top = (118 + 34 * menuBloodNoise(x * 0.004 + sim.s1) + 10 * menuBloodNoise(x * 0.021 + sim.s2) + 3 * menuBloodNoise(x * 0.06 + sim.s1)) * MENU_BLOOD.top;
-  const creep = 1 + 0.15 * Math.min(1, t / 90);
-  let lobes = 0;
-  for (const h of sim.hangs) {
-    const u = (x - h.x) / h.w;
-    if (u > -1 && u < 1) lobes += h.d * creep * ((Math.cos(u * Math.PI) * 0.5 + 0.5) ** 1.8);
-  }
-  let e = (top + lobes * MENU_BLOOD.lobes) * MENU_BLOOD.mass + 2 * Math.sin(t * 0.25 + x * 0.008);
-  return e * menuBloodPour(t);
-}
-
-function menuBloodStep(sim, dt) {
-  sim.t += dt;
-  const ready = menuBloodPour(sim.t) > 0.65;
-  for (let i = 0; i < sim.drips.length; i++) {
-    const d = sim.drips[i];
-    if (d.st === "wait") { if (ready && (d.wait -= dt) <= 0) d.st = "run"; continue; }
-    if (d.st === "run") {
-      const v = d.v * (0.55 + 0.6 * menuBloodNoise(sim.t * 0.25 + d.ph)) * (1 - 0.85 * (d.len / d.max) ** 2);
-      d.len += Math.max(0.6, v) * dt;
-      if (d.len >= d.max) d.st = "stay";
-    } else if (d.st === "stay") {
-      if ((d.life -= dt) <= 0) d.st = "thin";
-    } else {
-      // a finished stream thins away and a new one starts somewhere else, so the screen never fills up
-      d.kw -= dt / 10;
-      if (d.kw <= 0.04) sim.drips[i] = menuBloodNewDrip(sim, 2 + Math.random() * 8);
-    }
-  }
-}
-
-// one stream as a closed outline: down the left side from inside the mass, round end, up the right side
-function menuBloodDripOutline(sim, d) {
-  const neck = d.w * 0.5 * d.kw * 3.4;
-  const y0 = Math.min(menuBloodEdge(sim, d.x - neck), menuBloodEdge(sim, d.x), menuBloodEdge(sim, d.x + neck)) - 8;
-  const left = [], right = [];
-  const at = (s) => {
-    const hw = d.w * 0.5 * d.kw * (1 + 2.4 * Math.exp(-s / 20)) * (1 - 0.3 * s / Math.max(d.max, 1));
-    const x = d.x + 2.2 * Math.sin(s * 0.018 + d.ph) * (d.w / 9);
-    left.push([x - hw, y0 + s]);
-    right.push([x + hw, y0 + s]);
-  };
-  for (let s = 0; s < d.len; s += 4) at(s);
-  at(d.len); // the exact front, so it moves smoothly every frame instead of in steps
-  const a = left[left.length - 1], b = right[right.length - 1];
-  const cx = (a[0] + b[0]) / 2, r = (b[0] - a[0]) / 2, tip = [];
-  for (let i = 1; i < 10; i++) { const ang = Math.PI - Math.PI * i / 10; tip.push([cx + Math.cos(ang) * r, a[1] + Math.sin(ang) * r]); }
-  return left.concat(tip, right.reverse());
-}
-
-// a tapered black ribbon for one fold
-function menuBloodFoldOutline(sim, f) {
-  const pts = f.map(([x, share, w]) => [x, share * menuBloodEdge(sim, x), w]);
-  const left = [], right = [];
-  for (let i = 0; i < pts.length; i++) {
-    const p = pts[Math.max(0, i - 1)], q = pts[Math.min(pts.length - 1, i + 1)];
-    const dx = q[0] - p[0], dy = q[1] - p[1], len = Math.hypot(dx, dy) || 1;
-    const nx = -dy / len, ny = dx / len, hw = pts[i][2] / 2;
-    left.push([pts[i][0] + nx * hw, pts[i][1] + ny * hw]);
-    right.push([pts[i][0] - nx * hw, pts[i][1] - ny * hw]);
-  }
-  return left.concat(right.reverse());
-}
-
-function menuBloodArea(pts) {
-  let a = 0;
-  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) a += (pts[j][0] - pts[i][0]) * (pts[j][1] + pts[i][1]);
-  return a;
-}
-
-function menuBloodAddShape(path, pts, sign) {
-  if (pts.length < 3) return;
-  if (Math.sign(menuBloodArea(pts)) !== sign) pts.reverse();
-  path.moveTo(pts[0][0], pts[0][1]);
-  for (let i = 1; i < pts.length; i++) path.lineTo(pts[i][0], pts[i][1]);
-  path.closePath();
-}
-
-function menuBloodDraw(canvas, sim) {
-  const cssW = canvas.clientWidth, cssH = canvas.clientHeight;
-  if (!cssW || !cssH) return;
-  const dpr = Math.min(document.body.classList.contains("native-arcade") ? 1.25 : 1.5, window.devicePixelRatio || 1);
-  const cw = Math.round(cssW * dpr), ch = Math.round(cssH * dpr);
+function menuDoorDraw(door, a, dt) {
+  const canvas = document.querySelector(".menu-door-dust");
+  if (!canvas) return;
+  const stage = canvas.parentElement;
+  const scale = stage.getBoundingClientRect().width / MENU_ART_W || 1;
+  const k = Math.min(1.5, (window.devicePixelRatio || 1) * scale);
+  const cw = Math.round(MENU_ART_W * k), ch = Math.round(MENU_ART_H * k);
   if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
   const c = canvas.getContext("2d");
-  const W = MENU_BLOOD.width, k = cw / W, H = ch / k, p = menuBloodPour(sim.t);
   c.setTransform(1, 0, 0, 1, 0, 0);
   c.clearRect(0, 0, cw, ch);
+  if (!door.classList.contains("door-light")) return;
   c.setTransform(k, 0, 0, k, 0, 0);
-  // the mass and every stream go into one path and are filled once, so no seam shows where they meet
-  const mass = [[-10, -10]];
-  for (let x = -10; x <= W + 10; x += 3) mass.push([x, menuBloodEdge(sim, x)]);
-  mass.push([W + 10, -10]);
-  const sign = Math.sign(menuBloodArea(mass)) || 1;
-  const blood = new Path2D();
-  menuBloodAddShape(blood, mass, sign);
-  for (const d of sim.drips) {
-    if (d.st === "wait" || d.len < 1) continue;
-    const outline = menuBloodDripOutline(sim, d);
-    if (outline[0][1] > H) continue;
-    menuBloodAddShape(blood, outline, sign);
+  const w = door.offsetWidth, h = door.offsetHeight, cx = door.offsetLeft + w / 2, cy = door.offsetTop + h * 0.55;
+  const t = menuDoorFx.t, bright = Math.min(1.4, a / MENU_DOOR_LIGHT.alpha);
+  // fog: soft wisps drifting to and fro across the door, lit only where the door's light reaches them
+  if (!menuDoorFx.fog) menuDoorFx.fog = Array.from({ length: MENU_DOOR_LIGHT.fog }, () => ({
+    u: (menuDoorRandom() - 0.5) * 3.2, v: menuDoorRandom() * 0.75 - 0.6, // upper door and buttons, not the floor (owner)
+    r: (0.33 + menuDoorRandom() * 0.37) * MENU_DOOR_LIGHT.fogSize,
+    vu: (0.04 + menuDoorRandom() * 0.06) * MENU_DOOR_LIGHT.fogSpeed * (menuDoorRandom() < 0.5 ? -1 : 1)
+  }));
+  c.save();
+  c.filter = `blur(${(MENU_DOOR_LIGHT.fogBlur * k).toFixed(1)}px)`;
+  for (const f of menuDoorFx.fog) {
+    f.u += f.vu * dt;
+    if (f.u < -1.6) f.vu = Math.abs(f.vu);
+    if (f.u > 1.6) f.vu = -Math.abs(f.vu);
+    const light = Math.max(0, 1 - Math.hypot(f.u / 0.75, f.v / 0.62));
+    if (light <= 0) continue;
+    c.fillStyle = `rgba(225,218,204,${(MENU_DOOR_LIGHT.fogAlpha * light * (0.6 + 0.4 * bright)).toFixed(3)})`;
+    c.beginPath();
+    c.ellipse(cx + f.u * w, cy + f.v * h, f.r * w * 1.4, f.r * w * 0.6, 0, 0, Math.PI * 2);
+    c.fill();
   }
-  c.fillStyle = MENU_BLOOD.color;
-  c.fill(blood, "nonzero");
-  // splatter and holes arrive with the end of the pour
-  if (p > 0.5) {
-    c.globalAlpha = Math.min(1, (p - 0.5) * 3);
-    const specks = new Path2D();
-    for (const s of sim.specks) { const y = menuBloodEdge(sim, s.x) + s.dy; specks.moveTo(s.x + s.r, y); specks.arc(s.x, y, s.r, 0, Math.PI * 2); }
-    c.fill(specks);
-    const holes = new Path2D();
-    for (const s of sim.holes) { const y = menuBloodEdge(sim, s.x) + s.dy; if (y > 2) { holes.moveTo(s.x + s.r, y); holes.arc(s.x, y, s.r, 0, Math.PI * 2); } }
-    c.fillStyle = "#000";
-    c.fill(holes);
-    c.globalAlpha = 1;
-  }
-  // dark folds inside the mass (black on the black outside, so they need no clipping)
-  const folds = new Path2D();
-  for (const f of sim.folds) menuBloodAddShape(folds, menuBloodFoldOutline(sim, f), sign);
-  c.fillStyle = "#000";
-  c.fill(folds, "nonzero");
+  c.restore();
+  menuDoorSouls(c, k, cw, ch, cx, cy, w, h, dt, Math.min(1, bright));
 }
 
-function menuBloodFrame(now) {
-  const canvas = menuBloodState.canvas;
-  if (!canvas || !canvas.isConnected || document.hidden) {
-    menuBloodState.running = false;
+// a soul starts anywhere on the stage (half of them at its edges) and drifts to the door, faster as it nears it
+function menuDoorNewSoul(first) {
+  const R = menuDoorRandom, W = MENU_ART_W, H = MENU_ART_H;
+  let x = R() * W, y = R() * H;
+  if (!first && R() < 0.5) {
+    const side = Math.floor(R() * 4);
+    x = side === 0 ? -20 : side === 1 ? W + 20 : R() * W;
+    y = side === 2 ? -20 : side === 3 ? H + 20 : R() * H;
+  }
+  return { x, y, r: 0.8 + R() * 1.4, ph: R() * 7, tw: 0.8 + R() * 1.6, age: 0, dir: R() < 0.5 ? -1 : 1 };
+}
+
+function menuDoorSouls(c, k, cw, ch, cx, cy, w, h, dt, light) {
+  const L = MENU_DOOR_LIGHT, f = menuDoorFx, t = f.t;
+  if (!f.souls) f.souls = Array.from({ length: L.souls }, () => menuDoorNewSoul(true));
+  if (!f.soulLayer) f.soulLayer = document.createElement("canvas");
+  const layer = f.soulLayer;
+  if (layer.width !== cw || layer.height !== ch) { layer.width = cw; layer.height = ch; }
+  const lc = layer.getContext("2d");
+  lc.setTransform(1, 0, 0, 1, 0, 0);
+  lc.clearRect(0, 0, cw, ch);
+  lc.setTransform(k, 0, 0, k, 0, 0);
+  const maxD = Math.hypot(MENU_ART_W, MENU_ART_H) * 0.6;
+  // the door's edge, as an ellipse around its light
+  const rx = w * 0.62, ry = h * 0.55;
+  for (let i = 0; i < f.souls.length; i++) {
+    const s = f.souls[i];
+    const dx = cx - s.x, dy = cy - s.y, d = Math.hypot(dx, dy) || 1;
+    const v = 22 * L.soulSpeed * (1 + L.soulPull * Math.pow(Math.max(0, 1 - d / maxD), 2) * 4);
+    const wob = Math.sin(t * 0.6 + s.ph) * 0.35;
+    const tx = -dy / d * s.dir, ty = dx / d * s.dir;
+    s.x += (dx / d * (1 - wob * 0.2) + tx * (L.soulSwirl + wob * 0.15)) * v * dt;
+    s.y += (dy / d * (1 - wob * 0.2) + ty * (L.soulSwirl + wob * 0.15)) * v * dt;
+    s.age += dt;
+    const edge = Math.hypot((s.x - cx) / rx, (s.y - cy) / ry);
+    if (edge < 1) { f.souls[i] = menuDoorNewSoul(false); continue; }
+    const fadeOut = Math.min(1, (edge - 1) / 0.12); // gone the moment it reaches the door, no long fade before it
+    const flick = 1 - L.soulFlicker * 0.5 * (1 + Math.sin(t * s.tw * 3 + s.ph));
+    const alpha = L.soulBright * Math.min(1, s.age / 1.2) * flick * fadeOut * light;
+    if (alpha <= 0.01) continue;
+    lc.fillStyle = `rgba(233,227,214,${alpha.toFixed(3)})`;
+    lc.beginPath();
+    lc.arc(s.x, s.y, s.r * L.soulSize, 0, Math.PI * 2);
+    lc.fill();
+  }
+  c.save();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.filter = `blur(${(L.soulBlur * k).toFixed(2)}px)`;
+  c.globalCompositeOperation = "lighter";
+  c.drawImage(layer, 0, 0);
+  c.restore();
+}
+
+// "Souls arrived today": people who have died worldwide since the player's midnight, at the UN's rate for the year
+// (World Population Prospects 2024, medium projection), the way live counters estimate it; offline, no data fetched
+const MENU_DEATHS_PER_YEAR = { 2026: 63637314, 2027: 64625684, 2028: 65677933 };
+function menuSoulsToday(now = new Date()) {
+  const y = now.getFullYear();
+  const perYear = MENU_DEATHS_PER_YEAR[y] || MENU_DEATHS_PER_YEAR[2028] * (1 + 0.016 * (y - 2028));
+  const yearSeconds = (new Date(y + 1, 0, 1) - new Date(y, 0, 1)) / 1000;
+  const midnight = new Date(y, now.getMonth(), now.getDate());
+  return Math.floor((now - midnight) / 1000 * perYear / yearSeconds);
+}
+
+function updateMenuSoulsCount(nowMs) {
+  const box = document.querySelector(".menu-souls-count");
+  if (!box) return;
+  if (nowMs && nowMs - menuDoorFx.soulsAt < 200) return;
+  menuDoorFx.soulsAt = nowMs || 0;
+  const label = t("menu.soulsToday");
+  if (label !== menuDoorFx.soulsLabel) { menuDoorFx.soulsLabel = label; box.querySelector("span").textContent = label; }
+  const lang = typeof currentLang === "function" ? currentLang() : "en";
+  box.querySelector("b").textContent = menuSoulsToday().toLocaleString(lang === "zh-Hans" ? "zh-CN" : lang);
+}
+
+function menuDoorFrame(now) {
+  const backdrop = document.querySelector(".menu-backdrop");
+  if (!backdrop || !backdrop.isConnected || document.hidden) {
+    menuDoorFx.running = false;
     return;
   }
-  const dt = Math.min(0.1, (now - menuBloodState.last) / 1000);
-  menuBloodState.last = now;
-  menuBloodStep(menuBloodState.sim, dt * MENU_BLOOD.speed);
-  menuBloodDraw(canvas, menuBloodState.sim);
-  requestAnimationFrame(menuBloodFrame);
-}
-
-// called from initMenuBackdrop every time the menu is shown
-function startMenuBlood() {
-  const canvas = document.querySelector(".menu-blood");
-  if (!canvas) return;
-  menuBloodState.canvas = canvas;
-  if (!menuBloodState.sim) menuBloodState.sim = menuBloodBuild();
-  if (menuReducedMotion()) {
-    // reduced motion: the poured, settled picture, no movement
-    const sim = menuBloodState.sim;
-    while (sim.t < 120) menuBloodStep(sim, 0.25);
-    menuBloodDraw(canvas, sim);
-    if (!menuBloodState.resizeBound) {
-      menuBloodState.resizeBound = true;
-      window.addEventListener("resize", () => { if (canvas.isConnected) menuBloodDraw(canvas, menuBloodState.sim); });
+  const f = menuDoorFx;
+  const dt = Math.max(0, Math.min(0.05, (now - f.last) / 1000));
+  f.last = now;
+  f.t += dt;
+  const t = f.t;
+  const L = MENU_DOOR_LIGHT;
+  // grain moves about 24 times a second
+  updateMenuSoulsCount(now);
+  const grain = backdrop.querySelector(".menu-grain");
+  if (grain && now - f.grainAt > 42) {
+    f.grainAt = now;
+    grain.style.backgroundPosition = `${Math.floor(menuDoorRandom() * 256)}px ${Math.floor(menuDoorRandom() * 256)}px`;
+  }
+  const door = document.querySelector(".menu-door");
+  const panel = document.querySelector(".main-menu-panel");
+  if (door && door.classList.contains("door-light")) {
+    // the opening: a thin line of light widens into the door, then the buttons come in
+    let open = 1, buttons = 1, fade = 1;
+    if (f.intro < 1) {
+      f.intro = Math.min(1, f.intro + dt * 1000 / L.introMs);
+      open = menuDoorEase(Math.min(1, f.intro / 0.75));
+      buttons = Math.max(0, (f.intro - 0.55) / 0.45);
+      fade = Math.min(1, f.intro * 2);
     }
-    return;
+    door.style.transform = open < 1 ? `scaleX(${Math.max(0.015, open).toFixed(4)})` : "";
+    if (panel) panel.style.opacity = buttons < 1 ? buttons.toFixed(3) : "";
+    // candle flicker, with now and then a deeper dip
+    let a = L.alpha * (1 + L.flicker * (menuDoorNoise(t * 3.3) - 0.5) * 2 + L.flickerFast * (menuDoorNoise(t * 11) - 0.5) * 2);
+    const dip = menuDoorNoise(t * 0.4 + 9);
+    if (dip > L.dipFrom) a *= 1 - (dip - L.dipFrom) * L.dipDepth;
+    // a little more light while a button is hovered or selected with the keys
+    const hovered = !!document.querySelector(".main-menu-actions > .menu-button:hover, .main-menu-actions > .menu-button.nav-hover, .main-menu-actions > .menu-button:focus-visible");
+    f.hoverK += ((hovered ? 1 : 0) - f.hoverK) * Math.min(1, dt * 4);
+    a *= (1 + L.hover * f.hoverK) * fade;
+    door.style.opacity = Math.max(0, Math.min(1, a)).toFixed(3);
+    menuDoorDraw(door, a, dt);
+  } else {
+    if (door) { door.style.opacity = ""; door.style.transform = ""; }
+    if (panel && panel.style.opacity) panel.style.opacity = "";
+    if (door) menuDoorDraw(door, 0, dt);
   }
-  if (menuBloodState.running) return;
-  menuBloodState.running = true;
-  menuBloodState.last = performance.now();
-  requestAnimationFrame(menuBloodFrame);
+  requestAnimationFrame(menuDoorFrame);
+}
+
+function startMenuDoorFx() {
+  menuDoorFx.soulsLabel = "";
+  updateMenuSoulsCount(0);
+  const grain = document.querySelector(".menu-grain");
+  if (grain && !grain.style.backgroundImage) grain.style.backgroundImage = `url("${menuGrainTile()}")`;
+  if (menuReducedMotion() || menuDoorFx.running) return;
+  menuDoorFx.running = true;
+  menuDoorFx.last = performance.now();
+  requestAnimationFrame(menuDoorFrame);
 }
 
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && menuBloodState.canvas && menuBloodState.canvas.isConnected) startMenuBlood();
+  if (!document.hidden && document.querySelector(".menu-backdrop")) startMenuDoorFx();
 });
 /* ---------- First-launch story: Jesus' judgement, the tutorial table, Satan's pact ----------
    Plays the first time the game is opened (and again from the main menu by clicking Jesus).

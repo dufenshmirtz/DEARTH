@@ -233,6 +233,7 @@ LOCALES["de"] = {
   "Cheating death, now that's my kind of deal.": "Den Tod betrügen, das ist ein Deal nach meinem Geschmack.",
   "Clear the search": "Suche leeren",
   "Close The Tab To Leave The Table.": "Schließ Den Tab, Um Den Tisch Zu Verlassen.",
+  "menu.soulsToday": "Heute angekommene Seelen",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "Nahe Tipps zahlen SÜNDE: {n1} bei +/-{n2}, {n3} mehr pro Schritt näher, bis {n4} bei +/-{n5}.",
   "Close": "Schließen",
   "Codex": "Kodex",

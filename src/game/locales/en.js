@@ -1,6 +1,8 @@
 /* English: the source text every other language is translated from (see 00-i18n.js).
    Keys are grouped by screen. Write {name} for a value the code fills in, and keep the same {names} in every language. */
 LOCALES.en = {
+  // ---- Main menu ----
+  "menu.soulsToday": "Souls arrived today",
   // ---- Settings (main menu Options > Settings, Pause > Settings) ----
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Display",
