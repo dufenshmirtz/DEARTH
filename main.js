@@ -285,6 +285,16 @@ LOCALES.en = {
   "settings.menuBg.0": "Red",
   "settings.menuBg.1": "Dark",
   "settings.menuBg.2": "Normal",
+  "settings.menuBg.3": "Dark red",
+  "settings.menuVignette": "Menu vignette",
+  "settings.menuVignette.1": "On",
+  "settings.menuVignette.0": "Off",
+  "settings.menuGrain": "Menu grain",
+  "settings.menuGrain.1": "On",
+  "settings.menuGrain.0": "Off",
+  "settings.menuFilm": "Menu old film",
+  "settings.menuFilm.1": "On",
+  "settings.menuFilm.0": "Off",
   "settings.animSpeed": "Animation speed",
   "settings.animSpeed.value": "x{value}",
   "settings.animSpeedNote": "Speeds up SEAL triggers and the READY reveal.",
@@ -1745,6 +1755,16 @@ LOCALES["el"] = {
   "settings.menuBg.0": "Κόκκινο",
   "settings.menuBg.1": "Σκοτεινό",
   "settings.menuBg.2": "Κανονικό",
+  "settings.menuBg.3": "Σκούρο κόκκινο",
+  "settings.menuVignette": "Βινιέτα μενού",
+  "settings.menuVignette.1": "Ανοιχτή",
+  "settings.menuVignette.0": "Κλειστή",
+  "settings.menuGrain": "Κόκκος μενού",
+  "settings.menuGrain.1": "Ανοιχτός",
+  "settings.menuGrain.0": "Κλειστός",
+  "settings.menuFilm": "Παλιό φιλμ στο μενού",
+  "settings.menuFilm.1": "Ανοιχτό",
+  "settings.menuFilm.0": "Κλειστό",
   "settings.tab.audio": "Ήχος",
   "settings.tab.display": "Εμφάνιση",
   "settings.tab.gameplay": "Παιχνίδι",
@@ -3692,6 +3712,16 @@ LOCALES["de"] = {
   "settings.menuBg.0": "Rot",
   "settings.menuBg.1": "Dunkel",
   "settings.menuBg.2": "Normal",
+  "settings.menuBg.3": "Dunkelrot",
+  "settings.menuVignette": "Menü-Vignette",
+  "settings.menuVignette.1": "An",
+  "settings.menuVignette.0": "Aus",
+  "settings.menuGrain": "Menü-Körnung",
+  "settings.menuGrain.1": "An",
+  "settings.menuGrain.0": "Aus",
+  "settings.menuFilm": "Alter Film im Menü",
+  "settings.menuFilm.1": "An",
+  "settings.menuFilm.0": "Aus",
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Anzeige",
   "settings.tab.gameplay": "Gameplay",
@@ -5640,6 +5670,16 @@ LOCALES["es"] = {
   "settings.menuBg.0": "Rojo",
   "settings.menuBg.1": "Oscuro",
   "settings.menuBg.2": "Normal",
+  "settings.menuBg.3": "Rojo oscuro",
+  "settings.menuVignette": "Viñeta del menú",
+  "settings.menuVignette.1": "Activada",
+  "settings.menuVignette.0": "Desactivada",
+  "settings.menuGrain": "Grano del menú",
+  "settings.menuGrain.1": "Activado",
+  "settings.menuGrain.0": "Desactivado",
+  "settings.menuFilm": "Película antigua en el menú",
+  "settings.menuFilm.1": "Activada",
+  "settings.menuFilm.0": "Desactivada",
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Pantalla",
   "settings.tab.gameplay": "Jugabilidad",
@@ -7680,6 +7720,16 @@ LOCALES["zh-Hans"] = {
   "settings.menuBg.0": "红色",
   "settings.menuBg.1": "暗色",
   "settings.menuBg.2": "普通",
+  "settings.menuBg.3": "暗红",
+  "settings.menuVignette": "菜单暗角",
+  "settings.menuVignette.1": "开",
+  "settings.menuVignette.0": "关",
+  "settings.menuGrain": "菜单质感",
+  "settings.menuGrain.1": "开",
+  "settings.menuGrain.0": "关",
+  "settings.menuFilm": "菜单老化效果",
+  "settings.menuFilm.1": "开",
+  "settings.menuFilm.0": "关",
   "settings.tab.audio": "音频",
   "settings.tab.display": "显示",
   "settings.tab.gameplay": "玩法",
@@ -13033,7 +13083,10 @@ const state = {
     guideText: 1, // 0 hides the guide lines: "Pick a number...", "Ready applies penalties.", "Penalties are locked in..." and "Satan's bets pay FAVOR." (body.hide-guide-text)
     slotMachine: 0, // the slot machine's look: 0 Default, 1 Fancy (old machine with a lever)
     cursor: 0, // the mouse cursor: 0 Cross, 1 Quill, 2 Ink arrow, 3 System (CURSOR_STYLES, html[data-cursor])
-    menuBg: 0 // the main menu's turning background: 0 Red, 1 Dark, 2 Normal (MENU_BG_FILES)
+    menuBg: 0, // the main menu's turning background: 0 Red, 1 Dark, 2 Normal, 3 Dark red (MENU_BG_FILES)
+    menuVignette: 1, // the menu's vignette (body.menu-no-vignette when 0)
+    menuGrain: 1, // the menu's film grain (body.menu-no-grain when 0)
+    menuFilm: 1 // old film over the menu: jumping scratches and a light flicker (body.menu-film-on, 09-menu-door.js)
   },
   settingsTab: "audio",
   pauseOpen: false,
@@ -13227,7 +13280,10 @@ function loadDisplaySettings() {
       if (Number.isFinite(saved.guideText)) state.display.guideText = clamp(Math.round(saved.guideText), 0, 1);
       if (Number.isFinite(saved.slotMachine)) state.display.slotMachine = clamp(Math.round(saved.slotMachine), 0, 1);
       if (Number.isFinite(saved.cursor)) state.display.cursor = clamp(Math.round(saved.cursor), 0, CURSOR_STYLES.length - 1);
-      if (Number.isFinite(saved.menuBg)) state.display.menuBg = clamp(Math.round(saved.menuBg), 0, 2);
+      if (Number.isFinite(saved.menuBg)) state.display.menuBg = clamp(Math.round(saved.menuBg), 0, 3);
+      for (const key of ["menuVignette", "menuGrain", "menuFilm"]) {
+        if (Number.isFinite(saved[key])) state.display[key] = clamp(Math.round(saved[key]), 0, 1);
+      }
     }
   } catch (error) {}
   applyDisplaySettings();
@@ -13249,6 +13305,9 @@ function applyDisplaySettings() {
   document.body.classList.toggle("text-large", Boolean(state.display.textSize));
   document.body.classList.toggle("hide-guide-text", state.display.guideText === 0);
   document.body.dataset.animSpeed = String(animSpeed());
+  document.body.classList.toggle("menu-no-vignette", state.display.menuVignette === 0);
+  document.body.classList.toggle("menu-no-grain", state.display.menuGrain === 0);
+  document.body.classList.toggle("menu-film-on", state.display.menuFilm !== 0);
   applyCursorStyle();
   if (typeof applyMenuBg === "function") applyMenuBg();
 }
@@ -27137,13 +27196,35 @@ const SETTING_CHOICES = {
     set: (value) => { state.display.cursor = value; },
     text: (value) => t(`settings.cursor.${value}`)
   },
-  // the main menu's turning background (MENU_BG_FILES): Red, Dark, Normal
+  // the main menu's turning background (MENU_BG_FILES): Red, Dark red, Dark, Normal (3 was added last, shown second)
   menuBg: {
     label: "settings.menuBg",
-    values: () => [0, 1, 2],
-    get: () => clamp(Math.round(Number(state.display.menuBg) || 0), 0, 2),
+    values: () => [0, 3, 1, 2],
+    get: () => clamp(Math.round(Number(state.display.menuBg) || 0), 0, 3),
     set: (value) => { state.display.menuBg = value; },
     text: (value) => t(`settings.menuBg.${value}`)
+  },
+  // the menu's vignette, grain and old film (09-menu-door.js), each On / Off
+  menuVignette: {
+    label: "settings.menuVignette",
+    values: () => [1, 0],
+    get: () => (state.display.menuVignette === 0 ? 0 : 1),
+    set: (value) => { state.display.menuVignette = value; },
+    text: (value) => t(`settings.menuVignette.${value}`)
+  },
+  menuGrain: {
+    label: "settings.menuGrain",
+    values: () => [1, 0],
+    get: () => (state.display.menuGrain === 0 ? 0 : 1),
+    set: (value) => { state.display.menuGrain = value; },
+    text: (value) => t(`settings.menuGrain.${value}`)
+  },
+  menuFilm: {
+    label: "settings.menuFilm",
+    values: () => [1, 0],
+    get: () => (state.display.menuFilm === 0 ? 0 : 1),
+    set: (value) => { state.display.menuFilm = value; },
+    text: (value) => t(`settings.menuFilm.${value}`)
   },
   fullscreen: {
     label: "settings.window",
@@ -27259,7 +27340,10 @@ function renderSettingsPanel(prefix) {
       settingChoiceRow("guideText"),
       settingChoiceRow("slotMachine"),
       settingChoiceRow("cursor"),
-      settingChoiceRow("menuBg")
+      settingChoiceRow("menuBg"),
+      settingChoiceRow("menuVignette"),
+      settingChoiceRow("menuGrain"),
+      settingChoiceRow("menuFilm")
     ].join("");
   } else {
     const controls = isNativeArcadeApp()
@@ -29982,6 +30066,9 @@ function resetSettings() {
   state.display.slotMachine = 0;
   state.display.cursor = 0;
   state.display.menuBg = 0;
+  state.display.menuVignette = 1;
+  state.display.menuGrain = 1;
+  state.display.menuFilm = 1;
   saveSoundSettings();
   applySoundSettings();
   saveDisplaySettings();
@@ -30103,10 +30190,10 @@ const MENU_BG_PIVOT = { x: 837, y: 312 }; // centre of the circle behind the tit
 const MENU_BG_COVER = 780; // radius around the pivot that the picture fully covers
 const MENU_BG_SPIN_MS = 600000;
 // Settings > Display > Menu background (state.display.menuBg): Red (default), Dark ("Σκοτεινό" on that page: the
-// grey picture darker) and Normal (the grey picture, the death card's too)
-const MENU_BG_FILES = ["menu-bg-spin-red.jpg", "menu-bg-spin-dark.jpg", "menu-bg-spin.jpg"];
+// grey picture darker), Normal (the grey picture, the death card's too) and Dark red (the red one darker, Dec 13 2026)
+const MENU_BG_FILES = ["menu-bg-spin-red.jpg", "menu-bg-spin-dark.jpg", "menu-bg-spin.jpg", "menu-bg-spin-darkred.jpg"];
 function menuBgSrc() {
-  return `assets/ui/menu/${MENU_BG_FILES[clamp(Math.round(Number(state.display.menuBg) || 0), 0, 2)]}`;
+  return `assets/ui/menu/${MENU_BG_FILES[clamp(Math.round(Number(state.display.menuBg) || 0), 0, 3)]}`;
 }
 // the backdrop is built once and kept, so a change in Settings swaps the picture in place (the turn goes on)
 function applyMenuBg() {
@@ -30243,6 +30330,7 @@ function renderMenuBackdrop() {
         </div>
         <div class="menu-vignette"></div>
         <div class="menu-grain"></div>
+        <div class="menu-film"><i></i><i></i><b></b></div>
         <div class="menu-souls-count"><span></span> <b></b></div>
       </div>`;
 }
@@ -30619,7 +30707,7 @@ const MENU_DOOR_LIGHT = { alpha: 0.42, flicker: 0.07, flickerFast: 0.04, dipFrom
 // and white buttons again, as before Dec 12; the light door's effects (flicker, fog, souls, opening, hover light)
 // only run with it, so they are off too. Grain, vignette and the souls counter stay. true brings the light door back.
 const MENU_DOOR_LIGHT_ON = false;
-const menuDoorFx = { running: false, last: 0, t: 0, intro: 1, introPlayed: false, hoverK: 0, fog: null, soulsLabel: "", soulsAt: 0, souls: null, soulLayer: null, grainAt: 0 };
+const menuDoorFx = { running: false, last: 0, t: 0, intro: 1, introPlayed: false, hoverK: 0, fog: null, soulsLabel: "", soulsAt: 0, souls: null, soulLayer: null, grainAt: 0, filmAt: 0 };
 
 // its own random numbers, so drawing the menu never moves the game's Math.random (seeded runs, text snapshot)
 let menuDoorSeed = 0x9e3779b9;
@@ -30799,6 +30887,18 @@ function menuDoorFrame(now) {
   if (grain && now - f.grainAt > 42) {
     f.grainAt = now;
     grain.style.backgroundPosition = `${Math.floor(menuDoorRandom() * 256)}px ${Math.floor(menuDoorRandom() * 256)}px`;
+  }
+  // old film (Settings > Display > Menu old film, on by default; owner's pick from the "DEARTH — εφέ για το μενού"
+  // page, Dec 13 2026): two scratches jump about 11 times a second and the light flickers (not with reduced flashes)
+  const film = backdrop.querySelector(".menu-film");
+  if (film && document.body.classList.contains("menu-film-on") && now - f.filmAt > 90) {
+    f.filmAt = now;
+    for (const scratch of film.querySelectorAll("i")) {
+      scratch.style.left = `${(5 + menuDoorRandom() * 90).toFixed(1)}%`;
+      scratch.style.opacity = menuDoorRandom() < 0.55 ? (0.3 + menuDoorRandom() * 0.7).toFixed(2) : "0";
+    }
+    const flicker = film.querySelector("b");
+    if (flicker) flicker.style.opacity = document.body.classList.contains("reduce-flashes") ? "0" : (menuDoorRandom() * 0.08).toFixed(3);
   }
   const door = document.querySelector(".menu-door");
   const panel = document.querySelector(".main-menu-panel");

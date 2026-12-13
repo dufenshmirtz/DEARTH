@@ -735,13 +735,35 @@ const SETTING_CHOICES = {
     set: (value) => { state.display.cursor = value; },
     text: (value) => t(`settings.cursor.${value}`)
   },
-  // the main menu's turning background (MENU_BG_FILES): Red, Dark, Normal
+  // the main menu's turning background (MENU_BG_FILES): Red, Dark red, Dark, Normal (3 was added last, shown second)
   menuBg: {
     label: "settings.menuBg",
-    values: () => [0, 1, 2],
-    get: () => clamp(Math.round(Number(state.display.menuBg) || 0), 0, 2),
+    values: () => [0, 3, 1, 2],
+    get: () => clamp(Math.round(Number(state.display.menuBg) || 0), 0, 3),
     set: (value) => { state.display.menuBg = value; },
     text: (value) => t(`settings.menuBg.${value}`)
+  },
+  // the menu's vignette, grain and old film (09-menu-door.js), each On / Off
+  menuVignette: {
+    label: "settings.menuVignette",
+    values: () => [1, 0],
+    get: () => (state.display.menuVignette === 0 ? 0 : 1),
+    set: (value) => { state.display.menuVignette = value; },
+    text: (value) => t(`settings.menuVignette.${value}`)
+  },
+  menuGrain: {
+    label: "settings.menuGrain",
+    values: () => [1, 0],
+    get: () => (state.display.menuGrain === 0 ? 0 : 1),
+    set: (value) => { state.display.menuGrain = value; },
+    text: (value) => t(`settings.menuGrain.${value}`)
+  },
+  menuFilm: {
+    label: "settings.menuFilm",
+    values: () => [1, 0],
+    get: () => (state.display.menuFilm === 0 ? 0 : 1),
+    set: (value) => { state.display.menuFilm = value; },
+    text: (value) => t(`settings.menuFilm.${value}`)
   },
   fullscreen: {
     label: "settings.window",
@@ -857,7 +879,10 @@ function renderSettingsPanel(prefix) {
       settingChoiceRow("guideText"),
       settingChoiceRow("slotMachine"),
       settingChoiceRow("cursor"),
-      settingChoiceRow("menuBg")
+      settingChoiceRow("menuBg"),
+      settingChoiceRow("menuVignette"),
+      settingChoiceRow("menuGrain"),
+      settingChoiceRow("menuFilm")
     ].join("");
   } else {
     const controls = isNativeArcadeApp()
@@ -3580,6 +3605,9 @@ function resetSettings() {
   state.display.slotMachine = 0;
   state.display.cursor = 0;
   state.display.menuBg = 0;
+  state.display.menuVignette = 1;
+  state.display.menuGrain = 1;
+  state.display.menuFilm = 1;
   saveSoundSettings();
   applySoundSettings();
   saveDisplaySettings();
@@ -3701,10 +3729,10 @@ const MENU_BG_PIVOT = { x: 837, y: 312 }; // centre of the circle behind the tit
 const MENU_BG_COVER = 780; // radius around the pivot that the picture fully covers
 const MENU_BG_SPIN_MS = 600000;
 // Settings > Display > Menu background (state.display.menuBg): Red (default), Dark ("Σκοτεινό" on that page: the
-// grey picture darker) and Normal (the grey picture, the death card's too)
-const MENU_BG_FILES = ["menu-bg-spin-red.jpg", "menu-bg-spin-dark.jpg", "menu-bg-spin.jpg"];
+// grey picture darker), Normal (the grey picture, the death card's too) and Dark red (the red one darker, Dec 13 2026)
+const MENU_BG_FILES = ["menu-bg-spin-red.jpg", "menu-bg-spin-dark.jpg", "menu-bg-spin.jpg", "menu-bg-spin-darkred.jpg"];
 function menuBgSrc() {
-  return `assets/ui/menu/${MENU_BG_FILES[clamp(Math.round(Number(state.display.menuBg) || 0), 0, 2)]}`;
+  return `assets/ui/menu/${MENU_BG_FILES[clamp(Math.round(Number(state.display.menuBg) || 0), 0, 3)]}`;
 }
 // the backdrop is built once and kept, so a change in Settings swaps the picture in place (the turn goes on)
 function applyMenuBg() {
@@ -3841,6 +3869,7 @@ function renderMenuBackdrop() {
         </div>
         <div class="menu-vignette"></div>
         <div class="menu-grain"></div>
+        <div class="menu-film"><i></i><i></i><b></b></div>
         <div class="menu-souls-count"><span></span> <b></b></div>
       </div>`;
 }

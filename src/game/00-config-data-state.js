@@ -2224,7 +2224,10 @@ const state = {
     guideText: 1, // 0 hides the guide lines: "Pick a number...", "Ready applies penalties.", "Penalties are locked in..." and "Satan's bets pay FAVOR." (body.hide-guide-text)
     slotMachine: 0, // the slot machine's look: 0 Default, 1 Fancy (old machine with a lever)
     cursor: 0, // the mouse cursor: 0 Cross, 1 Quill, 2 Ink arrow, 3 System (CURSOR_STYLES, html[data-cursor])
-    menuBg: 0 // the main menu's turning background: 0 Red, 1 Dark, 2 Normal (MENU_BG_FILES)
+    menuBg: 0, // the main menu's turning background: 0 Red, 1 Dark, 2 Normal, 3 Dark red (MENU_BG_FILES)
+    menuVignette: 1, // the menu's vignette (body.menu-no-vignette when 0)
+    menuGrain: 1, // the menu's film grain (body.menu-no-grain when 0)
+    menuFilm: 1 // old film over the menu: jumping scratches and a light flicker (body.menu-film-on, 09-menu-door.js)
   },
   settingsTab: "audio",
   pauseOpen: false,

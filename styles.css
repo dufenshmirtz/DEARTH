@@ -5444,6 +5444,36 @@ body.native-arcade .main-menu {
   opacity: 0.05;
 }
 
+/* Settings > Display: the vignette, the grain and the old film can be switched off (body classes from applyDisplaySettings) */
+body.menu-no-vignette .menu-vignette,
+body.menu-no-grain .menu-grain,
+body:not(.menu-film-on) .menu-film {
+  display: none;
+}
+
+/* old film over the menu: two scratches and a flicker, moved by menuDoorFrame (09-menu-door.js) */
+.menu-film {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.menu-film i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(235, 228, 214, 0.22);
+  opacity: 0;
+}
+
+.menu-film b {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+}
+
 /* black words on the light door; red on hover / keys, as everywhere */
 #app .main-menu.menu-door-light .main-menu-actions > .menu-button,
 #app .main-menu.menu-door-light .main-menu-actions > .quit-copy {

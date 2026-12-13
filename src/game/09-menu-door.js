@@ -18,7 +18,7 @@ const MENU_DOOR_LIGHT = { alpha: 0.42, flicker: 0.07, flickerFast: 0.04, dipFrom
 // and white buttons again, as before Dec 12; the light door's effects (flicker, fog, souls, opening, hover light)
 // only run with it, so they are off too. Grain, vignette and the souls counter stay. true brings the light door back.
 const MENU_DOOR_LIGHT_ON = false;
-const menuDoorFx = { running: false, last: 0, t: 0, intro: 1, introPlayed: false, hoverK: 0, fog: null, soulsLabel: "", soulsAt: 0, souls: null, soulLayer: null, grainAt: 0 };
+const menuDoorFx = { running: false, last: 0, t: 0, intro: 1, introPlayed: false, hoverK: 0, fog: null, soulsLabel: "", soulsAt: 0, souls: null, soulLayer: null, grainAt: 0, filmAt: 0 };
 
 // its own random numbers, so drawing the menu never moves the game's Math.random (seeded runs, text snapshot)
 let menuDoorSeed = 0x9e3779b9;
@@ -198,6 +198,18 @@ function menuDoorFrame(now) {
   if (grain && now - f.grainAt > 42) {
     f.grainAt = now;
     grain.style.backgroundPosition = `${Math.floor(menuDoorRandom() * 256)}px ${Math.floor(menuDoorRandom() * 256)}px`;
+  }
+  // old film (Settings > Display > Menu old film, on by default; owner's pick from the "DEARTH — εφέ για το μενού"
+  // page, Dec 13 2026): two scratches jump about 11 times a second and the light flickers (not with reduced flashes)
+  const film = backdrop.querySelector(".menu-film");
+  if (film && document.body.classList.contains("menu-film-on") && now - f.filmAt > 90) {
+    f.filmAt = now;
+    for (const scratch of film.querySelectorAll("i")) {
+      scratch.style.left = `${(5 + menuDoorRandom() * 90).toFixed(1)}%`;
+      scratch.style.opacity = menuDoorRandom() < 0.55 ? (0.3 + menuDoorRandom() * 0.7).toFixed(2) : "0";
+    }
+    const flicker = film.querySelector("b");
+    if (flicker) flicker.style.opacity = document.body.classList.contains("reduce-flashes") ? "0" : (menuDoorRandom() * 0.08).toFixed(3);
   }
   const door = document.querySelector(".menu-door");
   const panel = document.querySelector(".main-menu-panel");
