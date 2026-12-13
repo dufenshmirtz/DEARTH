@@ -281,6 +281,10 @@ LOCALES.en = {
   "settings.cursor.1": "Quill",
   "settings.cursor.2": "Ink arrow",
   "settings.cursor.3": "System",
+  "settings.menuBg": "Menu background",
+  "settings.menuBg.0": "Red",
+  "settings.menuBg.1": "Dark",
+  "settings.menuBg.2": "Normal",
   "settings.animSpeed": "Animation speed",
   "settings.animSpeed.value": "x{value}",
   "settings.animSpeedNote": "Speeds up SEAL triggers and the READY reveal.",
@@ -1737,6 +1741,10 @@ LOCALES["el"] = {
   "settings.cursor.1": "Φτερό",
   "settings.cursor.2": "Μελανένιο βέλος",
   "settings.cursor.3": "Συστήματος",
+  "settings.menuBg": "Φόντο μενού",
+  "settings.menuBg.0": "Κόκκινο",
+  "settings.menuBg.1": "Σκοτεινό",
+  "settings.menuBg.2": "Κανονικό",
   "settings.tab.audio": "Ήχος",
   "settings.tab.display": "Εμφάνιση",
   "settings.tab.gameplay": "Παιχνίδι",
@@ -3680,6 +3688,10 @@ LOCALES["de"] = {
   "settings.cursor.1": "Feder",
   "settings.cursor.2": "Tintenpfeil",
   "settings.cursor.3": "System",
+  "settings.menuBg": "Menühintergrund",
+  "settings.menuBg.0": "Rot",
+  "settings.menuBg.1": "Dunkel",
+  "settings.menuBg.2": "Normal",
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Anzeige",
   "settings.tab.gameplay": "Gameplay",
@@ -5624,6 +5636,10 @@ LOCALES["es"] = {
   "settings.cursor.1": "Pluma",
   "settings.cursor.2": "Flecha de tinta",
   "settings.cursor.3": "Sistema",
+  "settings.menuBg": "Fondo del menú",
+  "settings.menuBg.0": "Rojo",
+  "settings.menuBg.1": "Oscuro",
+  "settings.menuBg.2": "Normal",
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Pantalla",
   "settings.tab.gameplay": "Jugabilidad",
@@ -7660,6 +7676,10 @@ LOCALES["zh-Hans"] = {
   "settings.cursor.1": "羽毛",
   "settings.cursor.2": "墨水箭头",
   "settings.cursor.3": "系统",
+  "settings.menuBg": "菜单底图",
+  "settings.menuBg.0": "红色",
+  "settings.menuBg.1": "暗色",
+  "settings.menuBg.2": "普通",
   "settings.tab.audio": "音频",
   "settings.tab.display": "显示",
   "settings.tab.gameplay": "玩法",
@@ -13012,7 +13032,8 @@ const state = {
     textSize: 0,
     guideText: 1, // 0 hides the guide lines: "Pick a number...", "Ready applies penalties.", "Penalties are locked in..." and "Satan's bets pay FAVOR." (body.hide-guide-text)
     slotMachine: 0, // the slot machine's look: 0 Default, 1 Fancy (old machine with a lever)
-    cursor: 0 // the mouse cursor: 0 Cross, 1 Quill, 2 Ink arrow, 3 System (CURSOR_STYLES, html[data-cursor])
+    cursor: 0, // the mouse cursor: 0 Cross, 1 Quill, 2 Ink arrow, 3 System (CURSOR_STYLES, html[data-cursor])
+    menuBg: 0 // the main menu's turning background: 0 Red, 1 Dark, 2 Normal (MENU_BG_FILES)
   },
   settingsTab: "audio",
   pauseOpen: false,
@@ -13206,6 +13227,7 @@ function loadDisplaySettings() {
       if (Number.isFinite(saved.guideText)) state.display.guideText = clamp(Math.round(saved.guideText), 0, 1);
       if (Number.isFinite(saved.slotMachine)) state.display.slotMachine = clamp(Math.round(saved.slotMachine), 0, 1);
       if (Number.isFinite(saved.cursor)) state.display.cursor = clamp(Math.round(saved.cursor), 0, CURSOR_STYLES.length - 1);
+      if (Number.isFinite(saved.menuBg)) state.display.menuBg = clamp(Math.round(saved.menuBg), 0, 2);
     }
   } catch (error) {}
   applyDisplaySettings();
@@ -13228,6 +13250,7 @@ function applyDisplaySettings() {
   document.body.classList.toggle("hide-guide-text", state.display.guideText === 0);
   document.body.dataset.animSpeed = String(animSpeed());
   applyCursorStyle();
+  if (typeof applyMenuBg === "function") applyMenuBg();
 }
 
 // Settings > Display > Cursor: the cross, the old quill or the ink arrow (all drawn by installGameCursor;
@@ -27114,6 +27137,14 @@ const SETTING_CHOICES = {
     set: (value) => { state.display.cursor = value; },
     text: (value) => t(`settings.cursor.${value}`)
   },
+  // the main menu's turning background (MENU_BG_FILES): Red, Dark, Normal
+  menuBg: {
+    label: "settings.menuBg",
+    values: () => [0, 1, 2],
+    get: () => clamp(Math.round(Number(state.display.menuBg) || 0), 0, 2),
+    set: (value) => { state.display.menuBg = value; },
+    text: (value) => t(`settings.menuBg.${value}`)
+  },
   fullscreen: {
     label: "settings.window",
     values: () => [0, 1],
@@ -27227,7 +27258,8 @@ function renderSettingsPanel(prefix) {
       settingChoiceRow("textSize"),
       settingChoiceRow("guideText"),
       settingChoiceRow("slotMachine"),
-      settingChoiceRow("cursor")
+      settingChoiceRow("cursor"),
+      settingChoiceRow("menuBg")
     ].join("");
   } else {
     const controls = isNativeArcadeApp()
@@ -29949,6 +29981,7 @@ function resetSettings() {
   state.display.guideText = 1;
   state.display.slotMachine = 0;
   state.display.cursor = 0;
+  state.display.menuBg = 0;
   saveSoundSettings();
   applySoundSettings();
   saveDisplaySettings();
@@ -30069,6 +30102,19 @@ const MENU_ART_H = 941;
 const MENU_BG_PIVOT = { x: 837, y: 312 }; // centre of the circle behind the title
 const MENU_BG_COVER = 780; // radius around the pivot that the picture fully covers
 const MENU_BG_SPIN_MS = 600000;
+// Settings > Display > Menu background (state.display.menuBg): Red (default), Dark ("Σκοτεινό" on that page: the
+// grey picture darker) and Normal (the grey picture, the death card's too)
+const MENU_BG_FILES = ["menu-bg-spin-red.jpg", "menu-bg-spin-dark.jpg", "menu-bg-spin.jpg"];
+function menuBgSrc() {
+  return `assets/ui/menu/${MENU_BG_FILES[clamp(Math.round(Number(state.display.menuBg) || 0), 0, 2)]}`;
+}
+// the backdrop is built once and kept, so a change in Settings swaps the picture in place (the turn goes on)
+function applyMenuBg() {
+  if (typeof document === "undefined") return;
+  const img = document.querySelector(".menu-bg-img");
+  const src = menuBgSrc();
+  if (img && img.getAttribute("src") !== src) img.setAttribute("src", src);
+}
 // node: the live backdrop (background, doorway, figures, logo). It is built once and moved into each
 // re-rendered menu so clicking buttons never reloads or restarts it.
 const menuBackdropState = { startedAt: 0, resizeBound: false, glitchStarted: false, node: null };
@@ -30182,7 +30228,7 @@ function renderMenuBackdrop() {
           <filter id="menuGlitchCyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.91 0 0 0 0  0.89 0 0 0 0  0.84 0 0 0 0  0 0 0 0.75 0"/></filter>
         </svg>
         <div class="menu-stage">
-          <div class="menu-bg-spin"><img class="menu-bg-img" src="assets/ui/menu/menu-bg-spin-red.jpg" alt=""></div>
+          <div class="menu-bg-spin"><img class="menu-bg-img" src="${menuBgSrc()}" alt=""></div>
           <div class="menu-door"></div>
           <canvas class="menu-door-dust"></canvas>
           ${renderMenuFigure("jesus")}

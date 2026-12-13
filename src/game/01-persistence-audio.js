@@ -61,6 +61,7 @@ function loadDisplaySettings() {
       if (Number.isFinite(saved.guideText)) state.display.guideText = clamp(Math.round(saved.guideText), 0, 1);
       if (Number.isFinite(saved.slotMachine)) state.display.slotMachine = clamp(Math.round(saved.slotMachine), 0, 1);
       if (Number.isFinite(saved.cursor)) state.display.cursor = clamp(Math.round(saved.cursor), 0, CURSOR_STYLES.length - 1);
+      if (Number.isFinite(saved.menuBg)) state.display.menuBg = clamp(Math.round(saved.menuBg), 0, 2);
     }
   } catch (error) {}
   applyDisplaySettings();
@@ -83,6 +84,7 @@ function applyDisplaySettings() {
   document.body.classList.toggle("hide-guide-text", state.display.guideText === 0);
   document.body.dataset.animSpeed = String(animSpeed());
   applyCursorStyle();
+  if (typeof applyMenuBg === "function") applyMenuBg();
 }
 
 // Settings > Display > Cursor: the cross, the old quill or the ink arrow (all drawn by installGameCursor;

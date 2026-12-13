@@ -735,6 +735,14 @@ const SETTING_CHOICES = {
     set: (value) => { state.display.cursor = value; },
     text: (value) => t(`settings.cursor.${value}`)
   },
+  // the main menu's turning background (MENU_BG_FILES): Red, Dark, Normal
+  menuBg: {
+    label: "settings.menuBg",
+    values: () => [0, 1, 2],
+    get: () => clamp(Math.round(Number(state.display.menuBg) || 0), 0, 2),
+    set: (value) => { state.display.menuBg = value; },
+    text: (value) => t(`settings.menuBg.${value}`)
+  },
   fullscreen: {
     label: "settings.window",
     values: () => [0, 1],
@@ -848,7 +856,8 @@ function renderSettingsPanel(prefix) {
       settingChoiceRow("textSize"),
       settingChoiceRow("guideText"),
       settingChoiceRow("slotMachine"),
-      settingChoiceRow("cursor")
+      settingChoiceRow("cursor"),
+      settingChoiceRow("menuBg")
     ].join("");
   } else {
     const controls = isNativeArcadeApp()
@@ -3570,6 +3579,7 @@ function resetSettings() {
   state.display.guideText = 1;
   state.display.slotMachine = 0;
   state.display.cursor = 0;
+  state.display.menuBg = 0;
   saveSoundSettings();
   applySoundSettings();
   saveDisplaySettings();
@@ -3690,6 +3700,19 @@ const MENU_ART_H = 941;
 const MENU_BG_PIVOT = { x: 837, y: 312 }; // centre of the circle behind the title
 const MENU_BG_COVER = 780; // radius around the pivot that the picture fully covers
 const MENU_BG_SPIN_MS = 600000;
+// Settings > Display > Menu background (state.display.menuBg): Red (default), Dark ("Σκοτεινό" on that page: the
+// grey picture darker) and Normal (the grey picture, the death card's too)
+const MENU_BG_FILES = ["menu-bg-spin-red.jpg", "menu-bg-spin-dark.jpg", "menu-bg-spin.jpg"];
+function menuBgSrc() {
+  return `assets/ui/menu/${MENU_BG_FILES[clamp(Math.round(Number(state.display.menuBg) || 0), 0, 2)]}`;
+}
+// the backdrop is built once and kept, so a change in Settings swaps the picture in place (the turn goes on)
+function applyMenuBg() {
+  if (typeof document === "undefined") return;
+  const img = document.querySelector(".menu-bg-img");
+  const src = menuBgSrc();
+  if (img && img.getAttribute("src") !== src) img.setAttribute("src", src);
+}
 // node: the live backdrop (background, doorway, figures, logo). It is built once and moved into each
 // re-rendered menu so clicking buttons never reloads or restarts it.
 const menuBackdropState = { startedAt: 0, resizeBound: false, glitchStarted: false, node: null };
@@ -3803,7 +3826,7 @@ function renderMenuBackdrop() {
           <filter id="menuGlitchCyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.91 0 0 0 0  0.89 0 0 0 0  0.84 0 0 0 0  0 0 0 0.75 0"/></filter>
         </svg>
         <div class="menu-stage">
-          <div class="menu-bg-spin"><img class="menu-bg-img" src="assets/ui/menu/menu-bg-spin-red.jpg" alt=""></div>
+          <div class="menu-bg-spin"><img class="menu-bg-img" src="${menuBgSrc()}" alt=""></div>
           <div class="menu-door"></div>
           <canvas class="menu-door-dust"></canvas>
           ${renderMenuFigure("jesus")}
