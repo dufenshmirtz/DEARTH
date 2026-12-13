@@ -17609,7 +17609,7 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
 /* the last DAMNED is out: the "?" charges up (it grows and reddens), then the TARGET lands with a bigger boom */
 #app .target-big.target-charge {
   display: inline-block;
-  animation: target-charge 1900ms ease-in both;
+  animation: target-charge 950ms ease-in both;
 }
 
 @keyframes target-charge {
@@ -17642,23 +17642,11 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
   100% { box-shadow: 0 0 0 rgba(220, 42, 47, 0), inset 0 0 0 rgba(220, 42, 47, 0); }
 }
 
-/* the worst guess of the round (the 10% penalty): faint, and its number trembles a little */
-#app .mini-stat strong.guess-worst {
-  display: inline-block;
-}
-
+/* the worst guess of the round (the 10% penalty): a dull dried-blood colour, unlike the faint colour of a number being
+   typed (owner, Dec 13 2026: no tremble, no blink) */
 #app .guess-worst {
-  opacity: 0.45;
-  animation: guess-worst-tremble 1.2s linear infinite;
-}
-
-@keyframes guess-worst-tremble {
-  /* barely there (owner, Dec 13 2026): a fraction of a pixel */
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  20% { transform: translate(-0.4px, 0.2px) rotate(-0.25deg); }
-  40% { transform: translate(0.4px, -0.2px) rotate(0.2deg); }
-  60% { transform: translate(-0.2px, 0.4px) rotate(0deg); }
-  80% { transform: translate(0.3px, -0.3px) rotate(0.2deg); }
+  color: #7a4446 !important;
+  -webkit-text-fill-color: #7a4446;
 }
 
 /* the BOUNTY of a fallen DAMNED flying into your SIN */
@@ -17713,7 +17701,6 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
   #app .target-big.target-boom,
   #app .target-big.target-charge,
   #app .target-panel.target-landed,
-  #app .guess-worst,
   #app .bot-card.boss:not(.eliminated)::after,
   #app .bot-card.boss:not(.eliminated) .bot-image {
     animation: none;

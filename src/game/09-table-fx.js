@@ -1,12 +1,14 @@
 // ---------- Table effects (owner's picks, Dec 13 2026, from the effects lab and his own ideas) ----------
 // 1. The reveal after GUESS: your number booms in (white, or as red as it is close), then the DAMNED's guesses are
 //    revealed one by one, left to right (a DAMNED already REVEALED keeps its number), and the TARGET booms in last.
-//    The TARGET lands with the GUESS button's sound at full volume (GUESS_REVEAL_SFX_VOLUME); the DAMNED's numbers get
-//    a sound of their own later (owner, Dec 13 2026: to be chosen); before the TARGET the "?" charges up, then it lands
+//    Each DAMNED's number comes with a deep heartbeat, a semitone higher each time (reveal-heart-0..7.mp3, picked on the
+//    "DEARTH — ήχοι για την αποκάλυψη" page: "Καρδιά · ένας βαθύς χτύπος", rising); a short silent wait, then the TARGET
+//    lands with the GUESS sound made louder (guess-target.mp3, GUESS_REVEAL_SFX_VOLUME); before the TARGET the "?" charges up, then it lands
 //    with a bigger boom. The state is already resolved when GUESS is pressed; this only holds back what the screen
 //    shows. Skip (the main button), Enter, Space or a click on the table shows everything at once; reduced motion
 //    shows it at once too. The timings follow Settings > Gameplay > Animation speed (gameMs, SPEED_SCALED_ANIMATIONS).
-// 2. The worst guess of the round (the one the 10% penalty falls on, the player's too) is faint and trembles.
+// 2. The worst guess of the round (the one the 10% penalty falls on, the player's too) is shown in a dull dried-blood
+//    colour, unlike the faint colour of a number being typed.
 // 3. SIN won from a fallen DAMNED (the BOUNTY) flies from its card into your SIN; spending SIN has no animation.
 // 4. A buy you cannot pay: the offering shakes "no" and your SIN flashes.
 // 5. A new run deals the DAMNED onto the table; a new DAMNED taking a fallen one's seat flips the dead card over.
@@ -16,7 +18,7 @@
 const GUESS_REVEAL_TIMING = {
   you: 1200, // your number's boom, before the first DAMNED
   each: 960, // between two DAMNED
-  beforeTarget: 1900, // after the last DAMNED the "?" charges up (target-charge lasts as long), then the TARGET's boom
+  beforeTarget: 950, // after the last DAMNED the "?" charges up in silence (target-charge lasts as long), then the TARGET; 1900 until the owner asked for a shorter wait
   hold: 1500 // the TARGET's boom plays out before the round goes on (Skip, READY, ARTIFACTS)
 };
 
@@ -63,6 +65,7 @@ function startGuessReveal(onDone) {
     .filter((bot) => !bot.eliminated && bot.hp > 0 && !bot.revealedByPassive && Number.isFinite(round.botEffectiveGuesses.get(bot.id)))
     .map((bot) => bot.id);
   guessReveal = { order, shown: new Set(), targetShown: false, onDone, timer: 0 };
+  order.forEach((id, step) => revealHeartAudio(step));
   guessReveal.timer = setTimeout(advanceGuessReveal, gameMs(GUESS_REVEAL_TIMING.you));
   return true;
 }
@@ -72,6 +75,7 @@ function advanceGuessReveal() {
   if (!reveal) return;
   const next = reveal.order.find((id) => !reveal.shown.has(id));
   if (next !== undefined) {
+    playRevealHeart(reveal.shown.size);
     reveal.shown.add(next);
     render();
     const last = reveal.order.every((id) => reveal.shown.has(id));
@@ -98,6 +102,26 @@ function finishGuessReveal() {
   guessReveal = null;
   if (typeof reveal.onDone === "function") reveal.onDone();
   render();
+}
+
+// the heartbeat of each DAMNED's number: the n-th one a semitone higher (files 0..7, the last one repeats)
+const REVEAL_HEART_SRCS = Array.from({ length: 8 }, (_, step) => `assets/audio/sfx/reveal-heart-${step}.mp3`);
+const revealHeartElements = [];
+
+function revealHeartAudio(step) {
+  const index = clamp(step, 0, REVEAL_HEART_SRCS.length - 1);
+  if (!revealHeartElements[index]) {
+    const audio = new Audio(REVEAL_HEART_SRCS[index]);
+    audio.preload = "auto";
+    loadAudioElement(audio);
+    revealHeartElements[index] = audio;
+  }
+  return revealHeartElements[index];
+}
+
+function playRevealHeart(step) {
+  const index = clamp(step, 0, REVEAL_HEART_SRCS.length - 1);
+  playClonedOneShot(revealHeartAudio(index), sfxVolume(levelVolume(REVEAL_HEART_SRCS[index], "accent")));
 }
 
 // Space or a click on the table (not on a button, the main button has its own Skip) shows everything at once

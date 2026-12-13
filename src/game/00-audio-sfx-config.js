@@ -62,9 +62,10 @@ const CLOCK_TICK_SFX_SRCS = [
 
 const SEAL_PURCHASE_SFX_VOLUME = levelVolume(SEAL_PURCHASE_SFX_SRC, "quiet");
 const GUESS_SFX_VOLUME = levelVolume(GUESS_SFX_SRC, "accent");
-// the same sound when the TARGET lands in the guess reveal (09-table-fx.js), twice the GUESS button's volume, which is
-// as loud as the file goes (owner, Dec 13 2026)
-const GUESS_REVEAL_SFX_VOLUME = Math.min(1, GUESS_SFX_VOLUME * 2);
+// the TARGET landing in the guess reveal (09-table-fx.js): the GUESS sound without its first 0.12 s, pushed 18 dB into a limiter
+// (the plain file at full volume was not loud enough; owner, Dec 13 2026), in the stinger tier and 7 dB above it
+const GUESS_TARGET_SFX_SRC = "assets/audio/sfx/guess-target.mp3";
+const GUESS_REVEAL_SFX_VOLUME = levelVolume(GUESS_TARGET_SFX_SRC, "stinger", 7);
 const READY_SFX_VOLUME = levelVolume(READY_SFX_SRC, "feedback", -3); // the bell a bit lower
 const NEXT_ROUND_SFX_VOLUME = levelVolume(NEXT_ROUND_SFX_SRC, "accent");
 const CLOCK_TICK_SFX_VOLUME = levelVolume(CLOCK_TICK_SFX_SRCS, "tick");

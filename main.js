@@ -10660,6 +10660,7 @@ const AUDIO_LOUDNESS = {
   "assets/audio/sfx/critical.mp3": { m: -14, i: -17.2 },
   "assets/audio/sfx/final-bosses.mp3": { m: -13.6, i: -16 },
   "assets/audio/sfx/game-over.mp3": { m: -12.7, i: -15 },
+  "assets/audio/sfx/guess-target.mp3": { m: -9.9, i: -12.8 },
   "assets/audio/sfx/heal.mp3": { m: -15, i: -16.9 },
   "assets/audio/sfx/hit-big-1.mp3": { m: -13.5, i: -17.6 },
   "assets/audio/sfx/hit-big-2.mp3": { m: -14.7, i: -19.4 },
@@ -10675,6 +10676,14 @@ const AUDIO_LOUDNESS = {
   "assets/audio/sfx/menu-glitch.mp3": { m: -14, i: -16.6 },
   "assets/audio/sfx/personality-change.mp3": { m: -21, i: -24.1 },
   "assets/audio/sfx/reroll.mp3": { m: -17.4, i: -20.2 },
+  "assets/audio/sfx/reveal-heart-0.mp3": { m: -19, i: -19 },
+  "assets/audio/sfx/reveal-heart-1.mp3": { m: -18.8, i: -18.8 },
+  "assets/audio/sfx/reveal-heart-2.mp3": { m: -18.5, i: -18.5 },
+  "assets/audio/sfx/reveal-heart-3.mp3": { m: -18.3, i: -18.3 },
+  "assets/audio/sfx/reveal-heart-4.mp3": { m: -18.1, i: -18.1 },
+  "assets/audio/sfx/reveal-heart-5.mp3": { m: -17.9, i: -17.9 },
+  "assets/audio/sfx/reveal-heart-6.mp3": { m: -17.7, i: -17.7 },
+  "assets/audio/sfx/reveal-heart-7.mp3": { m: -17.5, i: -17.5 },
   "assets/audio/sfx/seal-charge.mp3": { m: -14.7, i: -17 },
   "assets/audio/sfx/seal-sell-ghost.mp3": { m: -21, i: -23.4 },
   "assets/audio/sfx/seal-slam.mp3": { m: -15.1, i: -19 },
@@ -10752,9 +10761,10 @@ const CLOCK_TICK_SFX_SRCS = [
 
 const SEAL_PURCHASE_SFX_VOLUME = levelVolume(SEAL_PURCHASE_SFX_SRC, "quiet");
 const GUESS_SFX_VOLUME = levelVolume(GUESS_SFX_SRC, "accent");
-// the same sound when the TARGET lands in the guess reveal (09-table-fx.js), twice the GUESS button's volume, which is
-// as loud as the file goes (owner, Dec 13 2026)
-const GUESS_REVEAL_SFX_VOLUME = Math.min(1, GUESS_SFX_VOLUME * 2);
+// the TARGET landing in the guess reveal (09-table-fx.js): the GUESS sound without its first 0.12 s, pushed 18 dB into a limiter
+// (the plain file at full volume was not loud enough; owner, Dec 13 2026), in the stinger tier and 7 dB above it
+const GUESS_TARGET_SFX_SRC = "assets/audio/sfx/guess-target.mp3";
+const GUESS_REVEAL_SFX_VOLUME = levelVolume(GUESS_TARGET_SFX_SRC, "stinger", 7);
 const READY_SFX_VOLUME = levelVolume(READY_SFX_SRC, "feedback", -3); // the bell a bit lower
 const NEXT_ROUND_SFX_VOLUME = levelVolume(NEXT_ROUND_SFX_SRC, "accent");
 const CLOCK_TICK_SFX_VOLUME = levelVolume(CLOCK_TICK_SFX_SRCS, "tick");
@@ -14374,9 +14384,15 @@ function playGuessSfx() {
   playOneShot(ensureButtonSfx("guess"), GUESS_SFX_START_OFFSET);
 }
 
-// the TARGET landing in the guess reveal: a copy of the GUESS sound, twice as loud as the button itself
+// the TARGET landing in the guess reveal: the louder copy of the GUESS sound (guess-target.mp3)
+let guessTargetSfx = null;
 function playGuessRevealSfx() {
-  playClonedOneShot(ensureButtonSfx("guess"), sfxVolume(GUESS_REVEAL_SFX_VOLUME), GUESS_SFX_START_OFFSET);
+  if (!guessTargetSfx) {
+    guessTargetSfx = new Audio(GUESS_TARGET_SFX_SRC);
+    guessTargetSfx.preload = "auto";
+    loadAudioElement(guessTargetSfx);
+  }
+  playClonedOneShot(guessTargetSfx, sfxVolume(GUESS_REVEAL_SFX_VOLUME));
 }
 
 function playReadySfx() {
@@ -30731,12 +30747,14 @@ function drawCloth(rig, t) {
 // ---------- Table effects (owner's picks, Dec 13 2026, from the effects lab and his own ideas) ----------
 // 1. The reveal after GUESS: your number booms in (white, or as red as it is close), then the DAMNED's guesses are
 //    revealed one by one, left to right (a DAMNED already REVEALED keeps its number), and the TARGET booms in last.
-//    The TARGET lands with the GUESS button's sound at full volume (GUESS_REVEAL_SFX_VOLUME); the DAMNED's numbers get
-//    a sound of their own later (owner, Dec 13 2026: to be chosen); before the TARGET the "?" charges up, then it lands
+//    Each DAMNED's number comes with a deep heartbeat, a semitone higher each time (reveal-heart-0..7.mp3, picked on the
+//    "DEARTH — ήχοι για την αποκάλυψη" page: "Καρδιά · ένας βαθύς χτύπος", rising); a short silent wait, then the TARGET
+//    lands with the GUESS sound made louder (guess-target.mp3, GUESS_REVEAL_SFX_VOLUME); before the TARGET the "?" charges up, then it lands
 //    with a bigger boom. The state is already resolved when GUESS is pressed; this only holds back what the screen
 //    shows. Skip (the main button), Enter, Space or a click on the table shows everything at once; reduced motion
 //    shows it at once too. The timings follow Settings > Gameplay > Animation speed (gameMs, SPEED_SCALED_ANIMATIONS).
-// 2. The worst guess of the round (the one the 10% penalty falls on, the player's too) is faint and trembles.
+// 2. The worst guess of the round (the one the 10% penalty falls on, the player's too) is shown in a dull dried-blood
+//    colour, unlike the faint colour of a number being typed.
 // 3. SIN won from a fallen DAMNED (the BOUNTY) flies from its card into your SIN; spending SIN has no animation.
 // 4. A buy you cannot pay: the offering shakes "no" and your SIN flashes.
 // 5. A new run deals the DAMNED onto the table; a new DAMNED taking a fallen one's seat flips the dead card over.
@@ -30746,7 +30764,7 @@ function drawCloth(rig, t) {
 const GUESS_REVEAL_TIMING = {
   you: 1200, // your number's boom, before the first DAMNED
   each: 960, // between two DAMNED
-  beforeTarget: 1900, // after the last DAMNED the "?" charges up (target-charge lasts as long), then the TARGET's boom
+  beforeTarget: 950, // after the last DAMNED the "?" charges up in silence (target-charge lasts as long), then the TARGET; 1900 until the owner asked for a shorter wait
   hold: 1500 // the TARGET's boom plays out before the round goes on (Skip, READY, ARTIFACTS)
 };
 
@@ -30793,6 +30811,7 @@ function startGuessReveal(onDone) {
     .filter((bot) => !bot.eliminated && bot.hp > 0 && !bot.revealedByPassive && Number.isFinite(round.botEffectiveGuesses.get(bot.id)))
     .map((bot) => bot.id);
   guessReveal = { order, shown: new Set(), targetShown: false, onDone, timer: 0 };
+  order.forEach((id, step) => revealHeartAudio(step));
   guessReveal.timer = setTimeout(advanceGuessReveal, gameMs(GUESS_REVEAL_TIMING.you));
   return true;
 }
@@ -30802,6 +30821,7 @@ function advanceGuessReveal() {
   if (!reveal) return;
   const next = reveal.order.find((id) => !reveal.shown.has(id));
   if (next !== undefined) {
+    playRevealHeart(reveal.shown.size);
     reveal.shown.add(next);
     render();
     const last = reveal.order.every((id) => reveal.shown.has(id));
@@ -30828,6 +30848,26 @@ function finishGuessReveal() {
   guessReveal = null;
   if (typeof reveal.onDone === "function") reveal.onDone();
   render();
+}
+
+// the heartbeat of each DAMNED's number: the n-th one a semitone higher (files 0..7, the last one repeats)
+const REVEAL_HEART_SRCS = Array.from({ length: 8 }, (_, step) => `assets/audio/sfx/reveal-heart-${step}.mp3`);
+const revealHeartElements = [];
+
+function revealHeartAudio(step) {
+  const index = clamp(step, 0, REVEAL_HEART_SRCS.length - 1);
+  if (!revealHeartElements[index]) {
+    const audio = new Audio(REVEAL_HEART_SRCS[index]);
+    audio.preload = "auto";
+    loadAudioElement(audio);
+    revealHeartElements[index] = audio;
+  }
+  return revealHeartElements[index];
+}
+
+function playRevealHeart(step) {
+  const index = clamp(step, 0, REVEAL_HEART_SRCS.length - 1);
+  playClonedOneShot(revealHeartAudio(index), sfxVolume(levelVolume(REVEAL_HEART_SRCS[index], "accent")));
 }
 
 // Space or a click on the table (not on a button, the main button has its own Skip) shows everything at once
