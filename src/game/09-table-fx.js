@@ -19,7 +19,7 @@
 const GUESS_REVEAL_TIMING = {
   you: 600, // your number's boom, before the first DAMNED
   each: 480, // between two DAMNED
-  beforeTarget: 0, // no wait after the last DAMNED: the TARGET lands with it (owner); above 0 the "?" charges up (target-charge) meanwhile
+  beforeTarget: 480, // the TARGET comes on its own after the last DAMNED, at the same distance as between two DAMNED (owner)
   hold: 750 // the TARGET's boom plays out before the round goes on (Skip, READY, ARTIFACTS)
 };
 
@@ -51,9 +51,11 @@ function guessRevealBoomsTarget() {
   return Boolean(guessReveal && guessReveal.targetShown);
 }
 
-// the last DAMNED is out: the "?" charges up before the TARGET lands
+// the "?" charging up before the TARGET (.target-charge) is off: the owner wants the TARGET at the same beat as the
+// guesses, with nothing in between; set GUESS_REVEAL_CHARGE to bring it back
+const GUESS_REVEAL_CHARGE = false;
 function guessRevealChargesTarget() {
-  return Boolean(guessReveal && !guessReveal.targetShown && guessReveal.order.every((id) => guessReveal.shown.has(id)));
+  return Boolean(GUESS_REVEAL_CHARGE && guessReveal && !guessReveal.targetShown && guessReveal.order.every((id) => guessReveal.shown.has(id)));
 }
 
 // called by submitGuess once the TARGET is known; onDone runs when the sequence is over (the reveal-time SEAL
