@@ -2552,9 +2552,9 @@ function renderTargetPanel() {
 
   // One box: TARGET on top, the number beneath it, Previous / Modifier (and the calc) on the right
   return `
-    <section class="target-panel target-combined" aria-label="${t("Target")}">
+    <section class="target-panel target-combined${guessRevealBoomsTarget() ? " target-landed" : ""}" aria-label="${t("Target")}">
       <span class="stat-label target-head">${t("Target")}</span>
-      <strong class="target-big${guessRevealBoomsTarget() ? " target-boom" : ""}">${target}</strong>
+      <strong class="target-big${guessRevealBoomsTarget() ? " target-boom" : guessRevealChargesTarget() ? " target-charge" : ""}">${target}</strong>
       <div class="target-side">
         <div class="target-line target-previous">${t("Previous:")} <strong>${previousTarget}</strong></div>
         <div class="target-line target-modifier">${t("Modifier:")} <strong>${modifier}</strong></div>

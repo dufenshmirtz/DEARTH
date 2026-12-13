@@ -13639,7 +13639,7 @@ function gameMs(ms) {
 
 // CSS animations of the game itself are sped up as they start (menu, intro and the trembling
 // outlines keep their own pace)
-const SPEED_SCALED_ANIMATIONS = /^(seal-|slam-wave|hit-|hud-pop|damage-pop|health-ghost|ko-pop|death-pulse|pentakill-fade)/;
+const SPEED_SCALED_ANIMATIONS = /^(seal-|slam-wave|hit-|hud-pop|damage-pop|health-ghost|ko-pop|death-pulse|pentakill-fade|guess-boom|target-boom|target-charge)/;
 
 function installAnimationSpeed() {
   if (typeof document === "undefined") return;
@@ -29022,9 +29022,9 @@ function renderTargetPanel() {
 
   // One box: TARGET on top, the number beneath it, Previous / Modifier (and the calc) on the right
   return `
-    <section class="target-panel target-combined" aria-label="${t("Target")}">
+    <section class="target-panel target-combined${guessRevealBoomsTarget() ? " target-landed" : ""}" aria-label="${t("Target")}">
       <span class="stat-label target-head">${t("Target")}</span>
-      <strong class="target-big${guessRevealBoomsTarget() ? " target-boom" : ""}">${target}</strong>
+      <strong class="target-big${guessRevealBoomsTarget() ? " target-boom" : guessRevealChargesTarget() ? " target-charge" : ""}">${target}</strong>
       <div class="target-side">
         <div class="target-line target-previous">${t("Previous:")} <strong>${previousTarget}</strong></div>
         <div class="target-line target-modifier">${t("Modifier:")} <strong>${modifier}</strong></div>
@@ -30723,19 +30723,21 @@ function drawCloth(rig, t) {
 // ---------- Table effects (owner's picks, Dec 13 2026, from the effects lab and his own ideas) ----------
 // 1. The reveal after GUESS: your number booms in (white, or as red as it is close), then the DAMNED's guesses are
 //    revealed one by one, left to right (a DAMNED already REVEALED keeps its number), and the TARGET booms in last.
-//    The state is already resolved when GUESS is pressed; this only holds back what the screen shows. A click on the
-//    main button (Skip) or Enter shows everything at once; reduced motion shows it at once too.
-// 2. The worst guess of the round (the one the 10% penalty falls on, the player's too) is shown faint and flickering.
+//    Each DAMNED's number comes with the GUESS button's sound; before the TARGET the "?" charges up, then it lands
+//    with a bigger boom. The state is already resolved when GUESS is pressed; this only holds back what the screen
+//    shows. Skip (the main button), Enter, Space or a click on the table shows everything at once; reduced motion
+//    shows it at once too. The timings follow Settings > Gameplay > Animation speed (gameMs, SPEED_SCALED_ANIMATIONS).
+// 2. The worst guess of the round (the one the 10% penalty falls on, the player's too) is faint and trembles.
 // 3. SIN won from a fallen DAMNED (the BOUNTY) flies from its card into your SIN; spending SIN has no animation.
 // 4. A buy you cannot pay: the offering shakes "no" and your SIN flashes.
 // 5. A new run deals the DAMNED onto the table; a new DAMNED taking a fallen one's seat flips the dead card over.
 // 6. BOSS cards pulse with a red glow (CSS only, styles.css "Table effects").
 
 const GUESS_REVEAL_TIMING = {
-  you: 460, // your number's boom, before the first DAMNED
-  each: 340, // between two DAMNED
-  beforeTarget: 420, // after the last DAMNED, before the TARGET's boom
-  hold: 520 // the TARGET's boom plays out before the round goes on (Skip, READY, ARTIFACTS)
+  you: 600, // your number's boom, before the first DAMNED
+  each: 480, // between two DAMNED
+  beforeTarget: 950, // after the last DAMNED the "?" charges up, then the TARGET's boom
+  hold: 750 // the TARGET's boom plays out before the round goes on (Skip, READY, ARTIFACTS)
 };
 
 let guessReveal = null;
@@ -30766,6 +30768,11 @@ function guessRevealBoomsTarget() {
   return Boolean(guessReveal && guessReveal.targetShown);
 }
 
+// the last DAMNED is out: the "?" charges up before the TARGET lands
+function guessRevealChargesTarget() {
+  return Boolean(guessReveal && !guessReveal.targetShown && guessReveal.order.every((id) => guessReveal.shown.has(id)));
+}
+
 // called by submitGuess once the TARGET is known; onDone runs when the sequence is over (the reveal-time SEAL
 // animation of Dantre and Serafeim waits for it). Returns false when there is no sequence (onDone is not called).
 function startGuessReveal(onDone) {
@@ -30786,6 +30793,7 @@ function advanceGuessReveal() {
   const next = reveal.order.find((id) => !reveal.shown.has(id));
   if (next !== undefined) {
     reveal.shown.add(next);
+    playGuessSfx();
     render();
     const last = reveal.order.every((id) => reveal.shown.has(id));
     reveal.timer = setTimeout(advanceGuessReveal, gameMs(last ? GUESS_REVEAL_TIMING.beforeTarget : GUESS_REVEAL_TIMING.each));
@@ -30795,7 +30803,8 @@ function advanceGuessReveal() {
     // the last boom: the TARGET (its landing sound comes from watchMoments, as the shown TARGET appears)
     reveal.targetShown = true;
     render();
-    screenShake(4, 260);
+    hitStop(70);
+    screenShake(8, 420);
     reveal.timer = setTimeout(finishGuessReveal, gameMs(GUESS_REVEAL_TIMING.hold));
     return;
   }
@@ -30809,6 +30818,22 @@ function finishGuessReveal() {
   guessReveal = null;
   if (typeof reveal.onDone === "function") reveal.onDone();
   render();
+}
+
+// Space or a click on the table (not on a button, the main button has its own Skip) shows everything at once
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  document.addEventListener("pointerdown", (event) => {
+    if (!guessRevealActive()) return;
+    const target = event.target;
+    if (!target?.closest?.("#app .arena") || target.closest("button, input, a, [data-tooltip-html]")) return;
+    finishGuessReveal();
+  }, true);
+  document.addEventListener("keydown", (event) => {
+    if (!guessRevealActive() || event.key !== " " || state.pauseOpen) return;
+    if (event.target?.closest?.("button, input, textarea, select")) return;
+    event.preventDefault();
+    finishGuessReveal();
+  }, true);
 }
 
 // a new run, or leaving the arcade: no sequence carries over

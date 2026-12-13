@@ -420,7 +420,7 @@ function gameMs(ms) {
 
 // CSS animations of the game itself are sped up as they start (menu, intro and the trembling
 // outlines keep their own pace)
-const SPEED_SCALED_ANIMATIONS = /^(seal-|slam-wave|hit-|hud-pop|damage-pop|health-ghost|ko-pop|death-pulse|pentakill-fade)/;
+const SPEED_SCALED_ANIMATIONS = /^(seal-|slam-wave|hit-|hud-pop|damage-pop|health-ghost|ko-pop|death-pulse|pentakill-fade|guess-boom|target-boom|target-charge)/;
 
 function installAnimationSpeed() {
   if (typeof document === "undefined") return;
