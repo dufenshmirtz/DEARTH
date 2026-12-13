@@ -17597,7 +17597,7 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
 }
 
 #app .guess-boom {
-  animation: guess-boom 400ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation: guess-boom 560ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
 
 @keyframes guess-boom {
@@ -17609,7 +17609,7 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
 /* the last DAMNED is out: the "?" charges up (it grows and reddens), then the TARGET lands with a bigger boom */
 #app .target-big.target-charge {
   display: inline-block;
-  animation: target-charge 950ms ease-in both;
+  animation: target-charge 1900ms ease-in both;
 }
 
 @keyframes target-charge {
@@ -17621,7 +17621,7 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
 
 #app .target-big.target-boom {
   display: inline-block;
-  animation: target-boom 700ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation: target-boom 950ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
 
 @keyframes target-boom {
@@ -17633,7 +17633,7 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
 
 /* the TARGET box flashes red as the number lands */
 #app .target-panel.target-landed {
-  animation: target-boom-panel 700ms ease-out both;
+  animation: target-boom-panel 950ms ease-out both;
 }
 
 @keyframes target-boom-panel {

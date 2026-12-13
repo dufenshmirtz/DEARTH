@@ -10752,6 +10752,8 @@ const CLOCK_TICK_SFX_SRCS = [
 
 const SEAL_PURCHASE_SFX_VOLUME = levelVolume(SEAL_PURCHASE_SFX_SRC, "quiet");
 const GUESS_SFX_VOLUME = levelVolume(GUESS_SFX_SRC, "accent");
+// the same sound for each DAMNED's number in the guess reveal (09-table-fx.js), louder (owner, Dec 13 2026)
+const GUESS_REVEAL_SFX_VOLUME = levelVolume(GUESS_SFX_SRC, "accent", 5);
 const READY_SFX_VOLUME = levelVolume(READY_SFX_SRC, "feedback", -3); // the bell a bit lower
 const NEXT_ROUND_SFX_VOLUME = levelVolume(NEXT_ROUND_SFX_SRC, "accent");
 const CLOCK_TICK_SFX_VOLUME = levelVolume(CLOCK_TICK_SFX_SRCS, "tick");
@@ -14369,6 +14371,11 @@ function playSealPurchaseSfx() {
 
 function playGuessSfx() {
   playOneShot(ensureButtonSfx("guess"), GUESS_SFX_START_OFFSET);
+}
+
+// a copy, so the numbers of the guess reveal can overlap; louder than the GUESS button itself
+function playGuessRevealSfx() {
+  playClonedOneShot(ensureButtonSfx("guess"), sfxVolume(GUESS_REVEAL_SFX_VOLUME), GUESS_SFX_START_OFFSET);
 }
 
 function playReadySfx() {
@@ -30723,7 +30730,7 @@ function drawCloth(rig, t) {
 // ---------- Table effects (owner's picks, Dec 13 2026, from the effects lab and his own ideas) ----------
 // 1. The reveal after GUESS: your number booms in (white, or as red as it is close), then the DAMNED's guesses are
 //    revealed one by one, left to right (a DAMNED already REVEALED keeps its number), and the TARGET booms in last.
-//    Each DAMNED's number comes with the GUESS button's sound; before the TARGET the "?" charges up, then it lands
+//    Each DAMNED's number comes with the GUESS button's sound, louder (GUESS_REVEAL_SFX_VOLUME); before the TARGET the "?" charges up, then it lands
 //    with a bigger boom. The state is already resolved when GUESS is pressed; this only holds back what the screen
 //    shows. Skip (the main button), Enter, Space or a click on the table shows everything at once; reduced motion
 //    shows it at once too. The timings follow Settings > Gameplay > Animation speed (gameMs, SPEED_SCALED_ANIMATIONS).
@@ -30733,11 +30740,12 @@ function drawCloth(rig, t) {
 // 5. A new run deals the DAMNED onto the table; a new DAMNED taking a fallen one's seat flips the dead card over.
 // 6. BOSS cards pulse with a red glow (CSS only, styles.css "Table effects").
 
+// owner, Dec 13 2026: half the speed of the first try (600 / 480 / 950 / 750)
 const GUESS_REVEAL_TIMING = {
-  you: 600, // your number's boom, before the first DAMNED
-  each: 480, // between two DAMNED
-  beforeTarget: 950, // after the last DAMNED the "?" charges up, then the TARGET's boom
-  hold: 750 // the TARGET's boom plays out before the round goes on (Skip, READY, ARTIFACTS)
+  you: 1200, // your number's boom, before the first DAMNED
+  each: 960, // between two DAMNED
+  beforeTarget: 1900, // after the last DAMNED the "?" charges up (target-charge lasts as long), then the TARGET's boom
+  hold: 1500 // the TARGET's boom plays out before the round goes on (Skip, READY, ARTIFACTS)
 };
 
 let guessReveal = null;
@@ -30793,7 +30801,7 @@ function advanceGuessReveal() {
   const next = reveal.order.find((id) => !reveal.shown.has(id));
   if (next !== undefined) {
     reveal.shown.add(next);
-    playGuessSfx();
+    playGuessRevealSfx();
     render();
     const last = reveal.order.every((id) => reveal.shown.has(id));
     reveal.timer = setTimeout(advanceGuessReveal, gameMs(last ? GUESS_REVEAL_TIMING.beforeTarget : GUESS_REVEAL_TIMING.each));
