@@ -30568,6 +30568,10 @@ const MENU_DOOR_LIGHT = { alpha: 0.42, flicker: 0.07, flickerFast: 0.04, dipFrom
   // size 2.4x, blur 2.75, brightness 0.45, no trail, flicker 0.55, bone, from everywhere, behind the figures;
   // a soul dissolves as it reaches the door's edge, it is never seen over the light (owner)
   souls: 70, soulSpeed: 0.2, soulPull: 1.7, soulSwirl: 0.4, soulSize: 2.4, soulBlur: 2.75, soulBright: 0.45, soulFlicker: 0.55 };
+// switched off (owner, Dec 13 2026, with the red turning background back): every menu screen has the dark doorway
+// and white buttons again, as before Dec 12; the light door's effects (flicker, fog, souls, opening, hover light)
+// only run with it, so they are off too. Grain, vignette and the souls counter stay. true brings the light door back.
+const MENU_DOOR_LIGHT_ON = false;
 const menuDoorFx = { running: false, last: 0, t: 0, intro: 1, introPlayed: false, hoverK: 0, fog: null, soulsLabel: "", soulsAt: 0, souls: null, soulLayer: null, grainAt: 0 };
 
 // its own random numbers, so drawing the menu never moves the game's Math.random (seeded runs, text snapshot)
@@ -30590,7 +30594,7 @@ function applyMenuDoorMode(panel) {
   const door = document.querySelector(".menu-door");
   const menu = document.querySelector(".main-menu");
   const root = panel && panel.firstElementChild;
-  const light = !!root && root.matches(".main-menu-actions");
+  const light = MENU_DOOR_LIGHT_ON && !!root && root.matches(".main-menu-actions");
   if (door) door.classList.toggle("door-light", light);
   if (menu) menu.classList.toggle("menu-door-light", light);
   if (light && !menuDoorFx.introPlayed) {
