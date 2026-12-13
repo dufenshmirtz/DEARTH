@@ -1,7 +1,8 @@
 // ---------- Table effects (owner's picks, Dec 13 2026, from the effects lab and his own ideas) ----------
 // 1. The reveal after GUESS: your number booms in (white, or as red as it is close), then the DAMNED's guesses are
 //    revealed one by one, left to right (a DAMNED already REVEALED keeps its number), and the TARGET booms in last.
-//    Each DAMNED's number comes with the GUESS button's sound, louder (GUESS_REVEAL_SFX_VOLUME); before the TARGET the "?" charges up, then it lands
+//    The TARGET lands with the GUESS button's sound at full volume (GUESS_REVEAL_SFX_VOLUME); the DAMNED's numbers get
+//    a sound of their own later (owner, Dec 13 2026: to be chosen); before the TARGET the "?" charges up, then it lands
 //    with a bigger boom. The state is already resolved when GUESS is pressed; this only holds back what the screen
 //    shows. Skip (the main button), Enter, Space or a click on the table shows everything at once; reduced motion
 //    shows it at once too. The timings follow Settings > Gameplay > Animation speed (gameMs, SPEED_SCALED_ANIMATIONS).
@@ -72,7 +73,6 @@ function advanceGuessReveal() {
   const next = reveal.order.find((id) => !reveal.shown.has(id));
   if (next !== undefined) {
     reveal.shown.add(next);
-    playGuessRevealSfx();
     render();
     const last = reveal.order.every((id) => reveal.shown.has(id));
     reveal.timer = setTimeout(advanceGuessReveal, gameMs(last ? GUESS_REVEAL_TIMING.beforeTarget : GUESS_REVEAL_TIMING.each));
@@ -81,6 +81,7 @@ function advanceGuessReveal() {
   if (!reveal.targetShown) {
     // the last boom: the TARGET (its landing sound comes from watchMoments, as the shown TARGET appears)
     reveal.targetShown = true;
+    playGuessRevealSfx();
     render();
     hitStop(70);
     screenShake(8, 420);

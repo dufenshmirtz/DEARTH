@@ -1152,7 +1152,7 @@ function playGuessSfx() {
   playOneShot(ensureButtonSfx("guess"), GUESS_SFX_START_OFFSET);
 }
 
-// a copy, so the numbers of the guess reveal can overlap; louder than the GUESS button itself
+// the TARGET landing in the guess reveal: a copy of the GUESS sound, twice as loud as the button itself
 function playGuessRevealSfx() {
   playClonedOneShot(ensureButtonSfx("guess"), sfxVolume(GUESS_REVEAL_SFX_VOLUME), GUESS_SFX_START_OFFSET);
 }
