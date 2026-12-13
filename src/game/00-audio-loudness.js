@@ -50,7 +50,7 @@ const AUDIO_LOUDNESS = {
   "assets/audio/sfx/critical.mp3": { m: -14, i: -17.2 },
   "assets/audio/sfx/final-bosses.mp3": { m: -13.6, i: -16 },
   "assets/audio/sfx/game-over.mp3": { m: -12.7, i: -15 },
-  "assets/audio/sfx/guess-target.mp3": { m: -9.9, i: -12.8 },
+  "assets/audio/sfx/guess-target.mp3": { m: -7.2, i: -11.7 },
   "assets/audio/sfx/heal.mp3": { m: -15, i: -16.9 },
   "assets/audio/sfx/hit-big-1.mp3": { m: -13.5, i: -17.6 },
   "assets/audio/sfx/hit-big-2.mp3": { m: -14.7, i: -19.4 },

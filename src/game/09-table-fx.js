@@ -19,7 +19,7 @@
 const GUESS_REVEAL_TIMING = {
   you: 600, // your number's boom, before the first DAMNED
   each: 480, // between two DAMNED
-  beforeTarget: 475, // after the last DAMNED the "?" charges up in silence (target-charge lasts as long), then the TARGET
+  beforeTarget: 0, // no wait after the last DAMNED: the TARGET lands with it (owner); above 0 the "?" charges up (target-charge) meanwhile
   hold: 750 // the TARGET's boom plays out before the round goes on (Skip, READY, ARTIFACTS)
 };
 
@@ -80,22 +80,30 @@ function advanceGuessReveal() {
   if (next !== undefined) {
     playRevealHeart(reveal.shown.size + 1);
     reveal.shown.add(next);
-    render();
     const last = reveal.order.every((id) => reveal.shown.has(id));
+    if (last && GUESS_REVEAL_TIMING.beforeTarget <= 0) {
+      landGuessRevealTarget(reveal);
+      return;
+    }
+    render();
     reveal.timer = setTimeout(advanceGuessReveal, gameMs(last ? GUESS_REVEAL_TIMING.beforeTarget : GUESS_REVEAL_TIMING.each));
     return;
   }
   if (!reveal.targetShown) {
-    // the last boom: the TARGET (its landing sound comes from watchMoments, as the shown TARGET appears)
-    reveal.targetShown = true;
-    playGuessRevealSfx();
-    render();
-    hitStop(70);
-    screenShake(8, 420);
-    reveal.timer = setTimeout(finishGuessReveal, gameMs(GUESS_REVEAL_TIMING.hold));
+    landGuessRevealTarget(reveal);
     return;
   }
   finishGuessReveal();
+}
+
+// the last boom: the TARGET (the game's targetLand sound also comes, from watchMoments, as the shown TARGET appears)
+function landGuessRevealTarget(reveal) {
+  reveal.targetShown = true;
+  playGuessRevealSfx();
+  render();
+  hitStop(70);
+  screenShake(8, 420);
+  reveal.timer = setTimeout(finishGuessReveal, gameMs(GUESS_REVEAL_TIMING.hold));
 }
 
 function finishGuessReveal() {
@@ -108,7 +116,7 @@ function finishGuessReveal() {
 }
 
 // the heartbeat of each number (yours is 0): the n-th one a semitone higher (files 0..7, the last one repeats); made
-// louder on the owner's ask, twice (more body around 100-600 Hz, pushed into a limiter), then a notch down: tier big +5 dB
+// louder on the owner's ask, twice (more body around 100-600 Hz, pushed into a limiter), then two notches down: tier big +2 dB
 const REVEAL_HEART_SRCS = Array.from({ length: 8 }, (_, step) => `assets/audio/sfx/reveal-heart-${step}.mp3`);
 const revealHeartElements = [];
 
@@ -125,7 +133,7 @@ function revealHeartAudio(step) {
 
 function playRevealHeart(step) {
   const index = clamp(step, 0, REVEAL_HEART_SRCS.length - 1);
-  playClonedOneShot(revealHeartAudio(index), sfxVolume(levelVolume(REVEAL_HEART_SRCS[index], "big", 5)));
+  playClonedOneShot(revealHeartAudio(index), sfxVolume(levelVolume(REVEAL_HEART_SRCS[index], "big", 2)));
 }
 
 // Space or a click on the table (not on a button, the main button has its own Skip) shows everything at once

@@ -10660,7 +10660,7 @@ const AUDIO_LOUDNESS = {
   "assets/audio/sfx/critical.mp3": { m: -14, i: -17.2 },
   "assets/audio/sfx/final-bosses.mp3": { m: -13.6, i: -16 },
   "assets/audio/sfx/game-over.mp3": { m: -12.7, i: -15 },
-  "assets/audio/sfx/guess-target.mp3": { m: -9.9, i: -12.8 },
+  "assets/audio/sfx/guess-target.mp3": { m: -7.2, i: -11.7 },
   "assets/audio/sfx/heal.mp3": { m: -15, i: -16.9 },
   "assets/audio/sfx/hit-big-1.mp3": { m: -13.5, i: -17.6 },
   "assets/audio/sfx/hit-big-2.mp3": { m: -14.7, i: -19.4 },
@@ -10761,10 +10761,10 @@ const CLOCK_TICK_SFX_SRCS = [
 
 const SEAL_PURCHASE_SFX_VOLUME = levelVolume(SEAL_PURCHASE_SFX_SRC, "quiet");
 const GUESS_SFX_VOLUME = levelVolume(GUESS_SFX_SRC, "accent");
-// the TARGET landing in the guess reveal (09-table-fx.js): the GUESS sound without its first 0.12 s, pushed 18 dB into a limiter
-// (the plain file at full volume was not loud enough; owner, Dec 13 2026), in the stinger tier and 7 dB above it
+// the TARGET landing in the guess reveal (09-table-fx.js): the GUESS sound without its first 0.12 s, pushed 18 dB into a soft clip and a limiter
+// (the plain file at full volume was not loud enough; owner, Dec 13 2026), in the stinger tier and 10 dB above it (owner: a notch louder than +7)
 const GUESS_TARGET_SFX_SRC = "assets/audio/sfx/guess-target.mp3";
-const GUESS_REVEAL_SFX_VOLUME = levelVolume(GUESS_TARGET_SFX_SRC, "stinger", 7);
+const GUESS_REVEAL_SFX_VOLUME = levelVolume(GUESS_TARGET_SFX_SRC, "stinger", 10);
 const READY_SFX_VOLUME = levelVolume(READY_SFX_SRC, "feedback", -3); // the bell a bit lower
 const NEXT_ROUND_SFX_VOLUME = levelVolume(NEXT_ROUND_SFX_SRC, "accent");
 const CLOCK_TICK_SFX_VOLUME = levelVolume(CLOCK_TICK_SFX_SRCS, "tick");
@@ -30765,7 +30765,7 @@ function drawCloth(rig, t) {
 const GUESS_REVEAL_TIMING = {
   you: 600, // your number's boom, before the first DAMNED
   each: 480, // between two DAMNED
-  beforeTarget: 475, // after the last DAMNED the "?" charges up in silence (target-charge lasts as long), then the TARGET
+  beforeTarget: 0, // no wait after the last DAMNED: the TARGET lands with it (owner); above 0 the "?" charges up (target-charge) meanwhile
   hold: 750 // the TARGET's boom plays out before the round goes on (Skip, READY, ARTIFACTS)
 };
 
@@ -30826,22 +30826,30 @@ function advanceGuessReveal() {
   if (next !== undefined) {
     playRevealHeart(reveal.shown.size + 1);
     reveal.shown.add(next);
-    render();
     const last = reveal.order.every((id) => reveal.shown.has(id));
+    if (last && GUESS_REVEAL_TIMING.beforeTarget <= 0) {
+      landGuessRevealTarget(reveal);
+      return;
+    }
+    render();
     reveal.timer = setTimeout(advanceGuessReveal, gameMs(last ? GUESS_REVEAL_TIMING.beforeTarget : GUESS_REVEAL_TIMING.each));
     return;
   }
   if (!reveal.targetShown) {
-    // the last boom: the TARGET (its landing sound comes from watchMoments, as the shown TARGET appears)
-    reveal.targetShown = true;
-    playGuessRevealSfx();
-    render();
-    hitStop(70);
-    screenShake(8, 420);
-    reveal.timer = setTimeout(finishGuessReveal, gameMs(GUESS_REVEAL_TIMING.hold));
+    landGuessRevealTarget(reveal);
     return;
   }
   finishGuessReveal();
+}
+
+// the last boom: the TARGET (the game's targetLand sound also comes, from watchMoments, as the shown TARGET appears)
+function landGuessRevealTarget(reveal) {
+  reveal.targetShown = true;
+  playGuessRevealSfx();
+  render();
+  hitStop(70);
+  screenShake(8, 420);
+  reveal.timer = setTimeout(finishGuessReveal, gameMs(GUESS_REVEAL_TIMING.hold));
 }
 
 function finishGuessReveal() {
@@ -30854,7 +30862,7 @@ function finishGuessReveal() {
 }
 
 // the heartbeat of each number (yours is 0): the n-th one a semitone higher (files 0..7, the last one repeats); made
-// louder on the owner's ask, twice (more body around 100-600 Hz, pushed into a limiter), then a notch down: tier big +5 dB
+// louder on the owner's ask, twice (more body around 100-600 Hz, pushed into a limiter), then two notches down: tier big +2 dB
 const REVEAL_HEART_SRCS = Array.from({ length: 8 }, (_, step) => `assets/audio/sfx/reveal-heart-${step}.mp3`);
 const revealHeartElements = [];
 
@@ -30871,7 +30879,7 @@ function revealHeartAudio(step) {
 
 function playRevealHeart(step) {
   const index = clamp(step, 0, REVEAL_HEART_SRCS.length - 1);
-  playClonedOneShot(revealHeartAudio(index), sfxVolume(levelVolume(REVEAL_HEART_SRCS[index], "big", 5)));
+  playClonedOneShot(revealHeartAudio(index), sfxVolume(levelVolume(REVEAL_HEART_SRCS[index], "big", 2)));
 }
 
 // Space or a click on the table (not on a button, the main button has its own Skip) shows everything at once
