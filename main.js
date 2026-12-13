@@ -240,8 +240,6 @@ function languageName(code) {
 /* English: the source text every other language is translated from (see 00-i18n.js).
    Keys are grouped by screen. Write {name} for a value the code fills in, and keep the same {names} in every language. */
 LOCALES.en = {
-  // ---- Main menu ----
-  "menu.soulsToday": "Souls arrived today",
   // ---- Settings (main menu Options > Settings, Pause > Settings) ----
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Display",
@@ -281,20 +279,6 @@ LOCALES.en = {
   "settings.cursor.1": "Quill",
   "settings.cursor.2": "Ink arrow",
   "settings.cursor.3": "System",
-  "settings.menuBg": "Menu background",
-  "settings.menuBg.0": "Red",
-  "settings.menuBg.1": "Dark",
-  "settings.menuBg.2": "Normal",
-  "settings.menuBg.3": "Dark red",
-  "settings.menuVignette": "Menu vignette",
-  "settings.menuVignette.1": "On",
-  "settings.menuVignette.0": "Off",
-  "settings.menuGrain": "Menu grain",
-  "settings.menuGrain.1": "On",
-  "settings.menuGrain.0": "Off",
-  "settings.menuFilm": "Menu old film",
-  "settings.menuFilm.1": "On",
-  "settings.menuFilm.0": "Off",
   "settings.animSpeed": "Animation speed",
   "settings.animSpeed.value": "x{value}",
   "settings.animSpeedNote": "Speeds up SEAL triggers and the READY reveal.",
@@ -633,7 +617,6 @@ LOCALES["el"] = {
   "Cheating death, now that's my kind of deal.": "Να ξεγελάσεις τον θάνατο, να μια συμφωνία του γούστου μου.",
   "Clear the search": "Καθάρισε την αναζήτηση",
   "Close The Tab To Leave The Table.": "Κλείσε Την Καρτέλα Για Να Φύγεις Από Το Τραπέζι.",
-  "menu.soulsToday": "Ψυχές που έφτασαν σήμερα",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "Οι κοντινές μαντεψιές πληρώνουν ΑΜΑΡΤΙΑ: {n1} στο +/-{n2}, και {n3} παραπάνω για κάθε βήμα πιο κοντά, έως {n4} στο +/-{n5}.",
   "Close": "Κλείσιμο",
   "Codex": "Κώδικας",
@@ -1751,20 +1734,6 @@ LOCALES["el"] = {
   "settings.cursor.1": "Φτερό",
   "settings.cursor.2": "Μελανένιο βέλος",
   "settings.cursor.3": "Συστήματος",
-  "settings.menuBg": "Φόντο μενού",
-  "settings.menuBg.0": "Κόκκινο",
-  "settings.menuBg.1": "Σκοτεινό",
-  "settings.menuBg.2": "Κανονικό",
-  "settings.menuBg.3": "Σκούρο κόκκινο",
-  "settings.menuVignette": "Βινιέτα μενού",
-  "settings.menuVignette.1": "Ανοιχτή",
-  "settings.menuVignette.0": "Κλειστή",
-  "settings.menuGrain": "Κόκκος μενού",
-  "settings.menuGrain.1": "Ανοιχτός",
-  "settings.menuGrain.0": "Κλειστός",
-  "settings.menuFilm": "Παλιό φιλμ στο μενού",
-  "settings.menuFilm.1": "Ανοιχτό",
-  "settings.menuFilm.0": "Κλειστό",
   "settings.tab.audio": "Ήχος",
   "settings.tab.display": "Εμφάνιση",
   "settings.tab.gameplay": "Παιχνίδι",
@@ -2590,7 +2559,6 @@ LOCALES["de"] = {
   "Cheating death, now that's my kind of deal.": "Den Tod betrügen, das ist ein Deal nach meinem Geschmack.",
   "Clear the search": "Suche leeren",
   "Close The Tab To Leave The Table.": "Schließ Den Tab, Um Den Tisch Zu Verlassen.",
-  "menu.soulsToday": "Heute angekommene Seelen",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "Nahe Tipps zahlen SÜNDE: {n1} bei +/-{n2}, {n3} mehr pro Schritt näher, bis {n4} bei +/-{n5}.",
   "Close": "Schließen",
   "Codex": "Kodex",
@@ -3708,20 +3676,6 @@ LOCALES["de"] = {
   "settings.cursor.1": "Feder",
   "settings.cursor.2": "Tintenpfeil",
   "settings.cursor.3": "System",
-  "settings.menuBg": "Menühintergrund",
-  "settings.menuBg.0": "Rot",
-  "settings.menuBg.1": "Dunkel",
-  "settings.menuBg.2": "Normal",
-  "settings.menuBg.3": "Dunkelrot",
-  "settings.menuVignette": "Menü-Vignette",
-  "settings.menuVignette.1": "An",
-  "settings.menuVignette.0": "Aus",
-  "settings.menuGrain": "Menü-Körnung",
-  "settings.menuGrain.1": "An",
-  "settings.menuGrain.0": "Aus",
-  "settings.menuFilm": "Alter Film im Menü",
-  "settings.menuFilm.1": "An",
-  "settings.menuFilm.0": "Aus",
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Anzeige",
   "settings.tab.gameplay": "Gameplay",
@@ -4548,7 +4502,6 @@ LOCALES["es"] = {
   "Cheating death, now that's my kind of deal.": "Engañar a la muerte, ese sí es un trato de mi estilo.",
   "Clear the search": "Borrar la búsqueda",
   "Close The Tab To Leave The Table.": "Cierra La Pestaña Para Dejar La Mesa.",
-  "menu.soulsToday": "Almas llegadas hoy",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "Los intentos cercanos pagan PECADO: {n1} a +/-{n2}, {n3} más por cada paso más cerca, hasta {n4} a +/-{n5}.",
   "Close": "Cerrar",
   "Codex": "Códice",
@@ -5666,20 +5619,6 @@ LOCALES["es"] = {
   "settings.cursor.1": "Pluma",
   "settings.cursor.2": "Flecha de tinta",
   "settings.cursor.3": "Sistema",
-  "settings.menuBg": "Fondo del menú",
-  "settings.menuBg.0": "Rojo",
-  "settings.menuBg.1": "Oscuro",
-  "settings.menuBg.2": "Normal",
-  "settings.menuBg.3": "Rojo oscuro",
-  "settings.menuVignette": "Viñeta del menú",
-  "settings.menuVignette.1": "Activada",
-  "settings.menuVignette.0": "Desactivada",
-  "settings.menuGrain": "Grano del menú",
-  "settings.menuGrain.1": "Activado",
-  "settings.menuGrain.0": "Desactivado",
-  "settings.menuFilm": "Película antigua en el menú",
-  "settings.menuFilm.1": "Activada",
-  "settings.menuFilm.0": "Desactivada",
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Pantalla",
   "settings.tab.gameplay": "Jugabilidad",
@@ -6598,7 +6537,6 @@ LOCALES["zh-Hans"] = {
   "Cheating death, now that's my kind of deal.": "欺骗死亡，这才是我喜欢的交易。",
   "Clear the search": "清除搜索",
   "Close The Tab To Leave The Table.": "关闭标签页以离开牌桌。",
-  "menu.soulsToday": "今日到来的灵魂",
   "Close guesses pay SIN: {n1} at +/-{n2}, adding {n3} per step closer through {n4} at +/-{n5}.": "接近的猜测支付罪孽：+/-{n2}时{n1}，每接近一步多{n3}，直到+/-{n5}时{n4}。",
   "Close": "关闭",
   "Codex": "法典",
@@ -7716,20 +7654,6 @@ LOCALES["zh-Hans"] = {
   "settings.cursor.1": "羽毛",
   "settings.cursor.2": "墨水箭头",
   "settings.cursor.3": "系统",
-  "settings.menuBg": "菜单底图",
-  "settings.menuBg.0": "红色",
-  "settings.menuBg.1": "暗色",
-  "settings.menuBg.2": "普通",
-  "settings.menuBg.3": "暗红",
-  "settings.menuVignette": "菜单暗角",
-  "settings.menuVignette.1": "开",
-  "settings.menuVignette.0": "关",
-  "settings.menuGrain": "菜单质感",
-  "settings.menuGrain.1": "开",
-  "settings.menuGrain.0": "关",
-  "settings.menuFilm": "菜单老化效果",
-  "settings.menuFilm.1": "开",
-  "settings.menuFilm.0": "关",
   "settings.tab.audio": "音频",
   "settings.tab.display": "显示",
   "settings.tab.gameplay": "玩法",
@@ -10845,6 +10769,8 @@ const GAME_SFX = {
   introThunder: { srcs: ["assets/audio/intro/intro-thunder.mp3"], tier: "stinger" }, // Jesus' "SILENCE" ({THUNDER} in the lines)
   introLaugh: { srcs: [SEAL_PURCHASE_SFX_SRC], tier: "big", rate: 0.84 },
   introBurn: { srcs: ["assets/audio/intro/intro-burn.mp3"], tier: "accent" },
+  // a fallen DAMNED's card burning away (burnFallenCards, 09-table-fx.js): the pact's burn, a little under the KO
+  cardBurn: { srcs: ["assets/audio/intro/intro-burn.mp3"], tier: "accent", trim: -4 },
   menuJesusFlash: { srcs: ["assets/audio/sfx/critical-bell.mp3"], tier: "accent" },
   // the ΝΤΕΡΘ logo glitching in the menu (menuLogoGlitchBurst; the owner's file, Dec 12 2026), a background layer
   menuGlitch: { srcs: ["assets/audio/sfx/menu-glitch.mp3"], tier: "quiet", trim: -12, pitch: 0.06 }, // a quarter of the volume (owner, Dec 13 2026: -6, then "even lower")
@@ -13095,11 +13021,7 @@ const state = {
     textSize: 0,
     guideText: 1, // 0 hides the guide lines: "Pick a number...", "Ready applies penalties.", "Penalties are locked in..." and "Satan's bets pay FAVOR." (body.hide-guide-text)
     slotMachine: 0, // the slot machine's look: 0 Default, 1 Fancy (old machine with a lever)
-    cursor: 0, // the mouse cursor: 0 Cross, 1 Quill, 2 Ink arrow, 3 System (CURSOR_STYLES, html[data-cursor])
-    menuBg: 0, // the main menu's turning background: 0 Red, 1 Dark, 2 Normal, 3 Dark red (MENU_BG_FILES)
-    menuVignette: 1, // the menu's vignette (body.menu-no-vignette when 0)
-    menuGrain: 1, // the menu's film grain (body.menu-no-grain when 0)
-    menuFilm: 1 // old film over the menu: jumping scratches and a light flicker (body.menu-film-on, 09-menu-door.js)
+    cursor: 0 // the mouse cursor: 0 Cross, 1 Quill, 2 Ink arrow, 3 System (CURSOR_STYLES, html[data-cursor])
   },
   settingsTab: "audio",
   pauseOpen: false,
@@ -13293,10 +13215,6 @@ function loadDisplaySettings() {
       if (Number.isFinite(saved.guideText)) state.display.guideText = clamp(Math.round(saved.guideText), 0, 1);
       if (Number.isFinite(saved.slotMachine)) state.display.slotMachine = clamp(Math.round(saved.slotMachine), 0, 1);
       if (Number.isFinite(saved.cursor)) state.display.cursor = clamp(Math.round(saved.cursor), 0, CURSOR_STYLES.length - 1);
-      if (Number.isFinite(saved.menuBg)) state.display.menuBg = clamp(Math.round(saved.menuBg), 0, 3);
-      for (const key of ["menuVignette", "menuGrain", "menuFilm"]) {
-        if (Number.isFinite(saved[key])) state.display[key] = clamp(Math.round(saved[key]), 0, 1);
-      }
     }
   } catch (error) {}
   applyDisplaySettings();
@@ -13318,11 +13236,7 @@ function applyDisplaySettings() {
   document.body.classList.toggle("text-large", Boolean(state.display.textSize));
   document.body.classList.toggle("hide-guide-text", state.display.guideText === 0);
   document.body.dataset.animSpeed = String(animSpeed());
-  document.body.classList.toggle("menu-no-vignette", state.display.menuVignette === 0);
-  document.body.classList.toggle("menu-no-grain", state.display.menuGrain === 0);
-  document.body.classList.toggle("menu-film-on", state.display.menuFilm !== 0);
   applyCursorStyle();
-  if (typeof applyMenuBg === "function") applyMenuBg();
 }
 
 // Settings > Display > Cursor: the cross, the old quill or the ink arrow (all drawn by installGameCursor;
@@ -26596,6 +26510,8 @@ function render() {
   const className = `app ${state.mode === "pvp" ? "pvp-app" : ""} ${state.mode === "menu" ? "menu-app" : ""}`;
   const html = state.mode === "menu" ? renderMenuApp() : state.mode === "pvp" ? renderPvpApp() : renderArcadeApp();
   const canPatch = window.dearthDomMorph !== false && state.mode === "arcade" && lastRenderedMode === "arcade" && app.className === className && app.firstElementChild;
+  // arriving at the main menu (the game starts, or a run or PvP is left), not moving between its screens
+  const arrivingAtMenu = state.mode === "menu" && lastRenderedMode !== "menu";
   if (app.className !== className) app.className = className;
   if (canPatch) patchAppHtml(app, html);
   else {
@@ -26611,6 +26527,7 @@ function render() {
   // the slot machine and the mission line up with the outer DAMNED cards
   if (state.mode === "arcade") syncSlotEdges();
   if (state.mode === "menu") initMenuBackdrop();
+  if (arrivingAtMenu) menuArrival();
   focusGuessInputAfterRender();
   scheduleArcadeRunSave();
 }
@@ -27229,36 +27146,6 @@ const SETTING_CHOICES = {
     set: (value) => { state.display.cursor = value; },
     text: (value) => t(`settings.cursor.${value}`)
   },
-  // the main menu's turning background (MENU_BG_FILES): Red, Dark red, Dark, Normal (3 was added last, shown second)
-  menuBg: {
-    label: "settings.menuBg",
-    values: () => [0, 3, 1, 2],
-    get: () => clamp(Math.round(Number(state.display.menuBg) || 0), 0, 3),
-    set: (value) => { state.display.menuBg = value; },
-    text: (value) => t(`settings.menuBg.${value}`)
-  },
-  // the menu's vignette, grain and old film (09-menu-door.js), each On / Off
-  menuVignette: {
-    label: "settings.menuVignette",
-    values: () => [1, 0],
-    get: () => (state.display.menuVignette === 0 ? 0 : 1),
-    set: (value) => { state.display.menuVignette = value; },
-    text: (value) => t(`settings.menuVignette.${value}`)
-  },
-  menuGrain: {
-    label: "settings.menuGrain",
-    values: () => [1, 0],
-    get: () => (state.display.menuGrain === 0 ? 0 : 1),
-    set: (value) => { state.display.menuGrain = value; },
-    text: (value) => t(`settings.menuGrain.${value}`)
-  },
-  menuFilm: {
-    label: "settings.menuFilm",
-    values: () => [1, 0],
-    get: () => (state.display.menuFilm === 0 ? 0 : 1),
-    set: (value) => { state.display.menuFilm = value; },
-    text: (value) => t(`settings.menuFilm.${value}`)
-  },
   fullscreen: {
     label: "settings.window",
     values: () => [0, 1],
@@ -27372,11 +27259,7 @@ function renderSettingsPanel(prefix) {
       settingChoiceRow("textSize"),
       settingChoiceRow("guideText"),
       settingChoiceRow("slotMachine"),
-      settingChoiceRow("cursor"),
-      settingChoiceRow("menuBg"),
-      settingChoiceRow("menuVignette"),
-      settingChoiceRow("menuGrain"),
-      settingChoiceRow("menuFilm")
+      settingChoiceRow("cursor")
     ].join("");
   } else {
     const controls = isNativeArcadeApp()
@@ -28665,10 +28548,13 @@ function readMomentSnapshot() {
     anyCritical: Boolean(round?.criticalHitKeys?.size),
     bosses: state.bots.filter((bot) => bot.isBoss && !bot.eliminated && bot.hp > 0).map((bot) => ({ id: bot.id, name: bot.name, twinOrder: bot.uniqueKey === "pavlos" ? 1 : 0 })),
     finals: Boolean(state.finalBossPhase),
-    downIds: Array.from(document.querySelectorAll(".bot-card.eliminated:not(.awaiting-ready)")).map((card) => card.dataset.botId),
-    downBossIds: Array.from(document.querySelectorAll(".bot-card.boss.eliminated:not(.awaiting-ready)")).map((card) => card.dataset.botId),
+    // [data-bot-id]: the copies a burning or materializing card leaves for a moment (09-table-fx.js) do not count
+    downIds: Array.from(document.querySelectorAll(".bot-card[data-bot-id].eliminated:not(.awaiting-ready)")).map((card) => card.dataset.botId),
+    downBossIds: Array.from(document.querySelectorAll(".bot-card[data-bot-id].boss.eliminated:not(.awaiting-ready)")).map((card) => card.dataset.botId),
     hp: Number(shown.hp) || 0,
     credits: Number(shown.credits) || 0,
+    // where the SIN on screen came from (each entry flies into your SIN once, 09-table-fx.js)
+    creditSources: shown.creditSources || [],
     pentakill: Boolean(round?.pentakillPopup) && !revealing,
     gameOver: Boolean(state.gameOver) && !revealing,
     sealed: shopDisabledBySatan(),
@@ -28683,7 +28569,10 @@ function watchMoments() {
   const hitTier = renderHitTier;
   renderHitTier = 0;
   // first frame of a run (new game, loaded save): just remember what is on screen
-  if (!before || now.round < before.round || now.eliminations < before.eliminations) return;
+  if (!before || now.round < before.round || now.eliminations < before.eliminations) {
+    noteSinSourcesSeen(now.creditSources);
+    return;
+  }
 
   // sounds in the same frame are spaced out: TARGET first, then the hits, the KO, the SIN
   let beat = 0;
@@ -28751,8 +28640,10 @@ function watchMoments() {
   // the shown SOUL reaches 0: the SOUL box turns red (soul-gone) and the bell rings, right then
   if (state.mode === "arcade" && before.hp > 0 && now.hp <= 0) ringDeathBell();
   if (now.credits > before.credits) momentSfx("sinGain", tier || newDowns.length ? beat + 380 : beat);
-  // the BOUNTY of the DAMNED that fell flies into your SIN (09-table-fx.js); other SIN has no flight
-  if (now.credits > before.credits && newDowns.length) flySinFromCards(newDowns, now.credits - before.credits, beat + 120);
+  // the SIN gained flies into your SIN from where it came from (09-table-fx.js): a fallen card, a SEAL, the slot machine...
+  if (now.credits > before.credits) flySinFromSources(now.creditSources, now.credits - before.credits, newDowns, now.downIds, beat + 120);
+  // and their cards burn away (09-table-fx.js)
+  if (newDowns.length) burnFallenCards(newDowns, beat);
 
   if (!before.pentakill && now.pentakill) {
     startMoment("pentakill", "Massacre");
@@ -29355,6 +29246,8 @@ function renderBot(bot, pendingPick) {
   const bossClass = bot.isBoss ? "boss" : "";
   const diffMarkedClass = bot.diffMarkedByPlayer && !isDown ? "diff-marked" : "";
   const downClass = isDown ? (deathAwaitsReady ? "eliminated awaiting-ready" : "eliminated") : "";
+  // its card has burnt away (09-table-fx.js): the seat looks empty until a new DAMNED takes it
+  const burntClass = isDown && cardBurntAway(bot) ? "card-burnt" : "";
   const deathCauseClass = bot.deathCause && isDown ? `death-${bot.deathCause}` : "";
   const faceClass = bot.isBoss ? "boss-face" : "";
   const passiveSummary = botPassiveSummary(bot);
@@ -29436,6 +29329,15 @@ function renderBot(bot, pendingPick) {
     ? `<button class="pick-button" data-pick-bot="${bot.id}" ${pickDisabled ? "disabled" : ""}>${t(isDown || bot.eliminated ? "Down" : identitySwapBlocked ? "BOSS" : shieldBlocked ? "SEAL" : "Pick")}</button>`
     : "";
   const tooltipAttr = passiveDescription ? ` data-tooltip="${escapeAttr(passiveDescription)}"` : "";
+  // its card has burnt away: hovering the empty seat still shows the damage it took in its last round and from what,
+  // as its damage badge did, under its name with the POISON skull in white to its left (owner, Dec 13 2026); the rest
+  // of the burnt card is invisible and not hoverable
+  const burntSeatTip =
+    burntClass && damageTooltip
+      ? `<div class="burnt-seat-tip" data-tooltip-html="${escapeAttr(
+          `<div class="burnt-note-head">${POISON_SKULL_SVG}<span>${descriptionHtml(`${bot.name}: -${botLastDamage} SOUL`)}</span></div>${descriptionHtml(damageTooltip)}`
+        )}"></div>`
+      : "";
   const hit = bot.immortal
     ? hitShakeAttrs(`bot-${bot.id}`, displayDamageTaken, Math.max(100, displayMaxHp || 100), true)
     : hitShakeAttrs(`bot-${bot.id}`, displayHp, safeDisplayMaxHp);
@@ -29446,7 +29348,8 @@ function renderBot(bot, pendingPick) {
     : `<img class="bot-image" src="${escapeAttr(botImagePath(bot))}" alt="" loading="lazy" />`;
 
   return `
-    <article class="bot-card ${pickClass} ${freshClass} ${bossClass} ${diffMarkedClass} ${downClass} ${deathCauseClass} ${hit.className}" data-bot-id="${bot.id}" style="--bot-color: ${bot.color}${hit.style}"${tooltipAttr}>
+    <article class="bot-card ${pickClass} ${freshClass} ${bossClass} ${diffMarkedClass} ${downClass} ${burntClass} ${deathCauseClass} ${hit.className}" data-bot-id="${bot.id}" style="--bot-color: ${bot.color}${hit.style}"${tooltipAttr}>
+      ${burntSeatTip}
       ${hit.flash}
       ${deathBadge}
       ${markBadge}
@@ -29801,7 +29704,7 @@ function renderActiveItem(item, index) {
   const memoryLine =
     item.id === "a18" ? `<div class="artifact-memory-line">Last: ${escapeHtml(lastUsedArtifactName())}</div>` : "";
   return `
-    <article class="item-card active ${itemImage ? "has-item-icon has-artifact-icon" : ""} ${pendingHere ? "artifact-pending" : artifactStateClass(index, actionLocked)}" data-tooltip="${escapeAttr(description)}">
+    <article class="item-card active ${itemImage ? "has-item-icon has-artifact-icon" : ""} ${pendingHere ? "artifact-pending" : artifactStateClass(index, actionLocked)}" data-artifact-name="${escapeAttr(item.name)}" data-tooltip="${escapeAttr(description)}">
       ${itemImage}
       <div class="item-top">
         <div>
@@ -29873,7 +29776,7 @@ function renderPassives() {
     const trinityClass = trinityHost ? `trinity-seal-slot trinity-count-${pieces.length}` : "";
     const summon = trinityHost ? trinitySummonAttrs(pieceIds) : sealSummonAttrs(item.id);
     slots.push(`
-      <article class="passive-slot ${wideClass} ${trinityClass} ${triggeredClass} ${revealClass} ${suppressedClass} ${summon.className}"${summon.style} data-tooltip-html="${escapeAttr(tooltip)}">
+      <article class="passive-slot ${wideClass} ${trinityClass} ${triggeredClass} ${revealClass} ${suppressedClass} ${summon.className}"${summon.style} data-seal-ids="${pieceIds.join(" ")}" data-tooltip-html="${escapeAttr(tooltip)}">
         ${sealImage}
         ${counterBadge}
         <button class="small-button sell-button seal-sell-button" data-sell-passive="${index}" aria-label="Sell ${escapeAttr(displayName)}" ${sellDisabled}>${t("Sell")}</button>
@@ -30122,10 +30025,6 @@ function resetSettings() {
   state.display.guideText = 1;
   state.display.slotMachine = 0;
   state.display.cursor = 0;
-  state.display.menuBg = 0;
-  state.display.menuVignette = 1;
-  state.display.menuGrain = 1;
-  state.display.menuFilm = 1;
   saveSoundSettings();
   applySoundSettings();
   saveDisplaySettings();
@@ -30236,29 +30135,15 @@ function handlePauseAction(action) {
   }
 }
 
-/* ---------- Animated main menu: rotating background + glitching title ---------- */
+/* ---------- Animated main menu: black, blood from the top, doorway, figures + glitching title ---------- */
 // Layout is in artwork pixels (1672x941), scaled like background-size: cover.
 const MENU_ART_W = 1672;
 const MENU_ART_H = 941;
-// the turning background (owner, Dec 13 2026): the old menu-bg-spin.jpg without its Latin phrases, the holes
-// filled from the picture itself, in blood red for good ("Αιμάτινη ανάσα" on the "DEARTH — νέο περιστρεφόμενο
-// φόντο" page, without the breathing), one turn in 600 s (240 s until Dec 10 2026, 480 s on Dec 13 before "a bit slower")
-const MENU_BG_PIVOT = { x: 837, y: 312 }; // centre of the circle behind the title
-const MENU_BG_COVER = 780; // radius around the pivot that the picture fully covers
-const MENU_BG_SPIN_MS = 600000;
-// Settings > Display > Menu background (state.display.menuBg): Red (default), Dark ("Σκοτεινό" on that page: the
-// grey picture darker), Normal (the grey picture, the death card's too) and Dark red (the red one darker, Dec 13 2026)
-const MENU_BG_FILES = ["menu-bg-spin-red.jpg", "menu-bg-spin-dark.jpg", "menu-bg-spin.jpg", "menu-bg-spin-darkred.jpg"];
-function menuBgSrc() {
-  return `assets/ui/menu/${MENU_BG_FILES[clamp(Math.round(Number(state.display.menuBg) || 0), 0, 3)]}`;
-}
-// the backdrop is built once and kept, so a change in Settings swaps the picture in place (the turn goes on)
-function applyMenuBg() {
-  if (typeof document === "undefined") return;
-  const img = document.querySelector(".menu-bg-img");
-  const src = menuBgSrc();
-  if (img && img.getAttribute("src") !== src) img.setAttribute("src", src);
-}
+// no background picture (owner, Dec 13 2026, skar_anim-menu): the turning background (the red menu-bg-spin-red.jpg and
+// the Menu background setting) is gone for now; behind the doorway, the figures and the logo the menu is black, with
+// the blood pouring from the top of the screen (09-menu-blood.js, <canvas class="menu-blood">, under the stage, back on
+// Dec 13 2026). (A dark smoke swirling like a lava lamp, 09-menu-lava.js, was tried over it all that day and taken out.)
+// The pictures menu-bg-spin-red / -dark / -darkred.jpg are still in assets/ui/menu, unused; menu-bg-spin.jpg is the death card's.
 // node: the live backdrop (background, doorway, figures, logo). It is built once and moved into each
 // re-rendered menu so clicking buttons never reloads or restarts it.
 const menuBackdropState = { startedAt: 0, resizeBound: false, glitchStarted: false, node: null };
@@ -30371,8 +30256,8 @@ function renderMenuBackdrop() {
           <filter id="menuGlitchRed" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.86 0 0 0 0  0.1 0 0 0 0  0.12 0 0 0 0  0 0 0 1 0"/></filter>
           <filter id="menuGlitchCyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.91 0 0 0 0  0.89 0 0 0 0  0.84 0 0 0 0  0 0 0 0.75 0"/></filter>
         </svg>
+        <canvas class="menu-blood"></canvas>
         <div class="menu-stage">
-          <div class="menu-bg-spin"><img class="menu-bg-img" src="${menuBgSrc()}" alt=""></div>
           <div class="menu-door"></div>
           <canvas class="menu-door-dust"></canvas>
           ${renderMenuFigure("jesus")}
@@ -30385,11 +30270,15 @@ function renderMenuBackdrop() {
             <img class="logo-slice" src="assets/ui/menu/menu-logo.webp" alt=""><img class="logo-slice" src="assets/ui/menu/menu-logo.webp" alt=""><img class="logo-slice" src="assets/ui/menu/menu-logo.webp" alt="">
           </div>
         </div>
-        <div class="menu-vignette"></div>
-        <div class="menu-grain"></div>
-        <div class="menu-film"><i></i><i></i><b></b></div>
-        <div class="menu-souls-count"><span></span> <b></b></div>
       </div>`;
+}
+
+// arriving at the main menu (owner, Dec 13 2026): the judgement bell tolls (the story's bell, introBell; not while
+// the story itself is on) and the blood runs fast for its first seconds, then slows to its usual speed (09-menu-blood.js)
+function menuArrival() {
+  menuBloodBoost();
+  if (typeof introState !== "undefined" && introState.phase !== "off") return;
+  playGameSfx("introBell");
 }
 
 function initMenuBackdrop() {
@@ -30397,9 +30286,8 @@ function initMenuBackdrop() {
   const slot = document.querySelector(".menu-backdrop-slot");
   if (slot && menuBackdropState.node) slot.replaceWith(menuBackdropState.node);
   else menuBackdropState.node = document.querySelector(".menu-backdrop");
-  // keep the rotation continuous when the menu re-renders (switching screens)
-  const spinImg = document.querySelector(".menu-bg-img");
-  if (spinImg) spinImg.style.animationDelay = `-${(Date.now() - menuBackdropState.startedAt) % MENU_BG_SPIN_MS}ms`;
+  // the blood pouring from the top (09-menu-blood.js) carries on where it was
+  startMenuBlood();
   // CSS animations restart when the backdrop is moved into the new menu, so resume them where they were
   const crown = document.querySelector(".menu-fig .fig-crown-shimmer");
   if (crown) crown.style.animationDelay = `-${(Date.now() - menuBackdropState.startedAt) % 7500}ms`;
@@ -30428,18 +30316,6 @@ function layoutMenuBackdrop() {
   const ox = (vw - MENU_ART_W * s) / 2;
   const oy = (vh - MENU_ART_H * s) / 2;
   stage.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
-  // smallest zoom that keeps the visible screen covered at every angle of the spin
-  const x0 = Math.max(0, -ox / s);
-  const y0 = Math.max(0, -oy / s);
-  const x1 = Math.min(MENU_ART_W, (vw - ox) / s);
-  const y1 = Math.min(MENU_ART_H, (vh - oy) / s);
-  let far = 0;
-  for (const x of [x0, x1]) {
-    for (const y of [y0, y1]) far = Math.max(far, Math.hypot(x - MENU_BG_PIVOT.x, y - MENU_BG_PIVOT.y));
-  }
-  const zoom = Math.max(1, (far + 2) / MENU_BG_COVER);
-  const spin = stage.querySelector(".menu-bg-spin");
-  if (spin) spin.style.transform = `scale(${zoom.toFixed(4)})`;
   // centre the menu buttons on the anchor point, then fit the dark doorway around them
   const panel = document.querySelector(".main-menu-panel");
   const menu = document.querySelector(".main-menu");
@@ -30755,17 +30631,23 @@ function drawCloth(rig, t) {
 //    shows it at once too. The timings follow Settings > Gameplay > Animation speed (gameMs, SPEED_SCALED_ANIMATIONS).
 // 2. The worst guess of the round (the one the 10% penalty falls on, the player's too) is shown in a dull dried-blood
 //    colour, unlike the faint colour of a number being typed.
-// 3. SIN won from a fallen DAMNED (the BOUNTY) flies from its card into your SIN; spending SIN has no animation.
+// 3. SIN you gain flies into your SIN as small balls of the game's red #dc2a2f, deepest in the middle and fading to a
+//    faint edge, from where it came from: a fallen DAMNED's card, a SEAL slot, an ARTIFACT, the slot machine, the DEAL
+//    button, a sold slot (owner, Dec 13 2026: not the SIN icon; first only the BOUNTY, then every way); spending SIN
+//    has no animation.
 // 4. A buy you cannot pay: the offering shakes "no" and your SIN flashes.
-// 5. A new run deals the DAMNED onto the table; a new DAMNED taking a fallen one's seat flips the dead card over.
+// 5. A new run deals the DAMNED onto the table. A DAMNED that falls burns away, like the panels after Satan's pact
+//    in the tutorial, and the new DAMNED that takes its seat materializes there (owner, Dec 13 2026: in place of the
+//    dead card turning over).
 // 6. BOSS cards pulse with a red glow (CSS only, styles.css "Table effects").
 
 // owner, Dec 13 2026: what Animation speed x2 gave is now x1 (x2 is twice as fast again); before that the timings were
-// 1200 / 960 / 950 / 1500, and once 600 / 480 / 1900 / 750
+// 1200 / 960 / 950 / 1500, and once 600 / 480 / 1900 / 750. Then 1.5x faster (skar_anim-menu): 600 / 480 / 480 until then,
+// and each number's boom (guess-boom in styles.css) 187 ms, was 280; the TARGET's boom and the hold after it are as they were
 const GUESS_REVEAL_TIMING = {
-  you: 600, // your number's boom, before the first DAMNED
-  each: 480, // between two DAMNED
-  beforeTarget: 480, // the TARGET comes on its own after the last DAMNED, at the same distance as between two DAMNED (owner)
+  you: 400, // your number's boom, before the first DAMNED
+  each: 320, // between two DAMNED
+  beforeTarget: 320, // the TARGET comes on its own after the last DAMNED, at the same distance as between two DAMNED (owner)
   hold: 750 // the TARGET's boom plays out before the round goes on (Skip, READY, ARTIFACTS)
 };
 
@@ -30928,7 +30810,7 @@ function worstGuessKeys() {
   return new Set(shown.filter((entry) => entry.distance === worst).map((entry) => entry.key));
 }
 
-// ---------- SIN from a fallen DAMNED flies into your SIN ----------
+// ---------- SIN you gain flies into your SIN as small red balls, from where it came from ----------
 function sinCoinLayer() {
   let layer = document.querySelector("#sinCoinLayer");
   if (!layer) {
@@ -30939,37 +30821,110 @@ function sinCoinLayer() {
   return layer;
 }
 
-// from each fallen card's BOUNTY to the SIN counter; the counter gives a small knock as each coin lands
-function flySinFromCards(botIds, amount, delay = 0) {
-  if (motionReduced() || !botIds.length || !(amount > 0)) return;
+// Every SIN you gain flies into your SIN as small red balls from where it came from (owner, Dec 13 2026: first the
+// BOUNTY of fallen DAMNED, then every other way too): a DAMNED's BOUNTY from its card's BOUNTY (once its KO is on
+// screen), a SEAL's SIN from its SEAL slot, an ARTIFACT's from its card, the slot machine's from the machine, Satan's
+// Pact from the DEAL button, a sale from the slot or card that was sold; anything else (the MASSACRE, a SEAL no longer
+// owned) from a card that just fell, or else from the middle of the table. watchMoments calls flySinFromSources when
+// the SIN on screen goes up, with the SIN sources on screen (state.playerCreditSources, or what the round's reveal
+// has shown of them); each source entry flies once (sinFlownEntries). Spending SIN has no animation.
+const sinFlownEntries = new WeakSet();
+let sinLastSlotRect = null; // the SEAL slot or ARTIFACT card last sold or used, for a source that is gone from the screen
+
+// a source entry seen without a flight (the first frame of a run, a loaded save): it never flies later
+function noteSinSourcesSeen(entries) {
+  (entries || []).forEach((entry) => { if (entry && typeof entry === "object") sinFlownEntries.add(entry); });
+}
+
+function sinRectCentre(element) {
+  const rect = element?.getBoundingClientRect?.();
+  return rect && rect.width ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : null;
+}
+
+// where one source entry's SIN comes from on screen; "wait" for a BOUNTY whose KO is not on screen yet
+function sinSourcePoint(entry, shownDownIds) {
+  const source = String(entry?.source || "");
+  const bounty = source.match(/^(.*?) (?:boss )?bounty$/);
+  if (bounty) {
+    const bot = state.bots.find((candidate) => candidate.name === bounty[1]);
+    if (bot) {
+      if (!shownDownIds.includes(String(bot.id))) return "wait";
+      const card = document.querySelector(`#app .bot-card[data-bot-id="${CSS.escape(String(bot.id))}"]`);
+      return sinRectCentre(card?.querySelector(".bot-reward") || card);
+    }
+  }
+  if (typeof SLOT_SOURCE !== "undefined" && source === SLOT_SOURCE) return sinRectCentre(document.querySelector("#app .slot-machine .slot-reels") || document.querySelector("#app .slot-machine"));
+  if (typeof SATAN_DEAL_SOURCE !== "undefined" && source === SATAN_DEAL_SOURCE) return sinRectCentre(document.querySelector("#dealButton"));
+  if (source.startsWith("Sold ")) return sinLastSlotRect && performance.now() - sinLastSlotRect.at < 4000 ? sinLastSlotRect.point : null;
+  const sealId = sealIdFromStatSource(source);
+  if (sealId) {
+    const slot = document.querySelector(`#app .passive-slot[data-seal-ids~="${CSS.escape(sealId)}"]`);
+    if (slot) return sinRectCentre(slot.querySelector(".equipped-seal-sigil") || slot);
+  }
+  const artifact = Array.from(document.querySelectorAll("#app .item-card.active[data-artifact-name]")).find((card) => card.dataset.artifactName === source);
+  if (artifact) return sinRectCentre(artifact);
+  if (sinLastSlotRect && performance.now() - sinLastSlotRect.at < 10000 && sinLastSlotRect.name === source) return sinLastSlotRect.point;
+  return null;
+}
+
+// remember the SEAL slot or ARTIFACT card a Sell or Use button belongs to: its SIN may come once it is gone
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  document.addEventListener("pointerdown", (event) => {
+    const button = event.target?.closest?.("#app [data-sell-passive], #app [data-sell-active], #app [data-use-active]");
+    const holder = button?.closest(".passive-slot, .item-card");
+    const point = sinRectCentre(holder?.querySelector(".equipped-seal-sigil") || holder);
+    if (point) sinLastSlotRect = { point, at: performance.now(), name: holder.dataset.artifactName || "" };
+  }, true);
+}
+
+// entries: the SIN sources on screen; gain: how much the SIN on screen went up; shownDownIds: the DAMNED shown fallen
+function flySinFromSources(entries, gain, newDowns, shownDownIds, delay = 0) {
+  if (motionReduced() || !(gain > 0)) return;
   const counter = document.querySelector("#app .credit-wrap .stat-value") || document.querySelector("#app .credit-wrap");
-  const to = counter?.getBoundingClientRect();
-  if (!to || !to.width) return;
-  const end = { x: to.left + to.width / 2, y: to.top + to.height / 2 };
-  const sources = botIds
-    .map((id) => {
-      const card = document.querySelector(`#app .bot-card[data-bot-id="${CSS.escape(String(id))}"]`);
-      const rect = (card?.querySelector(".bot-reward") || card)?.getBoundingClientRect();
-      return rect && rect.width ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : null;
-    })
-    .filter(Boolean);
-  if (!sources.length) return;
-  const coins = Math.max(1, Math.min(14, Math.round(amount)));
+  const end = sinRectCentre(counter);
+  if (!end) return;
+  const flights = [];
+  (entries || []).forEach((entry) => {
+    if (!entry || typeof entry !== "object" || sinFlownEntries.has(entry) || !(Number(entry.amount) > 0)) return;
+    const point = sinSourcePoint(entry, shownDownIds);
+    if (point === "wait") return;
+    sinFlownEntries.add(entry);
+    flights.push({ point, amount: Number(entry.amount) });
+  });
+  // a source with no place on screen: a card that just fell, or the middle of the table
+  const fallback = () => {
+    const card = newDowns.length ? document.querySelector(`#app .bot-card[data-bot-id="${CSS.escape(String(newDowns[0]))}"]`) : null;
+    return sinRectCentre(card?.querySelector(".bot-reward") || card) || sinRectCentre(document.querySelector("#app .bot-grid")) || { x: end.x, y: end.y + 160 };
+  };
+  if (!flights.length) flights.push({ point: null, amount: gain });
+  flights.forEach((flight) => { if (!flight.point) flight.point = fallback(); });
+  // one ball per SIN, 14 at most, shared out by the sources' amounts (each source at least one)
+  const total = flights.reduce((sum, flight) => sum + flight.amount, 0);
+  const balls = Math.max(1, Math.min(14, Math.round(gain)));
+  const starts = [];
+  flights.forEach((flight) => {
+    const count = Math.max(1, Math.round((balls * flight.amount) / total));
+    for (let index = 0; index < count; index += 1) starts.push(flight.point);
+  });
+  flySinBalls(starts, end, delay);
+}
+
+// the balls themselves, from each start to the SIN counter; the counter gives a small knock as each one lands
+function flySinBalls(starts, end, delay = 0) {
   const layer = sinCoinLayer();
-  for (let index = 0; index < coins; index += 1) {
-    const from = sources[index % sources.length];
+  starts.forEach((from, index) => {
     const coin = document.createElement("span");
-    coin.className = "sin-coin-fly";
+    coin.className = "sin-orb-fly";
     layer.appendChild(coin);
     const start = { x: from.x + (Math.random() - 0.5) * 18, y: from.y + (Math.random() - 0.5) * 14 };
     const bend = { x: (start.x + end.x) / 2 + (Math.random() - 0.5) * 90, y: Math.min(start.y, end.y) - 70 - Math.random() * 110 };
-    const spin = (Math.random() - 0.5) * 420;
     const frames = [];
     for (let step = 0; step <= 16; step += 1) {
       const t = step / 16, u = 1 - t;
       const x = u * u * start.x + 2 * u * t * bend.x + t * t * end.x;
       const y = u * u * start.y + 2 * u * t * bend.y + t * t * end.y;
-      frames.push({ transform: `translate(${x - 9}px, ${y - 9}px) rotate(${spin * t}deg) scale(${1.25 - 0.45 * t})`, opacity: t > 0.94 ? 0.5 : 1 });
+      // a ball of 12px (6 is its middle), a little smaller as it lands
+      frames.push({ transform: `translate(${x - 6}px, ${y - 6}px) scale(${(1.15 - 0.35 * t).toFixed(3)})`, opacity: t > 0.94 ? 0.5 : 1 });
     }
     const flight = coin.animate(frames, {
       duration: gameMs(560 + Math.random() * 160),
@@ -30983,7 +30938,7 @@ function flySinFromCards(botIds, amount, delay = 0) {
       live?.animate?.([{ transform: "scale(1)" }, { transform: "scale(1.22)" }, { transform: "scale(1)" }], { duration: gameMs(200), easing: "ease-out" });
     };
     flight.finished.then(land, land);
-  }
+  });
 }
 
 // ---------- a buy you cannot pay ----------
@@ -31009,24 +30964,31 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
   }, true);
 }
 
-// ---------- dealing the table, flipping a seat ----------
+// ---------- dealing the table; a fallen card burns away, a new DAMNED materializes in its seat ----------
 let tableDealPending = false;
 let tableSeats = [];
+// a fallen card burns away, a new DAMNED materializes (see burnFallenCards below)
+const CARD_BURN = { delay: 260, ms: 1500 }; // after the KO's hit, then the burn itself
+const CARD_FORM_MS = 950;
+const burntBotIds = new Set();
+
 
 function requestTableDeal() {
   tableDealPending = true;
   tableSeats = [];
+  burntBotIds.clear();
 }
 
 function tableSeatCards() {
   return Array.from(document.querySelectorAll("#app .bot-grid > .bot-card[data-bot-id]"));
 }
 
-// after every arcade render: deal a new run's table once, flip a fallen card over to its successor, and remember
-// each seat (a fallen card is kept as a copy, it is what turns over)
+// after every arcade render: deal a new run's table once, bring a new DAMNED into a fallen one's seat, and remember
+// who sits where
 function tableFxAfterRender() {
   if (state.mode !== "arcade") {
     tableSeats = [];
+    burntBotIds.clear();
     return;
   }
   const cards = tableSeatCards();
@@ -31044,45 +31006,493 @@ function tableFxAfterRender() {
       });
     }
   } else if (motion && tableSeats.length === cards.length) {
-    let flips = 0;
+    let forms = 0;
     cards.forEach((card, index) => {
       const seat = tableSeats[index];
-      if (!seat || seat.id === card.dataset.botId || !seat.copy) return;
-      playSeatFlip(card, seat.copy, flips * 130);
-      flips += 1;
+      if (!seat || seat.id === card.dataset.botId || !seat.fallen) return;
+      materializeCard(card, forms * 140);
+      forms += 1;
     });
   }
-  tableSeats = cards.map((card) => ({
-    id: card.dataset.botId,
-    copy: card.classList.contains("eliminated") && !card.classList.contains("awaiting-ready") ? card.cloneNode(true) : null
-  }));
+  tableSeats = cards.map((card) => ({ id: card.dataset.botId, fallen: card.classList.contains("eliminated") }));
+  // a burnt DAMNED that has left the table needs no hiding any more
+  if (burntBotIds.size) {
+    const seated = new Set(state.bots.map((bot) => String(bot.id)));
+    burntBotIds.forEach((id) => { if (!seated.has(id)) burntBotIds.delete(id); });
+  }
 }
 
-// the fallen card turns away on its vertical axis and the new DAMNED's card comes round from behind it
-function playSeatFlip(card, copy, delay = 0) {
-  const rect = card.getBoundingClientRect();
-  if (!rect.width || !card.parentElement) return;
-  const half = gameMs(240);
-  copy.setAttribute("data-morph-keep", "");
-  copy.removeAttribute("data-bot-id");
-  copy.classList.add("seat-flip-old");
-  Object.assign(copy.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
-  card.parentElement.appendChild(copy);
-  const out = copy.animate(
-    [{ transform: "perspective(900px) rotateY(0deg)" }, { transform: "perspective(900px) rotateY(90deg)" }],
-    { duration: half, delay: gameMs(delay), easing: "cubic-bezier(0.55, 0, 0.9, 0.5)", fill: "both" }
-  );
-  const done = () => copy.remove();
-  out.finished.then(done, done);
-  card.animate(
-    [
-      { transform: "perspective(900px) rotateY(-90deg)", opacity: 0 },
-      { transform: "perspective(900px) rotateY(-90deg)", opacity: 1, offset: 0.01 },
-      { transform: "perspective(900px) rotateY(0deg)", opacity: 1 }
-    ],
-    { duration: gameMs(300), delay: gameMs(delay) + half, easing: "cubic-bezier(0.1, 0.5, 0.45, 1)", fill: "backwards" }
-  );
+/* A DAMNED that falls burns away (owner, Dec 13 2026, skar_anim-menu): at the KO (watchMoments) its card burns like
+   the panels after Satan's pact in the tutorial (introDrawBurn), the other way round: a ragged glowing edge spreads
+   from a point low on the card, the card blackens just ahead of it and is gone behind it, and the table shows
+   through. The seat then stays empty (the real card is hidden: .card-burnt, from renderBot through cardBurntAway)
+   until a new DAMNED takes it, and that card materializes: it gathers out of a fine grain from its middle outwards,
+   with a white light at the forming edge, bright and soft at first. Both run on a copy of the card outside the
+   render cycle (data-morph-keep) masked by a small canvas every frame, with a second canvas for the fire / light.
+   Nothing under reduced motion: the grey card stays until its seat is taken, as before. */
+function cardBurntAway(bot) {
+  return Boolean(bot && burntBotIds.size && burntBotIds.has(String(bot.id)));
 }
+
+// called by watchMoments with the DAMNED that fell in this frame (beat: where the KO sound sits)
+function burnFallenCards(botIds, beat = 0) {
+  if (state.mode !== "arcade" || motionReduced() || !botIds.length) return;
+  let burning = 0;
+  botIds.forEach((id) => {
+    const key = String(id);
+    const card = document.querySelector(`#app .bot-card[data-bot-id="${CSS.escape(key)}"]`);
+    if (!card || burntBotIds.has(key)) return;
+    const fx = makeCardFx(card, "burn");
+    burntBotIds.add(key);
+    card.classList.add("card-burnt");
+    if (fx) runCardFx(fx, gameMs(beat + CARD_BURN.delay + burning * 120), gameMs(CARD_BURN.ms));
+    burning += 1;
+  });
+  if (burning) {
+    momentSfx("cardBurn", beat + CARD_BURN.delay);
+    // draw the table again once, so the burnt seats get their hover note (.burnt-seat-tip, renderBot)
+    setTimeout(() => { if (state.mode === "arcade") render(); }, 0);
+  }
+}
+
+function materializeCard(card, delay = 0) {
+  const fx = makeCardFx(card, "form");
+  if (!fx) return;
+  const wait = gameMs(delay), duration = gameMs(CARD_FORM_MS);
+  // the real card waits unseen under the copy; it takes over when the copy is done
+  const hide = card.animate?.([{ opacity: 0 }, { opacity: 0 }], { duration: wait + duration + 500, fill: "both" });
+  drawCardFx(fx, 0, performance.now());
+  runCardFx(fx, wait, duration, () => hide?.cancel());
+}
+
+// value noise (as introNoise), with the cell sizes and weights given
+function cardFxNoise(width, height, octaves) {
+  let seed = 1 + Math.floor(Math.random() * 2147483000);
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const field = new Float32Array(width * height);
+  octaves.forEach(([cell, weight]) => {
+    const gw = Math.ceil(width / cell) + 2;
+    const grid = Array.from({ length: gw * (Math.ceil(height / cell) + 2) }, rand);
+    for (let y = 0; y < height; y += 1) {
+      const gy = y / cell, y0 = Math.floor(gy), fy = gy - y0, sy = fy * fy * (3 - 2 * fy);
+      for (let x = 0; x < width; x += 1) {
+        const gx = x / cell, x0 = Math.floor(gx), fx = gx - x0, sx = fx * fx * (3 - 2 * fx);
+        const a = grid[y0 * gw + x0], b = grid[y0 * gw + x0 + 1], c = grid[(y0 + 1) * gw + x0], d = grid[(y0 + 1) * gw + x0 + 1];
+        field[y * width + x] += weight * (a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy);
+      }
+    }
+  });
+  return field;
+}
+
+// where the card sits, without its own running transforms (the KO's shake and pop would offset the copy)
+function cardLayoutRect(card) {
+  const holder = card.offsetParent;
+  if (!holder || !card.offsetWidth) return card.getBoundingClientRect();
+  const base = holder.getBoundingClientRect();
+  return {
+    left: base.left + holder.clientLeft + card.offsetLeft - holder.scrollLeft,
+    top: base.top + holder.clientTop + card.offsetTop - holder.scrollTop,
+    width: card.offsetWidth,
+    height: card.offsetHeight
+  };
+}
+
+// the copy of the card, the mask that eats or builds it, and the canvas over it for the fire or the light
+function makeCardFx(card, kind) {
+  const rect = cardLayoutRect(card);
+  const parent = card.parentElement;
+  if (!rect.width || !rect.height || !parent) return null;
+  const copy = card.cloneNode(true);
+  copy.removeAttribute("data-bot-id");
+  Array.from(copy.attributes).forEach((attr) => { if (attr.name.startsWith("data-tooltip")) copy.removeAttribute(attr.name); });
+  copy.setAttribute("data-morph-keep", "");
+  copy.setAttribute("aria-hidden", "true");
+  copy.classList.remove("card-burnt", "hit-shake", "hit-big", "hit-mid", "hit-small", "pickable");
+  copy.querySelectorAll(".hit-flash").forEach((node) => node.remove());
+  copy.classList.add("card-fx-copy");
+  const glow = document.createElement("canvas");
+  glow.className = "card-fx-glow";
+  glow.setAttribute("data-morph-keep", "");
+  [copy, glow].forEach((node) => {
+    Object.assign(node.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
+    parent.appendChild(node);
+  });
+  // a fixed box inside a transformed or contained parent is placed from that parent: put it back over the card
+  const placed = cardLayoutRect(copy);
+  const dx = rect.left - placed.left, dy = rect.top - placed.top;
+  if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+    [copy, glow].forEach((node) => Object.assign(node.style, { left: `${rect.left + dx}px`, top: `${rect.top + dy}px` }));
+  }
+  const width = Math.max(4, Math.round(rect.width / 2));
+  const height = Math.max(4, Math.round(rect.height / 2));
+  const mask = document.createElement("canvas");
+  mask.width = glow.width = width;
+  mask.height = glow.height = height;
+  const maskCtx = mask.getContext("2d");
+  const glowCtx = glow.getContext("2d");
+  if (!maskCtx || !glowCtx) {
+    copy.remove();
+    glow.remove();
+    return null;
+  }
+  const field = new Float32Array(width * height);
+  if (kind === "burn") {
+    // as the pact's burn: from a point low on the card, ragged
+    const noise = cardFxNoise(width, height, [[3, 0.18], [8, 0.32], [20, 0.32], [46, 0.18]]);
+    const ox = width * (0.3 + Math.random() * 0.4), oy = height * (0.62 + Math.random() * 0.3);
+    const far = Math.max(Math.hypot(ox, oy), Math.hypot(width - ox, oy), Math.hypot(ox, height - oy), Math.hypot(width - ox, height - oy));
+    for (let i = 0; i < field.length; i += 1) field[i] = 0.6 * (Math.hypot((i % width) - ox, Math.floor(i / width) - oy) / far) + 0.4 * noise[i];
+  } else {
+    // a fine grain, gathering from the middle outwards
+    const noise = cardFxNoise(width, height, [[2, 0.45], [5, 0.35], [14, 0.2]]);
+    const cx = width / 2, cy = height / 2, far = Math.hypot(cx, cy);
+    for (let i = 0; i < field.length; i += 1) field[i] = 0.3 * (Math.hypot((i % width) - cx, Math.floor(i / width) - cy) / far) + 0.7 * noise[i];
+  }
+  return { kind, copy, glow, mask, maskCtx, glowCtx, maskImage: maskCtx.createImageData(width, height), glowImage: glowCtx.createImageData(width, height), field };
+}
+
+function drawCardFx(fx, progress, now) {
+  const { field } = fx;
+  const m = fx.maskImage.data;
+  const g = fx.glowImage.data;
+  if (fx.kind === "burn") {
+    // u: <0 burnt away, 0..0.22 the hottest rim (the table shows through it), ..1 the glowing edge, then the card
+    // blackening just ahead of it (CHAR wide), then the card as it was
+    const band = 0.03, CHAR = 1.6;
+    const front = -band + Math.pow(progress, 1.2) * (1.06 + band * 2);
+    const flicker = 0.85 + 0.15 * Math.sin(now / 37);
+    for (let i = 0; i < field.length; i += 1) {
+      const u = (field[i] - front) / band;
+      const p = i * 4;
+      let keep = 255, r = 0, gr = 0, b = 0, a = 0;
+      if (u < 0) keep = 0;
+      else if (u < 0.22) {
+        const k = u / 0.22;
+        keep = 255 * k;
+        r = 255; gr = 236 - 70 * k; b = 170 - 120 * k; a = 0.55 + 0.45 * k;
+      } else if (u < 1) {
+        const k = (u - 0.22) / 0.78;
+        r = 255 - 130 * k; gr = 166 - 150 * k; b = 50 - 45 * k; a = 1;
+      } else if (u < 1 + CHAR) {
+        const k = (u - 1) / CHAR;
+        r = 125 * (1 - k) + 10 * k; gr = 16 * (1 - k) + 5 * k; b = 5 * (1 - k) + 3 * k; a = 0.95 * Math.pow(1 - k, 1.4);
+      }
+      m[p + 3] = keep;
+      g[p] = r * flicker;
+      g[p + 1] = gr * flicker;
+      g[p + 2] = b;
+      g[p + 3] = 255 * a;
+    }
+  } else {
+    // u: <0 formed, 0..1 forming (half there, lit white; owner, Dec 13 2026: white, not red), >1 not there yet
+    const band = 0.09;
+    const eased = 1 - Math.pow(1 - progress, 1.5);
+    const front = -band + eased * (1 + band * 2.2);
+    for (let i = 0; i < field.length; i += 1) {
+      const u = (field[i] - front) / band;
+      const p = i * 4;
+      let keep = 0, a = 0, k = 0;
+      if (u < 0) keep = 255;
+      else if (u < 1) {
+        k = 1 - u;
+        keep = 255 * k * 0.8;
+        a = 0.85 * Math.sin(Math.PI * k);
+      }
+      m[p + 3] = keep;
+      g[p] = 255;
+      g[p + 1] = 255;
+      g[p + 2] = 255;
+      g[p + 3] = 255 * a;
+    }
+    // bright and soft at first, settling as it forms
+    fx.copy.style.filter = progress < 1 ? `brightness(${(1 + 0.9 * (1 - eased)).toFixed(3)}) blur(${(2.2 * (1 - eased)).toFixed(2)}px)` : "";
+  }
+  fx.maskCtx.putImageData(fx.maskImage, 0, 0);
+  fx.glowCtx.putImageData(fx.glowImage, 0, 0);
+  const url = `url(${fx.mask.toDataURL()})`;
+  fx.copy.style.webkitMaskImage = url;
+  fx.copy.style.maskImage = url;
+}
+
+// waits, then plays the effect over its duration; ends (copy gone) when done or when a render has removed the copy
+function runCardFx(fx, wait, duration, onEnd) {
+  const begin = performance.now() + wait;
+  const end = () => {
+    fx.copy.remove();
+    fx.glow.remove();
+    if (typeof onEnd === "function") onEnd();
+  };
+  const frame = (now) => {
+    if (!fx.copy.isConnected) {
+      end();
+      return;
+    }
+    if (now >= begin) {
+      const progress = Math.min(1, (now - begin) / Math.max(1, duration));
+      drawCardFx(fx, progress, now);
+      if (progress >= 1) {
+        end();
+        return;
+      }
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+// ---------- Main menu blood (owner's pick, Dec 2026: replaces the spinning background) ----------
+// Taken out on Dec 12 2026 (duf_menu-blood: the light door came in its place) and brought back unchanged on the
+// owner's ask, Dec 13 2026 (skar_anim-menu). Since then each arrival at the main menu (menuArrival, 09-rendering.js)
+// makes it run fast for its first seconds and ease back to its usual speed (MENU_BLOOD_BOOST): the pour comes down
+// in about ten seconds at launch instead of twenty-odd.
+// An all-black menu where flat red blood pours from the top of the screen into a mass with hanging lobes,
+// dark folds and splatter, and thin streams creep slowly straight down from the lobes (no drops, no round
+// tips; one seamless shape). Picked on the "DEARTH — αίμα στο μενού" page: colour "Κόκκινο ΝΤΕΡΘ", mass 0.30, streams 2.0x,
+// speed 0.3x, layout #7; then version D, "Λεπτή λωρίδα": a thin solid band with deeper lobes (top 0.3, lobes 1.25). Drawn on <canvas class="menu-blood"> in the menu backdrop, outside .menu-stage
+// so it hangs from the top of the screen whatever the stage's crop; the figures and logo sit on top of it.
+// Units: the screen is 1600 units wide (height follows the screen). The state lives here, so the pour plays
+// once per launch and the streams carry on between menu screens and runs.
+// top: thickness of the solid band at the very top, lobes: how deep the lobes hang (both x mass)
+const MENU_BLOOD = { color: "#c4161f", mass: 0.3, top: 0.3, lobes: 1.25, streams: 2, speed: 0.3, seed: 7, pourSeconds: 7, width: 1600 };
+const menuBloodState = { sim: null, running: false, last: 0, canvas: null, boostAt: -Infinity };
+// arriving at the main menu: the blood runs at `speed` and eases back to MENU_BLOOD.speed over `seconds` (owner, Dec 13 2026)
+const MENU_BLOOD_BOOST = { speed: 1.6, seconds: 10 };
+
+function menuBloodBoost() {
+  menuBloodState.boostAt = performance.now();
+}
+
+function menuBloodSpeed(now) {
+  const since = (now - menuBloodState.boostAt) / 1000;
+  if (!(since >= 0 && since < MENU_BLOOD_BOOST.seconds)) return MENU_BLOOD.speed;
+  const k = 1 - since / MENU_BLOOD_BOOST.seconds;
+  return MENU_BLOOD.speed + (MENU_BLOOD_BOOST.speed - MENU_BLOOD.speed) * k * k;
+}
+
+function menuBloodRng(a) {
+  return () => {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function menuBloodHash(x) { const s = Math.sin(x * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+function menuBloodNoise(x) {
+  const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f);
+  return menuBloodHash(i) * (1 - u) + menuBloodHash(i + 1) * u;
+}
+
+function menuBloodBuild() {
+  const W = MENU_BLOOD.width;
+  const R = menuBloodRng(MENU_BLOOD.seed);
+  const rr = (a, b) => a + R() * (b - a);
+  const hangs = [];
+  for (let x = -60; x < W + 60; x += rr(105, 220)) hangs.push({ x, w: rr(60, 165), d: rr(25, 175) });
+  const sim = { t: 0, R, hangs, drips: [], specks: [], holes: [], folds: [], s1: rr(0, 50), s2: rr(0, 50) };
+  const n = Math.round(24 * MENU_BLOOD.streams);
+  // staggered starts, so the fronts never move down together: a few right after the pour, the rest over the next minute
+  for (let i = 0; i < n; i++) sim.drips.push(menuBloodNewDrip(sim, R() < 0.3 ? rr(0, 2) : rr(2, 22)));
+  // splatter just outside the edge (red) and holes just inside it (black)
+  for (let c = 0; c < 8; c++) {
+    const cx = rr(0, W), spread = rr(40, 140), cnt = Math.round(rr(18, 55));
+    for (let i = 0; i < cnt; i++) {
+      const dy = (R() ** 1.6) * rr(10, 95);
+      sim.specks.push({ x: cx + (R() - 0.5) * spread * 2, dy, r: rr(0.6, 3.6) * (1 - dy / 140) });
+      if (R() < 0.6) sim.holes.push({ x: cx + (R() - 0.5) * spread * 2, dy: -(R() ** 1.4) * rr(6, 70), r: rr(0.6, 3.4) });
+    }
+  }
+  // folds: tapered dark lines that run with the flow and end in the edge (y kept as a share of the mass depth)
+  for (let i = 0; i < 8; i++) {
+    let x = rr(0, W), f = rr(0.04, 0.45), a = (R() < 0.5 ? 1 : -1) * rr(0.35, 1.1);
+    const pts = [], bend = rr(-0.012, 0.012), wmax = rr(2.2, 5.2), df = rr(0.012, 0.03);
+    while (f < 0.97 && pts.length < 90) { pts.push([x, f]); a += bend; x += Math.sin(a) * 9; f += df * (0.6 + 0.4 * Math.cos(a)); }
+    const count = pts.length;
+    pts.forEach((q, j) => q.push(wmax * Math.sin(Math.PI * (j + 0.5) / count) ** 0.6 + 0.4));
+    sim.folds.push(pts);
+  }
+  sim.R = Math.random; // later streams are free to differ
+  return sim;
+}
+
+function menuBloodNewDrip(sim, wait) {
+  const R = sim.R, rr = (a, b) => a + R() * (b - a);
+  const h = R() < 0.9 ? sim.hangs[Math.floor(R() * sim.hangs.length)] : null;
+  const x = h ? h.x + (R() - 0.5) * h.w * 0.3 : rr(10, MENU_BLOOD.width - 10);
+  const w = rr(3, 10) * (R() < 0.15 ? 1.4 : 1);
+  return { x, w, len: 0, max: 30 + R() ** 1.7 * 640, v: rr(4, 20) * (R() < 0.25 ? 0.5 : 1), ph: rr(0, 50), st: "wait", wait, life: rr(25, 60), kw: 1 };
+}
+
+function menuBloodPour(t) { return 1 - (1 - Math.min(1, t / MENU_BLOOD.pourSeconds)) ** 3; }
+
+// bottom edge of the mass at x (smooth: no jitter, so the edge reads as one clean shape)
+function menuBloodEdge(sim, x) {
+  const t = sim.t;
+  const top = (118 + 34 * menuBloodNoise(x * 0.004 + sim.s1) + 10 * menuBloodNoise(x * 0.021 + sim.s2) + 3 * menuBloodNoise(x * 0.06 + sim.s1)) * MENU_BLOOD.top;
+  const creep = 1 + 0.15 * Math.min(1, t / 90);
+  let lobes = 0;
+  for (const h of sim.hangs) {
+    const u = (x - h.x) / h.w;
+    if (u > -1 && u < 1) lobes += h.d * creep * ((Math.cos(u * Math.PI) * 0.5 + 0.5) ** 1.8);
+  }
+  let e = (top + lobes * MENU_BLOOD.lobes) * MENU_BLOOD.mass + 2 * Math.sin(t * 0.25 + x * 0.008);
+  return e * menuBloodPour(t);
+}
+
+function menuBloodStep(sim, dt) {
+  sim.t += dt;
+  const ready = menuBloodPour(sim.t) > 0.65;
+  for (let i = 0; i < sim.drips.length; i++) {
+    const d = sim.drips[i];
+    if (d.st === "wait") { if (ready && (d.wait -= dt) <= 0) d.st = "run"; continue; }
+    if (d.st === "run") {
+      const v = d.v * (0.55 + 0.6 * menuBloodNoise(sim.t * 0.25 + d.ph)) * (1 - 0.85 * (d.len / d.max) ** 2);
+      d.len += Math.max(0.6, v) * dt;
+      if (d.len >= d.max) d.st = "stay";
+    } else if (d.st === "stay") {
+      if ((d.life -= dt) <= 0) d.st = "thin";
+    } else {
+      // a finished stream thins away and a new one starts somewhere else, so the screen never fills up
+      d.kw -= dt / 10;
+      if (d.kw <= 0.04) sim.drips[i] = menuBloodNewDrip(sim, 2 + Math.random() * 8);
+    }
+  }
+}
+
+// one stream as a closed outline: down the left side from inside the mass, round end, up the right side
+function menuBloodDripOutline(sim, d) {
+  const neck = d.w * 0.5 * d.kw * 3.4;
+  const y0 = Math.min(menuBloodEdge(sim, d.x - neck), menuBloodEdge(sim, d.x), menuBloodEdge(sim, d.x + neck)) - 8;
+  const left = [], right = [];
+  const at = (s) => {
+    const hw = d.w * 0.5 * d.kw * (1 + 2.4 * Math.exp(-s / 20)) * (1 - 0.3 * s / Math.max(d.max, 1));
+    const x = d.x + 2.2 * Math.sin(s * 0.018 + d.ph) * (d.w / 9);
+    left.push([x - hw, y0 + s]);
+    right.push([x + hw, y0 + s]);
+  };
+  for (let s = 0; s < d.len; s += 4) at(s);
+  at(d.len); // the exact front, so it moves smoothly every frame instead of in steps
+  const a = left[left.length - 1], b = right[right.length - 1];
+  const cx = (a[0] + b[0]) / 2, r = (b[0] - a[0]) / 2, tip = [];
+  for (let i = 1; i < 10; i++) { const ang = Math.PI - Math.PI * i / 10; tip.push([cx + Math.cos(ang) * r, a[1] + Math.sin(ang) * r]); }
+  return left.concat(tip, right.reverse());
+}
+
+// a tapered black ribbon for one fold
+function menuBloodFoldOutline(sim, f) {
+  const pts = f.map(([x, share, w]) => [x, share * menuBloodEdge(sim, x), w]);
+  const left = [], right = [];
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[Math.max(0, i - 1)], q = pts[Math.min(pts.length - 1, i + 1)];
+    const dx = q[0] - p[0], dy = q[1] - p[1], len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len, hw = pts[i][2] / 2;
+    left.push([pts[i][0] + nx * hw, pts[i][1] + ny * hw]);
+    right.push([pts[i][0] - nx * hw, pts[i][1] - ny * hw]);
+  }
+  return left.concat(right.reverse());
+}
+
+function menuBloodArea(pts) {
+  let a = 0;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) a += (pts[j][0] - pts[i][0]) * (pts[j][1] + pts[i][1]);
+  return a;
+}
+
+function menuBloodAddShape(path, pts, sign) {
+  if (pts.length < 3) return;
+  if (Math.sign(menuBloodArea(pts)) !== sign) pts.reverse();
+  path.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) path.lineTo(pts[i][0], pts[i][1]);
+  path.closePath();
+}
+
+function menuBloodDraw(canvas, sim) {
+  const cssW = canvas.clientWidth, cssH = canvas.clientHeight;
+  if (!cssW || !cssH) return;
+  const dpr = Math.min(document.body.classList.contains("native-arcade") ? 1.25 : 1.5, window.devicePixelRatio || 1);
+  const cw = Math.round(cssW * dpr), ch = Math.round(cssH * dpr);
+  if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+  const c = canvas.getContext("2d");
+  const W = MENU_BLOOD.width, k = cw / W, H = ch / k, p = menuBloodPour(sim.t);
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.clearRect(0, 0, cw, ch);
+  c.setTransform(k, 0, 0, k, 0, 0);
+  // the mass and every stream go into one path and are filled once, so no seam shows where they meet
+  const mass = [[-10, -10]];
+  for (let x = -10; x <= W + 10; x += 3) mass.push([x, menuBloodEdge(sim, x)]);
+  mass.push([W + 10, -10]);
+  const sign = Math.sign(menuBloodArea(mass)) || 1;
+  const blood = new Path2D();
+  menuBloodAddShape(blood, mass, sign);
+  for (const d of sim.drips) {
+    if (d.st === "wait" || d.len < 1) continue;
+    const outline = menuBloodDripOutline(sim, d);
+    if (outline[0][1] > H) continue;
+    menuBloodAddShape(blood, outline, sign);
+  }
+  c.fillStyle = MENU_BLOOD.color;
+  c.fill(blood, "nonzero");
+  // splatter and holes arrive with the end of the pour
+  if (p > 0.5) {
+    c.globalAlpha = Math.min(1, (p - 0.5) * 3);
+    const specks = new Path2D();
+    for (const s of sim.specks) { const y = menuBloodEdge(sim, s.x) + s.dy; specks.moveTo(s.x + s.r, y); specks.arc(s.x, y, s.r, 0, Math.PI * 2); }
+    c.fill(specks);
+    const holes = new Path2D();
+    for (const s of sim.holes) { const y = menuBloodEdge(sim, s.x) + s.dy; if (y > 2) { holes.moveTo(s.x + s.r, y); holes.arc(s.x, y, s.r, 0, Math.PI * 2); } }
+    c.fillStyle = "#000";
+    c.fill(holes);
+    c.globalAlpha = 1;
+  }
+  // dark folds inside the mass (black on the black outside, so they need no clipping)
+  const folds = new Path2D();
+  for (const f of sim.folds) menuBloodAddShape(folds, menuBloodFoldOutline(sim, f), sign);
+  c.fillStyle = "#000";
+  c.fill(folds, "nonzero");
+}
+
+function menuBloodFrame(now) {
+  const canvas = menuBloodState.canvas;
+  if (!canvas || !canvas.isConnected || document.hidden) {
+    menuBloodState.running = false;
+    return;
+  }
+  const dt = Math.min(0.1, (now - menuBloodState.last) / 1000);
+  menuBloodState.last = now;
+  menuBloodStep(menuBloodState.sim, dt * menuBloodSpeed(now));
+  menuBloodDraw(canvas, menuBloodState.sim);
+  requestAnimationFrame(menuBloodFrame);
+}
+
+// called from initMenuBackdrop every time the menu is shown
+function startMenuBlood() {
+  const canvas = document.querySelector(".menu-blood");
+  if (!canvas) return;
+  menuBloodState.canvas = canvas;
+  if (!menuBloodState.sim) menuBloodState.sim = menuBloodBuild();
+  if (menuReducedMotion()) {
+    // reduced motion: the poured, settled picture, no movement
+    const sim = menuBloodState.sim;
+    while (sim.t < 120) menuBloodStep(sim, 0.25);
+    menuBloodDraw(canvas, sim);
+    if (!menuBloodState.resizeBound) {
+      menuBloodState.resizeBound = true;
+      window.addEventListener("resize", () => { if (canvas.isConnected) menuBloodDraw(canvas, menuBloodState.sim); });
+    }
+    return;
+  }
+  if (menuBloodState.running) return;
+  menuBloodState.running = true;
+  menuBloodState.last = performance.now();
+  requestAnimationFrame(menuBloodFrame);
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && menuBloodState.canvas && menuBloodState.canvas.isConnected) startMenuBlood();
+});
 // ---------- Main menu: the faint door of light (owner's pick, Dec 12 2026) ----------
 // On the menu screens made only of word buttons (.main-menu-actions: main, Play, Arcade, Options, Quit) the dark
 // doorway behind the buttons turns into a faint, blurred door of white light ("Πιο αχνή" on the "DEARTH — το φως
@@ -31091,7 +31501,7 @@ function playSeatFlip(card, copy, delay = 0) {
 // Effects picked on the "DEARTH — εφέ για την αχνή πόρτα" page: candle flicker (as on the page: the owner tried it
 // stronger and went back), fog drifting across the door, lit only while it is in front of it (the dust that floated in the light was taken out
 // again: the owner did not like the bright specks), an opening when the menu first shows (once per launch), a little more
-// light while a button is hovered, film grain and a vignette over the whole menu.
+// light while a button is hovered.
 const MENU_DOOR_LIGHT = { alpha: 0.42, flicker: 0.07, flickerFast: 0.04, dipFrom: 0.86, dipDepth: 2.2, hover: 0.32, introMs: 2600,
   // fog, as picked on the "DEARTH — ομίχλη στο μενού" page: wisps across the door, amount 1.1x, strength 0.7x, speed 0.7x, size 0.8x, blur 0.8x
   fog: 8, fogAlpha: 0.154, fogSpeed: 0.7, fogSize: 0.8, fogBlur: 17.6,
@@ -31101,9 +31511,11 @@ const MENU_DOOR_LIGHT = { alpha: 0.42, flicker: 0.07, flickerFast: 0.04, dipFrom
   souls: 70, soulSpeed: 0.2, soulPull: 1.7, soulSwirl: 0.4, soulSize: 2.4, soulBlur: 2.75, soulBright: 0.45, soulFlicker: 0.55 };
 // switched off (owner, Dec 13 2026, with the red turning background back): every menu screen has the dark doorway
 // and white buttons again, as before Dec 12; the light door's effects (flicker, fog, souls, opening, hover light)
-// only run with it, so they are off too. Grain, vignette and the souls counter stay. true brings the light door back.
+// only run with it, so they are off too, and its frame loop does not run at all. true brings the light door back.
+// The film grain, the vignette, the old film and the "Souls arrived today" counter that were here were taken out
+// (owner, Dec 13 2026, skar_anim-menu), with their Settings > Display switches.
 const MENU_DOOR_LIGHT_ON = false;
-const menuDoorFx = { running: false, last: 0, t: 0, intro: 1, introPlayed: false, hoverK: 0, fog: null, soulsLabel: "", soulsAt: 0, souls: null, soulLayer: null, grainAt: 0, filmAt: 0 };
+const menuDoorFx = { running: false, last: 0, t: 0, intro: 1, introPlayed: false, hoverK: 0, fog: null, souls: null, soulLayer: null };
 
 // its own random numbers, so drawing the menu never moves the game's Math.random (seeded runs, text snapshot)
 let menuDoorSeed = 0x9e3779b9;
@@ -31134,22 +31546,6 @@ function applyMenuDoorMode(panel) {
   }
   if (door && light && menuReducedMotion()) door.style.opacity = String(MENU_DOOR_LIGHT.alpha);
   startMenuDoorFx();
-}
-
-// film grain: one noise tile made once, moved about 24 times a second
-function menuGrainTile() {
-  if (menuDoorFx.grainUrl) return menuDoorFx.grainUrl;
-  const c = document.createElement("canvas");
-  c.width = c.height = 256;
-  const x = c.getContext("2d"), im = x.createImageData(256, 256);
-  for (let i = 0; i < im.data.length; i += 4) {
-    const v = menuDoorRandom() < 0.6 ? 0 : menuDoorRandom() * 255;
-    im.data[i] = im.data[i + 1] = im.data[i + 2] = v;
-    im.data[i + 3] = 255;
-  }
-  x.putImageData(im, 0, 0);
-  menuDoorFx.grainUrl = c.toDataURL();
-  return menuDoorFx.grainUrl;
 }
 
 function menuDoorDraw(door, a, dt) {
@@ -31243,28 +31639,6 @@ function menuDoorSouls(c, k, cw, ch, cx, cy, w, h, dt, light) {
   c.restore();
 }
 
-// "Souls arrived today": people who have died worldwide since the player's midnight, at the UN's rate for the year
-// (World Population Prospects 2024, medium projection), the way live counters estimate it; offline, no data fetched
-const MENU_DEATHS_PER_YEAR = { 2026: 63637314, 2027: 64625684, 2028: 65677933 };
-function menuSoulsToday(now = new Date()) {
-  const y = now.getFullYear();
-  const perYear = MENU_DEATHS_PER_YEAR[y] || MENU_DEATHS_PER_YEAR[2028] * (1 + 0.016 * (y - 2028));
-  const yearSeconds = (new Date(y + 1, 0, 1) - new Date(y, 0, 1)) / 1000;
-  const midnight = new Date(y, now.getMonth(), now.getDate());
-  return Math.floor((now - midnight) / 1000 * perYear / yearSeconds);
-}
-
-function updateMenuSoulsCount(nowMs) {
-  const box = document.querySelector(".menu-souls-count");
-  if (!box) return;
-  if (nowMs && nowMs - menuDoorFx.soulsAt < 200) return;
-  menuDoorFx.soulsAt = nowMs || 0;
-  const label = t("menu.soulsToday");
-  if (label !== menuDoorFx.soulsLabel) { menuDoorFx.soulsLabel = label; box.querySelector("span").textContent = label; }
-  const lang = typeof currentLang === "function" ? currentLang() : "en";
-  box.querySelector("b").textContent = menuSoulsToday().toLocaleString(lang === "zh-Hans" ? "zh-CN" : lang);
-}
-
 function menuDoorFrame(now) {
   const backdrop = document.querySelector(".menu-backdrop");
   if (!backdrop || !backdrop.isConnected || document.hidden) {
@@ -31277,25 +31651,6 @@ function menuDoorFrame(now) {
   f.t += dt;
   const t = f.t;
   const L = MENU_DOOR_LIGHT;
-  // grain moves about 24 times a second
-  updateMenuSoulsCount(now);
-  const grain = backdrop.querySelector(".menu-grain");
-  if (grain && now - f.grainAt > 42) {
-    f.grainAt = now;
-    grain.style.backgroundPosition = `${Math.floor(menuDoorRandom() * 256)}px ${Math.floor(menuDoorRandom() * 256)}px`;
-  }
-  // old film (Settings > Display > Menu old film, on by default; owner's pick from the "DEARTH — εφέ για το μενού"
-  // page, Dec 13 2026): two scratches jump about 11 times a second and the light flickers (not with reduced flashes)
-  const film = backdrop.querySelector(".menu-film");
-  if (film && document.body.classList.contains("menu-film-on") && now - f.filmAt > 90) {
-    f.filmAt = now;
-    for (const scratch of film.querySelectorAll("i")) {
-      scratch.style.left = `${(5 + menuDoorRandom() * 90).toFixed(1)}%`;
-      scratch.style.opacity = menuDoorRandom() < 0.55 ? (0.3 + menuDoorRandom() * 0.7).toFixed(2) : "0";
-    }
-    const flicker = film.querySelector("b");
-    if (flicker) flicker.style.opacity = document.body.classList.contains("reduce-flashes") ? "0" : (menuDoorRandom() * 0.08).toFixed(3);
-  }
   const door = document.querySelector(".menu-door");
   const panel = document.querySelector(".main-menu-panel");
   if (door && door.classList.contains("door-light")) {
@@ -31327,12 +31682,9 @@ function menuDoorFrame(now) {
   requestAnimationFrame(menuDoorFrame);
 }
 
+// the loop only runs for the light door (with MENU_DOOR_LIGHT_ON false nothing on the menu needs it)
 function startMenuDoorFx() {
-  menuDoorFx.soulsLabel = "";
-  updateMenuSoulsCount(0);
-  const grain = document.querySelector(".menu-grain");
-  if (grain && !grain.style.backgroundImage) grain.style.backgroundImage = `url("${menuGrainTile()}")`;
-  if (menuReducedMotion() || menuDoorFx.running) return;
+  if (!MENU_DOOR_LIGHT_ON || menuReducedMotion() || menuDoorFx.running) return;
   menuDoorFx.running = true;
   menuDoorFx.last = performance.now();
   requestAnimationFrame(menuDoorFrame);
@@ -39606,12 +39958,14 @@ function cursorKindOf(element) {
 // The cross (owner's design, Dec 2026): a white gothic cross. The click point is where its bars cross. Over anything clickable it turns upside down and red
 // in CROSS_CURSOR_TURN_MS and comes back twice as fast. Once it is fully upside down, it comes back by turning
 // on clockwise, all the way round; a turn left unfinished (a short pass over a button, or going back onto one
-// on the way round) turns back the way it came. Grey with a stop mark on locked buttons, an eye where hovering shows info, plain on text
+// on the way round) turns back the way it came. A click (left button held) turns it fully over at once, anywhere. Grey with a stop mark on locked buttons, an eye where hovering shows info, plain on text
 // fields. Under reduced motion it only changes colour. Mouse only: touch and pens keep the system cursors.
 // The quill and the ink arrow are pictures (assets/ui/cursor/, clicking with their tip): over anything clickable
 // their red picture fades in over PICTURE_CURSOR_FADE_MS and out twice as fast; the eye, the locked one and
 // the writing nib on text simply take their place.
 const CROSS_CURSOR_TURN_MS = 540; // 3x the first 180 ms on the owner's ask; back in half that
+// while the mouse button is held the cross is fully upside down and red (owner, Dec 13 2026), getting there this fast
+const CROSS_CURSOR_PRESS_MS = 110;
 const CROSS_CURSOR_SCALE = 0.2935; // the drawing is 102.2 units tall: 30 px on screen
 const CROSS_CURSOR_COLORS = { white: [255, 255, 255], red: [220, 42, 47], grey: [141, 135, 124] };
 const PICTURE_CURSOR_FADE_MS = 260; // a bit gradual on the owner's ask, instead of an instant swap
@@ -39717,6 +40071,7 @@ function installGameCursor() {
   let under = null;
   let turn = 0; // 0 upright / white .. 1 upside down / red
   let fullTurn = false; // the cross reached upside down: the way back goes on clockwise (180 to 360 degrees)
+  let pressed = false; // the mouse button is down: the cross turns fully over (the pictures do not)
   let frame = 0;
   let lastTime = 0;
   const style = () => root.dataset.cursor || "cross";
@@ -39746,8 +40101,9 @@ function installGameCursor() {
   const step = (now) => {
     frame = 0;
     const elapsed = lastTime ? Math.min(64, now - lastTime) : 16;
-    const inMs = style() === "cross" ? CROSS_CURSOR_TURN_MS : PICTURE_CURSOR_FADE_MS;
-    const goal = kind === "pointer" ? 1 : 0;
+    const pressing = pressed && style() === "cross";
+    const inMs = style() === "cross" ? (pressing ? CROSS_CURSOR_PRESS_MS : CROSS_CURSOR_TURN_MS) : PICTURE_CURSOR_FADE_MS;
+    const goal = kind === "pointer" || pressing ? 1 : 0;
     if (turn < goal) turn = Math.min(goal, turn + elapsed / inMs);
     else if (turn > goal) turn = Math.max(goal, turn - (2 * elapsed) / inMs);
     if (turn === 1) fullTurn = true;
@@ -39793,6 +40149,24 @@ function installGameCursor() {
     },
     { capture: true, passive: true }
   );
+  // a click turns the cross fully over while the button is held; letting go, it comes back as from a button
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      pressed = true;
+      wake();
+    },
+    { capture: true, passive: true }
+  );
+  const release = () => {
+    if (!pressed) return;
+    pressed = false;
+    wake();
+  };
+  document.addEventListener("pointerup", release, { capture: true, passive: true });
+  document.addEventListener("pointercancel", release, { capture: true, passive: true });
+  window.addEventListener("blur", release);
   // leaving the window
   document.addEventListener("mouseout", (event) => {
     if (!event.relatedTarget) hide();

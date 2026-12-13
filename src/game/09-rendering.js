@@ -102,6 +102,8 @@ function render() {
   const className = `app ${state.mode === "pvp" ? "pvp-app" : ""} ${state.mode === "menu" ? "menu-app" : ""}`;
   const html = state.mode === "menu" ? renderMenuApp() : state.mode === "pvp" ? renderPvpApp() : renderArcadeApp();
   const canPatch = window.dearthDomMorph !== false && state.mode === "arcade" && lastRenderedMode === "arcade" && app.className === className && app.firstElementChild;
+  // arriving at the main menu (the game starts, or a run or PvP is left), not moving between its screens
+  const arrivingAtMenu = state.mode === "menu" && lastRenderedMode !== "menu";
   if (app.className !== className) app.className = className;
   if (canPatch) patchAppHtml(app, html);
   else {
@@ -117,6 +119,7 @@ function render() {
   // the slot machine and the mission line up with the outer DAMNED cards
   if (state.mode === "arcade") syncSlotEdges();
   if (state.mode === "menu") initMenuBackdrop();
+  if (arrivingAtMenu) menuArrival();
   focusGuessInputAfterRender();
   scheduleArcadeRunSave();
 }
@@ -735,36 +738,6 @@ const SETTING_CHOICES = {
     set: (value) => { state.display.cursor = value; },
     text: (value) => t(`settings.cursor.${value}`)
   },
-  // the main menu's turning background (MENU_BG_FILES): Red, Dark red, Dark, Normal (3 was added last, shown second)
-  menuBg: {
-    label: "settings.menuBg",
-    values: () => [0, 3, 1, 2],
-    get: () => clamp(Math.round(Number(state.display.menuBg) || 0), 0, 3),
-    set: (value) => { state.display.menuBg = value; },
-    text: (value) => t(`settings.menuBg.${value}`)
-  },
-  // the menu's vignette, grain and old film (09-menu-door.js), each On / Off
-  menuVignette: {
-    label: "settings.menuVignette",
-    values: () => [1, 0],
-    get: () => (state.display.menuVignette === 0 ? 0 : 1),
-    set: (value) => { state.display.menuVignette = value; },
-    text: (value) => t(`settings.menuVignette.${value}`)
-  },
-  menuGrain: {
-    label: "settings.menuGrain",
-    values: () => [1, 0],
-    get: () => (state.display.menuGrain === 0 ? 0 : 1),
-    set: (value) => { state.display.menuGrain = value; },
-    text: (value) => t(`settings.menuGrain.${value}`)
-  },
-  menuFilm: {
-    label: "settings.menuFilm",
-    values: () => [1, 0],
-    get: () => (state.display.menuFilm === 0 ? 0 : 1),
-    set: (value) => { state.display.menuFilm = value; },
-    text: (value) => t(`settings.menuFilm.${value}`)
-  },
   fullscreen: {
     label: "settings.window",
     values: () => [0, 1],
@@ -878,11 +851,7 @@ function renderSettingsPanel(prefix) {
       settingChoiceRow("textSize"),
       settingChoiceRow("guideText"),
       settingChoiceRow("slotMachine"),
-      settingChoiceRow("cursor"),
-      settingChoiceRow("menuBg"),
-      settingChoiceRow("menuVignette"),
-      settingChoiceRow("menuGrain"),
-      settingChoiceRow("menuFilm")
+      settingChoiceRow("cursor")
     ].join("");
   } else {
     const controls = isNativeArcadeApp()
@@ -2171,10 +2140,13 @@ function readMomentSnapshot() {
     anyCritical: Boolean(round?.criticalHitKeys?.size),
     bosses: state.bots.filter((bot) => bot.isBoss && !bot.eliminated && bot.hp > 0).map((bot) => ({ id: bot.id, name: bot.name, twinOrder: bot.uniqueKey === "pavlos" ? 1 : 0 })),
     finals: Boolean(state.finalBossPhase),
-    downIds: Array.from(document.querySelectorAll(".bot-card.eliminated:not(.awaiting-ready)")).map((card) => card.dataset.botId),
-    downBossIds: Array.from(document.querySelectorAll(".bot-card.boss.eliminated:not(.awaiting-ready)")).map((card) => card.dataset.botId),
+    // [data-bot-id]: the copies a burning or materializing card leaves for a moment (09-table-fx.js) do not count
+    downIds: Array.from(document.querySelectorAll(".bot-card[data-bot-id].eliminated:not(.awaiting-ready)")).map((card) => card.dataset.botId),
+    downBossIds: Array.from(document.querySelectorAll(".bot-card[data-bot-id].boss.eliminated:not(.awaiting-ready)")).map((card) => card.dataset.botId),
     hp: Number(shown.hp) || 0,
     credits: Number(shown.credits) || 0,
+    // where the SIN on screen came from (each entry flies into your SIN once, 09-table-fx.js)
+    creditSources: shown.creditSources || [],
     pentakill: Boolean(round?.pentakillPopup) && !revealing,
     gameOver: Boolean(state.gameOver) && !revealing,
     sealed: shopDisabledBySatan(),
@@ -2189,7 +2161,10 @@ function watchMoments() {
   const hitTier = renderHitTier;
   renderHitTier = 0;
   // first frame of a run (new game, loaded save): just remember what is on screen
-  if (!before || now.round < before.round || now.eliminations < before.eliminations) return;
+  if (!before || now.round < before.round || now.eliminations < before.eliminations) {
+    noteSinSourcesSeen(now.creditSources);
+    return;
+  }
 
   // sounds in the same frame are spaced out: TARGET first, then the hits, the KO, the SIN
   let beat = 0;
@@ -2257,8 +2232,10 @@ function watchMoments() {
   // the shown SOUL reaches 0: the SOUL box turns red (soul-gone) and the bell rings, right then
   if (state.mode === "arcade" && before.hp > 0 && now.hp <= 0) ringDeathBell();
   if (now.credits > before.credits) momentSfx("sinGain", tier || newDowns.length ? beat + 380 : beat);
-  // the BOUNTY of the DAMNED that fell flies into your SIN (09-table-fx.js); other SIN has no flight
-  if (now.credits > before.credits && newDowns.length) flySinFromCards(newDowns, now.credits - before.credits, beat + 120);
+  // the SIN gained flies into your SIN from where it came from (09-table-fx.js): a fallen card, a SEAL, the slot machine...
+  if (now.credits > before.credits) flySinFromSources(now.creditSources, now.credits - before.credits, newDowns, now.downIds, beat + 120);
+  // and their cards burn away (09-table-fx.js)
+  if (newDowns.length) burnFallenCards(newDowns, beat);
 
   if (!before.pentakill && now.pentakill) {
     startMoment("pentakill", "Massacre");
@@ -2861,6 +2838,8 @@ function renderBot(bot, pendingPick) {
   const bossClass = bot.isBoss ? "boss" : "";
   const diffMarkedClass = bot.diffMarkedByPlayer && !isDown ? "diff-marked" : "";
   const downClass = isDown ? (deathAwaitsReady ? "eliminated awaiting-ready" : "eliminated") : "";
+  // its card has burnt away (09-table-fx.js): the seat looks empty until a new DAMNED takes it
+  const burntClass = isDown && cardBurntAway(bot) ? "card-burnt" : "";
   const deathCauseClass = bot.deathCause && isDown ? `death-${bot.deathCause}` : "";
   const faceClass = bot.isBoss ? "boss-face" : "";
   const passiveSummary = botPassiveSummary(bot);
@@ -2942,6 +2921,15 @@ function renderBot(bot, pendingPick) {
     ? `<button class="pick-button" data-pick-bot="${bot.id}" ${pickDisabled ? "disabled" : ""}>${t(isDown || bot.eliminated ? "Down" : identitySwapBlocked ? "BOSS" : shieldBlocked ? "SEAL" : "Pick")}</button>`
     : "";
   const tooltipAttr = passiveDescription ? ` data-tooltip="${escapeAttr(passiveDescription)}"` : "";
+  // its card has burnt away: hovering the empty seat still shows the damage it took in its last round and from what,
+  // as its damage badge did, under its name with the POISON skull in white to its left (owner, Dec 13 2026); the rest
+  // of the burnt card is invisible and not hoverable
+  const burntSeatTip =
+    burntClass && damageTooltip
+      ? `<div class="burnt-seat-tip" data-tooltip-html="${escapeAttr(
+          `<div class="burnt-note-head">${POISON_SKULL_SVG}<span>${descriptionHtml(`${bot.name}: -${botLastDamage} SOUL`)}</span></div>${descriptionHtml(damageTooltip)}`
+        )}"></div>`
+      : "";
   const hit = bot.immortal
     ? hitShakeAttrs(`bot-${bot.id}`, displayDamageTaken, Math.max(100, displayMaxHp || 100), true)
     : hitShakeAttrs(`bot-${bot.id}`, displayHp, safeDisplayMaxHp);
@@ -2952,7 +2940,8 @@ function renderBot(bot, pendingPick) {
     : `<img class="bot-image" src="${escapeAttr(botImagePath(bot))}" alt="" loading="lazy" />`;
 
   return `
-    <article class="bot-card ${pickClass} ${freshClass} ${bossClass} ${diffMarkedClass} ${downClass} ${deathCauseClass} ${hit.className}" data-bot-id="${bot.id}" style="--bot-color: ${bot.color}${hit.style}"${tooltipAttr}>
+    <article class="bot-card ${pickClass} ${freshClass} ${bossClass} ${diffMarkedClass} ${downClass} ${burntClass} ${deathCauseClass} ${hit.className}" data-bot-id="${bot.id}" style="--bot-color: ${bot.color}${hit.style}"${tooltipAttr}>
+      ${burntSeatTip}
       ${hit.flash}
       ${deathBadge}
       ${markBadge}
@@ -3307,7 +3296,7 @@ function renderActiveItem(item, index) {
   const memoryLine =
     item.id === "a18" ? `<div class="artifact-memory-line">Last: ${escapeHtml(lastUsedArtifactName())}</div>` : "";
   return `
-    <article class="item-card active ${itemImage ? "has-item-icon has-artifact-icon" : ""} ${pendingHere ? "artifact-pending" : artifactStateClass(index, actionLocked)}" data-tooltip="${escapeAttr(description)}">
+    <article class="item-card active ${itemImage ? "has-item-icon has-artifact-icon" : ""} ${pendingHere ? "artifact-pending" : artifactStateClass(index, actionLocked)}" data-artifact-name="${escapeAttr(item.name)}" data-tooltip="${escapeAttr(description)}">
       ${itemImage}
       <div class="item-top">
         <div>
@@ -3379,7 +3368,7 @@ function renderPassives() {
     const trinityClass = trinityHost ? `trinity-seal-slot trinity-count-${pieces.length}` : "";
     const summon = trinityHost ? trinitySummonAttrs(pieceIds) : sealSummonAttrs(item.id);
     slots.push(`
-      <article class="passive-slot ${wideClass} ${trinityClass} ${triggeredClass} ${revealClass} ${suppressedClass} ${summon.className}"${summon.style} data-tooltip-html="${escapeAttr(tooltip)}">
+      <article class="passive-slot ${wideClass} ${trinityClass} ${triggeredClass} ${revealClass} ${suppressedClass} ${summon.className}"${summon.style} data-seal-ids="${pieceIds.join(" ")}" data-tooltip-html="${escapeAttr(tooltip)}">
         ${sealImage}
         ${counterBadge}
         <button class="small-button sell-button seal-sell-button" data-sell-passive="${index}" aria-label="Sell ${escapeAttr(displayName)}" ${sellDisabled}>${t("Sell")}</button>
@@ -3628,10 +3617,6 @@ function resetSettings() {
   state.display.guideText = 1;
   state.display.slotMachine = 0;
   state.display.cursor = 0;
-  state.display.menuBg = 0;
-  state.display.menuVignette = 1;
-  state.display.menuGrain = 1;
-  state.display.menuFilm = 1;
   saveSoundSettings();
   applySoundSettings();
   saveDisplaySettings();
@@ -3742,29 +3727,15 @@ function handlePauseAction(action) {
   }
 }
 
-/* ---------- Animated main menu: rotating background + glitching title ---------- */
+/* ---------- Animated main menu: black, blood from the top, doorway, figures + glitching title ---------- */
 // Layout is in artwork pixels (1672x941), scaled like background-size: cover.
 const MENU_ART_W = 1672;
 const MENU_ART_H = 941;
-// the turning background (owner, Dec 13 2026): the old menu-bg-spin.jpg without its Latin phrases, the holes
-// filled from the picture itself, in blood red for good ("Αιμάτινη ανάσα" on the "DEARTH — νέο περιστρεφόμενο
-// φόντο" page, without the breathing), one turn in 600 s (240 s until Dec 10 2026, 480 s on Dec 13 before "a bit slower")
-const MENU_BG_PIVOT = { x: 837, y: 312 }; // centre of the circle behind the title
-const MENU_BG_COVER = 780; // radius around the pivot that the picture fully covers
-const MENU_BG_SPIN_MS = 600000;
-// Settings > Display > Menu background (state.display.menuBg): Red (default), Dark ("Σκοτεινό" on that page: the
-// grey picture darker), Normal (the grey picture, the death card's too) and Dark red (the red one darker, Dec 13 2026)
-const MENU_BG_FILES = ["menu-bg-spin-red.jpg", "menu-bg-spin-dark.jpg", "menu-bg-spin.jpg", "menu-bg-spin-darkred.jpg"];
-function menuBgSrc() {
-  return `assets/ui/menu/${MENU_BG_FILES[clamp(Math.round(Number(state.display.menuBg) || 0), 0, 3)]}`;
-}
-// the backdrop is built once and kept, so a change in Settings swaps the picture in place (the turn goes on)
-function applyMenuBg() {
-  if (typeof document === "undefined") return;
-  const img = document.querySelector(".menu-bg-img");
-  const src = menuBgSrc();
-  if (img && img.getAttribute("src") !== src) img.setAttribute("src", src);
-}
+// no background picture (owner, Dec 13 2026, skar_anim-menu): the turning background (the red menu-bg-spin-red.jpg and
+// the Menu background setting) is gone for now; behind the doorway, the figures and the logo the menu is black, with
+// the blood pouring from the top of the screen (09-menu-blood.js, <canvas class="menu-blood">, under the stage, back on
+// Dec 13 2026). (A dark smoke swirling like a lava lamp, 09-menu-lava.js, was tried over it all that day and taken out.)
+// The pictures menu-bg-spin-red / -dark / -darkred.jpg are still in assets/ui/menu, unused; menu-bg-spin.jpg is the death card's.
 // node: the live backdrop (background, doorway, figures, logo). It is built once and moved into each
 // re-rendered menu so clicking buttons never reloads or restarts it.
 const menuBackdropState = { startedAt: 0, resizeBound: false, glitchStarted: false, node: null };
@@ -3877,8 +3848,8 @@ function renderMenuBackdrop() {
           <filter id="menuGlitchRed" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.86 0 0 0 0  0.1 0 0 0 0  0.12 0 0 0 0  0 0 0 1 0"/></filter>
           <filter id="menuGlitchCyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.91 0 0 0 0  0.89 0 0 0 0  0.84 0 0 0 0  0 0 0 0.75 0"/></filter>
         </svg>
+        <canvas class="menu-blood"></canvas>
         <div class="menu-stage">
-          <div class="menu-bg-spin"><img class="menu-bg-img" src="${menuBgSrc()}" alt=""></div>
           <div class="menu-door"></div>
           <canvas class="menu-door-dust"></canvas>
           ${renderMenuFigure("jesus")}
@@ -3891,11 +3862,15 @@ function renderMenuBackdrop() {
             <img class="logo-slice" src="assets/ui/menu/menu-logo.webp" alt=""><img class="logo-slice" src="assets/ui/menu/menu-logo.webp" alt=""><img class="logo-slice" src="assets/ui/menu/menu-logo.webp" alt="">
           </div>
         </div>
-        <div class="menu-vignette"></div>
-        <div class="menu-grain"></div>
-        <div class="menu-film"><i></i><i></i><b></b></div>
-        <div class="menu-souls-count"><span></span> <b></b></div>
       </div>`;
+}
+
+// arriving at the main menu (owner, Dec 13 2026): the judgement bell tolls (the story's bell, introBell; not while
+// the story itself is on) and the blood runs fast for its first seconds, then slows to its usual speed (09-menu-blood.js)
+function menuArrival() {
+  menuBloodBoost();
+  if (typeof introState !== "undefined" && introState.phase !== "off") return;
+  playGameSfx("introBell");
 }
 
 function initMenuBackdrop() {
@@ -3903,9 +3878,8 @@ function initMenuBackdrop() {
   const slot = document.querySelector(".menu-backdrop-slot");
   if (slot && menuBackdropState.node) slot.replaceWith(menuBackdropState.node);
   else menuBackdropState.node = document.querySelector(".menu-backdrop");
-  // keep the rotation continuous when the menu re-renders (switching screens)
-  const spinImg = document.querySelector(".menu-bg-img");
-  if (spinImg) spinImg.style.animationDelay = `-${(Date.now() - menuBackdropState.startedAt) % MENU_BG_SPIN_MS}ms`;
+  // the blood pouring from the top (09-menu-blood.js) carries on where it was
+  startMenuBlood();
   // CSS animations restart when the backdrop is moved into the new menu, so resume them where they were
   const crown = document.querySelector(".menu-fig .fig-crown-shimmer");
   if (crown) crown.style.animationDelay = `-${(Date.now() - menuBackdropState.startedAt) % 7500}ms`;
@@ -3934,18 +3908,6 @@ function layoutMenuBackdrop() {
   const ox = (vw - MENU_ART_W * s) / 2;
   const oy = (vh - MENU_ART_H * s) / 2;
   stage.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
-  // smallest zoom that keeps the visible screen covered at every angle of the spin
-  const x0 = Math.max(0, -ox / s);
-  const y0 = Math.max(0, -oy / s);
-  const x1 = Math.min(MENU_ART_W, (vw - ox) / s);
-  const y1 = Math.min(MENU_ART_H, (vh - oy) / s);
-  let far = 0;
-  for (const x of [x0, x1]) {
-    for (const y of [y0, y1]) far = Math.max(far, Math.hypot(x - MENU_BG_PIVOT.x, y - MENU_BG_PIVOT.y));
-  }
-  const zoom = Math.max(1, (far + 2) / MENU_BG_COVER);
-  const spin = stage.querySelector(".menu-bg-spin");
-  if (spin) spin.style.transform = `scale(${zoom.toFixed(4)})`;
   // centre the menu buttons on the anchor point, then fit the dark doorway around them
   const panel = document.querySelector(".main-menu-panel");
   const menu = document.querySelector(".main-menu");

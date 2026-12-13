@@ -478,14 +478,6 @@ body.fx-on-numberLine.fx-line-shown #app .console-hint {
   border-radius: 1px;
 }
 
-.fx-burn {
-  background: #000;
-}
-
-.fx-ember {
-  border-radius: 50%;
-}
-
 .fx-wisp {
   width: 34px;
   height: 70px;

@@ -5311,7 +5311,7 @@ body.mobile-arcade .passive-slot.wide-seal-slot .equipped-seal-sigil {
 }
 
 
-/* ---------- Animated main menu (turning red background, fixed doorway, glitching title) ---------- */
+/* ---------- Animated main menu (black, fixed doorway, glitching title; no background picture since Dec 13 2026) ---------- */
 .main-menu,
 body.native-arcade .main-menu {
   background: #000;
@@ -5339,37 +5339,16 @@ body.native-arcade .main-menu {
   position: absolute;
 }
 
-/* 2200px square background centred on the circle behind the title (837, 312); one turn in 600 s
-   (MENU_BG_SPIN_MS); layoutMenuBackdrop zooms it so the screen stays covered at every angle */
-.menu-bg-spin {
-  left: -263px;
-  top: -788px;
-  width: 2200px;
-  height: 2200px;
-  transform-origin: 50% 50%;
-}
-
-.menu-bg-img {
-  display: block;
+/* blood pouring from the top of the screen (09-menu-blood.js); outside .menu-stage, so it hangs from the
+   screen's top edge, and under the stage, so the figures, doorway and logo cover it (back on Dec 13 2026) */
+.menu-blood {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  animation: menuBgSpin 600s linear infinite;
-  transform-origin: 50% 50%;
-  will-change: transform;
+  display: block;
+  pointer-events: none;
 }
-
-@keyframes menuBgSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .menu-bg-img {
-    animation: none;
-  }
-}
-
 
 @property --door-arch {
   syntax: "<length>";
@@ -5377,7 +5356,7 @@ body.native-arcade .main-menu {
   initial-value: 115px;
 }
 
-/* the dark doorway behind the buttons: a soft black arch that stays still while the background turns.
+/* the dark doorway behind the buttons: a soft black arch.
    fitMenuDoor (09-rendering.js) sets its box (art px) and --door-arch to fit the current screen */
 .menu-door {
   left: 727px;
@@ -5405,73 +5384,6 @@ body.native-arcade .main-menu {
   width: 1672px;
   height: 941px;
   pointer-events: none;
-}
-
-/* film grain and a vignette over the whole menu backdrop */
-.menu-vignette,
-.menu-grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.menu-vignette {
-  background: radial-gradient(ellipse at 50% 55%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.55) 100%);
-}
-
-/* "Souls arrived today" in the menu's top left corner (09-menu-door.js) */
-.menu-souls-count {
-  position: absolute;
-  left: 22px;
-  top: 18px;
-  font-family: "Razor Keen", sans-serif;
-  font-size: 15px;
-  letter-spacing: 0.06em;
-  color: rgba(233, 227, 214, 0.38);
-  pointer-events: none;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-#app .menu-backdrop .menu-souls-count b {
-  font-weight: 400;
-  color: rgba(220, 42, 47, 0.7) !important;
-}
-
-.menu-grain {
-  background-size: 256px 256px;
-  mix-blend-mode: screen;
-  opacity: 0.05;
-}
-
-/* Settings > Display: the vignette, the grain and the old film can be switched off (body classes from applyDisplaySettings) */
-body.menu-no-vignette .menu-vignette,
-body.menu-no-grain .menu-grain,
-body:not(.menu-film-on) .menu-film {
-  display: none;
-}
-
-/* old film over the menu: two scratches and a flicker, moved by menuDoorFrame (09-menu-door.js) */
-.menu-film {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.menu-film i {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: rgba(235, 228, 214, 0.22);
-  opacity: 0;
-}
-
-.menu-film b {
-  position: absolute;
-  inset: 0;
-  background: #000;
-  opacity: 0;
 }
 
 /* black words on the light door; red on hover / keys, as everywhere */
@@ -8539,7 +8451,7 @@ body.mobile-arcade #app .moment-sub {
   100% { opacity: 0; transform: translate(var(--ember-drift, 0px), -760px); }
 }
 
-/* top right, matching "Souls arrived today" in the top left (owner, Dec 13 2026; was bottom right in the book font) */
+/* top right (owner, Dec 13 2026; was bottom right in the book font; the "Souls arrived today" counter it matched in the top left is gone) */
 #app .menu-version {
   position: absolute;
   z-index: 3;
@@ -17596,8 +17508,9 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
   display: inline-block;
 }
 
+/* 187 ms: 1.5x faster than the 280 ms it was (owner, Dec 13 2026, with GUESS_REVEAL_TIMING) */
 #app .guess-boom {
-  animation: guess-boom 280ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation: guess-boom 187ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
 
 @keyframes guess-boom {
@@ -17649,7 +17562,9 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
   -webkit-text-fill-color: #7a4446;
 }
 
-/* the BOUNTY of a fallen DAMNED flying into your SIN */
+/* the BOUNTY of a fallen DAMNED flying into your SIN: small red balls in the game's red, deepest in the middle and
+   fading out to a faint edge (owner, Dec 13 2026: not the SIN icon; then less glow; then a fainter edge, redder towards
+   the middle) */
 #sinCoinLayer {
   position: fixed;
   inset: 0;
@@ -17657,23 +17572,66 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
   z-index: 9000;
 }
 
-.sin-coin-fly {
+.sin-orb-fly {
   position: fixed;
   left: 0;
   top: 0;
-  width: 18px;
-  height: 18px;
-  background: var(--sin);
-  -webkit-mask: var(--sin-coin) center / contain no-repeat;
-  mask: var(--sin-coin) center / contain no-repeat;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #e0121b 0%, rgba(220, 42, 47, 0.95) 38%, rgba(220, 42, 47, 0.5) 70%, rgba(220, 42, 47, 0.12) 90%, rgba(220, 42, 47, 0) 100%);
   will-change: transform, opacity;
 }
 
-/* a fallen card turning over to its successor (the copy that turns away) */
-#app .bot-card.seat-flip-old {
+/* a fallen DAMNED's card burns away and the seat stays empty until a new DAMNED materializes in it (09-table-fx.js):
+   the real card is hidden while a copy over it burns or forms, masked by a canvas every frame, with the fire / light
+   drawn on a second canvas over the copy */
+#app .bot-card.card-burnt {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+#app .bot-card.card-burnt * {
+  pointer-events: none !important;
+}
+
+/* its note: the DAMNED's name with the POISON skull in white to its left, then the damage lines */
+.floating-tooltip .burnt-note-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.floating-tooltip .burnt-note-head .poison-skull {
+  flex: none;
+  width: 15px;
+  height: 18px;
+  fill: #fff !important;
+}
+
+/* the empty seat of a burnt card: hovering it shows the damage the DAMNED took in its last round (renderBot) */
+#app .bot-card.card-burnt .burnt-seat-tip {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: auto !important;
+}
+
+#app .bot-card.card-fx-copy {
   position: fixed;
   margin: 0;
   z-index: 4;
+  pointer-events: none;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+#app .card-fx-glow {
+  position: fixed;
+  margin: 0;
+  z-index: 5;
   pointer-events: none;
 }
 

@@ -61,10 +61,6 @@ function loadDisplaySettings() {
       if (Number.isFinite(saved.guideText)) state.display.guideText = clamp(Math.round(saved.guideText), 0, 1);
       if (Number.isFinite(saved.slotMachine)) state.display.slotMachine = clamp(Math.round(saved.slotMachine), 0, 1);
       if (Number.isFinite(saved.cursor)) state.display.cursor = clamp(Math.round(saved.cursor), 0, CURSOR_STYLES.length - 1);
-      if (Number.isFinite(saved.menuBg)) state.display.menuBg = clamp(Math.round(saved.menuBg), 0, 3);
-      for (const key of ["menuVignette", "menuGrain", "menuFilm"]) {
-        if (Number.isFinite(saved[key])) state.display[key] = clamp(Math.round(saved[key]), 0, 1);
-      }
     }
   } catch (error) {}
   applyDisplaySettings();
@@ -86,11 +82,7 @@ function applyDisplaySettings() {
   document.body.classList.toggle("text-large", Boolean(state.display.textSize));
   document.body.classList.toggle("hide-guide-text", state.display.guideText === 0);
   document.body.dataset.animSpeed = String(animSpeed());
-  document.body.classList.toggle("menu-no-vignette", state.display.menuVignette === 0);
-  document.body.classList.toggle("menu-no-grain", state.display.menuGrain === 0);
-  document.body.classList.toggle("menu-film-on", state.display.menuFilm !== 0);
   applyCursorStyle();
-  if (typeof applyMenuBg === "function") applyMenuBg();
 }
 
 // Settings > Display > Cursor: the cross, the old quill or the ink arrow (all drawn by installGameCursor;

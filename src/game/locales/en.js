@@ -1,8 +1,6 @@
 /* English: the source text every other language is translated from (see 00-i18n.js).
    Keys are grouped by screen. Write {name} for a value the code fills in, and keep the same {names} in every language. */
 LOCALES.en = {
-  // ---- Main menu ----
-  "menu.soulsToday": "Souls arrived today",
   // ---- Settings (main menu Options > Settings, Pause > Settings) ----
   "settings.tab.audio": "Audio",
   "settings.tab.display": "Display",
@@ -42,20 +40,6 @@ LOCALES.en = {
   "settings.cursor.1": "Quill",
   "settings.cursor.2": "Ink arrow",
   "settings.cursor.3": "System",
-  "settings.menuBg": "Menu background",
-  "settings.menuBg.0": "Red",
-  "settings.menuBg.1": "Dark",
-  "settings.menuBg.2": "Normal",
-  "settings.menuBg.3": "Dark red",
-  "settings.menuVignette": "Menu vignette",
-  "settings.menuVignette.1": "On",
-  "settings.menuVignette.0": "Off",
-  "settings.menuGrain": "Menu grain",
-  "settings.menuGrain.1": "On",
-  "settings.menuGrain.0": "Off",
-  "settings.menuFilm": "Menu old film",
-  "settings.menuFilm.1": "On",
-  "settings.menuFilm.0": "Off",
   "settings.animSpeed": "Animation speed",
   "settings.animSpeed.value": "x{value}",
   "settings.animSpeedNote": "Speeds up SEAL triggers and the READY reveal.",

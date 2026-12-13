@@ -6,7 +6,7 @@
 // Effects picked on the "DEARTH — εφέ για την αχνή πόρτα" page: candle flicker (as on the page: the owner tried it
 // stronger and went back), fog drifting across the door, lit only while it is in front of it (the dust that floated in the light was taken out
 // again: the owner did not like the bright specks), an opening when the menu first shows (once per launch), a little more
-// light while a button is hovered, film grain and a vignette over the whole menu.
+// light while a button is hovered.
 const MENU_DOOR_LIGHT = { alpha: 0.42, flicker: 0.07, flickerFast: 0.04, dipFrom: 0.86, dipDepth: 2.2, hover: 0.32, introMs: 2600,
   // fog, as picked on the "DEARTH — ομίχλη στο μενού" page: wisps across the door, amount 1.1x, strength 0.7x, speed 0.7x, size 0.8x, blur 0.8x
   fog: 8, fogAlpha: 0.154, fogSpeed: 0.7, fogSize: 0.8, fogBlur: 17.6,
@@ -16,9 +16,11 @@ const MENU_DOOR_LIGHT = { alpha: 0.42, flicker: 0.07, flickerFast: 0.04, dipFrom
   souls: 70, soulSpeed: 0.2, soulPull: 1.7, soulSwirl: 0.4, soulSize: 2.4, soulBlur: 2.75, soulBright: 0.45, soulFlicker: 0.55 };
 // switched off (owner, Dec 13 2026, with the red turning background back): every menu screen has the dark doorway
 // and white buttons again, as before Dec 12; the light door's effects (flicker, fog, souls, opening, hover light)
-// only run with it, so they are off too. Grain, vignette and the souls counter stay. true brings the light door back.
+// only run with it, so they are off too, and its frame loop does not run at all. true brings the light door back.
+// The film grain, the vignette, the old film and the "Souls arrived today" counter that were here were taken out
+// (owner, Dec 13 2026, skar_anim-menu), with their Settings > Display switches.
 const MENU_DOOR_LIGHT_ON = false;
-const menuDoorFx = { running: false, last: 0, t: 0, intro: 1, introPlayed: false, hoverK: 0, fog: null, soulsLabel: "", soulsAt: 0, souls: null, soulLayer: null, grainAt: 0, filmAt: 0 };
+const menuDoorFx = { running: false, last: 0, t: 0, intro: 1, introPlayed: false, hoverK: 0, fog: null, souls: null, soulLayer: null };
 
 // its own random numbers, so drawing the menu never moves the game's Math.random (seeded runs, text snapshot)
 let menuDoorSeed = 0x9e3779b9;
@@ -49,22 +51,6 @@ function applyMenuDoorMode(panel) {
   }
   if (door && light && menuReducedMotion()) door.style.opacity = String(MENU_DOOR_LIGHT.alpha);
   startMenuDoorFx();
-}
-
-// film grain: one noise tile made once, moved about 24 times a second
-function menuGrainTile() {
-  if (menuDoorFx.grainUrl) return menuDoorFx.grainUrl;
-  const c = document.createElement("canvas");
-  c.width = c.height = 256;
-  const x = c.getContext("2d"), im = x.createImageData(256, 256);
-  for (let i = 0; i < im.data.length; i += 4) {
-    const v = menuDoorRandom() < 0.6 ? 0 : menuDoorRandom() * 255;
-    im.data[i] = im.data[i + 1] = im.data[i + 2] = v;
-    im.data[i + 3] = 255;
-  }
-  x.putImageData(im, 0, 0);
-  menuDoorFx.grainUrl = c.toDataURL();
-  return menuDoorFx.grainUrl;
 }
 
 function menuDoorDraw(door, a, dt) {
@@ -158,28 +144,6 @@ function menuDoorSouls(c, k, cw, ch, cx, cy, w, h, dt, light) {
   c.restore();
 }
 
-// "Souls arrived today": people who have died worldwide since the player's midnight, at the UN's rate for the year
-// (World Population Prospects 2024, medium projection), the way live counters estimate it; offline, no data fetched
-const MENU_DEATHS_PER_YEAR = { 2026: 63637314, 2027: 64625684, 2028: 65677933 };
-function menuSoulsToday(now = new Date()) {
-  const y = now.getFullYear();
-  const perYear = MENU_DEATHS_PER_YEAR[y] || MENU_DEATHS_PER_YEAR[2028] * (1 + 0.016 * (y - 2028));
-  const yearSeconds = (new Date(y + 1, 0, 1) - new Date(y, 0, 1)) / 1000;
-  const midnight = new Date(y, now.getMonth(), now.getDate());
-  return Math.floor((now - midnight) / 1000 * perYear / yearSeconds);
-}
-
-function updateMenuSoulsCount(nowMs) {
-  const box = document.querySelector(".menu-souls-count");
-  if (!box) return;
-  if (nowMs && nowMs - menuDoorFx.soulsAt < 200) return;
-  menuDoorFx.soulsAt = nowMs || 0;
-  const label = t("menu.soulsToday");
-  if (label !== menuDoorFx.soulsLabel) { menuDoorFx.soulsLabel = label; box.querySelector("span").textContent = label; }
-  const lang = typeof currentLang === "function" ? currentLang() : "en";
-  box.querySelector("b").textContent = menuSoulsToday().toLocaleString(lang === "zh-Hans" ? "zh-CN" : lang);
-}
-
 function menuDoorFrame(now) {
   const backdrop = document.querySelector(".menu-backdrop");
   if (!backdrop || !backdrop.isConnected || document.hidden) {
@@ -192,25 +156,6 @@ function menuDoorFrame(now) {
   f.t += dt;
   const t = f.t;
   const L = MENU_DOOR_LIGHT;
-  // grain moves about 24 times a second
-  updateMenuSoulsCount(now);
-  const grain = backdrop.querySelector(".menu-grain");
-  if (grain && now - f.grainAt > 42) {
-    f.grainAt = now;
-    grain.style.backgroundPosition = `${Math.floor(menuDoorRandom() * 256)}px ${Math.floor(menuDoorRandom() * 256)}px`;
-  }
-  // old film (Settings > Display > Menu old film, on by default; owner's pick from the "DEARTH — εφέ για το μενού"
-  // page, Dec 13 2026): two scratches jump about 11 times a second and the light flickers (not with reduced flashes)
-  const film = backdrop.querySelector(".menu-film");
-  if (film && document.body.classList.contains("menu-film-on") && now - f.filmAt > 90) {
-    f.filmAt = now;
-    for (const scratch of film.querySelectorAll("i")) {
-      scratch.style.left = `${(5 + menuDoorRandom() * 90).toFixed(1)}%`;
-      scratch.style.opacity = menuDoorRandom() < 0.55 ? (0.3 + menuDoorRandom() * 0.7).toFixed(2) : "0";
-    }
-    const flicker = film.querySelector("b");
-    if (flicker) flicker.style.opacity = document.body.classList.contains("reduce-flashes") ? "0" : (menuDoorRandom() * 0.08).toFixed(3);
-  }
   const door = document.querySelector(".menu-door");
   const panel = document.querySelector(".main-menu-panel");
   if (door && door.classList.contains("door-light")) {
@@ -242,12 +187,9 @@ function menuDoorFrame(now) {
   requestAnimationFrame(menuDoorFrame);
 }
 
+// the loop only runs for the light door (with MENU_DOOR_LIGHT_ON false nothing on the menu needs it)
 function startMenuDoorFx() {
-  menuDoorFx.soulsLabel = "";
-  updateMenuSoulsCount(0);
-  const grain = document.querySelector(".menu-grain");
-  if (grain && !grain.style.backgroundImage) grain.style.backgroundImage = `url("${menuGrainTile()}")`;
-  if (menuReducedMotion() || menuDoorFx.running) return;
+  if (!MENU_DOOR_LIGHT_ON || menuReducedMotion() || menuDoorFx.running) return;
   menuDoorFx.running = true;
   menuDoorFx.last = performance.now();
   requestAnimationFrame(menuDoorFrame);

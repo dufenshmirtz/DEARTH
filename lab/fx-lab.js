@@ -33,8 +33,7 @@
       ["hitStop", "Πάγωμα στο χτύπημα", "Όταν χάνεις πολλή SOUL, η οθόνη παγώνει για μια στιγμή, αστράφτει και τραντάζεται, με κόκκινες άκρες.", true],
       ["soulShard", "Κομμάτι SOUL που σπάει", "Το κομμάτι της μπάρας SOUL που χάθηκε ξεκολλά και πέφτει.", false],
       ["countRoll", "Αριθμοί που μετράνε", "SOUL και SIN μετράνε ως την καινούργια τιμή αντί να αλλάζουν απότομα.", true]]],
-    ["3 · KO, BOUNTY και SIN", "Τώρα η κάρτα γκριζάρει και τα SIN απλώς αλλάζουν αριθμό.", [
-      ["burnKo", "Η κάρτα καίγεται", "Η κάρτα του DAMNED που έπεσε καίγεται από ένα σημείο προς τα έξω, με κόκκινη φλεγόμενη άκρη.", true],
+    ["3 · KO, BOUNTY και SIN", "Τώρα η κάρτα καίγεται, ο νέος DAMNED υλοποιείται στη θέση της και τα SIN πετάνε στο ταμείο σαν κόκκινες μπαλίτσες.", [
       ["soulRise", "Η ψυχή φεύγει", "Μια χλωμή ψυχή σηκώνεται από την κάρτα και σβήνει ψηλά.", false]]],
     ["4 · Devil's Offerings", "", [
       ["buyFly", "Η αγορά πετάει στη θέση της", "Το SEAL ή το ARTIFACT που αγόρασες πετάει από το μαγαζί στη θέση του και προσγειώνεται με ένα δαχτυλίδι φωτός.", true],
@@ -51,7 +50,7 @@
       ["lift", "Κάρτα που σηκώνεται", "Στο hover η κάρτα του DAMNED σηκώνεται λίγο, με σκιά από κάτω.", false]]]
   ];
   // effects that are now part of the game itself (09-table-fx.js): the lab no longer draws them, so they never show twice
-  const IN_GAME = ["Τα SIN πετάνε στο ταμείο", "Δεν φτάνουν τα SIN", "Μοίρασμα καρτών (και η κάρτα που γυρίζει για νέο DAMNED)", "Αύρα BOSS", "Αποκάλυψη μαντεψιών μία μία με μπουμ στο TARGET", "Η χειρότερη μαντεψιά τρέμει"];
+  const IN_GAME = ["Τα SIN πετάνε στο ταμείο", "Δεν φτάνουν τα SIN", "Μοίρασμα καρτών", "Η κάρτα καίγεται (και ο νέος DAMNED υλοποιείται στη θέση της)", "Αύρα BOSS", "Αποκάλυψη μαντεψιών μία μία με μπουμ στο TARGET", "Η χειρότερη μαντεψιά τρέμει"];
   const ALL = GROUPS.flatMap((g) => g[2]);
   const NAMES = Object.fromEntries(ALL.map(([id, n]) => [id, n]));
   const RECOMMENDED = ALL.filter((e) => e[3]).map((e) => e[0]);
@@ -423,31 +422,6 @@
   }
 
   // ---------------------------------------------------------------- 3. KO and SIN
-  function burnCard(el, delay = 0) {
-    setTimeout(() => {
-      const r = rectOf(el);
-      if (!r) return;
-      const ox = rnd(25, 75), oy = rnd(30, 70);
-      const burn = put("fx-burn", r.left, r.top, r.width, r.height);
-      const ember = put("fx-ember", r.left, r.top, r.width, r.height);
-      const R = Math.hypot(r.width, r.height);
-      const start = performance.now(), dur = ms(950);
-      const frame = (now) => {
-        const t = clamp((now - start) / dur, 0, 1), rad = t * R * 1.05;
-        const mask = `radial-gradient(circle at ${ox}% ${oy}%, #000 ${rad}px, transparent ${rad + 2}px)`;
-        burn.style.webkitMaskImage = burn.style.maskImage = mask;
-        burn.style.opacity = String(0.82);
-        ember.style.background = `radial-gradient(circle at ${ox}% ${oy}%, transparent ${Math.max(0, rad - 14)}px, rgba(255,120,40,0.95) ${rad - 3}px, rgba(220,42,47,0.9) ${rad}px, transparent ${rad + 6}px)`;
-        if (t < 1) requestAnimationFrame(frame);
-        else {
-          ember.remove();
-          kill(burn, burn.animate([{ opacity: 0.82 }, { opacity: 0 }], { duration: ms(700), delay: ms(250) }));
-        }
-      };
-      requestAnimationFrame(frame);
-    }, ms(delay));
-  }
-
   function soulRise(el, delay = 0) {
     setTimeout(() => {
       const face = el && ($(".bot-face", el) || el), r = rectOf(face);
@@ -595,7 +569,6 @@
     kos.forEach((id, i) => {
       const el = card(id);
       const d = (has("stagger") ? hitTime : 0) + i * 120;
-      if (has("burnKo")) burnCard(el, d);
       if (has("soulRise")) soulRise(el, d + 200);
     });
     // SIN gained: from the cards that fell (their BOUNTY), else from the middle of the table
@@ -808,7 +781,6 @@
       countText($("#app .health-wrap .health-row strong"), Math.max(0, s.player.hp - 25), s.player.hp, (v) => `${v}/${s.player.maxHp}`, 900);
       countText($("#app .credit-wrap .stat-value"), 0, s.player.credits, (v) => String(v), 900);
     },
-    burnKo: () => { const c = firstCards(); burnCard(c[c.length - 1]); },
     soulRise: () => { const c = firstCards(); soulRise(c[c.length - 1]); },
     sinFly: () => { const c = firstCards()[0]; const r = rectOf(c && ($(".bot-reward", c) || c)); if (r) sinFlyIn(mid(r), 7); },
     buyFly: () => {
