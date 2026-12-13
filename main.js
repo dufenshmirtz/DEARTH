@@ -30854,7 +30854,7 @@ function finishGuessReveal() {
 }
 
 // the heartbeat of each number (yours is 0): the n-th one a semitone higher (files 0..7, the last one repeats); made
-// louder on the owner's ask, twice (more body around 100-600 Hz, pushed into a limiter, tier big +8 dB)
+// louder on the owner's ask, twice (more body around 100-600 Hz, pushed into a limiter), then a notch down: tier big +5 dB
 const REVEAL_HEART_SRCS = Array.from({ length: 8 }, (_, step) => `assets/audio/sfx/reveal-heart-${step}.mp3`);
 const revealHeartElements = [];
 
@@ -30871,7 +30871,7 @@ function revealHeartAudio(step) {
 
 function playRevealHeart(step) {
   const index = clamp(step, 0, REVEAL_HEART_SRCS.length - 1);
-  playClonedOneShot(revealHeartAudio(index), sfxVolume(levelVolume(REVEAL_HEART_SRCS[index], "big", 8)));
+  playClonedOneShot(revealHeartAudio(index), sfxVolume(levelVolume(REVEAL_HEART_SRCS[index], "big", 5)));
 }
 
 // Space or a click on the table (not on a button, the main button has its own Skip) shows everything at once
