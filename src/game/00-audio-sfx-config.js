@@ -144,7 +144,7 @@ const GAME_SFX = {
   introBurn: { srcs: ["assets/audio/intro/intro-burn.mp3"], tier: "accent" },
   menuJesusFlash: { srcs: ["assets/audio/sfx/critical-bell.mp3"], tier: "accent" },
   // the ΝΤΕΡΘ logo glitching in the menu (menuLogoGlitchBurst; the owner's file, Dec 12 2026), a background layer
-  menuGlitch: { srcs: ["assets/audio/sfx/menu-glitch.mp3"], tier: "quiet", trim: -6, pitch: 0.06 }, // half the volume (owner, Dec 13 2026)
+  menuGlitch: { srcs: ["assets/audio/sfx/menu-glitch.mp3"], tier: "quiet", trim: -12, pitch: 0.06 }, // a quarter of the volume (owner, Dec 13 2026: -6, then "even lower")
   // SEAL collection: a SEAL unlocked for good; Satan opening the collection from the menu
   sealUnlock: { srcs: ["assets/audio/sfx/seal-slam.mp3"], tier: "item" },
   // KARMA: gained (a rising rush, a boom and a dark bell; synthesised placeholder), and something unlocked

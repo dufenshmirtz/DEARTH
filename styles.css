@@ -8509,17 +8509,18 @@ body.mobile-arcade #app .moment-sub {
   100% { opacity: 0; transform: translate(var(--ember-drift, 0px), -760px); }
 }
 
+/* top right, matching "Souls arrived today" in the top left (owner, Dec 13 2026; was bottom right in the book font) */
 #app .menu-version {
   position: absolute;
   z-index: 3;
-  right: 18px;
-  bottom: 12px;
-  font-family: var(--font-book) !important;
-  font-style: italic;
-  font-size: 13px !important;
-  letter-spacing: 0.02em;
-  color: rgba(141, 135, 124, 0.85) !important;
+  right: 22px;
+  top: 18px;
+  font-family: "Razor Keen", sans-serif !important;
+  font-size: 15px !important;
+  letter-spacing: 0.06em;
+  color: rgba(233, 227, 214, 0.38) !important;
   pointer-events: none;
+  white-space: nowrap;
 }
 
 /* Records: a framed page centred on the screen, nothing cut off */
