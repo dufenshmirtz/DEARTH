@@ -19990,7 +19990,7 @@ function activePurchaseCost(item) {
 }
 
 function arcadeActionLocked() {
-  return state.mode !== "arcade" || state.gameOver || roundRevealAnimationActive();
+  return state.mode !== "arcade" || state.gameOver || roundRevealAnimationActive() || guessRevealActive();
 }
 
 function itemBuyValue(item) {
@@ -20097,6 +20097,8 @@ function startGame(options = {}) {
   // a restart in the middle of the first-launch story ends the story
   if (!options.intro) introAbort();
   resetRoundRevealAnimation();
+  resetGuessReveal();
+  requestTableDeal();
   resumeSoundtrack();
   pvpClearAutoTimer();
   pvpStopHostPolling();
@@ -21601,8 +21603,10 @@ function submitGuess() {
   round.targetBeforeRevealSeals = round.target !== shownBefore.target ? shownBefore : null;
   state.stage = "active";
   addLog(`Target revealed at ${formatNumber(round.target)}. CRITICAL integer: ${round.criticalInteger}.`);
-  // only the reveal-time Dev SEALS (Dantre, Serafeim) animate now; every other SEAL waits for READY
-  startRoundRevealAnimation(beforeReveal, { onlyIds: DEV_SEALS_AT_REVEAL });
+  // only the reveal-time Dev SEALS (Dantre, Serafeim) animate now; every other SEAL waits for READY.
+  // The guesses are shown one by one first (09-table-fx.js), and those SEALS wait for the TARGET's boom.
+  const startRevealSeals = () => startRoundRevealAnimation(beforeReveal, { onlyIds: DEV_SEALS_AT_REVEAL });
+  if (!startGuessReveal(startRevealSeals)) startRevealSeals();
   render();
 }
 
@@ -21682,6 +21686,11 @@ function readyRound() {
 }
 
 function performMainAction() {
+  // the guesses being shown one by one: Skip shows them all and the TARGET
+  if (guessRevealActive()) {
+    finishGuessReveal();
+    return;
+  }
   if (roundRevealAnimationActive()) {
     finishRoundRevealAnimation();
     return;
@@ -28718,6 +28727,8 @@ function watchMoments() {
   // the shown SOUL reaches 0: the SOUL box turns red (soul-gone) and the bell rings, right then
   if (state.mode === "arcade" && before.hp > 0 && now.hp <= 0) ringDeathBell();
   if (now.credits > before.credits) momentSfx("sinGain", tier || newDowns.length ? beat + 380 : beat);
+  // the BOUNTY of the DAMNED that fell flies into your SIN (09-table-fx.js); other SIN has no flight
+  if (now.credits > before.credits && newDowns.length) flySinFromCards(newDowns, now.credits - before.credits, beat + 120);
 
   if (!before.pentakill && now.pentakill) {
     startMoment("pentakill", "Massacre");
@@ -28899,6 +28910,7 @@ function afterRenderEffects() {
     return;
   }
   syncSealRings();
+  tableFxAfterRender();
   pyrosMarksAfterRender();
   watchSealTrigger();
   watchMoments();
@@ -28985,23 +28997,26 @@ function targetHeldBySealAnimation(round = state.roundState) {
 }
 
 function shownTargetValue(round = state.roundState) {
-  const held = targetHeldBySealAnimation(round);
+  if (guessRevealHidesTarget()) return null;
+  const held = targetHeldBySealAnimation(round) || (guessRevealActive() ? round?.targetBeforeRevealSeals : null);
   return held ? held.target : round?.target ?? null;
 }
 
 function renderTargetPanel() {
   const round = state.roundState;
-  const held = targetHeldBySealAnimation(round);
-  const target = round && round.target !== null ? formatNumber(held ? held.target : round.target) : "?";
+  const held = targetHeldBySealAnimation(round) || (guessRevealActive() ? round?.targetBeforeRevealSeals : null);
+  // while the guesses are shown one by one the TARGET is still "?" (09-table-fx.js)
+  const targetHidden = guessRevealHidesTarget();
+  const target = round && round.target !== null && !targetHidden ? formatNumber(held ? held.target : round.target) : "?";
   const previousTarget = state.previousTarget !== null ? formatNumber(state.previousTarget) : "?";
-  const avg = round && round.tableAverage !== null ? formatNumber(round.tableAverage) : t("average");
+  const avg = round && round.tableAverage !== null && !targetHidden ? formatNumber(round.tableAverage) : t("average");
   const modifier = round ? formatModifier(round.targetModifier) : formatModifier(BASE_TARGET_MODIFIER);
   const offset = round ? (held ? held.offset : round.targetOffset) : 0;
   const calcAverage = `<span class="target-calc-average">${escapeHtml(avg)}</span>`;
   // Third Pentacle of Saturn leaves a fractional offset (32.620000000000005): show one decimal at most
   const offsetText = String(Math.round(Math.abs(offset) * 10) / 10);
   const calculation =
-    round && round.target !== null
+    round && round.target !== null && !targetHidden
       ? `${calcAverage} x ${modifier} ${offset >= 0 ? "+" : "-"} ${offsetText} = ${target}`
       : `${calcAverage} x ${modifier} ${offset >= 0 ? "+" : "-"} ${offsetText}`;
 
@@ -29009,7 +29024,7 @@ function renderTargetPanel() {
   return `
     <section class="target-panel target-combined" aria-label="${t("Target")}">
       <span class="stat-label target-head">${t("Target")}</span>
-      <strong class="target-big">${target}</strong>
+      <strong class="target-big${guessRevealBoomsTarget() ? " target-boom" : ""}">${target}</strong>
       <div class="target-side">
         <div class="target-line target-previous">${t("Previous:")} <strong>${previousTarget}</strong></div>
         <div class="target-line target-modifier">${t("Modifier:")} <strong>${modifier}</strong></div>
@@ -29281,7 +29296,11 @@ function renderBot(bot, pendingPick) {
   // (class "awaiting-ready" keeps it out of the KO watch in readMomentSnapshot until then)
   const deathAwaitsReady = !display && botDeathAwaitsReady(bot);
   const isDown = display ? display.eliminated : bot.eliminated || bot.hp <= 0;
-  const revealed = Number.isFinite(effective)
+  // the guesses shown one by one after GUESS (09-table-fx.js): one still waiting shows "--"
+  const waitingReveal = guessRevealHidesBot(bot);
+  const revealed = waitingReveal
+    ? "--"
+    : Number.isFinite(effective)
     ? formatNumber(effective)
     : state.stage !== "guess"
       ? "--"
@@ -29319,14 +29338,19 @@ function renderBot(bot, pendingPick) {
   // a DAMNED's PYROS-TECH abilities float left of the name row (any other ability is the diamond), not in the personality line
   const typeLabel = bot.isBoss ? (displayedBossStubborn(bot) ? t("Stubborn Boss") : t("Boss")) : normalizeGameText(displayedBotTypes(bot).map((type) => t(type)).join(" / "));
   const passiveDescription = "";
-  const removed = round?.removedBotIds.has(bot.id) ? t("Jammed") : rawNote;
+  const removed = waitingReveal ? t("Guess") : round?.removedBotIds.has(bot.id) ? t("Jammed") : rawNote;
   const isConfirmedCritical = Boolean(round?.criticalHitKeys?.has(`bot-${bot.id}`));
-  const isCriticalGuess = isConfirmedCritical || criticalKeysForDisplay(round).has(`bot-${bot.id}`);
+  const isCriticalGuess = isConfirmedCritical || (!guessRevealHidesTarget() && criticalKeysForDisplay(round).has(`bot-${bot.id}`));
   // before READY only the number turns red; the full CRITICAL look comes once it is decided
   const criticalGuessClass = isConfirmedCritical ? "critical-guess" : isCriticalGuess ? "critical-pending" : "";
   const criticalGuessLabelClass = isConfirmedCritical ? "critical-guess-label" : "";
   const guessCloseness = guessClosenessAttrs(effective, shownTargetValue(round), isCriticalGuess);
-  const guessClass = [criticalGuessClass, guessCloseness.className].filter(Boolean).join(" ");
+  const guessClass = [
+    criticalGuessClass,
+    guessCloseness.className,
+    guessRevealBoomsBot(bot) ? "guess-boom" : "",
+    !isDown && worstGuessKeys().has(`bot-${bot.id}`) ? "guess-worst" : ""
+  ].filter(Boolean).join(" ");
   const botDamageSources = display?.damageSources ?? bot.damageSources;
   const botHealSources = display?.healSources ?? bot.healSources;
   const botSinSources = display?.sinSources ?? bot.sinSources;
@@ -29487,6 +29511,10 @@ function consoleActionState() {
     guideHint = true;
   }
 
+  if (guessRevealActive()) {
+    buttonText = "Skip";
+    disabled = "";
+  }
   return { buttonText, disabled, hint, guideHint, inputDisabled, maxGuess, round };
 }
 
@@ -29499,11 +29527,16 @@ function renderConsole() {
   if (corruption) corruption.shown = true;
   const playerCriticalConfirmed = Boolean(round?.criticalHitKeys?.has("player"));
   const playerCritical = playerCriticalConfirmed || criticalKeysForDisplay(round).has("player");
-  const playerCloseness = guessClosenessAttrs(round?.playerEffectiveGuess, shownTargetValue(round), playerCritical);
+  // while the guesses are shown one by one your own number already wears its colour: white, or as red as it is close
+  const playerCloseness = guessClosenessAttrs(round?.playerEffectiveGuess, guessRevealActive() ? round?.target : shownTargetValue(round), playerCritical);
   // about to CRIT: just the number in red; after READY the line and the button turn red too
   const criticalInputClass = playerCriticalConfirmed ? "critical-guess" : playerCritical ? "critical-pending" : "";
   const inputClass = [
     "guess-input",
+    // the number you are typing stays faint until GUESS places it (then it booms in)
+    state.stage === "guess" ? "guess-typing" : "",
+    guessRevealActive() ? "guess-boom" : "",
+    worstGuessKeys().has("player") ? "guess-worst" : "",
     criticalInputClass,
     playerCloseness.className,
     corruption ? "corrupted-guess" : "",
@@ -30686,6 +30719,280 @@ function drawCloth(rig, t) {
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform1f(s.uT, (t + (rig.name === "satan" ? 17.3 : 0)) * 0.4);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+// ---------- Table effects (owner's picks, Dec 13 2026, from the effects lab and his own ideas) ----------
+// 1. The reveal after GUESS: your number booms in (white, or as red as it is close), then the DAMNED's guesses are
+//    revealed one by one, left to right (a DAMNED already REVEALED keeps its number), and the TARGET booms in last.
+//    The state is already resolved when GUESS is pressed; this only holds back what the screen shows. A click on the
+//    main button (Skip) or Enter shows everything at once; reduced motion shows it at once too.
+// 2. The worst guess of the round (the one the 10% penalty falls on, the player's too) is shown faint and flickering.
+// 3. SIN won from a fallen DAMNED (the BOUNTY) flies from its card into your SIN; spending SIN has no animation.
+// 4. A buy you cannot pay: the offering shakes "no" and your SIN flashes.
+// 5. A new run deals the DAMNED onto the table; a new DAMNED taking a fallen one's seat flips the dead card over.
+// 6. BOSS cards pulse with a red glow (CSS only, styles.css "Table effects").
+
+const GUESS_REVEAL_TIMING = {
+  you: 460, // your number's boom, before the first DAMNED
+  each: 340, // between two DAMNED
+  beforeTarget: 420, // after the last DAMNED, before the TARGET's boom
+  hold: 520 // the TARGET's boom plays out before the round goes on (Skip, READY, ARTIFACTS)
+};
+
+let guessReveal = null;
+
+// only in the real game (the tests and the text snapshot run the game without a page)
+function guessRevealPossible() {
+  return typeof HTMLElement !== "undefined" && state.mode === "arcade" && !motionReduced();
+}
+
+function guessRevealActive() {
+  return Boolean(guessReveal);
+}
+
+// a DAMNED whose number is still waiting for its turn
+function guessRevealHidesBot(bot) {
+  return Boolean(guessReveal && bot && guessReveal.order.includes(bot.id) && !guessReveal.shown.has(bot.id));
+}
+
+function guessRevealBoomsBot(bot) {
+  return Boolean(guessReveal && bot && guessReveal.shown.has(bot.id));
+}
+
+function guessRevealHidesTarget() {
+  return Boolean(guessReveal && !guessReveal.targetShown);
+}
+
+function guessRevealBoomsTarget() {
+  return Boolean(guessReveal && guessReveal.targetShown);
+}
+
+// called by submitGuess once the TARGET is known; onDone runs when the sequence is over (the reveal-time SEAL
+// animation of Dantre and Serafeim waits for it). Returns false when there is no sequence (onDone is not called).
+function startGuessReveal(onDone) {
+  const round = state.roundState;
+  if (!round || !guessRevealPossible()) return false;
+  clearTimeout(guessReveal?.timer);
+  const order = state.bots
+    .filter((bot) => !bot.eliminated && bot.hp > 0 && !bot.revealedByPassive && Number.isFinite(round.botEffectiveGuesses.get(bot.id)))
+    .map((bot) => bot.id);
+  guessReveal = { order, shown: new Set(), targetShown: false, onDone, timer: 0 };
+  guessReveal.timer = setTimeout(advanceGuessReveal, gameMs(GUESS_REVEAL_TIMING.you));
+  return true;
+}
+
+function advanceGuessReveal() {
+  const reveal = guessReveal;
+  if (!reveal) return;
+  const next = reveal.order.find((id) => !reveal.shown.has(id));
+  if (next !== undefined) {
+    reveal.shown.add(next);
+    render();
+    const last = reveal.order.every((id) => reveal.shown.has(id));
+    reveal.timer = setTimeout(advanceGuessReveal, gameMs(last ? GUESS_REVEAL_TIMING.beforeTarget : GUESS_REVEAL_TIMING.each));
+    return;
+  }
+  if (!reveal.targetShown) {
+    // the last boom: the TARGET (its landing sound comes from watchMoments, as the shown TARGET appears)
+    reveal.targetShown = true;
+    render();
+    screenShake(4, 260);
+    reveal.timer = setTimeout(finishGuessReveal, gameMs(GUESS_REVEAL_TIMING.hold));
+    return;
+  }
+  finishGuessReveal();
+}
+
+function finishGuessReveal() {
+  const reveal = guessReveal;
+  if (!reveal) return;
+  clearTimeout(reveal.timer);
+  guessReveal = null;
+  if (typeof reveal.onDone === "function") reveal.onDone();
+  render();
+}
+
+// a new run, or leaving the arcade: no sequence carries over
+function resetGuessReveal() {
+  if (guessReveal) clearTimeout(guessReveal.timer);
+  guessReveal = null;
+}
+
+// ---------- the worst guess: faint, flickering ----------
+// keys "player" / "bot-<id>" of the guesses furthest from the shown TARGET, among the players at the table when the
+// round began (a DAMNED that fell at READY still had the worst guess); nothing while the TARGET is hidden or exact for all
+function worstGuessKeys() {
+  const round = state.roundState;
+  if (state.mode !== "arcade" || !round || !["active", "summary"].includes(state.stage) || guessRevealHidesTarget()) return new Set();
+  const target = shownTargetValue(round);
+  if (!Number.isFinite(target)) return new Set();
+  const atStart = round.aliveIdsAtStart;
+  const entries = [{ key: "player", guess: round.playerEffectiveGuess }];
+  state.bots.forEach((bot) => {
+    const seated = atStart?.has ? atStart.has(bot.id) : !bot.eliminated;
+    if (seated) entries.push({ key: `bot-${bot.id}`, guess: round.botEffectiveGuesses.get(bot.id) });
+  });
+  const shown = entries
+    .filter((entry) => Number.isFinite(entry.guess))
+    .map((entry) => ({ ...entry, distance: Math.ceil(Math.abs(entry.guess - target)) }));
+  const worst = Math.max(0, ...shown.map((entry) => entry.distance));
+  if (worst <= 0 || shown.length < 2) return new Set();
+  return new Set(shown.filter((entry) => entry.distance === worst).map((entry) => entry.key));
+}
+
+// ---------- SIN from a fallen DAMNED flies into your SIN ----------
+function sinCoinLayer() {
+  let layer = document.querySelector("#sinCoinLayer");
+  if (!layer) {
+    layer = document.createElement("div");
+    layer.id = "sinCoinLayer";
+    document.body.appendChild(layer);
+  }
+  return layer;
+}
+
+// from each fallen card's BOUNTY to the SIN counter; the counter gives a small knock as each coin lands
+function flySinFromCards(botIds, amount, delay = 0) {
+  if (motionReduced() || !botIds.length || !(amount > 0)) return;
+  const counter = document.querySelector("#app .credit-wrap .stat-value") || document.querySelector("#app .credit-wrap");
+  const to = counter?.getBoundingClientRect();
+  if (!to || !to.width) return;
+  const end = { x: to.left + to.width / 2, y: to.top + to.height / 2 };
+  const sources = botIds
+    .map((id) => {
+      const card = document.querySelector(`#app .bot-card[data-bot-id="${CSS.escape(String(id))}"]`);
+      const rect = (card?.querySelector(".bot-reward") || card)?.getBoundingClientRect();
+      return rect && rect.width ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : null;
+    })
+    .filter(Boolean);
+  if (!sources.length) return;
+  const coins = Math.max(1, Math.min(14, Math.round(amount)));
+  const layer = sinCoinLayer();
+  for (let index = 0; index < coins; index += 1) {
+    const from = sources[index % sources.length];
+    const coin = document.createElement("span");
+    coin.className = "sin-coin-fly";
+    layer.appendChild(coin);
+    const start = { x: from.x + (Math.random() - 0.5) * 18, y: from.y + (Math.random() - 0.5) * 14 };
+    const bend = { x: (start.x + end.x) / 2 + (Math.random() - 0.5) * 90, y: Math.min(start.y, end.y) - 70 - Math.random() * 110 };
+    const spin = (Math.random() - 0.5) * 420;
+    const frames = [];
+    for (let step = 0; step <= 16; step += 1) {
+      const t = step / 16, u = 1 - t;
+      const x = u * u * start.x + 2 * u * t * bend.x + t * t * end.x;
+      const y = u * u * start.y + 2 * u * t * bend.y + t * t * end.y;
+      frames.push({ transform: `translate(${x - 9}px, ${y - 9}px) rotate(${spin * t}deg) scale(${1.25 - 0.45 * t})`, opacity: t > 0.94 ? 0.5 : 1 });
+    }
+    const flight = coin.animate(frames, {
+      duration: gameMs(560 + Math.random() * 160),
+      delay: gameMs(delay + index * 55),
+      easing: "cubic-bezier(0.45, 0, 0.55, 1)",
+      fill: "both"
+    });
+    const land = () => {
+      coin.remove();
+      const live = document.querySelector("#app .credit-wrap .stat-value");
+      live?.animate?.([{ transform: "scale(1)" }, { transform: "scale(1.22)" }, { transform: "scale(1)" }], { duration: gameMs(200), easing: "ease-out" });
+    };
+    flight.finished.then(land, land);
+  }
+}
+
+// ---------- a buy you cannot pay ----------
+function cantAffordFeedback(event) {
+  if (state.mode !== "arcade" || motionReduced()) return;
+  const card = event.target?.closest?.("#app .item-card");
+  const button = card?.querySelector("[data-buy]");
+  if (!button || !button.disabled) return;
+  const slot = state.shop?.[Number(button.dataset.buy)];
+  if (!slot || slot.sold || !slot.item || arcadeActionLocked() || shopDisabledBySatan()) return;
+  if (canSpendCredits(shopPrice(slot.item))) return;
+  card.animate?.(
+    [0, 1, 2, 3, 4, 5, 6].map((step) => ({ transform: `translateX(${step === 6 ? 0 : (step % 2 ? -1 : 1) * 7 * (1 - step / 6)}px)` })),
+    { duration: 320, easing: "linear" }
+  );
+  const sin = document.querySelector("#app .credit-wrap .stat-value");
+  sin?.animate?.([{ color: "#ff3b40", transform: "scale(1.28)" }, { color: "", transform: "scale(1)" }], { duration: 520, easing: "ease-out" });
+}
+
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  document.addEventListener("pointerdown", (event) => {
+    try { cantAffordFeedback(event); } catch (error) {}
+  }, true);
+}
+
+// ---------- dealing the table, flipping a seat ----------
+let tableDealPending = false;
+let tableSeats = [];
+
+function requestTableDeal() {
+  tableDealPending = true;
+  tableSeats = [];
+}
+
+function tableSeatCards() {
+  return Array.from(document.querySelectorAll("#app .bot-grid > .bot-card[data-bot-id]"));
+}
+
+// after every arcade render: deal a new run's table once, flip a fallen card over to its successor, and remember
+// each seat (a fallen card is kept as a copy, it is what turns over)
+function tableFxAfterRender() {
+  if (state.mode !== "arcade") {
+    tableSeats = [];
+    return;
+  }
+  const cards = tableSeatCards();
+  if (!cards.length) return;
+  const motion = !motionReduced();
+  if (tableDealPending) {
+    tableDealPending = false;
+    if (motion) {
+      cards.forEach((card, index) => {
+        card.animate?.([
+          { transform: `translate(${(index - (cards.length - 1) / 2) * -18}px, -130px) rotate(${(index % 2 ? 1 : -1) * (6 + index * 2)}deg) scale(0.92)`, opacity: 0 },
+          { transform: "translate(0, 6px) rotate(0deg) scale(1.01)", opacity: 1, offset: 0.8 },
+          { transform: "none", opacity: 1 }
+        ], { duration: gameMs(500), delay: gameMs(120 + index * 95), easing: "cubic-bezier(0.25, 0.8, 0.3, 1)", fill: "backwards" });
+      });
+    }
+  } else if (motion && tableSeats.length === cards.length) {
+    let flips = 0;
+    cards.forEach((card, index) => {
+      const seat = tableSeats[index];
+      if (!seat || seat.id === card.dataset.botId || !seat.copy) return;
+      playSeatFlip(card, seat.copy, flips * 130);
+      flips += 1;
+    });
+  }
+  tableSeats = cards.map((card) => ({
+    id: card.dataset.botId,
+    copy: card.classList.contains("eliminated") && !card.classList.contains("awaiting-ready") ? card.cloneNode(true) : null
+  }));
+}
+
+// the fallen card turns away on its vertical axis and the new DAMNED's card comes round from behind it
+function playSeatFlip(card, copy, delay = 0) {
+  const rect = card.getBoundingClientRect();
+  if (!rect.width || !card.parentElement) return;
+  const half = gameMs(240);
+  copy.setAttribute("data-morph-keep", "");
+  copy.removeAttribute("data-bot-id");
+  copy.classList.add("seat-flip-old");
+  Object.assign(copy.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
+  card.parentElement.appendChild(copy);
+  const out = copy.animate(
+    [{ transform: "perspective(900px) rotateY(0deg)" }, { transform: "perspective(900px) rotateY(90deg)" }],
+    { duration: half, delay: gameMs(delay), easing: "cubic-bezier(0.55, 0, 0.9, 0.5)", fill: "both" }
+  );
+  const done = () => copy.remove();
+  out.finished.then(done, done);
+  card.animate(
+    [
+      { transform: "perspective(900px) rotateY(-90deg)", opacity: 0 },
+      { transform: "perspective(900px) rotateY(-90deg)", opacity: 1, offset: 0.01 },
+      { transform: "perspective(900px) rotateY(0deg)", opacity: 1 }
+    ],
+    { duration: gameMs(300), delay: gameMs(delay) + half, easing: "cubic-bezier(0.1, 0.5, 0.45, 1)", fill: "backwards" }
+  );
 }
 // ---------- Main menu: the faint door of light (owner's pick, Dec 12 2026) ----------
 // On the menu screens made only of word buttons (.main-menu-actions: main, Play, Arcade, Options, Quit) the dark
@@ -31890,7 +32197,7 @@ function jesusGuideAfterRender() {
   if (introState.phase === "guide") introGuidePlace();
   if (introState.phase !== "tutorial" || introState.guideRevealDone || introState.guideSkipped) return;
   if (state.mode !== "arcade" || state.round !== 1 || state.stage !== "active" || state.pauseOpen) return;
-  if (!Number.isFinite(state.roundState?.target) || roundRevealAnimationActive()) return;
+  if (!Number.isFinite(state.roundState?.target) || roundRevealAnimationActive() || guessRevealActive()) return;
   introState.guideRevealDone = true;
   introState.phase = "guide-wait";
   introLater(() => {

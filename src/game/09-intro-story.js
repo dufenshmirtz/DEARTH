@@ -943,7 +943,7 @@ function jesusGuideAfterRender() {
   if (introState.phase === "guide") introGuidePlace();
   if (introState.phase !== "tutorial" || introState.guideRevealDone || introState.guideSkipped) return;
   if (state.mode !== "arcade" || state.round !== 1 || state.stage !== "active" || state.pauseOpen) return;
-  if (!Number.isFinite(state.roundState?.target) || roundRevealAnimationActive()) return;
+  if (!Number.isFinite(state.roundState?.target) || roundRevealAnimationActive() || guessRevealActive()) return;
   introState.guideRevealDone = true;
   introState.phase = "guide-wait";
   introLater(() => {

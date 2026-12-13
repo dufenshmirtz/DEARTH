@@ -30,6 +30,7 @@ const SOURCE_FILES = [
   "07-shop-artifacts.js",
   "08-pvp.js",
   "09-rendering.js",
+  "09-table-fx.js",
   "09-menu-door.js",
   "09-intro-story.js",
   "09-collection.js",

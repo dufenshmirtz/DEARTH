@@ -711,7 +711,7 @@ function activePurchaseCost(item) {
 }
 
 function arcadeActionLocked() {
-  return state.mode !== "arcade" || state.gameOver || roundRevealAnimationActive();
+  return state.mode !== "arcade" || state.gameOver || roundRevealAnimationActive() || guessRevealActive();
 }
 
 function itemBuyValue(item) {
@@ -818,6 +818,8 @@ function startGame(options = {}) {
   // a restart in the middle of the first-launch story ends the story
   if (!options.intro) introAbort();
   resetRoundRevealAnimation();
+  resetGuessReveal();
+  requestTableDeal();
   resumeSoundtrack();
   pvpClearAutoTimer();
   pvpStopHostPolling();
@@ -2322,8 +2324,10 @@ function submitGuess() {
   round.targetBeforeRevealSeals = round.target !== shownBefore.target ? shownBefore : null;
   state.stage = "active";
   addLog(`Target revealed at ${formatNumber(round.target)}. CRITICAL integer: ${round.criticalInteger}.`);
-  // only the reveal-time Dev SEALS (Dantre, Serafeim) animate now; every other SEAL waits for READY
-  startRoundRevealAnimation(beforeReveal, { onlyIds: DEV_SEALS_AT_REVEAL });
+  // only the reveal-time Dev SEALS (Dantre, Serafeim) animate now; every other SEAL waits for READY.
+  // The guesses are shown one by one first (09-table-fx.js), and those SEALS wait for the TARGET's boom.
+  const startRevealSeals = () => startRoundRevealAnimation(beforeReveal, { onlyIds: DEV_SEALS_AT_REVEAL });
+  if (!startGuessReveal(startRevealSeals)) startRevealSeals();
   render();
 }
 
@@ -2403,6 +2407,11 @@ function readyRound() {
 }
 
 function performMainAction() {
+  // the guesses being shown one by one: Skip shows them all and the TARGET
+  if (guessRevealActive()) {
+    finishGuessReveal();
+    return;
+  }
   if (roundRevealAnimationActive()) {
     finishRoundRevealAnimation();
     return;

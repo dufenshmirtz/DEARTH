@@ -2257,6 +2257,8 @@ function watchMoments() {
   // the shown SOUL reaches 0: the SOUL box turns red (soul-gone) and the bell rings, right then
   if (state.mode === "arcade" && before.hp > 0 && now.hp <= 0) ringDeathBell();
   if (now.credits > before.credits) momentSfx("sinGain", tier || newDowns.length ? beat + 380 : beat);
+  // the BOUNTY of the DAMNED that fell flies into your SIN (09-table-fx.js); other SIN has no flight
+  if (now.credits > before.credits && newDowns.length) flySinFromCards(newDowns, now.credits - before.credits, beat + 120);
 
   if (!before.pentakill && now.pentakill) {
     startMoment("pentakill", "Massacre");
@@ -2438,6 +2440,7 @@ function afterRenderEffects() {
     return;
   }
   syncSealRings();
+  tableFxAfterRender();
   pyrosMarksAfterRender();
   watchSealTrigger();
   watchMoments();
@@ -2524,23 +2527,26 @@ function targetHeldBySealAnimation(round = state.roundState) {
 }
 
 function shownTargetValue(round = state.roundState) {
-  const held = targetHeldBySealAnimation(round);
+  if (guessRevealHidesTarget()) return null;
+  const held = targetHeldBySealAnimation(round) || (guessRevealActive() ? round?.targetBeforeRevealSeals : null);
   return held ? held.target : round?.target ?? null;
 }
 
 function renderTargetPanel() {
   const round = state.roundState;
-  const held = targetHeldBySealAnimation(round);
-  const target = round && round.target !== null ? formatNumber(held ? held.target : round.target) : "?";
+  const held = targetHeldBySealAnimation(round) || (guessRevealActive() ? round?.targetBeforeRevealSeals : null);
+  // while the guesses are shown one by one the TARGET is still "?" (09-table-fx.js)
+  const targetHidden = guessRevealHidesTarget();
+  const target = round && round.target !== null && !targetHidden ? formatNumber(held ? held.target : round.target) : "?";
   const previousTarget = state.previousTarget !== null ? formatNumber(state.previousTarget) : "?";
-  const avg = round && round.tableAverage !== null ? formatNumber(round.tableAverage) : t("average");
+  const avg = round && round.tableAverage !== null && !targetHidden ? formatNumber(round.tableAverage) : t("average");
   const modifier = round ? formatModifier(round.targetModifier) : formatModifier(BASE_TARGET_MODIFIER);
   const offset = round ? (held ? held.offset : round.targetOffset) : 0;
   const calcAverage = `<span class="target-calc-average">${escapeHtml(avg)}</span>`;
   // Third Pentacle of Saturn leaves a fractional offset (32.620000000000005): show one decimal at most
   const offsetText = String(Math.round(Math.abs(offset) * 10) / 10);
   const calculation =
-    round && round.target !== null
+    round && round.target !== null && !targetHidden
       ? `${calcAverage} x ${modifier} ${offset >= 0 ? "+" : "-"} ${offsetText} = ${target}`
       : `${calcAverage} x ${modifier} ${offset >= 0 ? "+" : "-"} ${offsetText}`;
 
@@ -2548,7 +2554,7 @@ function renderTargetPanel() {
   return `
     <section class="target-panel target-combined" aria-label="${t("Target")}">
       <span class="stat-label target-head">${t("Target")}</span>
-      <strong class="target-big">${target}</strong>
+      <strong class="target-big${guessRevealBoomsTarget() ? " target-boom" : ""}">${target}</strong>
       <div class="target-side">
         <div class="target-line target-previous">${t("Previous:")} <strong>${previousTarget}</strong></div>
         <div class="target-line target-modifier">${t("Modifier:")} <strong>${modifier}</strong></div>
@@ -2820,7 +2826,11 @@ function renderBot(bot, pendingPick) {
   // (class "awaiting-ready" keeps it out of the KO watch in readMomentSnapshot until then)
   const deathAwaitsReady = !display && botDeathAwaitsReady(bot);
   const isDown = display ? display.eliminated : bot.eliminated || bot.hp <= 0;
-  const revealed = Number.isFinite(effective)
+  // the guesses shown one by one after GUESS (09-table-fx.js): one still waiting shows "--"
+  const waitingReveal = guessRevealHidesBot(bot);
+  const revealed = waitingReveal
+    ? "--"
+    : Number.isFinite(effective)
     ? formatNumber(effective)
     : state.stage !== "guess"
       ? "--"
@@ -2858,14 +2868,19 @@ function renderBot(bot, pendingPick) {
   // a DAMNED's PYROS-TECH abilities float left of the name row (any other ability is the diamond), not in the personality line
   const typeLabel = bot.isBoss ? (displayedBossStubborn(bot) ? t("Stubborn Boss") : t("Boss")) : normalizeGameText(displayedBotTypes(bot).map((type) => t(type)).join(" / "));
   const passiveDescription = "";
-  const removed = round?.removedBotIds.has(bot.id) ? t("Jammed") : rawNote;
+  const removed = waitingReveal ? t("Guess") : round?.removedBotIds.has(bot.id) ? t("Jammed") : rawNote;
   const isConfirmedCritical = Boolean(round?.criticalHitKeys?.has(`bot-${bot.id}`));
-  const isCriticalGuess = isConfirmedCritical || criticalKeysForDisplay(round).has(`bot-${bot.id}`);
+  const isCriticalGuess = isConfirmedCritical || (!guessRevealHidesTarget() && criticalKeysForDisplay(round).has(`bot-${bot.id}`));
   // before READY only the number turns red; the full CRITICAL look comes once it is decided
   const criticalGuessClass = isConfirmedCritical ? "critical-guess" : isCriticalGuess ? "critical-pending" : "";
   const criticalGuessLabelClass = isConfirmedCritical ? "critical-guess-label" : "";
   const guessCloseness = guessClosenessAttrs(effective, shownTargetValue(round), isCriticalGuess);
-  const guessClass = [criticalGuessClass, guessCloseness.className].filter(Boolean).join(" ");
+  const guessClass = [
+    criticalGuessClass,
+    guessCloseness.className,
+    guessRevealBoomsBot(bot) ? "guess-boom" : "",
+    !isDown && worstGuessKeys().has(`bot-${bot.id}`) ? "guess-worst" : ""
+  ].filter(Boolean).join(" ");
   const botDamageSources = display?.damageSources ?? bot.damageSources;
   const botHealSources = display?.healSources ?? bot.healSources;
   const botSinSources = display?.sinSources ?? bot.sinSources;
@@ -3026,6 +3041,10 @@ function consoleActionState() {
     guideHint = true;
   }
 
+  if (guessRevealActive()) {
+    buttonText = "Skip";
+    disabled = "";
+  }
   return { buttonText, disabled, hint, guideHint, inputDisabled, maxGuess, round };
 }
 
@@ -3038,11 +3057,16 @@ function renderConsole() {
   if (corruption) corruption.shown = true;
   const playerCriticalConfirmed = Boolean(round?.criticalHitKeys?.has("player"));
   const playerCritical = playerCriticalConfirmed || criticalKeysForDisplay(round).has("player");
-  const playerCloseness = guessClosenessAttrs(round?.playerEffectiveGuess, shownTargetValue(round), playerCritical);
+  // while the guesses are shown one by one your own number already wears its colour: white, or as red as it is close
+  const playerCloseness = guessClosenessAttrs(round?.playerEffectiveGuess, guessRevealActive() ? round?.target : shownTargetValue(round), playerCritical);
   // about to CRIT: just the number in red; after READY the line and the button turn red too
   const criticalInputClass = playerCriticalConfirmed ? "critical-guess" : playerCritical ? "critical-pending" : "";
   const inputClass = [
     "guess-input",
+    // the number you are typing stays faint until GUESS places it (then it booms in)
+    state.stage === "guess" ? "guess-typing" : "",
+    guessRevealActive() ? "guess-boom" : "",
+    worstGuessKeys().has("player") ? "guess-worst" : "",
     criticalInputClass,
     playerCloseness.className,
     corruption ? "corrupted-guess" : "",
