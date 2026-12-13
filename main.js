@@ -10676,14 +10676,14 @@ const AUDIO_LOUDNESS = {
   "assets/audio/sfx/menu-glitch.mp3": { m: -14, i: -16.6 },
   "assets/audio/sfx/personality-change.mp3": { m: -21, i: -24.1 },
   "assets/audio/sfx/reroll.mp3": { m: -17.4, i: -20.2 },
-  "assets/audio/sfx/reveal-heart-0.mp3": { m: -14.2, i: -16.7 },
-  "assets/audio/sfx/reveal-heart-1.mp3": { m: -13.8, i: -16.4 },
-  "assets/audio/sfx/reveal-heart-2.mp3": { m: -13.5, i: -16 },
-  "assets/audio/sfx/reveal-heart-3.mp3": { m: -13.2, i: -15.7 },
-  "assets/audio/sfx/reveal-heart-4.mp3": { m: -12.8, i: -15.4 },
-  "assets/audio/sfx/reveal-heart-5.mp3": { m: -12.5, i: -15 },
-  "assets/audio/sfx/reveal-heart-6.mp3": { m: -12.3, i: -14.8 },
-  "assets/audio/sfx/reveal-heart-7.mp3": { m: -12.1, i: -14.7 },
+  "assets/audio/sfx/reveal-heart-0.mp3": { m: -11.2, i: -13.4 },
+  "assets/audio/sfx/reveal-heart-1.mp3": { m: -10.8, i: -13 },
+  "assets/audio/sfx/reveal-heart-2.mp3": { m: -10.7, i: -12.8 },
+  "assets/audio/sfx/reveal-heart-3.mp3": { m: -10.4, i: -12.6 },
+  "assets/audio/sfx/reveal-heart-4.mp3": { m: -10.2, i: -12.3 },
+  "assets/audio/sfx/reveal-heart-5.mp3": { m: -10, i: -12 },
+  "assets/audio/sfx/reveal-heart-6.mp3": { m: -9.8, i: -11.9 },
+  "assets/audio/sfx/reveal-heart-7.mp3": { m: -9.6, i: -11.6 },
   "assets/audio/sfx/seal-charge.mp3": { m: -14.7, i: -17 },
   "assets/audio/sfx/seal-sell-ghost.mp3": { m: -21, i: -23.4 },
   "assets/audio/sfx/seal-slam.mp3": { m: -15.1, i: -19 },
@@ -30853,7 +30853,7 @@ function finishGuessReveal() {
 }
 
 // the heartbeat of each number (yours is 0): the n-th one a semitone higher (files 0..7, the last one repeats); made
-// louder on the owner's ask (the files pushed into a limiter, tier big +5 dB)
+// louder on the owner's ask, twice (more body around 100-600 Hz, pushed into a limiter, tier big +8 dB)
 const REVEAL_HEART_SRCS = Array.from({ length: 8 }, (_, step) => `assets/audio/sfx/reveal-heart-${step}.mp3`);
 const revealHeartElements = [];
 
@@ -30870,7 +30870,7 @@ function revealHeartAudio(step) {
 
 function playRevealHeart(step) {
   const index = clamp(step, 0, REVEAL_HEART_SRCS.length - 1);
-  playClonedOneShot(revealHeartAudio(index), sfxVolume(levelVolume(REVEAL_HEART_SRCS[index], "big", 5)));
+  playClonedOneShot(revealHeartAudio(index), sfxVolume(levelVolume(REVEAL_HEART_SRCS[index], "big", 8)));
 }
 
 // Space or a click on the table (not on a button, the main button has its own Skip) shows everything at once
