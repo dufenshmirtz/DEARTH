@@ -1,8 +1,8 @@
 // ---------- Table effects (owner's picks, Dec 13 2026, from the effects lab and his own ideas) ----------
 // 1. The reveal after GUESS: your number booms in (white, or as red as it is close), then the DAMNED's guesses are
 //    revealed one by one, left to right (a DAMNED already REVEALED keeps its number), and the TARGET booms in last.
-//    Each DAMNED's number comes with a deep heartbeat, a semitone higher each time (reveal-heart-0..7.mp3, picked on the
-//    "DEARTH — ήχοι για την αποκάλυψη" page: "Καρδιά · ένας βαθύς χτύπος", rising); a short silent wait, then the TARGET
+//    Your number and then each DAMNED's come with a deep heartbeat, a semitone higher each time (reveal-heart-0..7.mp3,
+//    picked on the "DEARTH — ήχοι για την αποκάλυψη" page: "Καρδιά · ένας βαθύς χτύπος", rising); a short silent wait, then the TARGET
 //    lands with the GUESS sound made louder (guess-target.mp3, GUESS_REVEAL_SFX_VOLUME); before the TARGET the "?" charges up, then it lands
 //    with a bigger boom. The state is already resolved when GUESS is pressed; this only holds back what the screen
 //    shows. Skip (the main button), Enter, Space or a click on the table shows everything at once; reduced motion
@@ -65,7 +65,9 @@ function startGuessReveal(onDone) {
     .filter((bot) => !bot.eliminated && bot.hp > 0 && !bot.revealedByPassive && Number.isFinite(round.botEffectiveGuesses.get(bot.id)))
     .map((bot) => bot.id);
   guessReveal = { order, shown: new Set(), targetShown: false, onDone, timer: 0 };
-  order.forEach((id, step) => revealHeartAudio(step));
+  for (let step = 0; step <= order.length; step += 1) revealHeartAudio(step);
+  // your own number booms in first, with the first heartbeat
+  playRevealHeart(0);
   guessReveal.timer = setTimeout(advanceGuessReveal, gameMs(GUESS_REVEAL_TIMING.you));
   return true;
 }
@@ -75,7 +77,7 @@ function advanceGuessReveal() {
   if (!reveal) return;
   const next = reveal.order.find((id) => !reveal.shown.has(id));
   if (next !== undefined) {
-    playRevealHeart(reveal.shown.size);
+    playRevealHeart(reveal.shown.size + 1);
     reveal.shown.add(next);
     render();
     const last = reveal.order.every((id) => reveal.shown.has(id));
@@ -104,7 +106,8 @@ function finishGuessReveal() {
   render();
 }
 
-// the heartbeat of each DAMNED's number: the n-th one a semitone higher (files 0..7, the last one repeats)
+// the heartbeat of each number (yours is 0): the n-th one a semitone higher (files 0..7, the last one repeats); made
+// louder on the owner's ask (the files pushed into a limiter, tier big +5 dB)
 const REVEAL_HEART_SRCS = Array.from({ length: 8 }, (_, step) => `assets/audio/sfx/reveal-heart-${step}.mp3`);
 const revealHeartElements = [];
 
@@ -121,7 +124,7 @@ function revealHeartAudio(step) {
 
 function playRevealHeart(step) {
   const index = clamp(step, 0, REVEAL_HEART_SRCS.length - 1);
-  playClonedOneShot(revealHeartAudio(index), sfxVolume(levelVolume(REVEAL_HEART_SRCS[index], "accent")));
+  playClonedOneShot(revealHeartAudio(index), sfxVolume(levelVolume(REVEAL_HEART_SRCS[index], "big", 5)));
 }
 
 // Space or a click on the table (not on a button, the main button has its own Skip) shows everything at once
