@@ -536,3 +536,17 @@ body.fx-on-numberLine.fx-line-shown #app .console-hint {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
   letter-spacing: 0 !important;
 }
+
+#fx-panel .fx-close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  font-size: 18px;
+}
+
+#fx-tab[hidden] {
+  display: none;
+}

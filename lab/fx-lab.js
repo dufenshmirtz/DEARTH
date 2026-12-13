@@ -853,13 +853,15 @@
   const panel = document.createElement("aside");
   panel.id = "fx-panel";
   panel.innerHTML = `
+    <button class="fx-close" data-fx-close title="Κλείσε (F2)">✕</button>
     <h1>Εφέ μέσα στο παιχνίδι</h1>
-    <p class="fx-sub">Παίξε κανονικά με όσα είναι ανοιχτά. Το ▶ παίζει το εφέ τώρα, στην οθόνη που βλέπεις. F2 ανοίγει και κλείνει αυτό το πάνελ. Τα ★ είναι αυτά που θα πρότεινα να μπουν.</p>
+    <p class="fx-sub">Παίξε κανονικά με όσα είναι ανοιχτά. Το ▶ παίζει το εφέ τώρα, στην οθόνη που βλέπεις. Κλείνει με το ✕, με κλικ οπουδήποτε στο παιχνίδι ή με F2 (το F2 φέρνει πίσω και την καρτέλα ΕΦΕ αν την κρύψεις). Τα ★ είναι αυτά που θα πρότεινα να μπουν.</p>
     <div class="fx-bar">
       <button data-fx-all="rec">Μόνο τα ★</button>
       <button data-fx-all="all">Όλα</button>
       <button data-fx-all="none">Κανένα</button>
       <button data-fx-copy>Αντιγραφή επιλογών</button>
+      <button data-fx-hide-tab>Κρύψε και την καρτέλα ΕΦΕ</button>
     </div>
     ${GROUPS.map(([title, moment, items]) => `
       <h2>${title}</h2>${moment ? `<p class="fx-moment">${moment}</p>` : ""}
@@ -882,10 +884,17 @@
     if (!on.has("idlePulse")) resetIdle();
   }
   tab.addEventListener("click", () => panel.classList.toggle("open"));
-  addEventListener("keydown", (e) => { if (e.key === "F2") { e.preventDefault(); panel.classList.toggle("open"); } });
+  // capture phase: F2 works even while a button inside the panel has the focus
+  document.addEventListener("keydown", (e) => { if (e.key === "F2") { e.preventDefault(); tab.hidden = false; panel.classList.toggle("open"); } }, true);
+  // a click anywhere on the game closes the panel (and still reaches the game)
+  document.addEventListener("pointerdown", (e) => {
+    if (panel.classList.contains("open") && !panel.contains(e.target) && e.target !== tab) panel.classList.remove("open");
+  }, true);
   panel.addEventListener("click", (e) => {
     const t = e.target.closest("button");
     if (!t) return;
+    if (t.hasAttribute("data-fx-close")) { panel.classList.remove("open"); return; }
+    if (t.hasAttribute("data-fx-hide-tab")) { tab.hidden = true; panel.classList.remove("open"); note("Η καρτέλα ΕΦΕ κρύφτηκε. Το F2 τη φέρνει πίσω."); return; }
     if (t.dataset.fx) { on.has(t.dataset.fx) ? on.delete(t.dataset.fx) : on.add(t.dataset.fx); sync(); }
     else if (t.dataset.fxDemo) { const f = DEMOS[t.dataset.fxDemo]; if (f) f(); }
     else if (t.dataset.fxAll) {
