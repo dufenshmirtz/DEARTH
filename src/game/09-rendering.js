@@ -3686,10 +3686,10 @@ const MENU_ART_W = 1672;
 const MENU_ART_H = 941;
 // the turning background (owner, Dec 13 2026): the old menu-bg-spin.jpg without its Latin phrases, the holes
 // filled from the picture itself, in blood red for good ("Αιμάτινη ανάσα" on the "DEARTH — νέο περιστρεφόμενο
-// φόντο" page, without the breathing), at half the old speed (240 s a turn until Dec 10 2026)
+// φόντο" page, without the breathing), one turn in 600 s (240 s until Dec 10 2026, 480 s on Dec 13 before "a bit slower")
 const MENU_BG_PIVOT = { x: 837, y: 312 }; // centre of the circle behind the title
 const MENU_BG_COVER = 780; // radius around the pivot that the picture fully covers
-const MENU_BG_SPIN_MS = 480000;
+const MENU_BG_SPIN_MS = 600000;
 // node: the live backdrop (background, doorway, figures, logo). It is built once and moved into each
 // re-rendered menu so clicking buttons never reloads or restarts it.
 const menuBackdropState = { startedAt: 0, resizeBound: false, glitchStarted: false, node: null };
@@ -3887,7 +3887,8 @@ function layoutMenuBackdrop() {
 
 function menuLogoGlitchBurst() {
   const logo = document.querySelector(".menu-logo");
-  const schedule = () => setTimeout(menuLogoGlitchBurst, 2600 + Math.random() * 4400);
+  // a quarter as often as before (owner, Dec 13 2026: 2.6 to 7 s apart until then)
+  const schedule = () => setTimeout(menuLogoGlitchBurst, 10400 + Math.random() * 17600);
   if (!logo || document.hidden) {
     schedule();
     return;
