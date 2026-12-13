@@ -30760,12 +30760,13 @@ function drawCloth(rig, t) {
 // 5. A new run deals the DAMNED onto the table; a new DAMNED taking a fallen one's seat flips the dead card over.
 // 6. BOSS cards pulse with a red glow (CSS only, styles.css "Table effects").
 
-// owner, Dec 13 2026: half the speed of the first try (600 / 480 / 950 / 750)
+// owner, Dec 13 2026: what Animation speed x2 gave is now x1 (x2 is twice as fast again); before that the timings were
+// 1200 / 960 / 950 / 1500, and once 600 / 480 / 1900 / 750
 const GUESS_REVEAL_TIMING = {
-  you: 1200, // your number's boom, before the first DAMNED
-  each: 960, // between two DAMNED
-  beforeTarget: 950, // after the last DAMNED the "?" charges up in silence (target-charge lasts as long), then the TARGET; 1900 until the owner asked for a shorter wait
-  hold: 1500 // the TARGET's boom plays out before the round goes on (Skip, READY, ARTIFACTS)
+  you: 600, // your number's boom, before the first DAMNED
+  each: 480, // between two DAMNED
+  beforeTarget: 475, // after the last DAMNED the "?" charges up in silence (target-charge lasts as long), then the TARGET
+  hold: 750 // the TARGET's boom plays out before the round goes on (Skip, READY, ARTIFACTS)
 };
 
 let guessReveal = null;
