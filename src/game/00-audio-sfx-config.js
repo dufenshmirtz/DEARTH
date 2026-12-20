@@ -51,6 +51,14 @@ const SOUNDTRACK_FADE_OUT_MS = 3000;
 const SOUNDTRACK_FADE_IN_MS = 4000;
 const SOUNDTRACK_FADE_IN_DELAY_MS = 1200; // after the old track starts fading
 
+// Pause muffles the music, as if heard through water or from far away (owner, Dec 20 2026):
+// two low-pass filters glide down to this cutoff and the music drops a little; closing Pause glides back.
+const PAUSE_MUFFLE_CUTOFF_HZ = 480;
+const PAUSE_MUFFLE_OPEN_HZ = 20000;
+const PAUSE_MUFFLE_GAIN = 0.7; // about -3 dB
+const PAUSE_MUFFLE_IN_S = 0.45;
+const PAUSE_MUFFLE_OUT_S = 0.6;
+
 const SEAL_PURCHASE_SFX_SRC = "assets/audio/dragon-studio-evil-laughter-353177.mp3";
 const GUESS_SFX_SRC = "assets/audio/Guess.mp3";
 const READY_SFX_SRC = "assets/audio/Ready.mp3";

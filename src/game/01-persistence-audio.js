@@ -212,6 +212,12 @@ function setupIosAudio() {
 
   const musicEls = new Set();
   let needsRebuild = false;
+  // the music runs through one shared chain, so Pause can muffle it (syncMusicMuffle); made again with a fresh context
+  let musicBus = null;
+  function musicBusInput() {
+    if (!musicBus || musicBus.ctx !== ctx) musicBus = createMusicMuffleBus(ctx);
+    return musicBus.input;
+  }
 
   function startMusic(el) {
     musicEls.add(el);
@@ -222,7 +228,7 @@ function setupIosAudio() {
     try {
       if (!el.__iosGain) {
         el.__iosGain = ctx.createGain();
-        el.__iosGain.connect(ctx.destination);
+        el.__iosGain.connect(musicBusInput());
       }
       el.__iosGain.gain.value = el.__iosVolume ?? 1;
       const source = ctx.createBufferSource();
@@ -397,6 +403,9 @@ function setupIosAudio() {
   return {
     get ctx() {
       return ctx;
+    },
+    get musicBus() {
+      return musicBus && musicBus.ctx === ctx ? musicBus : null;
     },
     suspend: () => {
       needsRebuild = true;
@@ -879,7 +888,10 @@ function ensureSoundtrackTrack(key) {
   audio.preload = "auto";
   audio.volume = musicVolume(key);
   soundtrackTracks[key] = audio;
-  return loadAudioElement(audio);
+  loadAudioElement(audio);
+  // once Pause has muffled the music, a track made later joins the same chain
+  routeSoundtracksIntoMuffle();
+  return audio;
 }
 
 function ensureSoundtrack() {
@@ -930,6 +942,7 @@ function fadeSoundtrack(audio, fadeIn) {
 // The main menu (with Collection, Records, Jesus' Gifts...) has its own track; a run and PvP keep the game track.
 // Called by render(): when the screen's track changes, the old one fades out and the new one fades in from its start.
 function syncSoundtrackToMode() {
+  syncMusicMuffle();
   if (!soundtrackAudio) return;
   const key = soundtrackKeyForMode();
   if (key === soundtrackTrackKey) return;
@@ -959,6 +972,98 @@ function playSoundtrack() {
   if (typeof introHoldsMusic === "function" && introHoldsMusic()) return;
   const audio = ensureSoundtrack();
   audio.play().catch(() => {});
+}
+
+// ---------- Pause: the music sounds muffled, as if through water or from far away ----------
+// While Pause is open in a run or PvP the soundtrack's high end glides away and it drops a little
+// (PAUSE_MUFFLE_* in 00-audio-sfx-config.js); closing Pause glides it back. iPhone already plays the
+// music through Web Audio (iosAudio's music bus). Elsewhere the <audio> elements are routed into Web
+// Audio the first time Pause opens (a click, so the context is allowed to run) and stay routed; they
+// are only routed once the context runs, so a context that cannot start never silences the music.
+// Opened as a file (index.html from disk) the browser would make a routed track silent, so there the
+// music just plays on unfiltered.
+function createMusicMuffleBus(ctx, startMuffled = musicMuffled) {
+  const openHz = Math.min(PAUSE_MUFFLE_OPEN_HZ, ctx.sampleRate / 2 - 100);
+  const filters = [ctx.createBiquadFilter(), ctx.createBiquadFilter()];
+  filters.forEach((filter) => {
+    filter.type = "lowpass";
+    filter.Q.value = 0.7;
+    filter.frequency.value = startMuffled ? PAUSE_MUFFLE_CUTOFF_HZ : openHz;
+  });
+  const gain = ctx.createGain();
+  gain.gain.value = startMuffled ? PAUSE_MUFFLE_GAIN : 1;
+  filters[0].connect(filters[1]);
+  filters[1].connect(gain);
+  gain.connect(ctx.destination);
+  return { ctx, input: filters[0], filters, gain, openHz };
+}
+
+function musicMuffleSupported() {
+  if (iosAudio) return true;
+  if (typeof window === "undefined" || typeof location === "undefined" || location.protocol === "file:") return false;
+  return Boolean(window.AudioContext || window.webkitAudioContext);
+}
+
+function routeSoundtracksIntoMuffle() {
+  if (!pageMusicBus || pageMusicBus.ctx.state !== "running") return;
+  Object.values(soundtrackTracks).forEach((audio) => {
+    if (!audio || audio.__muffleSource) return;
+    try {
+      audio.__muffleSource = pageMusicBus.ctx.createMediaElementSource(audio);
+      audio.__muffleSource.connect(pageMusicBus.input);
+    } catch (error) {}
+  });
+}
+
+function ensurePageMusicBus() {
+  if (iosAudio || !musicMuffleSupported()) return null;
+  if (!pageMusicBus) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    try {
+      // starts open, so the first Pause glides down like every other
+      pageMusicBus = createMusicMuffleBus(new AudioCtx(), false);
+    } catch (error) {
+      return null;
+    }
+  }
+  if (pageMusicBus.ctx.state === "running") routeSoundtracksIntoMuffle();
+  else
+    pageMusicBus.ctx
+      .resume()
+      .then(() => {
+        routeSoundtracksIntoMuffle();
+        rampMusicMuffle();
+      })
+      .catch(() => {});
+  return pageMusicBus;
+}
+
+function rampMusicMuffle() {
+  const bus = iosAudio ? iosAudio.musicBus : pageMusicBus;
+  if (!bus) return;
+  const now = bus.ctx.currentTime;
+  const seconds = musicMuffled ? PAUSE_MUFFLE_IN_S : PAUSE_MUFFLE_OUT_S;
+  const hz = musicMuffled ? PAUSE_MUFFLE_CUTOFF_HZ : bus.openHz;
+  try {
+    bus.filters.forEach((filter) => {
+      filter.frequency.cancelScheduledValues(now);
+      filter.frequency.setValueAtTime(Math.max(20, filter.frequency.value), now);
+      filter.frequency.exponentialRampToValueAtTime(hz, now + seconds);
+    });
+    bus.gain.gain.cancelScheduledValues(now);
+    bus.gain.gain.setValueAtTime(bus.gain.gain.value, now);
+    bus.gain.gain.linearRampToValueAtTime(musicMuffled ? PAUSE_MUFFLE_GAIN : 1, now + seconds);
+  } catch (error) {}
+}
+
+// called on every render (from syncSoundtrackToMode)
+function syncMusicMuffle() {
+  if (pageMusicBus && pageMusicBus.ctx.state === "suspended") pageMusicBus.ctx.resume().catch(() => {});
+  const wanted = Boolean(state.pauseOpen) && (state.mode === "arcade" || state.mode === "pvp");
+  if (wanted === musicMuffled) return;
+  musicMuffled = wanted;
+  if (wanted) ensurePageMusicBus();
+  rampMusicMuffle();
 }
 
 function primeSfxAudio() {
@@ -1035,6 +1140,7 @@ function pauseGameAudioForBackground() {
 
 function resumeGameAudioAfterForeground() {
   iosAudio?.resume();
+  pageMusicBus?.ctx.resume().catch(() => {});
   if (!soundtrackPausedByAppBackground) return;
   soundtrackPausedByAppBackground = false;
   resumeSoundtrack();

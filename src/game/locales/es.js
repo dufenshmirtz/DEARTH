@@ -1128,7 +1128,7 @@ LOCALES["es"] = {
   "Total damage in one round": "Daño total en una ronda",
   "Touch it and He comes.": "Tócalo y Él viene.",
   "Trees don't have souls, ol' capital G said so.": "Los árboles no tienen alma, lo dijo el viejo de la D mayúscula.",
-  "Tricky · placeholder for the playtest": "Tricky · provisional para el playtest",
+  "In-game soundtrack": "Banda sonora del juego",
   "Trinity Seal": "Sello de la Trinidad",
   "Trinity Seals": "Sellos de la Trinidad",
   "Two more ARTIFACT uses this round?": "¿Dos usos más de ARTEFACTO esta ronda?",

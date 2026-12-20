@@ -1220,7 +1220,7 @@ LOCALES["el"] = {
   "Total damage in one round": "Συνολική ζημιά σε έναν γύρο",
   "Touch it and He comes.": "Άγγιξέ το και έρχεται Εκείνος.",
   "Trees don't have souls, ol' capital G said so.": "Τα δέντρα δεν έχουν ψυχή, το 'πε ο Μεγάλος με κεφαλαίο Θ.",
-  "Tricky · placeholder for the playtest": "Tricky · προσωρινό για το playtest",
+  "In-game soundtrack": "Μουσική του παιχνιδιού",
   "Trinity Seal": "Σφραγίδα της Τριάδας",
   "Trinity Seals": "Σφραγίδες της Τριάδας",
   "Two more ARTIFACT uses this round?": "Δύο ακόμα χρήσεις ΚΕΙΜΗΛΙΩΝ αυτόν τον γύρο;",

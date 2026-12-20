@@ -1220,7 +1220,7 @@ LOCALES["zh-Hans"] = {
   "Total damage in one round": "单回合总伤害",
   "Touch it and He comes.": "碰它，祂就会来。",
   "Trees don't have souls, ol' capital G said so.": "树没有灵魂，大写的那位老兄说的。",
-  "Tricky · placeholder for the playtest": "Tricky · 试玩临时占位",
+  "In-game soundtrack": "游戏内配乐",
   "Trinity Seal": "三位一体之印",
   "Trinity Seals": "三位一体之印",
   "Two more ARTIFACT uses this round?": "本回合再多两次法器使用？",

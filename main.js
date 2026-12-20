@@ -1527,7 +1527,7 @@ LOCALES["el"] = {
   "Total damage in one round": "Συνολική ζημιά σε έναν γύρο",
   "Touch it and He comes.": "Άγγιξέ το και έρχεται Εκείνος.",
   "Trees don't have souls, ol' capital G said so.": "Τα δέντρα δεν έχουν ψυχή, το 'πε ο Μεγάλος με κεφαλαίο Θ.",
-  "Tricky · placeholder for the playtest": "Tricky · προσωρινό για το playtest",
+  "In-game soundtrack": "Μουσική του παιχνιδιού",
   "Trinity Seal": "Σφραγίδα της Τριάδας",
   "Trinity Seals": "Σφραγίδες της Τριάδας",
   "Two more ARTIFACT uses this round?": "Δύο ακόμα χρήσεις ΚΕΙΜΗΛΙΩΝ αυτόν τον γύρο;",
@@ -3484,7 +3484,7 @@ LOCALES["de"] = {
   "Total damage in one round": "Gesamtschaden in einer Runde",
   "Touch it and He comes.": "Berühr es und Er kommt.",
   "Trees don't have souls, ol' capital G said so.": "Bäume haben keine Seelen, der gute alte Große G hat's gesagt.",
-  "Tricky · placeholder for the playtest": "Tricky · Platzhalter für den Playtest",
+  "In-game soundtrack": "Soundtrack im Spiel",
   "Trinity Seal": "Siegel der Dreifaltigkeit",
   "Trinity Seals": "Siegel der Dreifaltigkeit",
   "Two more ARTIFACT uses this round?": "Zwei weitere ARTEFAKT-Einsätze diese Runde?",
@@ -5442,7 +5442,7 @@ LOCALES["es"] = {
   "Total damage in one round": "Daño total en una ronda",
   "Touch it and He comes.": "Tócalo y Él viene.",
   "Trees don't have souls, ol' capital G said so.": "Los árboles no tienen alma, lo dijo el viejo de la D mayúscula.",
-  "Tricky · placeholder for the playtest": "Tricky · provisional para el playtest",
+  "In-game soundtrack": "Banda sonora del juego",
   "Trinity Seal": "Sello de la Trinidad",
   "Trinity Seals": "Sellos de la Trinidad",
   "Two more ARTIFACT uses this round?": "¿Dos usos más de ARTEFACTO esta ronda?",
@@ -7492,7 +7492,7 @@ LOCALES["zh-Hans"] = {
   "Total damage in one round": "单回合总伤害",
   "Touch it and He comes.": "碰它，祂就会来。",
   "Trees don't have souls, ol' capital G said so.": "树没有灵魂，大写的那位老兄说的。",
-  "Tricky · placeholder for the playtest": "Tricky · 试玩临时占位",
+  "In-game soundtrack": "游戏内配乐",
   "Trinity Seal": "三位一体之印",
   "Trinity Seals": "三位一体之印",
   "Two more ARTIFACT uses this round?": "本回合再多两次法器使用？",
@@ -10750,6 +10750,14 @@ const SOUNDTRACK_FADE_OUT_MS = 3000;
 const SOUNDTRACK_FADE_IN_MS = 4000;
 const SOUNDTRACK_FADE_IN_DELAY_MS = 1200; // after the old track starts fading
 
+// Pause muffles the music, as if heard through water or from far away (owner, Dec 20 2026):
+// two low-pass filters glide down to this cutoff and the music drops a little; closing Pause glides back.
+const PAUSE_MUFFLE_CUTOFF_HZ = 480;
+const PAUSE_MUFFLE_OPEN_HZ = 20000;
+const PAUSE_MUFFLE_GAIN = 0.7; // about -3 dB
+const PAUSE_MUFFLE_IN_S = 0.45;
+const PAUSE_MUFFLE_OUT_S = 0.6;
+
 const SEAL_PURCHASE_SFX_SRC = "assets/audio/dragon-studio-evil-laughter-353177.mp3";
 const GUESS_SFX_SRC = "assets/audio/Guess.mp3";
 const READY_SFX_SRC = "assets/audio/Ready.mp3";
@@ -13216,6 +13224,8 @@ let soundtrackAudio = null; // the track that belongs to the current screen (men
 let soundtrackTrackKey = null;
 const soundtrackTracks = {};
 const soundtrackFadeTimers = new Map();
+let musicMuffled = false; // Pause is open: the music plays muffled (01-persistence-audio.js, syncMusicMuffle)
+let pageMusicBus = null; // desktop / Android / web: the Web Audio chain the music runs through once Pause has opened
 let sealPurchaseSfx = null;
 let guessSfx = null;
 let readySfx = null;
@@ -13444,6 +13454,12 @@ function setupIosAudio() {
 
   const musicEls = new Set();
   let needsRebuild = false;
+  // the music runs through one shared chain, so Pause can muffle it (syncMusicMuffle); made again with a fresh context
+  let musicBus = null;
+  function musicBusInput() {
+    if (!musicBus || musicBus.ctx !== ctx) musicBus = createMusicMuffleBus(ctx);
+    return musicBus.input;
+  }
 
   function startMusic(el) {
     musicEls.add(el);
@@ -13454,7 +13470,7 @@ function setupIosAudio() {
     try {
       if (!el.__iosGain) {
         el.__iosGain = ctx.createGain();
-        el.__iosGain.connect(ctx.destination);
+        el.__iosGain.connect(musicBusInput());
       }
       el.__iosGain.gain.value = el.__iosVolume ?? 1;
       const source = ctx.createBufferSource();
@@ -13629,6 +13645,9 @@ function setupIosAudio() {
   return {
     get ctx() {
       return ctx;
+    },
+    get musicBus() {
+      return musicBus && musicBus.ctx === ctx ? musicBus : null;
     },
     suspend: () => {
       needsRebuild = true;
@@ -14111,7 +14130,10 @@ function ensureSoundtrackTrack(key) {
   audio.preload = "auto";
   audio.volume = musicVolume(key);
   soundtrackTracks[key] = audio;
-  return loadAudioElement(audio);
+  loadAudioElement(audio);
+  // once Pause has muffled the music, a track made later joins the same chain
+  routeSoundtracksIntoMuffle();
+  return audio;
 }
 
 function ensureSoundtrack() {
@@ -14162,6 +14184,7 @@ function fadeSoundtrack(audio, fadeIn) {
 // The main menu (with Collection, Records, Jesus' Gifts...) has its own track; a run and PvP keep the game track.
 // Called by render(): when the screen's track changes, the old one fades out and the new one fades in from its start.
 function syncSoundtrackToMode() {
+  syncMusicMuffle();
   if (!soundtrackAudio) return;
   const key = soundtrackKeyForMode();
   if (key === soundtrackTrackKey) return;
@@ -14191,6 +14214,98 @@ function playSoundtrack() {
   if (typeof introHoldsMusic === "function" && introHoldsMusic()) return;
   const audio = ensureSoundtrack();
   audio.play().catch(() => {});
+}
+
+// ---------- Pause: the music sounds muffled, as if through water or from far away ----------
+// While Pause is open in a run or PvP the soundtrack's high end glides away and it drops a little
+// (PAUSE_MUFFLE_* in 00-audio-sfx-config.js); closing Pause glides it back. iPhone already plays the
+// music through Web Audio (iosAudio's music bus). Elsewhere the <audio> elements are routed into Web
+// Audio the first time Pause opens (a click, so the context is allowed to run) and stay routed; they
+// are only routed once the context runs, so a context that cannot start never silences the music.
+// Opened as a file (index.html from disk) the browser would make a routed track silent, so there the
+// music just plays on unfiltered.
+function createMusicMuffleBus(ctx, startMuffled = musicMuffled) {
+  const openHz = Math.min(PAUSE_MUFFLE_OPEN_HZ, ctx.sampleRate / 2 - 100);
+  const filters = [ctx.createBiquadFilter(), ctx.createBiquadFilter()];
+  filters.forEach((filter) => {
+    filter.type = "lowpass";
+    filter.Q.value = 0.7;
+    filter.frequency.value = startMuffled ? PAUSE_MUFFLE_CUTOFF_HZ : openHz;
+  });
+  const gain = ctx.createGain();
+  gain.gain.value = startMuffled ? PAUSE_MUFFLE_GAIN : 1;
+  filters[0].connect(filters[1]);
+  filters[1].connect(gain);
+  gain.connect(ctx.destination);
+  return { ctx, input: filters[0], filters, gain, openHz };
+}
+
+function musicMuffleSupported() {
+  if (iosAudio) return true;
+  if (typeof window === "undefined" || typeof location === "undefined" || location.protocol === "file:") return false;
+  return Boolean(window.AudioContext || window.webkitAudioContext);
+}
+
+function routeSoundtracksIntoMuffle() {
+  if (!pageMusicBus || pageMusicBus.ctx.state !== "running") return;
+  Object.values(soundtrackTracks).forEach((audio) => {
+    if (!audio || audio.__muffleSource) return;
+    try {
+      audio.__muffleSource = pageMusicBus.ctx.createMediaElementSource(audio);
+      audio.__muffleSource.connect(pageMusicBus.input);
+    } catch (error) {}
+  });
+}
+
+function ensurePageMusicBus() {
+  if (iosAudio || !musicMuffleSupported()) return null;
+  if (!pageMusicBus) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    try {
+      // starts open, so the first Pause glides down like every other
+      pageMusicBus = createMusicMuffleBus(new AudioCtx(), false);
+    } catch (error) {
+      return null;
+    }
+  }
+  if (pageMusicBus.ctx.state === "running") routeSoundtracksIntoMuffle();
+  else
+    pageMusicBus.ctx
+      .resume()
+      .then(() => {
+        routeSoundtracksIntoMuffle();
+        rampMusicMuffle();
+      })
+      .catch(() => {});
+  return pageMusicBus;
+}
+
+function rampMusicMuffle() {
+  const bus = iosAudio ? iosAudio.musicBus : pageMusicBus;
+  if (!bus) return;
+  const now = bus.ctx.currentTime;
+  const seconds = musicMuffled ? PAUSE_MUFFLE_IN_S : PAUSE_MUFFLE_OUT_S;
+  const hz = musicMuffled ? PAUSE_MUFFLE_CUTOFF_HZ : bus.openHz;
+  try {
+    bus.filters.forEach((filter) => {
+      filter.frequency.cancelScheduledValues(now);
+      filter.frequency.setValueAtTime(Math.max(20, filter.frequency.value), now);
+      filter.frequency.exponentialRampToValueAtTime(hz, now + seconds);
+    });
+    bus.gain.gain.cancelScheduledValues(now);
+    bus.gain.gain.setValueAtTime(bus.gain.gain.value, now);
+    bus.gain.gain.linearRampToValueAtTime(musicMuffled ? PAUSE_MUFFLE_GAIN : 1, now + seconds);
+  } catch (error) {}
+}
+
+// called on every render (from syncSoundtrackToMode)
+function syncMusicMuffle() {
+  if (pageMusicBus && pageMusicBus.ctx.state === "suspended") pageMusicBus.ctx.resume().catch(() => {});
+  const wanted = Boolean(state.pauseOpen) && (state.mode === "arcade" || state.mode === "pvp");
+  if (wanted === musicMuffled) return;
+  musicMuffled = wanted;
+  if (wanted) ensurePageMusicBus();
+  rampMusicMuffle();
 }
 
 function primeSfxAudio() {
@@ -14267,6 +14382,7 @@ function pauseGameAudioForBackground() {
 
 function resumeGameAudioAfterForeground() {
   iosAudio?.resume();
+  pageMusicBus?.ctx.resume().catch(() => {});
   if (!soundtrackPausedByAppBackground) return;
   soundtrackPausedByAppBackground = false;
   resumeSoundtrack();
@@ -38633,8 +38749,7 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
 // Everything the screen lists. Each section has a heading and its lines; a line is either plain text
 // or { name, note } (name in the display face, note under it in the book face). Headings, notes and the
 // closing line are translated by their English text (t()); people's names are not.
-// Before release: replace the placeholder soundtrack line with the composer, and add any asset the
-// third-party audit turns up (every Pixabay sound that needs a name, art, etc.).
+// Before release: add any asset the third-party audit turns up (every Pixabay sound that needs a name, art, etc.).
 const CREDITS_SECTIONS = [
   {
     heading: "A game by",
@@ -38657,8 +38772,8 @@ const CREDITS_SECTIONS = [
   {
     heading: "Music",
     lines: [
-      { name: "Zigeunerweisen, Op. 20", note: "Pablo de Sarasate · recording by Féret, CC BY-SA 4.0 · trimmed and looped" },
-      { name: "Hell Is Round the Corner", note: "Tricky · placeholder for the playtest" }
+      { name: "Stephen Yee", note: "In-game soundtrack" },
+      { name: "Zigeunerweisen, Op. 20", note: "Pablo de Sarasate · recording by Féret, CC BY-SA 4.0 · trimmed and looped" }
     ]
   },
   {

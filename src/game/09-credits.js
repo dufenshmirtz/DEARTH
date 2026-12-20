@@ -2,8 +2,7 @@
 // Everything the screen lists. Each section has a heading and its lines; a line is either plain text
 // or { name, note } (name in the display face, note under it in the book face). Headings, notes and the
 // closing line are translated by their English text (t()); people's names are not.
-// Before release: replace the placeholder soundtrack line with the composer, and add any asset the
-// third-party audit turns up (every Pixabay sound that needs a name, art, etc.).
+// Before release: add any asset the third-party audit turns up (every Pixabay sound that needs a name, art, etc.).
 const CREDITS_SECTIONS = [
   {
     heading: "A game by",
@@ -26,8 +25,8 @@ const CREDITS_SECTIONS = [
   {
     heading: "Music",
     lines: [
-      { name: "Zigeunerweisen, Op. 20", note: "Pablo de Sarasate · recording by Féret, CC BY-SA 4.0 · trimmed and looped" },
-      { name: "Hell Is Round the Corner", note: "Tricky · placeholder for the playtest" }
+      { name: "Stephen Yee", note: "In-game soundtrack" },
+      { name: "Zigeunerweisen, Op. 20", note: "Pablo de Sarasate · recording by Féret, CC BY-SA 4.0 · trimmed and looped" }
     ]
   },
   {
