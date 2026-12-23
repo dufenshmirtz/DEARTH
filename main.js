@@ -271,6 +271,10 @@ LOCALES.en = {
   "settings.guideText": "Guide text",
   "settings.guideText.0": "Hidden",
   "settings.guideText.1": "Shown",
+  "settings.deathAnim": "Death animation",
+  "settings.deathAnim.0": "Default",
+  "settings.deathAnim.1": "Card flip",
+  "settings.deathAnim.2": "Fancy",
   "settings.slotMachine": "Slot machine",
   "settings.slotMachine.0": "Default",
   "settings.slotMachine.1": "Fancy",
@@ -1727,6 +1731,10 @@ LOCALES["el"] = {
   "settings.reset": "Επαναφορά προεπιλογών",
   "settings.screenShake": "Κούνημα οθόνης",
   "settings.screenShake.2": "Πλήρες",
+  "settings.deathAnim": "Κίνηση θανάτου",
+  "settings.deathAnim.0": "Προεπιλογή",
+  "settings.deathAnim.1": "Γύρισμα κάρτας",
+  "settings.deathAnim.2": "Φανταχτερή",
   "settings.slotMachine": "Κουλοχέρης",
   "settings.slotMachine.0": "Προεπιλογή",
   "settings.cursor": "Δείκτης",
@@ -3669,6 +3677,10 @@ LOCALES["de"] = {
   "settings.reset": "Auf Standard zurücksetzen",
   "settings.screenShake": "Bildschirmwackeln",
   "settings.screenShake.2": "Voll",
+  "settings.deathAnim": "Todesanimation",
+  "settings.deathAnim.0": "Standard",
+  "settings.deathAnim.1": "Karte umdrehen",
+  "settings.deathAnim.2": "Verspielt",
   "settings.slotMachine": "Spielautomat",
   "settings.slotMachine.0": "Standard",
   "settings.cursor": "Mauszeiger",
@@ -5612,6 +5624,10 @@ LOCALES["es"] = {
   "settings.reset": "Restablecer valores",
   "settings.screenShake": "Temblor de pantalla",
   "settings.screenShake.2": "Completo",
+  "settings.deathAnim": "Animación de muerte",
+  "settings.deathAnim.0": "Por defecto",
+  "settings.deathAnim.1": "Volteo de carta",
+  "settings.deathAnim.2": "Vistosa",
   "settings.slotMachine": "Tragaperras",
   "settings.slotMachine.0": "Por defecto",
   "settings.cursor": "Cursor",
@@ -7647,6 +7663,10 @@ LOCALES["zh-Hans"] = {
   "settings.reset": "恢复默认",
   "settings.screenShake": "屏幕震动",
   "settings.screenShake.2": "完整",
+  "settings.deathAnim": "死亡动画",
+  "settings.deathAnim.0": "默认",
+  "settings.deathAnim.1": "翻牌",
+  "settings.deathAnim.2": "华丽",
   "settings.slotMachine": "老虎机",
   "settings.slotMachine.0": "默认",
   "settings.cursor": "光标",
@@ -10769,7 +10789,7 @@ const GAME_SFX = {
   introThunder: { srcs: ["assets/audio/intro/intro-thunder.mp3"], tier: "stinger" }, // Jesus' "SILENCE" ({THUNDER} in the lines)
   introLaugh: { srcs: [SEAL_PURCHASE_SFX_SRC], tier: "big", rate: 0.84 },
   introBurn: { srcs: ["assets/audio/intro/intro-burn.mp3"], tier: "accent" },
-  // a fallen DAMNED's card burning away (burnFallenCards, 09-table-fx.js): the pact's burn, a little under the KO
+  // a fallen DAMNED's card burning away when a new DAMNED takes its seat (handOverSeat, 09-table-fx.js): the pact's burn, a little lower
   cardBurn: { srcs: ["assets/audio/intro/intro-burn.mp3"], tier: "accent", trim: -4 },
   menuJesusFlash: { srcs: ["assets/audio/sfx/critical-bell.mp3"], tier: "accent" },
   // the ΝΤΕΡΘ logo glitching in the menu (menuLogoGlitchBurst; the owner's file, Dec 12 2026), a background layer
@@ -13021,7 +13041,8 @@ const state = {
     textSize: 0,
     guideText: 1, // 0 hides the guide lines: "Pick a number...", "Ready applies penalties.", "Penalties are locked in..." and "Satan's bets pay FAVOR." (body.hide-guide-text)
     slotMachine: 0, // the slot machine's look: 0 Default, 1 Fancy (old machine with a lever)
-    cursor: 0 // the mouse cursor: 0 Cross, 1 Quill, 2 Ink arrow, 3 System (CURSOR_STYLES, html[data-cursor])
+    cursor: 0, // the mouse cursor: 0 Cross, 1 Quill, 2 Ink arrow, 3 System (CURSOR_STYLES, html[data-cursor])
+    deathAnim: 0 // Settings > Gameplay > Death animation (09-table-fx.js): 0 Default (the sulphur sigil stamped, the card red; at Next Round it burns and the new DAMNED materializes), 1 Card flip (the same; at Next Round the card flips to its back and on to the new DAMNED), 2 Fancy (Satan's hand, the burn, the materializing)
   },
   settingsTab: "audio",
   pauseOpen: false,
@@ -13215,6 +13236,7 @@ function loadDisplaySettings() {
       if (Number.isFinite(saved.guideText)) state.display.guideText = clamp(Math.round(saved.guideText), 0, 1);
       if (Number.isFinite(saved.slotMachine)) state.display.slotMachine = clamp(Math.round(saved.slotMachine), 0, 1);
       if (Number.isFinite(saved.cursor)) state.display.cursor = clamp(Math.round(saved.cursor), 0, CURSOR_STYLES.length - 1);
+      if (Number.isFinite(saved.deathAnim)) state.display.deathAnim = clamp(Math.round(saved.deathAnim), 0, 2);
     }
   } catch (error) {}
   applyDisplaySettings();
@@ -27146,6 +27168,16 @@ const SETTING_CHOICES = {
     set: (value) => { state.display.cursor = value; },
     text: (value) => t(`settings.cursor.${value}`)
   },
+  // how a DAMNED dies (owner, Dec 22-23 2026): Default (the sulphur sigil stamped, the card red; at Next Round it burns
+  // and the new DAMNED materializes), Card flip (the same, but at Next Round the card flips over to its black back with
+  // the all-seeing eye and on to the new DAMNED) or Fancy (Satan's hand; the burn; the materializing)
+  deathAnim: {
+    label: "settings.deathAnim",
+    values: () => [0, 1, 2],
+    get: () => ([0, 1, 2].includes(state.display.deathAnim) ? state.display.deathAnim : 0),
+    set: (value) => { state.display.deathAnim = value; },
+    text: (value) => t(`settings.deathAnim.${value}`)
+  },
   fullscreen: {
     label: "settings.window",
     values: () => [0, 1],
@@ -27268,6 +27300,7 @@ function renderSettingsPanel(prefix) {
     rows = [
       settingChoiceRow("animSpeed"),
       settingNote(escapeHtml(t("settings.animSpeedNote"))),
+      settingChoiceRow("deathAnim"),
       controls,
       prefix === "menu" ? `<button class="small-button settings-wide-button" data-settings-replay-story>${escapeHtml(t("settings.replayStory"))}</button>` : ""
     ].join("");
@@ -28642,8 +28675,6 @@ function watchMoments() {
   if (now.credits > before.credits) momentSfx("sinGain", tier || newDowns.length ? beat + 380 : beat);
   // the SIN gained flies into your SIN from where it came from (09-table-fx.js): a fallen card, a SEAL, the slot machine...
   if (now.credits > before.credits) flySinFromSources(now.creditSources, now.credits - before.credits, newDowns, now.downIds, beat + 120);
-  // and their cards burn away (09-table-fx.js)
-  if (newDowns.length) burnFallenCards(newDowns, beat);
 
   if (!before.pentakill && now.pentakill) {
     startMoment("pentakill", "Massacre");
@@ -29246,8 +29277,6 @@ function renderBot(bot, pendingPick) {
   const bossClass = bot.isBoss ? "boss" : "";
   const diffMarkedClass = bot.diffMarkedByPlayer && !isDown ? "diff-marked" : "";
   const downClass = isDown ? (deathAwaitsReady ? "eliminated awaiting-ready" : "eliminated") : "";
-  // its card has burnt away (09-table-fx.js): the seat looks empty until a new DAMNED takes it
-  const burntClass = isDown && cardBurntAway(bot) ? "card-burnt" : "";
   const deathCauseClass = bot.deathCause && isDown ? `death-${bot.deathCause}` : "";
   const faceClass = bot.isBoss ? "boss-face" : "";
   const passiveSummary = botPassiveSummary(bot);
@@ -29313,8 +29342,10 @@ function renderBot(bot, pendingPick) {
     bot.sitriHost && !isDown
       ? `<span class="poison-stack-label sitri-host-label ${damageBadge && !poisonStackBadge ? "has-damage-badge" : ""}" data-tooltip="${escapeAttr(`${ITEMS.p120.name}'s host: double SOUL, gains MEMORY every round.`)}">${t("Host x2")}</span>`
       : "";
+  // the red death text at the top ("<name> -<damage> KO", SATAN, DRAINED...) is shown only for a contract death: not with
+  // the sulphur sigil (owner, Dec 23 2026) nor over Satan's hand (Dec 14 2026)
   const deathBadgeClass = bot.deathCause === "contract" ? "contract-badge" : "";
-  const deathBadge = isDown && !deathAwaitsReady && bot.deathNotice ? `<div class="death-badge ${deathBadgeClass}">${bot.deathNotice}</div>` : "";
+  const deathBadge = isDown && !deathAwaitsReady && bot.deathNotice && bot.deathCause === "contract" ? `<div class="death-badge ${deathBadgeClass}">${bot.deathNotice}</div>` : "";
   const markBadge = bot.markedByPlayer && !isDown ? `<div class="mark-badge">${t("MARKED")}</div>` : "";
   const rewardLabel = botSinDisplay(bot);
   const flagHtml = bot.isBoss ? bossGlyphHtml(bot) : `${hasVisiblePassive ? giftGlyphHtml(bot) : ""}${displayedBotTypes(bot).map((type) => personalityGlyphHtml(type)).join("")}`;
@@ -29329,33 +29360,30 @@ function renderBot(bot, pendingPick) {
     ? `<button class="pick-button" data-pick-bot="${bot.id}" ${pickDisabled ? "disabled" : ""}>${t(isDown || bot.eliminated ? "Down" : identitySwapBlocked ? "BOSS" : shieldBlocked ? "SEAL" : "Pick")}</button>`
     : "";
   const tooltipAttr = passiveDescription ? ` data-tooltip="${escapeAttr(passiveDescription)}"` : "";
-  // its card has burnt away: hovering the empty seat still shows the damage it took in its last round and from what,
-  // as its damage badge did, under its name with the POISON skull in white to its left (owner, Dec 13 2026); the rest
-  // of the burnt card is invisible and not hoverable
-  const burntSeatTip =
-    burntClass && damageTooltip
-      ? `<div class="burnt-seat-tip" data-tooltip-html="${escapeAttr(
-          `<div class="burnt-note-head">${POISON_SKULL_SVG}<span>${descriptionHtml(`${bot.name}: -${botLastDamage} SOUL`)}</span></div>${descriptionHtml(damageTooltip)}`
-        )}"></div>`
-      : "";
+
   const hit = bot.immortal
     ? hitShakeAttrs(`bot-${bot.id}`, displayDamageTaken, Math.max(100, displayMaxHp || 100), true)
     : hitShakeAttrs(`bot-${bot.id}`, displayHp, safeDisplayMaxHp);
+  // a fallen DAMNED: where the X was, a bright red sulphur sigil stamped on its stick figure, which is gone the moment the
+  // stamp hits (Death animation: Default), or in a run with Fancy, Satan's right hand holding the figure over a red glow (09-table-fx.js)
+  const grabbed = isDown && !deathAwaitsReady && bot.deathCause !== "contract" && state.mode === "arcade" && deathAnimFancy();
+  const koSigil = isDown && bot.deathCause !== "contract" && !grabbed;
   const faceInner = isDown
     ? bot.deathCause === "contract"
       ? `<span class="contract-mark">${t("PC")}</span>`
-      : `<span class="ko-x">X</span>`
+      : grabbed
+        ? satanGrabMarkup(bot)
+        : `<img class="bot-image ko-figure" src="${escapeAttr(botImagePath(bot))}" alt="" loading="lazy" /><img class="ko-sigil" src="assets/ui/death/ko-sigil.webp" alt="" />`
     : `<img class="bot-image" src="${escapeAttr(botImagePath(bot))}" alt="" loading="lazy" />`;
 
   return `
-    <article class="bot-card ${pickClass} ${freshClass} ${bossClass} ${diffMarkedClass} ${downClass} ${burntClass} ${deathCauseClass} ${hit.className}" data-bot-id="${bot.id}" style="--bot-color: ${bot.color}${hit.style}"${tooltipAttr}>
-      ${burntSeatTip}
+    <article class="bot-card ${pickClass} ${freshClass} ${bossClass} ${diffMarkedClass} ${downClass} ${deathCauseClass} ${koSigil ? "has-ko-sigil" : ""} ${hit.className}" data-bot-id="${bot.id}" style="--bot-color: ${bot.color}${hit.style}"${tooltipAttr}>
       ${hit.flash}
       ${deathBadge}
       ${markBadge}
       ${isDown ? "" : pyrosMarksHtml(bot)}
       ${bot.isBoss && !isDown ? bossStolenTagHtml(bot) : ""}
-      <div class="bot-face ${faceClass}">${faceInner}</div>
+      <div class="bot-face ${faceClass} ${grabbed ? "has-grab" : ""} ${koSigil ? "has-sigil" : ""}">${faceInner}</div>
       <div class="bot-title">
         ${flagHtml}
         <div class="bot-name" title="${escapeAttr(normalizeGameText(`${bot.name} (${t(bot.country)})`))}">${bot.name}</div>
@@ -30025,6 +30053,7 @@ function resetSettings() {
   state.display.guideText = 1;
   state.display.slotMachine = 0;
   state.display.cursor = 0;
+  state.display.deathAnim = 0;
   saveSoundSettings();
   applySoundSettings();
   saveDisplaySettings();
@@ -30631,14 +30660,18 @@ function drawCloth(rig, t) {
 //    shows it at once too. The timings follow Settings > Gameplay > Animation speed (gameMs, SPEED_SCALED_ANIMATIONS).
 // 2. The worst guess of the round (the one the 10% penalty falls on, the player's too) is shown in a dull dried-blood
 //    colour, unlike the faint colour of a number being typed.
-// 3. SIN you gain flies into your SIN as small balls of the game's red #dc2a2f, deepest in the middle and fading to a
-//    faint edge, from where it came from: a fallen DAMNED's card, a SEAL slot, an ARTIFACT, the slot machine, the DEAL
-//    button, a sold slot (owner, Dec 13 2026: not the SIN icon; first only the BOUNTY, then every way); spending SIN
+// 3. SIN you gain flies into your SIN as small SIN coins (the coin with the inverted cross, spinning as they fly) from
+//    where it came from: a fallen DAMNED's card, a SEAL slot, an ARTIFACT, the slot machine, the DEAL button, a sold
+//    slot (owner, Dec 13 2026: first only the BOUNTY, then every way; red balls for a while, the coins again Dec 23); spending SIN
 //    has no animation.
 // 4. A buy you cannot pay: the offering shakes "no" and your SIN flashes.
-// 5. A new run deals the DAMNED onto the table. A DAMNED that falls burns away, like the panels after Satan's pact
-//    in the tutorial, and the new DAMNED that takes its seat materializes there (owner, Dec 13 2026: in place of the
-//    dead card turning over).
+// 5. A new run deals the DAMNED onto the table. A DAMNED that falls, by Settings > Gameplay > Death animation (owner,
+//    Dec 22-23 2026): Default and Card flip, a red sulphur sigil is stamped on its stick figure where the X was and
+//    the card turns dark red; when a new DAMNED takes the seat, Default burns the card away and the new DAMNED
+//    materializes there, Card flip turns the card over to its black back (the all-seeing eye), stays so three quarters
+//    of a second, and turns again with the new DAMNED on it; Fancy, it is held by Satan's right hand, risen through its circle over a red
+//    glow, and when a new DAMNED takes the seat the hand sinks back, the card burns away like the panels after
+//    Satan's pact in the tutorial, and the new DAMNED materializes there (owner, Dec 13-14 2026).
 // 6. BOSS cards pulse with a red glow (CSS only, styles.css "Table effects").
 
 // owner, Dec 13 2026: what Animation speed x2 gave is now x1 (x2 is twice as fast again); before that the timings were
@@ -30810,7 +30843,7 @@ function worstGuessKeys() {
   return new Set(shown.filter((entry) => entry.distance === worst).map((entry) => entry.key));
 }
 
-// ---------- SIN you gain flies into your SIN as small red balls, from where it came from ----------
+// ---------- SIN you gain flies into your SIN as small SIN coins, from where it came from ----------
 function sinCoinLayer() {
   let layer = document.querySelector("#sinCoinLayer");
   if (!layer) {
@@ -30821,7 +30854,7 @@ function sinCoinLayer() {
   return layer;
 }
 
-// Every SIN you gain flies into your SIN as small red balls from where it came from (owner, Dec 13 2026: first the
+// Every SIN you gain flies into your SIN as small SIN coins from where it came from (owner, Dec 13 2026: first the
 // BOUNTY of fallen DAMNED, then every other way too): a DAMNED's BOUNTY from its card's BOUNTY (once its KO is on
 // screen), a SEAL's SIN from its SEAL slot, an ARTIFACT's from its card, the slot machine's from the machine, Satan's
 // Pact from the DEAL button, a sale from the slot or card that was sold; anything else (the MASSACRE, a SEAL no longer
@@ -30900,31 +30933,33 @@ function flySinFromSources(entries, gain, newDowns, shownDownIds, delay = 0) {
   flights.forEach((flight) => { if (!flight.point) flight.point = fallback(); });
   // one ball per SIN, 14 at most, shared out by the sources' amounts (each source at least one)
   const total = flights.reduce((sum, flight) => sum + flight.amount, 0);
-  const balls = Math.max(1, Math.min(14, Math.round(gain)));
+  const coins = Math.max(1, Math.min(14, Math.round(gain)));
   const starts = [];
   flights.forEach((flight) => {
-    const count = Math.max(1, Math.round((balls * flight.amount) / total));
+    const count = Math.max(1, Math.round((coins * flight.amount) / total));
     for (let index = 0; index < count; index += 1) starts.push(flight.point);
   });
-  flySinBalls(starts, end, delay);
+  flySinCoins(starts, end, delay);
 }
 
-// the balls themselves, from each start to the SIN counter; the counter gives a small knock as each one lands
-function flySinBalls(starts, end, delay = 0) {
+// the coins themselves, from each start to the SIN counter, turning as they go (as on the first day of this branch,
+// owner Dec 23 2026); the counter gives a small knock as each one lands
+function flySinCoins(starts, end, delay = 0) {
   const layer = sinCoinLayer();
   starts.forEach((from, index) => {
     const coin = document.createElement("span");
-    coin.className = "sin-orb-fly";
+    coin.className = "sin-coin-fly";
     layer.appendChild(coin);
     const start = { x: from.x + (Math.random() - 0.5) * 18, y: from.y + (Math.random() - 0.5) * 14 };
     const bend = { x: (start.x + end.x) / 2 + (Math.random() - 0.5) * 90, y: Math.min(start.y, end.y) - 70 - Math.random() * 110 };
+    const spin = (Math.random() - 0.5) * 420;
     const frames = [];
     for (let step = 0; step <= 16; step += 1) {
       const t = step / 16, u = 1 - t;
       const x = u * u * start.x + 2 * u * t * bend.x + t * t * end.x;
       const y = u * u * start.y + 2 * u * t * bend.y + t * t * end.y;
-      // a ball of 12px (6 is its middle), a little smaller as it lands
-      frames.push({ transform: `translate(${x - 6}px, ${y - 6}px) scale(${(1.15 - 0.35 * t).toFixed(3)})`, opacity: t > 0.94 ? 0.5 : 1 });
+      // a coin of 18px (9 is its middle), turning, a little smaller as it lands
+      frames.push({ transform: `translate(${x - 9}px, ${y - 9}px) rotate(${(spin * t).toFixed(1)}deg) scale(${(1.25 - 0.45 * t).toFixed(3)})`, opacity: t > 0.94 ? 0.5 : 1 });
     }
     const flight = coin.animate(frames, {
       duration: gameMs(560 + Math.random() * 160),
@@ -30964,31 +30999,110 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
   }, true);
 }
 
-// ---------- dealing the table; a fallen card burns away, a new DAMNED materializes in its seat ----------
+// ---------- dealing the table; a fallen DAMNED's card turns over, or Satan's hand takes it ----------
+/* Settings > Gameplay > Death animation (state.display.deathAnim, owner Dec 22-23 2026): Default (0), Card flip (1) or
+   Fancy (2).
+   Default (owner, Dec 23 2026): a DAMNED that falls as in Card flip (below), the sigil and the red card; when a new
+   DAMNED takes the seat its card burns away like Fancy's, without the hand, and the new DAMNED materializes there
+   (handOverSeat with no hand to sink).
+   Card flip (the first Default, Dec 22): a DAMNED that falls keeps its darkened card, and a bright red sulphur sigil is stamped on its stick figure
+   where the X was, the figure gone the moment it hits (no red KO text, owner Dec 23 2026; assets/ui/death/ko-sigil.webp, the
+   owner's picture made hand-drawn, stamped straight; styles.css "Death animation: Default"); when a new DAMNED
+   takes the seat (Next Round) the card turns over on its vertical axis to its back, black inside its hand-drawn edge
+   with a white line a little way in and the all-seeing eye in white lines (assets/ui/death/card-back-eye.webp: the
+   middle eye of the owner's engraving, cut along the line he drew round it, without the pyramid), stays turned three quarters of a second (SEAT_FLIP), and turns again: the new DAMNED is on its front.
+   Like the old flip of this branch (Dec 13 2026), on copies outside the render cycle (flipSeatOver).
+   Fancy: a DAMNED that falls (owner, Dec 14 2026, skar_anim-menu; until then its card burnt away at the KO): its card greys
+   out as before, but where the X was a red glow wells up under its stick figure and Satan's right hand (cut from his
+   menu artwork, assets/ui/death/satan-hand.webp, its black ink made 45% see-through so the figure shows behind the
+   fingers) rises through its summoning circle and holds the figure in its grasp, tightening and trembling now and then (renderBot through satanGrabMarkup; styles.css "Satan's hand"). Only
+   when a new DAMNED takes the seat (Next Round) does the hand sink back down into the circle, dragging the figure
+   with it; then the card burns like the panels after Satan's pact in the tutorial (introDrawBurn: a ragged glowing
+   edge from a point low on the card, the card blackening just ahead of it and gone behind it, with the pact's burn
+   sound), and then the new card materializes: it gathers out of a fine grain from its middle outwards, with a white
+   light at the forming edge, bright and soft at first. The burn and the forming run on copies of the cards outside
+   the render cycle (data-morph-keep) masked by a small canvas every frame, with a second canvas for the fire / light.
+   Under reduced motion the hand holds the figure without moving, and the new DAMNED just takes the seat. */
 let tableDealPending = false;
 let tableSeats = [];
-// a fallen card burns away, a new DAMNED materializes (see burnFallenCards below)
-const CARD_BURN = { delay: 260, ms: 1500 }; // after the KO's hit, then the burn itself
+const CARD_BURN = { ms: 1500 }; // the burn of a fallen card when a new DAMNED takes its seat
 const CARD_FORM_MS = 950;
-const burntBotIds = new Set();
+const GRAB = { riseMs: 1300, sinkMs: 750 }; // the glow and the hand coming up (CSS: 500 ms glow, rise 250..1150 ms); the sink
+const grabStarts = new Map(); // bot id -> when its card first showed the hand (the rise plays once)
+// Default: the fallen card turns away, its back comes round, stays, turns away, the new card comes round
+const SEAT_FLIP = { outMs: 240, inMs: 300, backMs: 750 }; // the back stays 750 ms (owner, Dec 22 2026: 3/4 of the first 1000)
+const seatFlipOutEase = "cubic-bezier(0.55, 0, 0.9, 0.5)";
+const seatFlipInEase = "cubic-bezier(0.1, 0.5, 0.45, 1)";
 
+// Settings > Gameplay > Death animation: Default (the sigil; the burn, the materializing), Card flip (the sigil; the flip)
+// or Fancy (Satan's hand; the burn, the materializing)
+function deathAnimFancy() {
+  return state.display?.deathAnim === 2;
+}
+
+function deathAnimCardFlip() {
+  return state.display?.deathAnim === 1;
+}
+
+// Default: a fallen DAMNED's whole card (its hand-drawn edge, its texts, the sulphur sigil) turns one dark red until it
+// flips (owner, Dec 23 2026): an SVG filter in the page (#dead-card-red, styles.css) makes every light part of the card
+// that red and keeps the black black. One shade, deadCardRed; setDeadCardRed tries another.
+let deadCardRed = "#380609"; // the owner's pick, shade 6 of 6, the darkest (Dec 23 2026; was shade 5, #4a080c)
+function deadCardRedMatrix(hex) {
+  const n = parseInt(String(hex).replace("#", ""), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => (v / 255).toFixed(4));
+  return `${r} 0 0 0 0  0 ${g} 0 0 0  0 0 ${b} 0 0  0 0 0 1 0`;
+}
+
+function ensureDeadCardFilter() {
+  if (document.getElementById("dead-card-red") || !document.body) return;
+  // first every light part to full (r + g + b, clipped at 1: white lines, grey texts and the red sigil alike), then that red
+  document.body.insertAdjacentHTML("beforeend", `<svg class="dead-card-filter" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="dead-card-red" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 1 1 0 0  1 1 1 0 0  1 1 1 0 0  0 0 0 1 0" />
+      <feColorMatrix class="dead-card-red-tint" type="matrix" values="${deadCardRedMatrix(deadCardRed)}" />
+    </filter></svg>`);
+}
+
+function setDeadCardRed(hex) {
+  deadCardRed = hex;
+  ensureDeadCardFilter();
+  document.querySelector("#dead-card-red .dead-card-red-tint")?.setAttribute("values", deadCardRedMatrix(hex));
+}
 
 function requestTableDeal() {
   tableDealPending = true;
   tableSeats = [];
-  burntBotIds.clear();
+  grabStarts.clear();
+}
+
+// the hand holding a fallen DAMNED's stick figure, in its card's face (renderBot): the glow, the figure, the hand
+// clipped at the middle of the circle; grab-risen once the rise has played, so a later render does not play it again
+function satanGrabMarkup(bot) {
+  const key = String(bot.id);
+  const now = typeof performance !== "undefined" ? performance.now() : 0;
+  if (!grabStarts.has(key)) grabStarts.set(key, now);
+  const risen = now - grabStarts.get(key) > gameMs(GRAB.riseMs);
+  return `<div class="satan-grab ${risen ? "grab-risen" : ""}">
+    <span class="grab-glow"></span>
+    <div class="grab-hold">
+      <img class="bot-image grab-figure" src="${escapeAttr(botImagePath(bot))}" alt="" loading="lazy" />
+      <div class="grab-hand-wrap"><img class="grab-hand" src="assets/ui/death/satan-hand.webp" alt="" /></div>
+    </div>
+  </div>`;
 }
 
 function tableSeatCards() {
   return Array.from(document.querySelectorAll("#app .bot-grid > .bot-card[data-bot-id]"));
 }
 
-// after every arcade render: deal a new run's table once, bring a new DAMNED into a fallen one's seat, and remember
-// who sits where
+// after every arcade render: deal a new run's table once, hand a fallen DAMNED's seat over to its successor, and
+// remember who sits where (with a copy of each fallen card, for its last moments once the seat is taken)
 function tableFxAfterRender() {
+  ensureDeadCardFilter();
   if (state.mode !== "arcade") {
     tableSeats = [];
-    burntBotIds.clear();
+    grabStarts.clear();
     return;
   }
   const cards = tableSeatCards();
@@ -31006,53 +31120,121 @@ function tableFxAfterRender() {
       });
     }
   } else if (motion && tableSeats.length === cards.length) {
-    let forms = 0;
+    let handovers = 0;
     cards.forEach((card, index) => {
       const seat = tableSeats[index];
       if (!seat || seat.id === card.dataset.botId || !seat.fallen) return;
-      materializeCard(card, forms * 140);
-      forms += 1;
+      if (deathAnimCardFlip()) flipSeatOver(card, seat.copy, handovers * 130);
+      else handOverSeat(card, seat.copy, handovers * 140);
+      handovers += 1;
     });
   }
-  tableSeats = cards.map((card) => ({ id: card.dataset.botId, fallen: card.classList.contains("eliminated") }));
-  // a burnt DAMNED that has left the table needs no hiding any more
-  if (burntBotIds.size) {
-    const seated = new Set(state.bots.map((bot) => String(bot.id)));
-    burntBotIds.forEach((id) => { if (!seated.has(id)) burntBotIds.delete(id); });
-  }
-}
-
-/* A DAMNED that falls burns away (owner, Dec 13 2026, skar_anim-menu): at the KO (watchMoments) its card burns like
-   the panels after Satan's pact in the tutorial (introDrawBurn), the other way round: a ragged glowing edge spreads
-   from a point low on the card, the card blackens just ahead of it and is gone behind it, and the table shows
-   through. The seat then stays empty (the real card is hidden: .card-burnt, from renderBot through cardBurntAway)
-   until a new DAMNED takes it, and that card materializes: it gathers out of a fine grain from its middle outwards,
-   with a white light at the forming edge, bright and soft at first. Both run on a copy of the card outside the
-   render cycle (data-morph-keep) masked by a small canvas every frame, with a second canvas for the fire / light.
-   Nothing under reduced motion: the grey card stays until its seat is taken, as before. */
-function cardBurntAway(bot) {
-  return Boolean(bot && burntBotIds.size && burntBotIds.has(String(bot.id)));
-}
-
-// called by watchMoments with the DAMNED that fell in this frame (beat: where the KO sound sits)
-function burnFallenCards(botIds, beat = 0) {
-  if (state.mode !== "arcade" || motionReduced() || !botIds.length) return;
-  let burning = 0;
-  botIds.forEach((id) => {
-    const key = String(id);
-    const card = document.querySelector(`#app .bot-card[data-bot-id="${CSS.escape(key)}"]`);
-    if (!card || burntBotIds.has(key)) return;
-    const fx = makeCardFx(card, "burn");
-    burntBotIds.add(key);
-    card.classList.add("card-burnt");
-    if (fx) runCardFx(fx, gameMs(beat + CARD_BURN.delay + burning * 120), gameMs(CARD_BURN.ms));
-    burning += 1;
+  tableSeats = cards.map((card) => {
+    const fallen = card.classList.contains("eliminated");
+    return { id: card.dataset.botId, fallen, copy: fallen ? card.cloneNode(true) : null };
   });
-  if (burning) {
-    momentSfx("cardBurn", beat + CARD_BURN.delay);
-    // draw the table again once, so the burnt seats get their hover note (.burnt-seat-tip, renderBot)
-    setTimeout(() => { if (state.mode === "arcade") render(); }, 0);
+  // a fallen DAMNED that has left the table needs no hand any more
+  if (grabStarts.size) {
+    const seated = new Set(state.bots.map((bot) => String(bot.id)));
+    grabStarts.forEach((_, id) => { if (!seated.has(id)) grabStarts.delete(id); });
   }
+}
+
+// a new DAMNED takes a fallen one's seat: the fallen card comes back over the seat for its last moments (the hand
+// sinks, dragging the figure down; then the card burns), and only then does the new card materialize
+function handOverSeat(card, oldCard, delay = 0) {
+  if (!oldCard || !card.parentElement) {
+    materializeCard(card, delay);
+    return;
+  }
+  const copy = placeSeatCopy(oldCard, card);
+  const grab = copy.querySelector(".satan-grab");
+  const sinkMs = grab ? gameMs(GRAB.sinkMs) : 0;
+  const burnMs = gameMs(CARD_BURN.ms);
+  const wait = gameMs(delay);
+  // the new card waits unseen until it materializes
+  const hide = card.animate?.([{ opacity: 0 }, { opacity: 0 }], { duration: wait + sinkMs + burnMs + 600, fill: "both" });
+  const reveal = () => {
+    hide?.cancel();
+    materializeCard(card, 0);
+  };
+  setTimeout(() => {
+    if (!copy.isConnected) {
+      reveal();
+      return;
+    }
+    // the hand sinks back into the circle, dragging the figure down with it
+    if (grab) {
+      grab.classList.remove("grab-risen");
+      grab.classList.add("is-sinking");
+    }
+    setTimeout(() => {
+      if (!copy.isConnected) {
+        reveal();
+        return;
+      }
+      // then the card burns away (the hand and the figure are under the circle by now; the burn works on a fresh clone,
+      // which would start their sinking over again, so they go first)
+      grab?.remove();
+      const fx = makeCardFx(copy, "burn");
+      copy.remove();
+      if (!fx) {
+        reveal();
+        return;
+      }
+      momentSfx("cardBurn");
+      runCardFx(fx, 0, burnMs, reveal);
+    }, sinkMs);
+  }, wait);
+}
+
+// a copy of a card (or the card back) put over a seat outside the render cycle: not a seat of its own (no
+// data-bot-id, no tooltips, no hit shake), kept by the morph, at the seat's place even while the table moves
+function placeSeatCopy(copy, card, rect = cardLayoutRect(card)) {
+  copy.removeAttribute("data-bot-id");
+  Array.from(copy.attributes).forEach((attr) => { if (attr.name.startsWith("data-tooltip")) copy.removeAttribute(attr.name); });
+  copy.setAttribute("data-morph-keep", "");
+  copy.setAttribute("aria-hidden", "true");
+  copy.classList.remove("hit-shake", "hit-big", "hit-mid", "hit-small", "pickable");
+  copy.querySelectorAll(".hit-flash").forEach((node) => node.remove());
+  copy.classList.add("card-fx-copy");
+  Object.assign(copy.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
+  card.parentElement.appendChild(copy);
+  const placed = copy.getBoundingClientRect();
+  if (Math.abs(placed.left - rect.left) > 0.5 || Math.abs(placed.top - rect.top) > 0.5) {
+    Object.assign(copy.style, { left: `${2 * rect.left - placed.left}px`, top: `${2 * rect.top - placed.top}px` });
+  }
+  return copy;
+}
+
+// Default: the fallen card (darkened, the sulphur sigil) turns away on its vertical axis, its black back with the
+// all-seeing eye comes round and stays three quarters of a second, then the back turns away and the new DAMNED's card comes round
+function flipSeatOver(card, oldCard, delay = 0) {
+  const rect = cardLayoutRect(card);
+  if (!rect.width || !card.parentElement || typeof card.animate !== "function") return;
+  const old = oldCard ? placeSeatCopy(oldCard, card, rect) : null;
+  const back = document.createElement("article");
+  back.className = "bot-card card-back";
+  back.innerHTML = `<span class="card-back-line"></span><img class="card-back-eye" src="assets/ui/death/card-back-eye.webp" alt="" />`;
+  placeSeatCopy(back, card, rect);
+  const wait = gameMs(delay), out = gameMs(SEAT_FLIP.outMs), turnIn = gameMs(SEAT_FLIP.inMs), hold = gameMs(SEAT_FLIP.backMs);
+  const away = [{ transform: "perspective(900px) rotateY(0deg)" }, { transform: "perspective(900px) rotateY(90deg)" }];
+  const round = [
+    { transform: "perspective(900px) rotateY(-90deg)", opacity: 0 },
+    { transform: "perspective(900px) rotateY(-90deg)", opacity: 1, offset: 0.01 },
+    { transform: "perspective(900px) rotateY(0deg)", opacity: 1 }
+  ];
+  const backIn = wait + (old ? out : 0);
+  const backAway = backIn + turnIn + hold;
+  if (old) {
+    const gone = () => old.remove();
+    old.animate(away, { duration: out, delay: wait, easing: seatFlipOutEase, fill: "both" }).finished.then(gone, gone);
+  }
+  back.animate(round, { duration: turnIn, delay: backIn, easing: seatFlipInEase, fill: "backwards" });
+  const backGone = () => back.remove();
+  back.animate(away, { duration: out, delay: backAway, easing: seatFlipOutEase, fill: "forwards" }).finished.then(backGone, backGone);
+  // the new card waits unseen until the back has turned away
+  card.animate(round, { duration: turnIn, delay: backAway + out, easing: seatFlipInEase, fill: "backwards" });
 }
 
 function materializeCard(card, delay = 0) {
@@ -31111,7 +31293,7 @@ function makeCardFx(card, kind) {
   Array.from(copy.attributes).forEach((attr) => { if (attr.name.startsWith("data-tooltip")) copy.removeAttribute(attr.name); });
   copy.setAttribute("data-morph-keep", "");
   copy.setAttribute("aria-hidden", "true");
-  copy.classList.remove("card-burnt", "hit-shake", "hit-big", "hit-mid", "hit-small", "pickable");
+  copy.classList.remove("hit-shake", "hit-big", "hit-mid", "hit-small", "pickable");
   copy.querySelectorAll(".hit-flash").forEach((node) => node.remove());
   copy.classList.add("card-fx-copy");
   const glow = document.createElement("canvas");

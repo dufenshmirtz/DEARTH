@@ -17562,9 +17562,9 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
   -webkit-text-fill-color: #7a4446;
 }
 
-/* the BOUNTY of a fallen DAMNED flying into your SIN: small red balls in the game's red, deepest in the middle and
-   fading out to a faint edge (owner, Dec 13 2026: not the SIN icon; then less glow; then a fainter edge, redder towards
-   the middle) */
+/* SIN you gain flying into your SIN: small SIN coins, the coin with the inverted cross in the SIN colour (owner, Dec 23
+   2026: back to the coins of the branch's first day, after red balls; the picture is inline, so it shows when the game
+   is opened from a file too) */
 #sinCoinLayer {
   position: fixed;
   inset: 0;
@@ -17572,49 +17572,329 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
   z-index: 9000;
 }
 
-.sin-orb-fly {
+.sin-coin-fly {
   position: fixed;
   left: 0;
   top: 0;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: radial-gradient(circle closest-side, #e0121b 0%, rgba(220, 42, 47, 0.95) 38%, rgba(220, 42, 47, 0.5) 70%, rgba(220, 42, 47, 0.12) 90%, rgba(220, 42, 47, 0) 100%);
+  width: 18px;
+  height: 18px;
+  background: var(--sin);
+  -webkit-mask: var(--sin-coin) center / contain no-repeat;
+  mask: var(--sin-coin) center / contain no-repeat;
   will-change: transform, opacity;
 }
 
-/* a fallen DAMNED's card burns away and the seat stays empty until a new DAMNED materializes in it (09-table-fx.js):
-   the real card is hidden while a copy over it burns or forms, masked by a canvas every frame, with the fire / light
-   drawn on a second canvas over the copy */
-#app .bot-card.card-burnt {
-  opacity: 0 !important;
-  pointer-events: none !important;
+/* when a new DAMNED takes a fallen one's seat, the fallen card's last moments (the hand sinking, then the burn) and the
+   new card's materializing run on copies over the seat (09-table-fx.js), masked by a canvas every frame, with the
+   fire / light drawn on a second canvas over the copy */
+/* ---------- Death animation: Default and Card flip (Settings > Gameplay; 09-table-fx.js, owner Dec 22-23 2026) ----------
+   A fallen DAMNED's card darkens as it always did; where the X was, the sulphur sigil (the owner's picture made
+   hand-drawn, assets/ui/death/ko-sigil.webp, already in its red #ff2e36: a picture, not a CSS mask, since a game opened
+   from a file on the computer gets no url() mask pictures) in the game's red made brighter, stamped
+   on the DAMNED's stick figure (owner, Dec 22-23 2026): it comes down out of the air straight, upright and
+   symmetrical (no tilt, owner Dec 23 2026), lands hard and settles, and the figure under it is gone the moment it
+   hits. In place of the dimming
+   of a fallen card (opacity 0.72), the whole card, its hand-drawn edge, its texts and the sigil, is one dark red until
+   it flips (owner, Dec 23 2026; the SVG filter #dead-card-red from 09-table-fx.js, deadCardRed). */
+#app .bot-card.eliminated.has-ko-sigil {
+  opacity: 1;
+  filter: url("#dead-card-red");
 }
 
-#app .bot-card.card-burnt * {
-  pointer-events: none !important;
+.dead-card-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-/* its note: the DAMNED's name with the POISON skull in white to its left, then the damage lines */
-.floating-tooltip .burnt-note-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+#app .bot-card.eliminated .bot-face.has-sigil,
+body.mobile-arcade #app .bot-card.eliminated .bot-face.has-sigil {
+  filter: none;
+  opacity: 1;
 }
 
-.floating-tooltip .burnt-note-head .poison-skull {
-  flex: none;
-  width: 15px;
-  height: 18px;
-  fill: #fff !important;
+#app .bot-face.has-sigil .ko-figure {
+  opacity: 0;
+  animation: ko-figure-stamped 640ms linear both;
 }
 
-/* the empty seat of a burnt card: hovering it shows the damage the DAMNED took in its last round (renderBot) */
-#app .bot-card.card-burnt .burnt-seat-tip {
+/* over the whole figure (no KO text at the top any more): a quarter bigger than the face's 80% and then 8% smaller
+   (owner, Dec 23 2026), 92% of the face wide, centred */
+#app .bot-card.eliminated .bot-face.has-sigil {
+  overflow: visible;
+}
+
+#app .bot-face .ko-sigil {
+  position: absolute;
+  left: 4%;
+  top: -0.6%;
+  width: 92%;
+  height: 101.2%;
+  object-fit: contain;
+  opacity: 0.96;
+  animation: ko-stamp 640ms both;
+  pointer-events: none;
+}
+
+/* down fast out of the air (bigger: nearer the eye), the hit at 45%, a small rebound, still */
+@keyframes ko-stamp {
+  0% {
+    opacity: 0;
+    transform: translateY(-10%) scale(1.9);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.6);
+  }
+  12% {
+    opacity: 0.55;
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0) scale(0.92);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  62% {
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0.96;
+    transform: none;
+  }
+}
+
+/* the figure is still there, greying, until the stamp comes down on it (45%), then it is gone */
+@keyframes ko-figure-stamped {
+  0% {
+    opacity: 0.75;
+    filter: grayscale(0.3) brightness(0.9);
+    transform: scale(1);
+  }
+  43% {
+    opacity: 0.6;
+    filter: grayscale(0.8) brightness(0.8);
+    transform: scale(1);
+  }
+  47% {
+    opacity: 0;
+    filter: grayscale(1) brightness(0.6);
+    transform: scale(0.94) translateY(2%);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* the copy that turns over at Next Round is a fresh clone: the stamp stays as it ended, it does not come down again */
+#app .bot-card.card-fx-copy .ko-sigil,
+#app .bot-card.card-fx-copy .ko-figure {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app .bot-face .ko-sigil,
+  #app .bot-face.has-sigil .ko-figure {
+    animation: none;
+  }
+}
+
+/* the back of a card, seen while a new DAMNED takes a fallen one's seat: black inside the card's hand-drawn edge, a
+   white line a little way in that does not reach it, the all-seeing eye in white lines: only the middle eye of the
+   engraving, without the pyramid, cut out sharply along the line the owner drew round it, just outside its lids, as
+   big as it was in the pyramid (card-back-eye.webp, owner Dec 23 2026) */
+#app .bot-card.card-back {
+  background: #000 !important;
+  overflow: visible;
+}
+
+#app .bot-card.card-back .card-back-line {
+  position: absolute;
+  inset: 15px;
+  box-sizing: border-box;
+  border: 18px solid transparent;
+  border-image: url("assets/occult-ui-border-kit/assets/border-card-sharp.png") 14% / 18px stretch;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+#app .bot-card.card-back .card-back-eye {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 33%;
+  height: auto;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+/* ---------- Satan's hand: a fallen DAMNED's stick figure held in his right claw (09-table-fx.js, owner Dec 14 2026) ----------
+   In the card's face, where the X was: a red glow under the figure, the figure, and the hand (cut from his menu
+   artwork) rising through the middle of the circle (fading out into the glow there), its claws round the figure's
+   body. No red death text over it (the KO line, owner Dec 14 2026). It tightens
+   and trembles every few seconds, the figure trembling with it. The card is greyed out as before, the face is not
+   dimmed. .is-sinking (on the fallen card's copy when a new DAMNED takes the seat): the hand sinks back down into
+   the circle and the figure goes down with it, then the card burns. */
+#app .bot-card.eliminated .bot-face.has-grab {
+  filter: none;
+  opacity: 1;
+  overflow: visible;
+}
+
+body.mobile-arcade #app .bot-card.eliminated .bot-face.has-grab {
+  opacity: 0.6;
+}
+
+.satan-grab {
   position: absolute;
   inset: 0;
-  z-index: 6;
-  pointer-events: auto !important;
+  pointer-events: none;
+}
+
+.satan-grab .grab-glow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 60%;
+  height: 32%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(220, 42, 47, 0.9) 0%, rgba(220, 42, 47, 0.45) 40%, rgba(220, 42, 47, 0) 72%);
+  filter: blur(2px);
+  animation:
+    grab-glow-in 500ms ease-out both,
+    grab-glow-pulse 2.6s ease-in-out 500ms infinite;
+}
+
+.satan-grab .grab-hold {
+  position: absolute;
+  inset: 0;
+  animation: grab-tremble 3.6s linear 1300ms infinite;
+}
+
+.satan-grab .grab-figure {
+  position: absolute;
+  inset: 0;
+}
+
+/* the hand fades out into the glow towards the middle of the circle (from 58% to 80% down the face; no hard edge,
+   owner Dec 14 2026), so it seems to come up through it. The box reaches a quarter of the face past its top and
+   sides so the claws are never cut off there; in the box's height (125% of the face): (58 + 25) / 125 = 66.4%,
+   (80 + 25) / 125 = 84% */
+.satan-grab .grab-hand-wrap {
+  position: absolute;
+  inset: -25% -25% 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 66.4%, transparent 84%);
+  mask-image: linear-gradient(to bottom, #000 66.4%, transparent 84%);
+}
+
+/* 88% of the face wide (58.67% of the box), 2% of the face left of it and 14% of it down (15.33%, 31.2% of the box):
+   its claws across the figure's waist from the left and its thumb up on the right, so the head and shoulders show
+   above the fingers; its black is see-through (45%), so the figure shows behind them */
+.satan-grab .grab-hand {
+  position: absolute;
+  left: 15.33%;
+  top: 31.2%;
+  width: 58.67%;
+  height: auto;
+  max-width: none;
+  transform-origin: 63% 40%;
+  animation:
+    grab-rise 900ms cubic-bezier(0.2, 0.8, 0.3, 1) 250ms both,
+    grab-squeeze 3.6s ease-in-out 1300ms infinite;
+}
+
+.satan-grab.grab-risen .grab-glow {
+  animation: grab-glow-pulse 2.6s ease-in-out infinite;
+}
+
+.satan-grab.grab-risen .grab-hold {
+  animation: grab-tremble 3.6s linear infinite;
+}
+
+.satan-grab.grab-risen .grab-hand {
+  animation: grab-squeeze 3.6s ease-in-out infinite;
+}
+
+.satan-grab.is-sinking .grab-hold {
+  animation: none;
+}
+
+.satan-grab.is-sinking .grab-hand {
+  animation: grab-sink-hand 750ms cubic-bezier(0.55, 0, 0.8, 0.4) both;
+}
+
+.satan-grab.is-sinking .grab-figure {
+  animation: grab-sink-figure 750ms cubic-bezier(0.55, 0, 0.8, 0.4) both;
+}
+
+.satan-grab.is-sinking .grab-glow {
+  animation: grab-glow-out 750ms ease-in both;
+}
+
+@keyframes grab-glow-in {
+  from { opacity: 0; scale: 0.3; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes grab-glow-pulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+@keyframes grab-glow-out {
+  0% { opacity: 1; scale: 1; }
+  35% { opacity: 1; scale: 1.15; }
+  100% { opacity: 0; scale: 0.5; }
+}
+
+@keyframes grab-rise {
+  from { translate: 0 80%; }
+  to { translate: 0 0; }
+}
+
+/* still most of the time; then the claw tightens (a little smaller, turned in) and lets go a little */
+@keyframes grab-squeeze {
+  0%, 60%, 100% { scale: 1; rotate: 0deg; }
+  68% { scale: 0.93; rotate: -4deg; }
+  80% { scale: 0.95; rotate: -3deg; }
+  90% { scale: 0.99; rotate: -0.5deg; }
+}
+
+/* the figure and the hand tremble together while it tightens */
+@keyframes grab-tremble {
+  0%, 64%, 90%, 100% { translate: 0 0; }
+  66% { translate: -1px 0; }
+  68% { translate: 1px -1px; }
+  70% { translate: -1px 1px; }
+  72% { translate: 1px 0; }
+  74% { translate: -1px -1px; }
+  76% { translate: 1px 1px; }
+  78% { translate: -1px 0; }
+  80% { translate: 1px -1px; }
+  82% { translate: 0 1px; }
+  84% { translate: -1px 0; }
+  86% { translate: 1px 0; }
+  88% { translate: 0 -1px; }
+}
+
+@keyframes grab-sink-hand {
+  from { translate: 0 0; }
+  to { translate: 0 85%; }
+}
+
+/* the figure is dragged down into the circle, fading into it */
+@keyframes grab-sink-figure {
+  0% { translate: 0 0; opacity: 1; }
+  100% { translate: 0 30%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .satan-grab .grab-glow,
+  .satan-grab .grab-hold,
+  .satan-grab .grab-hand,
+  .satan-grab.grab-risen .grab-glow,
+  .satan-grab.grab-risen .grab-hold,
+  .satan-grab.grab-risen .grab-hand {
+    animation: none;
+  }
 }
 
 #app .bot-card.card-fx-copy {

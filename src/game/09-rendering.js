@@ -738,6 +738,16 @@ const SETTING_CHOICES = {
     set: (value) => { state.display.cursor = value; },
     text: (value) => t(`settings.cursor.${value}`)
   },
+  // how a DAMNED dies (owner, Dec 22-23 2026): Default (the sulphur sigil stamped, the card red; at Next Round it burns
+  // and the new DAMNED materializes), Card flip (the same, but at Next Round the card flips over to its black back with
+  // the all-seeing eye and on to the new DAMNED) or Fancy (Satan's hand; the burn; the materializing)
+  deathAnim: {
+    label: "settings.deathAnim",
+    values: () => [0, 1, 2],
+    get: () => ([0, 1, 2].includes(state.display.deathAnim) ? state.display.deathAnim : 0),
+    set: (value) => { state.display.deathAnim = value; },
+    text: (value) => t(`settings.deathAnim.${value}`)
+  },
   fullscreen: {
     label: "settings.window",
     values: () => [0, 1],
@@ -860,6 +870,7 @@ function renderSettingsPanel(prefix) {
     rows = [
       settingChoiceRow("animSpeed"),
       settingNote(escapeHtml(t("settings.animSpeedNote"))),
+      settingChoiceRow("deathAnim"),
       controls,
       prefix === "menu" ? `<button class="small-button settings-wide-button" data-settings-replay-story>${escapeHtml(t("settings.replayStory"))}</button>` : ""
     ].join("");
@@ -2234,8 +2245,6 @@ function watchMoments() {
   if (now.credits > before.credits) momentSfx("sinGain", tier || newDowns.length ? beat + 380 : beat);
   // the SIN gained flies into your SIN from where it came from (09-table-fx.js): a fallen card, a SEAL, the slot machine...
   if (now.credits > before.credits) flySinFromSources(now.creditSources, now.credits - before.credits, newDowns, now.downIds, beat + 120);
-  // and their cards burn away (09-table-fx.js)
-  if (newDowns.length) burnFallenCards(newDowns, beat);
 
   if (!before.pentakill && now.pentakill) {
     startMoment("pentakill", "Massacre");
@@ -2838,8 +2847,6 @@ function renderBot(bot, pendingPick) {
   const bossClass = bot.isBoss ? "boss" : "";
   const diffMarkedClass = bot.diffMarkedByPlayer && !isDown ? "diff-marked" : "";
   const downClass = isDown ? (deathAwaitsReady ? "eliminated awaiting-ready" : "eliminated") : "";
-  // its card has burnt away (09-table-fx.js): the seat looks empty until a new DAMNED takes it
-  const burntClass = isDown && cardBurntAway(bot) ? "card-burnt" : "";
   const deathCauseClass = bot.deathCause && isDown ? `death-${bot.deathCause}` : "";
   const faceClass = bot.isBoss ? "boss-face" : "";
   const passiveSummary = botPassiveSummary(bot);
@@ -2905,8 +2912,10 @@ function renderBot(bot, pendingPick) {
     bot.sitriHost && !isDown
       ? `<span class="poison-stack-label sitri-host-label ${damageBadge && !poisonStackBadge ? "has-damage-badge" : ""}" data-tooltip="${escapeAttr(`${ITEMS.p120.name}'s host: double SOUL, gains MEMORY every round.`)}">${t("Host x2")}</span>`
       : "";
+  // the red death text at the top ("<name> -<damage> KO", SATAN, DRAINED...) is shown only for a contract death: not with
+  // the sulphur sigil (owner, Dec 23 2026) nor over Satan's hand (Dec 14 2026)
   const deathBadgeClass = bot.deathCause === "contract" ? "contract-badge" : "";
-  const deathBadge = isDown && !deathAwaitsReady && bot.deathNotice ? `<div class="death-badge ${deathBadgeClass}">${bot.deathNotice}</div>` : "";
+  const deathBadge = isDown && !deathAwaitsReady && bot.deathNotice && bot.deathCause === "contract" ? `<div class="death-badge ${deathBadgeClass}">${bot.deathNotice}</div>` : "";
   const markBadge = bot.markedByPlayer && !isDown ? `<div class="mark-badge">${t("MARKED")}</div>` : "";
   const rewardLabel = botSinDisplay(bot);
   const flagHtml = bot.isBoss ? bossGlyphHtml(bot) : `${hasVisiblePassive ? giftGlyphHtml(bot) : ""}${displayedBotTypes(bot).map((type) => personalityGlyphHtml(type)).join("")}`;
@@ -2921,33 +2930,30 @@ function renderBot(bot, pendingPick) {
     ? `<button class="pick-button" data-pick-bot="${bot.id}" ${pickDisabled ? "disabled" : ""}>${t(isDown || bot.eliminated ? "Down" : identitySwapBlocked ? "BOSS" : shieldBlocked ? "SEAL" : "Pick")}</button>`
     : "";
   const tooltipAttr = passiveDescription ? ` data-tooltip="${escapeAttr(passiveDescription)}"` : "";
-  // its card has burnt away: hovering the empty seat still shows the damage it took in its last round and from what,
-  // as its damage badge did, under its name with the POISON skull in white to its left (owner, Dec 13 2026); the rest
-  // of the burnt card is invisible and not hoverable
-  const burntSeatTip =
-    burntClass && damageTooltip
-      ? `<div class="burnt-seat-tip" data-tooltip-html="${escapeAttr(
-          `<div class="burnt-note-head">${POISON_SKULL_SVG}<span>${descriptionHtml(`${bot.name}: -${botLastDamage} SOUL`)}</span></div>${descriptionHtml(damageTooltip)}`
-        )}"></div>`
-      : "";
+
   const hit = bot.immortal
     ? hitShakeAttrs(`bot-${bot.id}`, displayDamageTaken, Math.max(100, displayMaxHp || 100), true)
     : hitShakeAttrs(`bot-${bot.id}`, displayHp, safeDisplayMaxHp);
+  // a fallen DAMNED: where the X was, a bright red sulphur sigil stamped on its stick figure, which is gone the moment the
+  // stamp hits (Death animation: Default), or in a run with Fancy, Satan's right hand holding the figure over a red glow (09-table-fx.js)
+  const grabbed = isDown && !deathAwaitsReady && bot.deathCause !== "contract" && state.mode === "arcade" && deathAnimFancy();
+  const koSigil = isDown && bot.deathCause !== "contract" && !grabbed;
   const faceInner = isDown
     ? bot.deathCause === "contract"
       ? `<span class="contract-mark">${t("PC")}</span>`
-      : `<span class="ko-x">X</span>`
+      : grabbed
+        ? satanGrabMarkup(bot)
+        : `<img class="bot-image ko-figure" src="${escapeAttr(botImagePath(bot))}" alt="" loading="lazy" /><img class="ko-sigil" src="assets/ui/death/ko-sigil.webp" alt="" />`
     : `<img class="bot-image" src="${escapeAttr(botImagePath(bot))}" alt="" loading="lazy" />`;
 
   return `
-    <article class="bot-card ${pickClass} ${freshClass} ${bossClass} ${diffMarkedClass} ${downClass} ${burntClass} ${deathCauseClass} ${hit.className}" data-bot-id="${bot.id}" style="--bot-color: ${bot.color}${hit.style}"${tooltipAttr}>
-      ${burntSeatTip}
+    <article class="bot-card ${pickClass} ${freshClass} ${bossClass} ${diffMarkedClass} ${downClass} ${deathCauseClass} ${koSigil ? "has-ko-sigil" : ""} ${hit.className}" data-bot-id="${bot.id}" style="--bot-color: ${bot.color}${hit.style}"${tooltipAttr}>
       ${hit.flash}
       ${deathBadge}
       ${markBadge}
       ${isDown ? "" : pyrosMarksHtml(bot)}
       ${bot.isBoss && !isDown ? bossStolenTagHtml(bot) : ""}
-      <div class="bot-face ${faceClass}">${faceInner}</div>
+      <div class="bot-face ${faceClass} ${grabbed ? "has-grab" : ""} ${koSigil ? "has-sigil" : ""}">${faceInner}</div>
       <div class="bot-title">
         ${flagHtml}
         <div class="bot-name" title="${escapeAttr(normalizeGameText(`${bot.name} (${t(bot.country)})`))}">${bot.name}</div>
@@ -3617,6 +3623,7 @@ function resetSettings() {
   state.display.guideText = 1;
   state.display.slotMachine = 0;
   state.display.cursor = 0;
+  state.display.deathAnim = 0;
   saveSoundSettings();
   applySoundSettings();
   saveDisplaySettings();

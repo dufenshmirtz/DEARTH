@@ -61,6 +61,7 @@ function loadDisplaySettings() {
       if (Number.isFinite(saved.guideText)) state.display.guideText = clamp(Math.round(saved.guideText), 0, 1);
       if (Number.isFinite(saved.slotMachine)) state.display.slotMachine = clamp(Math.round(saved.slotMachine), 0, 1);
       if (Number.isFinite(saved.cursor)) state.display.cursor = clamp(Math.round(saved.cursor), 0, CURSOR_STYLES.length - 1);
+      if (Number.isFinite(saved.deathAnim)) state.display.deathAnim = clamp(Math.round(saved.deathAnim), 0, 2);
     }
   } catch (error) {}
   applyDisplaySettings();

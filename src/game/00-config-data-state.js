@@ -2223,7 +2223,8 @@ const state = {
     textSize: 0,
     guideText: 1, // 0 hides the guide lines: "Pick a number...", "Ready applies penalties.", "Penalties are locked in..." and "Satan's bets pay FAVOR." (body.hide-guide-text)
     slotMachine: 0, // the slot machine's look: 0 Default, 1 Fancy (old machine with a lever)
-    cursor: 0 // the mouse cursor: 0 Cross, 1 Quill, 2 Ink arrow, 3 System (CURSOR_STYLES, html[data-cursor])
+    cursor: 0, // the mouse cursor: 0 Cross, 1 Quill, 2 Ink arrow, 3 System (CURSOR_STYLES, html[data-cursor])
+    deathAnim: 0 // Settings > Gameplay > Death animation (09-table-fx.js): 0 Default (the sulphur sigil stamped, the card red; at Next Round it burns and the new DAMNED materializes), 1 Card flip (the same; at Next Round the card flips to its back and on to the new DAMNED), 2 Fancy (Satan's hand, the burn, the materializing)
   },
   settingsTab: "audio",
   pauseOpen: false,
