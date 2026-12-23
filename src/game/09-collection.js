@@ -58,7 +58,7 @@ const SEAL_UNLOCKS = {
   p95: { best: "revealedAtOnce", goal: 4, text: "Have 4 revealed Damned at the same time" }, // 4th
   p110: { flag: "bountyMemory25", text: "Have a non-boss Damned with more than 25 bounty and more than 25 memory" }, // 5th
   p94: { best: "roundBuys", goal: 8, text: "Buy 8 items (seals or artifacts) in one round" }, // 6th
-  p96: { best: "stubbornRoundKills", goal: 5, text: "Eliminate 5 Stubborn Damned in a single round" }, // 7th
+  p96: { best: "stubbornRoundKills", goal: 5, text: "Eliminate 5 Aries Damned in a single round" }, // 7th
   // Seals of Moon (the Pentacles of the Moon)
   p70: { stat: "eliminations", goal: 666, text: "Eliminate in total 666 Damned" }, // 1st
   p135: { stat: "goeticKills", goal: 66, text: "Eliminate in total 66 demons (end game bosses)" }, // 2nd
@@ -99,7 +99,7 @@ const COLLECTION_BEST_LABELS = {
   runKarma: "most KARMA in one run",
   revealedAtOnce: "DAMNED revealed at once",
   roundBuys: "most items bought in a round",
-  stubbornRoundKills: "STUBBORN DAMNED eliminated in a round"
+  stubbornRoundKills: "ARIES DAMNED eliminated in a round"
 };
 
 const COLLECTION_FLAG_LABELS = {
@@ -275,14 +275,14 @@ const SEAL_BUILD_TAGS = {
   p136: ["artifact", "memory"], // 3rd: Inverted Cross pushes by MEMORY
   p137: ["artifact", "critical"], // 4th: Cursed Chalice adds CRITICAL damage
   p138: ["artifact", "reveal"], // 5th: Mummified Lamb hits revealed DAMNED
-  p139: ["artifact", "personality"], // 6th: Vial of Blood makes STUBBORN
+  p139: ["artifact", "personality"], // 6th: Vial of Blood makes ARIES
   // Poison SEALS (Pentacles of Mars)
   p140: ["poison"], // 1st: POISON by max SOUL
   p141: ["poison", "memory"], // 2nd: POISON by MEMORY
   p142: ["poison", "critical"], // 3rd: CRITICAL poisons everyone, POISON spreads on death
   p143: ["poison", "reveal"], // 4th: revealed DAMNED get POISON
   p144: ["poison", "bounty"], // 5th: BOUNTY gains give POISON
-  p145: ["poison", "personality"], // 6th: STUBBORN DAMNED get POISON
+  p145: ["poison", "personality"], // 6th: ARIES DAMNED get POISON
   p146: ["poison"] // 7th: the most POISONED take damage and spread it
 };
 
@@ -623,7 +623,7 @@ function collectionRun() {
     fellBelow50: false,
     roundGained: 0, // SIN gained this round, sales left out
     roundBuys: 0, // SEALS and ARTIFACTS bought this round
-    stubbornKills: 0, // STUBBORN DAMNED eliminated this round
+    stubbornKills: 0, // ARIES DAMNED eliminated this round
     threonUses: {} // ARTIFACTS that worked while Threon was alive, by round (this round and the one before)
   };
   if (!state.collectionRun || typeof state.collectionRun !== "object") state.collectionRun = defaults;

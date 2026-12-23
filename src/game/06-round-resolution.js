@@ -1604,13 +1604,13 @@ function applyGusionEndOfRound(entry) {
 
 function applyEndOfRoundPassiveDamageInOrder() {
   orderedPassiveEffectEntries(["p1", "p68", "p12", "p17", "p52", "p21", "p31", "p40", "p56", "p111", "p61", "p65", "p84", "p85", "p89", "p105", "p106", "p112", "p113", "p115", "p118", "p129", "p131", "p145", "p146"]).forEach((entry) => {
-    // Sixth Pentacle of Mars: every STUBBORN DAMNED gets 1 POISON
+    // Sixth Pentacle of Mars: every ARIES DAMNED gets 1 POISON
     if (entry.id === "p145") {
       const stubborn = activeBots().filter((bot) => canPoisonBot(bot) && hasPersonality(bot, "Stubborn"));
       if (!stubborn.length) return;
       markPassiveEntryTriggered(entry);
       stubborn.forEach((bot) => addBotPoison(bot, 1, entry.id));
-      addRoundEvent(`${ITEMS.p145.name} gave ${stubborn.length} STUBBORN DAMNED 1 POISON.`);
+      addRoundEvent(`${ITEMS.p145.name} gave ${stubborn.length} ARIES DAMNED 1 POISON.`);
       return;
     }
     if (entry.id === "p146") {
@@ -1912,7 +1912,7 @@ function applyEndOfRoundPassiveDamageInOrder() {
       if (!targets.length || damage <= 0) return;
       markPassiveEntryTriggered(entry);
       const name = passiveName("p105", "Seal of Andras");
-      damageBots(targets, damage, (bot, dealt) => `${name} dealt ${dealt} STUBBORN toll damage to ${bot.name}.`, name);
+      damageBots(targets, damage, (bot, dealt) => `${name} dealt ${dealt} ARIES toll damage to ${bot.name}.`, name);
       return;
     }
 
@@ -1925,7 +1925,7 @@ function applyEndOfRoundPassiveDamageInOrder() {
       if (!targets.length || damage <= 0) return;
       markPassiveEntryTriggered(entry);
       const name = passiveName("p106", "Seal of Zagan");
-      damageBots(targets, damage, (bot, dealt) => `${name} dealt ${dealt} ${type} damage to ${bot.name}.`, name);
+      damageBots(targets, damage, (bot, dealt) => `${name} dealt ${dealt} ${personalityName(type)} damage to ${bot.name}.`, name);
     }
   });
 }

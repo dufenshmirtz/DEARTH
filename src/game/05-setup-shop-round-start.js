@@ -1264,8 +1264,8 @@ function applyStartOfRoundPassives() {
   applyStartOfRoundSinRedistribution();
 }
 
-// Seal of Leraje: when you press READY (applyPenalties), a random living DAMNED, BOSSES included, turns STUBBORN and
-// takes 20 damage (x1.5 per ELITE level, rounded up). It picks one that can still turn STUBBORN when there is one
+// Seal of Leraje: when you press READY (applyPenalties), a random living DAMNED, BOSSES included, turns ARIES and
+// takes 20 damage (x1.5 per ELITE level, rounded up). It picks one that can still turn ARIES when there is one
 function applyLerajeAtReady() {
   const round = state.roundState;
   if (!round) return;
@@ -1302,7 +1302,7 @@ const TRINITY_SPIRIT_OUTCOMES = [
   { key: "reveal", label: "Reveal 4 DAMNED guesses next round" },
   { key: "artifacts", label: "3 copies of one ARTIFACT" },
   { key: "critical", label: "Your guess is CRITICAL this round" },
-  { key: "stubborn", label: "4 DAMNED turn STUBBORN" },
+  { key: "stubborn", label: "4 DAMNED turn ARIES" },
   { key: "elite", label: "The next SEAL offer is ELITE" },
   { key: "eliminate", label: "A random DAMNED is eliminated" },
   { key: "shield", label: "You take no TARGET-difference damage this round" },
@@ -1441,7 +1441,7 @@ function applyTrinitySpiritOutcome(key) {
   if (key === "stubborn") {
     const targets = shuffled(trinityTargets({ bosses: false }).filter((bot) => !hasPersonality(bot, "Stubborn"))).slice(0, 4);
     targets.forEach((bot) => setBotPersonality(bot, "Stubborn", name));
-    if (!targets.length) addRoundEvent(`${name} found no DAMNED to make STUBBORN.`);
+    if (!targets.length) addRoundEvent(`${name} found no DAMNED to make ARIES.`);
     return;
   }
   if (key === "elite") {
@@ -1661,7 +1661,7 @@ const DRIFTER_NOISE_SCALE = 1.2; // x its noise either way (was 2)
 const DRIFTER_SWING = [4, 10]; // the aggression swing (others 5-16)
 const DRIFTER_WILD_DRIFT = [14, DRIFTER_MAX_DRIFT]; // a wild guess: this far from its aim
 
-// one personality's guess (before the STUBBORN clamp and rounding)
+// one personality's guess (before the ARIES clamp and rounding)
 function planPersonaGuess(bot, persona) {
   const memory = bot.memory;
   const currentModifier = state.roundState?.targetModifier ?? currentTargetModifier();
@@ -2019,7 +2019,7 @@ function applyDevSealEntries(ids) {
         }
         if (setBotPersonality(bot, "Stubborn", source)) changed += 1;
       });
-      addRoundEvent(`${source} made ${changed} personalities STUBBORN and marked ${vulnerable} already STUBBORN DAMNED for extra damage.`);
+      addRoundEvent(`${source} made ${changed} personalities ARIES and marked ${vulnerable} already ARIES DAMNED for extra damage.`);
       return;
     }
 

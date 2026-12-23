@@ -249,7 +249,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Leraje",
     price: 12,
-    description: "When you press READY, a random DAMNED becomes STUBBORN and takes 20 damage. ELITE: x1.5 damage per level, rounded up."
+    description: "When you press READY, a random DAMNED becomes ARIES and takes 20 damage. ELITE: x1.5 damage per level, rounded up."
   },
   p15: {
     id: "p15",
@@ -701,7 +701,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of the Souls of Martyrs",
     price: 20,
-    description: "STUBBORN DAMNED take x1.5 damage from all sources. ELITE: +0.2 to the multiplier per level."
+    description: "ARIES DAMNED take x1.5 damage from all sources. ELITE: +0.2 to the multiplier per level."
   },
   p79: {
     id: "p79",
@@ -771,7 +771,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Marax",
     price: 16,
-    description: "DAMNED can only be ANALYST or STUBBORN. At end of round, a DAMNED takes 5 damage if both adjacent DAMNED have the same PERSONALITY. ELITE: x1.5 damage per level, rounded up."
+    description: "DAMNED can only be SAGITTARIUS or ARIES. At end of round, a DAMNED takes 5 damage if both adjacent DAMNED have the same PERSONALITY. ELITE: x1.5 damage per level, rounded up."
   },
   p90: {
     id: "p90",
@@ -820,7 +820,7 @@ const ITEMS = {
     type: "passive",
     name: "Seventh Pentacle of Saturn",
     price: 16,
-    description: "When you press READY, 30% chance to make every PERSONALITY STUBBORN. DAMNED already STUBBORN take 25% extra damage this round. ELITE: +5% chance per level, up to 80%."
+    description: "When you press READY, 30% chance to make every PERSONALITY ARIES. DAMNED already ARIES take 25% extra damage this round. ELITE: +5% chance per level, up to 80%."
   },
   p97: {
     id: "p97",
@@ -926,7 +926,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of the Holy Spirit",
     price: 33,
-    description: "When you press READY, 1 of 10 is cast at random: +5 MEMORY to every DAMNED; double 2 random BOUNTIES; reveal 4 DAMNED guesses next round; 3 copies of 1 ARTIFACT; your guess is CRITICAL; 4 DAMNED become STUBBORN; the SEAL in the next Devil's Offerings is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or 50% chance that the next Devil's Offerings hold a Trinity SEAL you are missing (with all 3: heal 3 SOUL). Shares 1 SEAL slot with the other Trinity SEALS (the Seal of God). Cannot be upgraded."
+    description: "When you press READY, 1 of 10 is cast at random: +5 MEMORY to every DAMNED; double 2 random BOUNTIES; reveal 4 DAMNED guesses next round; 3 copies of 1 ARTIFACT; your guess is CRITICAL; 4 DAMNED become ARIES; the SEAL in the next Devil's Offerings is ELITE; a random DAMNED is eliminated; you take no TARGET-difference damage this round; or 50% chance that the next Devil's Offerings hold a Trinity SEAL you are missing (with all 3: heal 3 SOUL). Shares 1 SEAL slot with the other Trinity SEALS (the Seal of God). Cannot be upgraded."
   },
   // Seal of Amy: the Goetic SEAL of the demon Amy (its old Sacrificial Dagger effect is now the First Pentacle of the Moon)
   p134: {
@@ -969,7 +969,7 @@ const ITEMS = {
     type: "passive",
     name: "Sixth Pentacle of the Moon",
     price: 13,
-    description: "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left and becomes STUBBORN instead of copying their PERSONALITY. Vial of Blood appears twice as often in Devil's Offerings. ELITE: the second DAMNED gains +5 BOUNTY per level."
+    description: "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left and becomes ARIES instead of copying their PERSONALITY. Vial of Blood appears twice as often in Devil's Offerings. ELITE: the second DAMNED gains +5 BOUNTY per level."
   },
   // the Poison SEALS (Pentacles of Mars): they give the DAMNED POISON (bot.poisonCounters), which deals
   // POISON_DAMAGE_PER_STACK damage per stack at the end of every round, before the end-of-round SEALS act (applyPoisonDamage)
@@ -1013,7 +1013,7 @@ const ITEMS = {
     type: "passive",
     name: "Sixth Pentacle of Mars",
     price: 14,
-    description: "At end of round, every STUBBORN DAMNED gets 1 POISON. Each POISON deals 5 damage at end of round. ELITE: +1 POISON damage per level."
+    description: "At end of round, every ARIES DAMNED gets 1 POISON. Each POISON deals 5 damage at end of round. ELITE: +1 POISON damage per level."
   },
   p146: {
     id: "p146",
@@ -1076,14 +1076,14 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Alloces",
     price: 13,
-    description: "At end of round, STUBBORN DAMNED gain +1 extra MEMORY and +1 BOUNTY. Revealed DAMNED become STUBBORN. ELITE: +1 to both per level."
+    description: "At end of round, ARIES DAMNED gain +1 extra MEMORY and +1 BOUNTY. Revealed DAMNED become ARIES. ELITE: +1 to both per level."
   },
   p105: {
     id: "p105",
     type: "passive",
     name: "Seal of Andras",
     price: 13,
-    description: "Using an ARTIFACT on a DAMNED has a 50% chance to make them STUBBORN. At end of round, BOSSES take 5 damage per STUBBORN DAMNED. ELITE: +10% chance and x1.5 damage per level, rounded up."
+    description: "Using an ARTIFACT on a DAMNED has a 50% chance to make them ARIES. At end of round, BOSSES take 5 damage per ARIES DAMNED. ELITE: +10% chance and x1.5 damage per level, rounded up."
   },
   p106: {
     id: "p106",
@@ -1097,21 +1097,21 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Ose",
     price: 14,
-    description: "STUBBORN DAMNED can only guess up to 2 away from their previous guess. At end of round, a random DAMNED becomes STUBBORN. ELITE: at end of round, every STUBBORN DAMNED takes 5 damage per level."
+    description: "ARIES DAMNED can only guess up to 2 away from their previous guess. At end of round, a random DAMNED becomes ARIES. ELITE: at end of round, every ARIES DAMNED takes 5 damage per level."
   },
   p108: {
     id: "p108",
     type: "passive",
     name: "Seal of Orobas",
     price: 14,
-    description: "When a STUBBORN DAMNED is eliminated, every BOSS takes 30 damage. ELITE: x1.5 damage per level, rounded up."
+    description: "When an ARIES DAMNED is eliminated, every BOSS takes 30 damage. ELITE: x1.5 damage per level, rounded up."
   },
   p109: {
     id: "p109",
     type: "passive",
     name: "Seal of Samael",
     price: 15,
-    description: "Whenever a STUBBORN DAMNED is eliminated, this SEAL gains +1 damage, then every non-STUBBORN DAMNED takes its current damage. Cannot be upgraded."
+    description: "Whenever an ARIES DAMNED is eliminated, this SEAL gains +1 damage, then every non-ARIES DAMNED takes its current damage. Cannot be upgraded."
   },
   p112: {
     id: "p112",
@@ -1534,7 +1534,7 @@ const SELF_STACKING_SEAL_SPECS = {
   p101: { key: "pentakill", label: "MASSACRE", increment: 20 },
   p102: { key: "revealedDeath", label: "Revealed death", increment: 1 },
   p103: { key: "artifactThreshold", label: "14 ARTIFACT uses", increment: 1 },
-  p109: { key: "stubbornDeath", label: "STUBBORN death", increment: 1 }
+  p109: { key: "stubbornDeath", label: "ARIES death", increment: 1 }
 };
 const ACTIVE_IDS = [
   "a6",

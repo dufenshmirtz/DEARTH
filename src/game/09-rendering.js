@@ -1084,7 +1084,7 @@ function displayedBotType(bot) {
   return hidden ? hidden.from : bot.type;
 }
 
-// a BOSS made STUBBORN while READY resolves shows it once its SEAL's step of the seal animation is reached
+// a BOSS made ARIES while READY resolves shows it once its SEAL's step of the seal animation is reached
 function displayedBossStubborn(bot) {
   if (!bot?.stubborn) return false;
   const changes = bot.personalityChanges || [];
@@ -2601,10 +2601,10 @@ function bossGlyphHtml(realBot) {
   const borrowed = bot.finalKey ? null : bossBorrowedPower(bot);
   const tooltip = glyphTooltipHtml(
     bossTooltipTitle(bot),
-    displayedBossStubborn(bot) ? "STUBBORN BOSS" : "BOSS",
+    displayedBossStubborn(bot) ? "ARIES BOSS" : "BOSS",
     bossAbilityText(bot),
     displayedBossStubborn(bot)
-      ? "STUBBORN: every STUBBORN rule counts it. Otherwise it still plays the best guess it can work out."
+      ? "ARIES: every ARIES rule counts it. Otherwise it still plays the best guess it can work out."
       : "No personality: always plays the best guess it can work out.",
     borrowed ? bossStolenTooltipHtml(borrowed) : ""
   );
@@ -2752,7 +2752,7 @@ const PERSONALITY_HINTS = {
 function personalityGlyphHtml(type) {
   const paths = PERSONALITY_GLYPHS[type];
   if (!paths) return "";
-  const tooltip = glyphTooltipHtml(type, "PERSONALITY", PERSONALITY_HINTS[type] || "");
+  const tooltip = glyphTooltipHtml(personalityName(type), "PERSONALITY", PERSONALITY_HINTS[type] || "");
   return `<span class="bot-glyph" data-tooltip-html="${escapeAttr(tooltip)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths}</svg></span>`;
 }
 
@@ -2822,7 +2822,7 @@ function renderBot(bot, pendingPick) {
   const passiveSummary = botPassiveSummary(bot);
   const hasVisiblePassive = passiveSummary && passiveSummary !== "No Seal";
   // a DAMNED's PYROS-TECH abilities float left of the name row (any other ability is the diamond), not in the personality line
-  const typeLabel = bot.isBoss ? (displayedBossStubborn(bot) ? t("Stubborn Boss") : t("Boss")) : normalizeGameText(displayedBotTypes(bot).map((type) => t(type)).join(" / "));
+  const typeLabel = bot.isBoss ? (displayedBossStubborn(bot) ? t("Aries Boss") : t("Boss")) : normalizeGameText(displayedBotTypes(bot).map((type) => t(personalityName(type))).join(" / "));
   const passiveDescription = "";
   const removed = round?.removedBotIds.has(bot.id) ? t("Jammed") : rawNote;
   const isConfirmedCritical = Boolean(round?.criticalHitKeys?.has(`bot-${bot.id}`));
@@ -3086,8 +3086,8 @@ function renderPendingText() {
   if (state.pendingActive.id === "a11" && state.pendingActive.step === "heal") {
     if (Number.isFinite(state.pendingActive.moonHeal)) {
       return state.pendingActive.moonHeal > 0
-        ? `${item.name}: pick a different DAMNED to overheal ${state.pendingActive.moonHeal} SOUL and turn STUBBORN.`
-        : `${item.name}: pick a different DAMNED to turn STUBBORN.`;
+        ? `${item.name}: pick a different DAMNED to overheal ${state.pendingActive.moonHeal} SOUL and turn ARIES.`
+        : `${item.name}: pick a different DAMNED to turn ARIES.`;
     }
     return `${item.name}: pick a different DAMNED to overheal ${artifactPercentValue(30)}% max SOUL and copy the first's PERSONALITY.`;
   }

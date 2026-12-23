@@ -137,10 +137,10 @@ const SATAN_DEAL_INTRO_LINES = [
 ];
 
 // the first time a player aims a PERSONALITY change at a BOSS (the Vial of Blood's second pick): Satan explains that
-// BOSSES guess by logic, so only STUBBORN takes on them. Once per player (SATAN_BOSS_PERSONALITY_STORAGE_KEY); the owner's wording.
+// BOSSES guess by logic, so only ARIES takes on them. Once per player (SATAN_BOSS_PERSONALITY_STORAGE_KEY); the owner's wording.
 const SATAN_BOSS_PERSONALITY_LINES = [
   ["satan", "Look at you there my accursed pawn. I see you are trying to play with a boss's personality."],
-  ["satan", "Keep this in mind you little rapscallion, my special sinners aren't like your average run of the mill DAMNED. They always guess using logic and experience rather than emotional predisposition, so they are unaffected by your sly tricks. However they are all proud scum, and are indeed susceptible to becoming STUBBORN."],
+  ["satan", "Keep this in mind you little rapscallion, my special sinners aren't like your average run of the mill DAMNED. They always guess using logic and experience rather than emotional predisposition, so they are unaffected by your sly tricks. However they are all proud scum, and are indeed susceptible to becoming ARIES."],
   ["satan", "Use that knowledge as you please, I won't be repeating it again. You now go be a good little sinner and get back to work, so long..."]
 ];
 
@@ -1277,7 +1277,7 @@ function satanDealIntroLeave() {
   satanLeaveScene("dealintro", satanDealBurnIn);
 }
 
-/* ---- the first PERSONALITY change aimed at a BOSS: Satan explains BOSSES only take STUBBORN ----
+/* ---- the first PERSONALITY change aimed at a BOSS: Satan explains BOSSES only take ARIES ----
    The Vial of Blood's second pick on a BOSS calls noteBossPersonalityAttempt (07-shop-artifacts.js); once the ARTIFACT
    has settled he walks in like in his other run scenes, says SATAN_BOSS_PERSONALITY_LINES, laughs and goes, and the
    round carries on where it was. Once per player: ending or skipping him stores SATAN_BOSS_PERSONALITY_STORAGE_KEY;

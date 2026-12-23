@@ -478,7 +478,7 @@ test("the living DAMNED never share art: a fresh DAMNED takes an image none of t
   `);
 });
 
-test("STUBBORN effects can make a BOSS STUBBORN for good, and every STUBBORN rule then counts it", () => {
+test("ARIES effects can make a BOSS ARIES for good, and every ARIES rule then counts it", () => {
   game()(`
     fixture([["p107"]], [10, 20, 30]);
     state.bots.forEach(bot => { bot.type = "Stubborn"; });
@@ -486,14 +486,14 @@ test("STUBBORN effects can make a BOSS STUBBORN for good, and every STUBBORN rul
     boss.hp = boss.maxHp = 1000;
     state.bots.push(boss);
     assert.equal(hasPersonality(boss, "Stubborn"), false);
-    // a BOSS can only become STUBBORN: other personalities do nothing
+    // a BOSS can only become ARIES: other personalities do nothing
     assert.equal(setBotPersonality(boss, "Analyst", "test"), false);
-    // Seal of Ose picks a BOSS that is not STUBBORN yet when every DAMNED already is
+    // Seal of Ose picks a BOSS that is not ARIES yet when every DAMNED already is
     applyFixedWillEndRound();
     assert.equal(boss.stubborn, true);
     assert.deepEqual([...personalityTypes(boss)], ["Stubborn"]);
     assert.equal(setBotPersonality(boss, "Stubborn", "test"), false);
-    // its guess is held within 2 of its last one like any STUBBORN DAMNED (Seal of Ose)
+    // its guess is held within 2 of its last one like any ARIES DAMNED (Seal of Ose)
     boss.memory = [{ ownGuess: 50 }];
     assert.equal(clampFixedWillGuess(boss, 80), 52);
     // Seal of Bifrons never tries to give a BOSS another personality
@@ -501,7 +501,7 @@ test("STUBBORN effects can make a BOSS STUBBORN for good, and every STUBBORN rul
     state.player.passives = [{ ...ITEMS.p90, stack: 1 }];
     applyForcedDoctrineEndRound();
     assert.equal(boss.stubborn, true);
-    // Jesus and Satan never turn STUBBORN
+    // Jesus and Satan never turn ARIES
     const jesus = createFinalBoss("jesus");
     assert.equal(setBotPersonality(jesus, "Stubborn", "test"), false);
   `);
@@ -2722,6 +2722,21 @@ test("Satan's Pact: 1 ARTIFACT costs SOUL or 3x its price in SIN, never ARTIFACT
   `);
 });
 
+test("PERSONALITIES are shown as the zodiac sign of their symbol, in every language, old saved texts included", () => {
+  game()(`
+    const names = { Stubborn: "Aries", Anchor: "Taurus", Follower: "Gemini", Caller: "Cancer", Analyst: "Sagittarius", Drifter: "Aquarius" };
+    BOT_ARCHETYPES.forEach(({ type }) => {
+      assert.equal(personalityName(type), names[type]);
+      assert.ok(personalityGlyphHtml(type).includes(names[type]) && !personalityGlyphHtml(type).includes(type));
+      ["el", "de", "es", "zh-Hans"].forEach((code) => assert.ok(LOCALES[code][names[type]], code + " " + type));
+    });
+    assert.equal(normalizeGameText("When a STUBBORN DAMNED dies. DAMNED can only be ANALYST or STUBBORN."),
+      "When an ARIES DAMNED dies. DAMNED can only be SAGITTARIUS or ARIES.");
+    const old = /\\b(stubborn|analyst|anchor|follower|drifter|caller)\\b/i;
+    Object.values(ITEMS).forEach((item) => assert.ok(!old.test(item.description || ""), item.name));
+  `);
+});
+
 test("Settings: Reset to defaults only touches the open tab, so the Gameplay one never changes the cursor", () => {
   game()(`
     globalThis.window = { localStorage };
@@ -3621,7 +3636,7 @@ test("Fifth Pentacle of the Moon: Mummified Lamb deals 17 to a DAMNED revealed t
   `);
 });
 
-test("Sixth Pentacle of the Moon: Vial of Blood eliminates the first DAMNED; the second overheals by its SOUL and turns STUBBORN (ELITE +5 BOUNTY)", () => {
+test("Sixth Pentacle of the Moon: Vial of Blood eliminates the first DAMNED; the second overheals by its SOUL and turns ARIES (ELITE +5 BOUNTY)", () => {
   game()(`
     ${ARTIFACT_TEST_STUBS}
     fixture([["p139", 2]], [50, 50, 50]);
@@ -3846,7 +3861,7 @@ test("Fifth Pentacle of Mars: a DAMNED that gains BOUNTY gets 1 POISON, losing B
   `);
 });
 
-test("Sixth Pentacle of Mars: STUBBORN DAMNED get 1 POISON at the end of the round, after POISON has dealt its damage", () => {
+test("Sixth Pentacle of Mars: ARIES DAMNED get 1 POISON at the end of the round, after POISON has dealt its damage", () => {
   game()(`
     ${poisonRound('[["p145"]]')}
     state.bots.forEach((bot, index) => setBotPersonality(bot, index < 2 ? "Stubborn" : "Analyst", "", { triggerAlterationDamage: false }));
@@ -4084,7 +4099,7 @@ test("Seere and Vassago play their trigger animation as soon as the DAMNED they 
   `);
 });
 
-test("Seal of Leraje: when you hit READY a random DAMNED, BOSSES included, turns STUBBORN and takes 20 damage (ELITE x1.5)", () => {
+test("Seal of Leraje: when you hit READY a random DAMNED, BOSSES included, turns ARIES and takes 20 damage (ELITE x1.5)", () => {
   game()(`
     fixture([["p14"]], [10, 20, 30, 40, 50]);
     const round = state.roundState;
@@ -4098,15 +4113,15 @@ test("Seal of Leraje: when you hit READY a random DAMNED, BOSSES included, turns
     assert.equal(hit.length, 1);
     assert.ok(personalityTypes(hit[0]).includes("Stubborn"));
     assert.ok(state.bots.filter((bot) => personalityTypes(bot).includes("Stubborn")).length >= Math.max(1, stubbornBefore));
-    assert.equal(ITEMS.p14.description, "When you press READY, a random DAMNED becomes STUBBORN and takes 20 damage. ELITE: x1.5 damage per level, rounded up.");
+    assert.equal(ITEMS.p14.description, "When you press READY, a random DAMNED becomes ARIES and takes 20 damage. ELITE: x1.5 damage per level, rounded up.");
   `);
   game()(`
     fixture([["p14", 2]], [10, 20, 30, 40, 50]);
     applyLerajeAtReady();
     assert.equal(state.bots.filter((bot) => bot.maxHp - bot.hp === 30).length, 1, "ELITE: x1.5");
-    assert.equal(itemDescription({ ...ITEMS.p14, stack: 2 }), "When you press READY, a random DAMNED becomes STUBBORN and takes 30 damage.");
+    assert.equal(itemDescription({ ...ITEMS.p14, stack: 2 }), "When you press READY, a random DAMNED becomes ARIES and takes 30 damage.");
   `);
-  // a BOSS can be picked; it prefers one that can still turn STUBBORN
+  // a BOSS can be picked; it prefers one that can still turn ARIES
   game()(`
     fixture([["p14"]], [10, 20, 30]);
     const [a, b, boss] = state.bots;
@@ -4116,7 +4131,7 @@ test("Seal of Leraje: when you hit READY a random DAMNED, BOSSES included, turns
     applyLerajeAtReady();
     assert.equal(boss.stubborn, true);
     assert.equal(boss.maxHp - boss.hp, 20);
-    // everyone already STUBBORN: any of them still takes the damage, and its kill no longer pays Leraje's SIN
+    // everyone already ARIES: any of them still takes the damage, and its kill no longer pays Leraje's SIN
     a.hp = 10;
     b.hp = 10;
     boss.hp = 10;
@@ -4600,8 +4615,8 @@ test("Satan's Bets read as they were written", () => {
     assert.equal(text("useOnBoth", { first: bot, second: other }), "Use one artifact on Lilith and one on Azazel");
     assert.equal(text("keepWeakest", bot), "Keep Lilith alive");
     assert.equal(text("killStrongest", other), "Eliminate Azazel");
-    assert.equal(text("killPersonality", { type: "Anchor" }), "Eliminate an Anchor damned");
-    assert.equal(text("killPersonality", { type: "Stubborn" }), "Eliminate a Stubborn damned");
+    assert.equal(text("killPersonality", { type: "Anchor" }), "Eliminate a Taurus damned");
+    assert.equal(text("killPersonality", { type: "Stubborn" }), "Eliminate an Aries damned");
     assert.equal(text("guessDigit", { digit: 7 }), "Guess a number containing the digit 7");
     assert.equal(text("guessDigit", { digit: 0 }), "Guess a number containing the digit 0");
     assert.equal(Object.keys(expected).length + 9, MISSIONS.length, "every bet's text is checked");
@@ -5327,7 +5342,7 @@ test("Unlocks: every locked SEAL has the designer's achievement, worded as writt
       p138: "Use a total of 666 artifacts",
       p75: "Beat the game in under 30 rounds",
       p97: "Eliminate a Damned with 66 memory",
-      p96: "Eliminate 5 Stubborn Damned in a single round",
+      p96: "Eliminate 5 Aries Damned in a single round",
       p131: "Unlock all Demons",
       p145: "Beat the game without falling below 50 SOUL",
       p94: "Buy 8 items (seals or artifacts) in one round",
@@ -5409,7 +5424,7 @@ test("Unlocks: moment checks (1 SOUL, 666 SIN, BOUNTY, MEMORY, reveals, the TARG
   `);
 });
 
-test("Unlocks: round counters (SIN gained without sales, SIN spent, items bought, STUBBORN eliminations) start again each round", () => {
+test("Unlocks: round counters (SIN gained without sales, SIN spent, items bought, ARIES eliminations) start again each round", () => {
   game()(`
     fixture([], [10, 20, 30, 40, 50]);
     const open = (id) => !isSealLocked(id);
@@ -5436,7 +5451,7 @@ test("Unlocks: round counters (SIN gained without sales, SIN spent, items bought
     collectionAfterRender();
     assert.ok(open("p144") && open("p94"));
     assert.equal(collectionRun().sealsBought, 3);
-    // 5 STUBBORN DAMNED in one round (a STUBBORN BOSS counts)
+    // 5 ARIES DAMNED in one round (an ARIES BOSS counts)
     for (let i = 0; i < 4; i += 1) collectionNoteElimination({ name: "S" + i, type: "Stubborn" });
     collectionNoteElimination({ name: "A", type: "Anchor" });
     beginRound();
@@ -6303,7 +6318,7 @@ test("Pyros' Alchemies: Sulphur deals 2 damage per ARTIFACT you use; Vitaea heal
   `);
 });
 
-test("Vial of Blood can pick BOSSES: a BOSS first takes no damage and passes on STUBBORN only if it is a STUBBORN BOSS; a BOSS second overheals and can only take STUBBORN", () => {
+test("Vial of Blood can pick BOSSES: a BOSS first takes no damage and passes on ARIES only if it is an ARIES BOSS; a BOSS second overheals and can only take ARIES", () => {
   game()(`
     ${ARTIFACT_TEST_STUBS}
     fixture([], [50, 50, 50, 50]);
@@ -6325,7 +6340,7 @@ test("Vial of Blood can pick BOSSES: a BOSS first takes no damage and passes on 
     assert.equal(second.hp, 900);
     assert.equal(personalityType(second), "Analyst");
     assert.equal(state.pendingActive, null);
-    // a STUBBORN BOSS first passes STUBBORN on
+    // an ARIES BOSS first passes ARIES on
     makeBossStubborn(boss, "Stubborn", "", { triggerAlterationDamage: false });
     state.player.actives = [{ ...ITEMS.a11, uid: "vial-2" }];
     state.pendingActive = { index: 0, uid: "vial-2", id: "a11", mode: "bot", step: "damage" };
@@ -6333,7 +6348,7 @@ test("Vial of Blood can pick BOSSES: a BOSS first takes no damage and passes on 
     assert.equal(boss.hp, 1500);
     resolveBloodVial(second);
     assert.equal(personalityType(second), "Stubborn");
-    // a BOSS second: overheals 30% of its max SOUL, takes STUBBORN but no other PERSONALITY
+    // a BOSS second: overheals 30% of its max SOUL, takes ARIES but no other PERSONALITY
     const boss2 = state.bots[3];
     boss2.isBoss = true;
     boss2.maxHp = 1000;
@@ -6354,7 +6369,7 @@ test("Vial of Blood can pick BOSSES: a BOSS first takes no damage and passes on 
     resolveBloodVial(boss2);
     assert.equal(boss2.stubborn, true);
   `);
-  // with the Sixth Pentacle of the Moon a BOSS first is not eliminated and passes no SOUL; the second still turns STUBBORN
+  // with the Sixth Pentacle of the Moon a BOSS first is not eliminated and passes no SOUL; the second still turns ARIES
   game()(`
     ${ARTIFACT_TEST_STUBS}
     fixture([["p139"]], [50, 50, 50]);
@@ -6474,7 +6489,7 @@ test("Satan comes once, the first time the player aims a PERSONALITY change at a
     ${ARTIFACT_TEST_STUBS}
     assert.deepEqual(SATAN_BOSS_PERSONALITY_LINES.map(([who]) => who), ["satan", "satan", "satan"]);
     assert.equal(SATAN_BOSS_PERSONALITY_LINES[0][1], "Look at you there my accursed pawn. I see you are trying to play with a boss's personality.");
-    assert.equal(SATAN_BOSS_PERSONALITY_LINES[1][1], "Keep this in mind you little rapscallion, my special sinners aren't like your average run of the mill DAMNED. They always guess using logic and experience rather than emotional predisposition, so they are unaffected by your sly tricks. However they are all proud scum, and are indeed susceptible to becoming STUBBORN.");
+    assert.equal(SATAN_BOSS_PERSONALITY_LINES[1][1], "Keep this in mind you little rapscallion, my special sinners aren't like your average run of the mill DAMNED. They always guess using logic and experience rather than emotional predisposition, so they are unaffected by your sly tricks. However they are all proud scum, and are indeed susceptible to becoming ARIES.");
     assert.equal(SATAN_BOSS_PERSONALITY_LINES[2][1], "Use that knowledge as you please, I won't be repeating it again. You now go be a good little sinner and get back to work, so long...");
     let opened = null;
     let left = null;

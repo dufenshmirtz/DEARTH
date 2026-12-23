@@ -741,6 +741,21 @@ function eraseBotWithoutReward(bot, reason, cause = "erased") {
   if (reason) addRoundEvent(reason);
 }
 
+// What a PERSONALITY is called on screen: the zodiac sign its symbol draws (owner, Dec 2026). The code, the saves
+// and BOT_ARCHETYPES keep the old names, as hp does for SOUL; show one only through personalityName().
+const PERSONALITY_NAMES = {
+  Stubborn: "Aries",
+  Anchor: "Taurus",
+  Follower: "Gemini",
+  Caller: "Cancer",
+  Analyst: "Sagittarius",
+  Drifter: "Aquarius"
+};
+
+function personalityName(type) {
+  return PERSONALITY_NAMES[type] || type || "";
+}
+
 function archetypeByType(type) {
   return BOT_ARCHETYPES.find((archetype) => archetype.type === type) || randomFrom(BOT_ARCHETYPES);
 }
@@ -753,13 +768,13 @@ function personalityType(bot) {
 
 // ---- Seal of Padma: every non-boss DAMNED is bipolar (two PERSONALITIES at once) ----
 // The first personality is bot.type (with anchor/aggression/noise), the second one bot.type2 (anchor2, ...).
-// Effects that look for a personality see both; a doubled personality (STUBBORN + STUBBORN) is hit twice.
+// Effects that look for a personality see both; a doubled personality (ARIES + ARIES) is hit twice.
 function padmaActive() {
   return Boolean(passiveStack("p124"));
 }
 
-// BOSSES have no personality, but STUBBORN effects can make one STUBBORN (bot.stubborn) for the rest of its life:
-// from then on every STUBBORN rule counts it. It still plays the best guess it can work out (Seal of Ose's clamp aside).
+// BOSSES have no personality, but ARIES effects can make one ARIES (bot.stubborn) for the rest of its life:
+// from then on every ARIES rule counts it. It still plays the best guess it can work out (Seal of Ose's clamp aside).
 function bossCanTurnStubborn(bot) {
   return Boolean(bot?.isBoss && !bot.stubborn && !bot.finalKey && !bot.immortal && !bot.eliminated);
 }
@@ -870,12 +885,12 @@ function setBotPersonality(bot, type, source = "", { triggerAlterationDamage = t
   // a SEAL that changes a personality: counted in its stats (ARTIFACT sources are not SEALS and are skipped)
   const sealId = markEntry ? markEntry.sourceId || markEntry.id : sealIdFromStatSource(source);
   if (sealId) recordSealStat(sealId, "personality", 1);
-  if (source) addRoundEvent(`${source} changed ${bot.name}'s personality to ${archetype.type}.`);
+  if (source) addRoundEvent(`${source} changed ${bot.name}'s personality to ${personalityName(archetype.type)}.`);
   if (triggerAlterationDamage) applyPersonalityAlterationDamage(bot, source || "a SEAL");
   return true;
 }
 
-// a BOSS can only ever become STUBBORN, and stays STUBBORN
+// a BOSS can only ever become ARIES, and stays ARIES
 function makeBossStubborn(bot, type, source, { triggerAlterationDamage = true, markEntry = null } = {}) {
   if (type !== "Stubborn" || !bossCanTurnStubborn(bot)) return false;
   bot.stubborn = true;
@@ -886,7 +901,7 @@ function makeBossStubborn(bot, type, source, { triggerAlterationDamage = true, m
   if (markEntry) markPassiveEntryTriggered(markEntry);
   const sealId = markEntry ? markEntry.sourceId || markEntry.id : sealIdFromStatSource(source);
   if (sealId) recordSealStat(sealId, "personality", 1);
-  if (source) addRoundEvent(`${source} made ${bot.name} a STUBBORN BOSS.`);
+  if (source) addRoundEvent(`${source} made ${bot.name} an ARIES BOSS.`);
   if (triggerAlterationDamage) applyPersonalityAlterationDamage(bot, source || "a SEAL");
   return true;
 }
@@ -921,8 +936,8 @@ function applyForcedDoctrineEndRound() {
   });
 }
 
-// Seal of Ose: at end of round one random DAMNED becomes STUBBORN (so the clamp bites from next round),
-// then ELITE hits every STUBBORN DAMNED, the new one included.
+// Seal of Ose: at end of round one random DAMNED becomes ARIES (so the clamp bites from next round),
+// then ELITE hits every ARIES DAMNED, the new one included.
 function applyFixedWillEndRound() {
   const entries = orderedPassiveEffectEntries("p107");
   if (!entries.length) return;

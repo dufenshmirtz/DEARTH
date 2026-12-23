@@ -959,7 +959,7 @@ function applyTargetedItemSinGain(item, targets) {
         changed += 1;
       }
     });
-    if (changed > 0) state.roundState?.roundEvents.push(`${passiveName("p105", "Seal of Andras")} made ${changed} ARTIFACT target${changed === 1 ? "" : "s"} STUBBORN.`);
+    if (changed > 0) state.roundState?.roundEvents.push(`${passiveName("p105", "Seal of Andras")} made ${changed} ARTIFACT target${changed === 1 ? "" : "s"} ARIES.`);
   });
   const entries = orderedPassiveEffectEntries("p49");
   if (!entries.length) return;

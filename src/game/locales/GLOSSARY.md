@@ -42,9 +42,9 @@ Change a term here and in every locale file at once, and check Satan's Pact lexi
 | DEAL / Satan's Pact | ΣΥΜΦΩΝΙΑ | PAKT | PACTO | 契约 |
 | Modifier | Συντελεστής | Modifikator | Modificador | 修正值 |
 | Reroll | Reroll | Neu würfeln (Neuwurf) | Renovar (renovación) | 刷新 |
-| Anchor | Αγκυρωμένος | Verankert | Anclado | 锚定者 |
-| Analyst | Αναλυτής | Analytiker | Analista | 分析者 |
-| Follower | Ακόλουθος | Mitläufer | Seguidor | 跟随者 |
-| STUBBORN | ΠΕΙΣΜΑΤΑΡΗΣ | STUR | TERCO | 固执者 |
-| Drifter | Τυχοδιώκτης | Glücksritter | Aventurero | 投机者 |
-| Caller | Παρατηρητής | Beobachter | Observador | 观察者 |
+| Taurus | Ταύρος | Stier | Tauro | 金牛座 |
+| Sagittarius | Τοξότης | Schütze | Sagitario | 射手座 |
+| Gemini | Δίδυμοι | Zwillinge | Géminis | 双子座 |
+| ARIES | ΚΡΙΟΣ | WIDDER | ARIES | 白羊座 |
+| Aquarius | Υδροχόος | Wassermann | Acuario | 水瓶座 |
+| Cancer | Καρκίνος | Krebs | Cáncer | 巨蟹座 |

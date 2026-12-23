@@ -20,7 +20,7 @@ function artifactDescription(item) {
     const vial = artifactSealEntry("a11");
     if (vial) {
       const bounty = 5 * passiveEntryEliteLevels(vial);
-      return `Pick 2 DAMNED. The first, if not a BOSS, is eliminated. The second overheals by the SOUL the first had left and becomes STUBBORN${bounty ? `, and gains ${bounty} BOUNTY` : ""} (${ITEMS.p139.name}).`;
+      return `Pick 2 DAMNED. The first, if not a BOSS, is eliminated. The second overheals by the SOUL the first had left and becomes ARIES${bounty ? `, and gains ${bounty} BOUNTY` : ""} (${ITEMS.p139.name}).`;
     }
     return `Pick 2 DAMNED. The first, if not a BOSS, takes ${artifactPercentValue(30)}% max-SOUL damage. The second overheals ${artifactPercentValue(30)}% max SOUL and copies the first's PERSONALITY.`;
   }
@@ -122,7 +122,7 @@ function itemDescription(item) {
     return `Whenever a DAMNED gains BOUNTY, they get 1 POISON. Each POISON deals ${POISON_DAMAGE_PER_STACK} damage at end of round, +${eliteLevelCount} from this SEAL.`;
   }
   if (item.id === "p145") {
-    return `At end of round, every STUBBORN DAMNED gets 1 POISON. Each POISON deals ${POISON_DAMAGE_PER_STACK} damage at end of round, +${eliteLevelCount} from this SEAL.`;
+    return `At end of round, every ARIES DAMNED gets 1 POISON. Each POISON deals ${POISON_DAMAGE_PER_STACK} damage at end of round, +${eliteLevelCount} from this SEAL.`;
   }
   if (item.id === "p146") {
     return `At end of round, the 2 DAMNED with the most POISON take ${passiveEntryFlatDamage({ stack }, 15)} damage, lose 1 POISON and give 1 POISON to each adjacent DAMNED. If no DAMNED has POISON, 2 random DAMNED get 1 POISON instead. ${poisonRule}`;
@@ -140,7 +140,7 @@ function itemDescription(item) {
     return `Mummified Lamb can reveal BOSSES. If the DAMNED you picked with Mummified Lamb this round is revealed this round, they take ${flatDamageValue(item, MOON_LAMB_DAMAGE)} damage. Mummified Lamb appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p139") {
-    return `Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left, becomes STUBBORN instead of copying their PERSONALITY, and gains ${5 * eliteLevelCount} BOUNTY. Vial of Blood appears twice as often in Devil's Offerings.`;
+    return `Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left, becomes ARIES instead of copying their PERSONALITY, and gains ${5 * eliteLevelCount} BOUNTY. Vial of Blood appears twice as often in Devil's Offerings.`;
   }
   if (item.id === "p129") return `At end of round, if every DAMNED adjacent to a BOSS is revealed, that BOSS takes ${flatDamageValue(item, GUSION_BOSS_DAMAGE)} damage and its guess is revealed next round. If no BOSS is at the table, each revealed DAMNED gives you ${scaledPassiveValueForItem(item, GUSION_REVEALED_SIN)} SIN.`;
   if (item.id === "p130") return `If 4 DAMNED are eliminated in a round, the last one standing is eliminated too. If it is a BOSS, it takes ${flatDamageValue(item, 40)} damage instead.`;
@@ -171,7 +171,7 @@ function itemDescription(item) {
     return `If 2 or more DAMNED are eliminated in a round, gain ${scaledPassiveValueForItem(item, 8)} SIN, or ${scaledPassiveValueForItem(item, 16)} SIN if 2 of them share a PERSONALITY.`;
   }
   if (item.id === "p14") {
-    return `When you press READY, a random DAMNED becomes STUBBORN and takes ${flatDamageValue(item, 20)} damage.`;
+    return `When you press READY, a random DAMNED becomes ARIES and takes ${flatDamageValue(item, 20)} damage.`;
   }
   if (item.id === "p15") {
     return `Whenever MEMORY would be added to a DAMNED, add 1 extra MEMORY and deal ${bathinMemoryDamage(item)} damage to them.`;
@@ -300,7 +300,7 @@ function itemDescription(item) {
   }
   if (item.id === "p77") return `If you hit CRITICAL this round, DAMNED take x${Number(specialSealBaseMultiplier(item, 1.5).toFixed(2))} damage from all sources next round.`;
   if (item.id === "p78") {
-    return `STUBBORN DAMNED take x${Number(specialSealBaseMultiplier(item, 1.5).toFixed(2))} damage from all sources.`;
+    return `ARIES DAMNED take x${Number(specialSealBaseMultiplier(item, 1.5).toFixed(2))} damage from all sources.`;
   }
   if (item.id === "p79") return `DAMNED take x${Number(specialSealBaseMultiplier(item, 1.5).toFixed(2))} damage from all sources if an ARTIFACT was used on them this round.`;
   if (item.id === "p80") {
@@ -326,35 +326,35 @@ function itemDescription(item) {
     return `When a DAMNED is eliminated, half their BOUNTY, x${Number(passivePower(item).toFixed(2))}, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x${Number(passivePower(item).toFixed(2))}.`;
   }
   if (item.id === "p89") {
-    return `DAMNED can only be ANALYST or STUBBORN. At end of round, a DAMNED takes ${flatDamageValue(item, 5)} damage if both adjacent DAMNED have the same PERSONALITY.`;
+    return `DAMNED can only be SAGITTARIUS or ARIES. At end of round, a DAMNED takes ${flatDamageValue(item, 5)} damage if both adjacent DAMNED have the same PERSONALITY.`;
   }
   if (item.id === "p90") {
     return `Whenever a SEAL or ARTIFACT changes a DAMNED's PERSONALITY, they take ${flatDamageValue(item, 10)} damage. At end of round, a DAMNED changes to the most prevalent PERSONALITY.`;
   }
   if (item.id === "p104") {
     const amount = item.stack || 1;
-    return `At end of round, STUBBORN DAMNED gain +${amount} extra MEMORY and +${amount} BOUNTY. Revealed DAMNED become STUBBORN.`;
+    return `At end of round, ARIES DAMNED gain +${amount} extra MEMORY and +${amount} BOUNTY. Revealed DAMNED become ARIES.`;
   }
   if (item.id === "p105") {
     const chance = Math.round(stubbornArtifactChance(item) * 100);
-    return `Using an ARTIFACT on a DAMNED has a ${chance}% chance to make them STUBBORN. At end of round, BOSSES take ${flatDamageValue(item, 5)} damage per STUBBORN DAMNED.`;
+    return `Using an ARTIFACT on a DAMNED has a ${chance}% chance to make them ARIES. At end of round, BOSSES take ${flatDamageValue(item, 5)} damage per ARIES DAMNED.`;
   }
   if (item.id === "p106") {
     return `At end of round, DAMNED with the most prevalent PERSONALITY take ${flatDamageValue(item, 5)} damage per DAMNED with that PERSONALITY.`;
   }
   if (item.id === "p107") {
     const eliteDamage = eliteLevels(item) * 5;
-    return `STUBBORN DAMNED can only guess up to 2 away from their previous guess. At end of round, a random DAMNED becomes STUBBORN${eliteDamage ? ` and every STUBBORN DAMNED takes ${eliteDamage} damage` : ""}.`;
+    return `ARIES DAMNED can only guess up to 2 away from their previous guess. At end of round, a random DAMNED becomes ARIES${eliteDamage ? ` and every ARIES DAMNED takes ${eliteDamage} damage` : ""}.`;
   }
   if (item.id === "p108") {
-    return `When a STUBBORN DAMNED is eliminated, every BOSS takes ${flatDamageValue(item, 30)} damage.`;
+    return `When an ARIES DAMNED is eliminated, every BOSS takes ${flatDamageValue(item, 30)} damage.`;
   }
   if (item.id === "p92") return `At reveal, ${devSealChanceText(item)} chance to change the TARGET to your guess.`;
   if (item.id === "p93") return `When you press READY, ${devSealChanceText(item)} chance to multiply every DAMNED's BOUNTY by x1.5.`;
   if (item.id === "p94") return `At reveal, ${devSealChanceText(item)} chance to get 5 random temporary ARTIFACTS, usable only this round.`;
   if (item.id === "p95") return `When you press READY, ${devSealChanceText(item)} chance that every revealed DAMNED takes ${SATURN_FOURTH_DAMAGE} damage per revealed DAMNED.`;
   if (item.id === "p96") {
-    return `When you press READY, ${devSealChanceText(item)} chance to make every PERSONALITY STUBBORN. DAMNED already STUBBORN take 25% extra damage this round.`;
+    return `When you press READY, ${devSealChanceText(item)} chance to make every PERSONALITY ARIES. DAMNED already ARIES take 25% extra damage this round.`;
   }
   if (item.id === "p97") {
     return `When you press READY, ${devSealChanceText(item)} chance that every DAMNED's MEMORY rises to the highest MEMORY of a standing non-boss DAMNED, and each takes damage equal to their original MEMORY.`;
@@ -785,6 +785,10 @@ function normalizeGameText(value) {
   return String(value)
     // HEALTH is called SOUL (old texts kept in saved runs still say HEALTH)
     .replace(/\bhealth\b/gi, "SOUL")
+    // the PERSONALITIES are zodiac signs (old texts kept in saved runs still say STUBBORN and ANALYST)
+    .replace(/\b([Aa]) STUBBORN\b/g, "$1n ARIES")
+    .replace(/\bSTUBBORN\b/g, "ARIES")
+    .replace(/\bANALYST\b/g, "SAGITTARIUS")
     .replace(/\bnon-bosses\b/gi, "non-boss DAMNED")
     .replace(/\bnon-boss\b/gi, "non-boss")
     .replace(/\bsinners\b/gi, "DAMNED")
@@ -1170,7 +1174,7 @@ function applySelfStackingStubbornDeath(bot) {
   queueEndOfRoundBotDamages(
     targets,
     damage,
-    (target, queued) => `${ITEMS.p109.name} dealt ${queued} damage to ${target.name} from ${bot.name}'s STUBBORN death.`,
+    (target, queued) => `${ITEMS.p109.name} dealt ${queued} damage to ${target.name} from ${bot.name}'s ARIES death.`,
     ITEMS.p109.name
   );
 }

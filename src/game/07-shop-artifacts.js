@@ -16,7 +16,7 @@ function applyStubbornWitnessEndRoundGrowth() {
     });
     if (totalMemory > 0 || totalBounty > 0) {
       markPassiveEntryTriggered(entry);
-      state.roundState?.roundEvents.push(`${source} gave STUBBORN DAMNED ${totalMemory} MEMORY and ${totalBounty} BOUNTY.`);
+      state.roundState?.roundEvents.push(`${source} gave ARIES DAMNED ${totalMemory} MEMORY and ${totalBounty} BOUNTY.`);
     }
   });
 }
@@ -528,7 +528,7 @@ function resolveCursedChalice(item) {
   return message;
 }
 
-// Vial of Blood: the second DAMNED takes the first one's PERSONALITY (nothing else); a BOSS takes only STUBBORN
+// Vial of Blood: the second DAMNED takes the first one's PERSONALITY (nothing else); a BOSS takes only ARIES
 function copyDamnedPersonality(bot, personality, source) {
   if (!bot || !personality) return false;
   return Boolean(setBotPersonality(bot, personality, source));
@@ -988,7 +988,7 @@ function vialTargets(exceptId = null) {
 
 // Vial of Blood: the first pick takes 30% max-SOUL damage unless it is a BOSS (with the Sixth Pentacle of the Moon it is
 // eliminated, a BOSS again spared); the second overheals 30% max SOUL and takes the first's PERSONALITY. A BOSS can be either
-// pick: as the first it passes on STUBBORN if it is a STUBBORN BOSS, as the second it can only take STUBBORN.
+// pick: as the first it passes on ARIES if it is an ARIES BOSS, as the second it can only take ARIES.
 function resolveBloodVial(bot) {
   const pending = state.pendingActive;
   const item = pendingArtifactItem();
@@ -1038,7 +1038,7 @@ function resolveBloodVial(bot) {
     }
     addLog(
       vialEntry
-        ? "Now pick another DAMNED to overheal and turn STUBBORN."
+        ? "Now pick another DAMNED to overheal and turn ARIES."
         : "Now pick another DAMNED to overheal and receive the copied PERSONALITY."
     );
     render();
@@ -1061,7 +1061,7 @@ function resolveBloodVial(bot) {
       const bounty = vialEntry ? 5 * passiveEntryEliteLevels(vialEntry) : 0;
       const bountyGained = bounty > 0 ? changeBotSin(bot, bounty, "", { source: name, triggerLossDamage: false }).gained : 0;
       applyTargetedItemSinGain(item, [bot]);
-      const parts = [healed ? `overhealed ${bot.name} for ${healed}` : "", stubborn ? `made ${bot.name} STUBBORN` : "", bountyGained ? `gave +${bountyGained} BOUNTY` : ""].filter(Boolean);
+      const parts = [healed ? `overhealed ${bot.name} for ${healed}` : "", stubborn ? `made ${bot.name} ARIES` : "", bountyGained ? `gave +${bountyGained} BOUNTY` : ""].filter(Boolean);
       finishActiveResolution(pending.index, `${itemName} ${parts.length ? parts.join(", ") : `left ${bot.name} as it was`} (${name}).`);
       return;
     }
@@ -1076,7 +1076,7 @@ function resolveBloodVial(bot) {
       : !personality
         ? `${firstName} had no PERSONALITY to pass on`
         : bot.isBoss
-          ? `a BOSS takes no PERSONALITY but STUBBORN`
+          ? `a BOSS takes no PERSONALITY but ARIES`
           : `matched ${firstName}'s PERSONALITY`;
     finishActiveResolution(pending.index, `${itemName} overhealed ${bot.name} for ${healed}; ${personalityText}.`);
   }

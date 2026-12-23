@@ -99,7 +99,7 @@ function missionIsPrime(n) {
   return true;
 }
 
-// mission texts read exactly as the list they were written from: "Use a Spirit Board", "Eliminate an Anchor damned"
+// mission texts read exactly as the list they were written from: "Use a Spirit Board", "Eliminate an Aries damned"
 function missionWithArticle(word) {
   return `${/^[aeiou]/i.test(word) ? "an" : "a"} ${word}`;
 }
@@ -298,12 +298,12 @@ const MISSIONS = [
     can: () => missionHeldArtifactIds().length >= 5 || missionShopOpen(),
     check: (f) => f.artifactsHeld >= 5
   },
-  // a personality one of the DAMNED at the table has (a STUBBORN BOSS counts as Stubborn)
+  // a personality one of the DAMNED at the table has (an ARIES BOSS counts as Aries)
   {
     id: "killPersonality",
     value: 2,
     when: "resolve",
-    text: (param) => `Eliminate ${missionWithArticle(param?.type || "Stubborn")} damned`,
+    text: (param) => `Eliminate ${missionWithArticle(personalityName(param?.type || "Stubborn"))} damned`,
     param: () => {
       const types = [...new Set(activeBots().filter((bot) => !bot.immortal).flatMap((bot) => personalityTypes(bot)))];
       return types.length ? { type: randomFrom(types) } : null;
