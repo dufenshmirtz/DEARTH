@@ -6598,3 +6598,26 @@ test("Seal of Valefor: every elimination gives 1-2 ARTIFACTS with 0 sell value, 
     assert.equal(itemDescription({ ...ITEMS.p11, stack: 3 }), "Every elimination gives you 1-2 ARTIFACTS that sell for 4 SIN.");
   `);
 });
+
+test("Seal of Decarabia: 3 damage per MEMORY to DAMNED; BOSSES take 1 per MEMORY only while non-boss DAMNED have more than 8 MEMORY in total", () => {
+  const run = (stack, memories, eliminated = -1) => game()(`
+    fixture([["p52", ${stack}]], [10, 20, 30]);
+    state.bots[0].isBoss = true;
+    ${JSON.stringify(memories)}.forEach((count, index) => {
+      state.bots[index].memory = Array.from({ length: count }, () => ({}));
+      state.bots[index].lastDamage = 0;
+    });
+    if (${eliminated} >= 0) state.bots[${eliminated}].eliminated = true;
+    state.roundState.triggeredPassiveIds.clear();
+    applyEndOfRoundPassiveDamageInOrder();
+    JSON.stringify([state.bots.map((bot) => bot.lastDamage), state.roundState.triggeredPassiveIds.has("p52")]);
+  `);
+  assert.equal(run(1, [10, 4, 4]), "[[0,12,12],true]"); // exactly 8: the BOSS takes nothing, its own MEMORY never counts
+  assert.equal(run(1, [10, 4, 5]), "[[10,12,15],true]"); // 9: it does
+  assert.equal(run(2, [10, 4, 5]), "[[15,18,23],true]"); // ELITE x1.5, rounded up
+  assert.equal(run(1, [10, 4, 5], 2), "[[10,12,0],true]"); // one eliminated this round still counts
+  assert.equal(run(1, [10, 0, 0]), "[[0,0,0],false]"); // nobody to hit: it does not trigger
+  game()(`
+    assert.equal(itemDescription({ ...ITEMS.p52, stack: 2 }), "At end of round, DAMNED take 5 damage per MEMORY, BOSSES 2 per MEMORY if non-boss DAMNED have more than 8 MEMORY in total.");
+  `);
+});

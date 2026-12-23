@@ -1764,7 +1764,7 @@ LOCALES["de"] = {
   "A round without CRITICAL resets it.": "Eine Runde ohne CRITICAL setzt es zurück.",
   "After that, every ARTIFACT used deals its current damage to every DAMNED.": "Danach fügt jedes benutzte ARTEFAKT jedem VERURTEILTEN seinen aktuellen Schaden zu.",
   "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "Ein Effekt, der eine PERSÖNLICHKEIT ändert, ändert nur {n1} der {n2}.",
-  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "Am Rundenende erleiden VERURTEILTE {n1} Schaden pro GEDÄCHTNIS, BOSSE {n2} pro GEDÄCHTNIS.",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY if non-boss DAMNED have more than {n3} MEMORY in total.": "Am Rundenende erleiden VERURTEILTE {n1} Schaden pro GEDÄCHTNIS, BOSSE {n2} pro GEDÄCHTNIS, wenn VERURTEILTE, die keine BOSSE sind, zusammen mehr als {n3} GEDÄCHTNIS haben.",
   "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "Am Rundenende erleiden VERURTEILTE mit der häufigsten PERSÖNLICHKEIT {n1} Schaden pro VERURTEILTEM mit dieser PERSÖNLICHKEIT.",
   "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "Am Rundenende wechselt ein VERURTEILTER zur häufigsten PERSÖNLICHKEIT.",
   "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "Am Rundenende erleidet ein VERURTEILTER {n1} Schaden, wenn beide benachbarten VERURTEILTEN dieselbe PERSÖNLICHKEIT haben.",

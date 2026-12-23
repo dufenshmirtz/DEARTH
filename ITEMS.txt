@@ -83,7 +83,7 @@ Seal of Dantalion (15 SIN)
 At end of round, a random standing DAMNED takes damage equal to the total MEMORY of all DAMNED at the table, eliminated ones included. If BOSSES are active, all of them take it instead, and BOSS MEMORY is left out of the total. ELITE: x1.5 damage per level, rounded up.
 
 Seal of Decarabia (12 SIN)
-At end of round, DAMNED take 3 damage per MEMORY, BOSSES 1 per MEMORY. ELITE: x1.5 damage per level, rounded up.
+At end of round, DAMNED take 3 damage per MEMORY, BOSSES 1 per MEMORY if non-boss DAMNED have more than 8 MEMORY in total. ELITE: x1.5 damage per level, rounded up.
 
 Seal of Eligos (14 SIN)
 If your guess is exactly the TARGET at reveal (before ARTIFACTS change it), your next CRITICAL deals 20% max-SOUL damage instead of 10%. ELITE: +5 SIN per level whenever this happens.

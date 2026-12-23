@@ -221,7 +221,7 @@ function itemDescription(item) {
   if (item.id === "p50") return `At end of round, 20% of the SIN earned this round spreads among the DAMNED, most BOUNTY first. They take ${agaresDamagePerSin(item)} damage per BOUNTY gained this way.`;
   if (item.id === "p51") return `Once each round per DAMNED, when that DAMNED has taken more than 30% max-SOUL damage, it gains +${scaledPassiveValueForItem(item, 4)} BOUNTY.`;
   if (item.id === "p52") {
-    return `At end of round, DAMNED take ${flatDamageValue(item, 3)} damage per MEMORY, BOSSES ${flatDamageValue(item, 1)} per MEMORY.`;
+    return `At end of round, DAMNED take ${flatDamageValue(item, 3)} damage per MEMORY, BOSSES ${flatDamageValue(item, 1)} per MEMORY if non-boss DAMNED have more than ${DECARABIA_BOSS_MEMORY_THRESHOLD} MEMORY in total.`;
   }
   if (item.id === "p53") return `When a non-boss DAMNED is eliminated, gain extra SIN equal to their MEMORY, x${Number(passivePower(item).toFixed(2))}.`;
   if (item.id === "p54") {

@@ -1765,7 +1765,7 @@ LOCALES["es"] = {
   "A round without CRITICAL resets it.": "Una ronda sin CRITICAL lo reinicia.",
   "After that, every ARTIFACT used deals its current damage to every DAMNED.": "A partir de ahí, cada ARTEFACTO usado inflige su daño actual a cada CONDENADO.",
   "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "Un efecto que cambia una PERSONALIDAD cambia solo {n1} de las {n2}.",
-  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "Al final de la ronda, los CONDENADOS reciben {n1} de daño por MEMORIA, los BOSS {n2} por MEMORIA.",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY if non-boss DAMNED have more than {n3} MEMORY in total.": "Al final de la ronda, los CONDENADOS reciben {n1} de daño por MEMORIA, los BOSS {n2} por MEMORIA si los CONDENADOS que no son BOSS tienen más de {n3} de MEMORIA en total.",
   "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "Al final de la ronda, los CONDENADOS con la PERSONALIDAD más común reciben {n1} de daño por cada CONDENADO con esa PERSONALIDAD.",
   "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "Al final de la ronda, un CONDENADO cambia a la PERSONALIDAD más común.",
   "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "Al final de la ronda, un CONDENADO recibe {n1} de daño si sus dos CONDENADOS adyacentes tienen la misma PERSONALIDAD.",
