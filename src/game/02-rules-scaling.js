@@ -1051,8 +1051,9 @@ function criticalCalipersWindow(idOrItem) {
   return stack > 0 ? stack + 1 : 0;
 }
 
+// Seal of Glasya-Labolas: flat damage on top of your CRITICAL's max-SOUL damage
 function pressureSpikeDamage(idOrItem) {
-  return flatDamageValue(idOrItem, 15);
+  return flatDamageValue(idOrItem, 5);
 }
 
 function gaapDamage(idOrItem) {

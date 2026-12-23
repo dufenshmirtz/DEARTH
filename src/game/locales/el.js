@@ -2012,7 +2012,7 @@ LOCALES["el"] = {
   "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price, x{n1}.": "Κάθε φορά που χρησιμοποιείς ΚΕΙΜΗΛΙΟ, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ζημιά ίση με την τιμή αυτού του ΚΕΙΜΗΛΙΟΥ, x{n1}.",
   "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price.": "Κάθε φορά που χρησιμοποιείς ΚΕΙΜΗΛΙΟ, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ζημιά ίση με την τιμή αυτού του ΚΕΙΜΗΛΙΟΥ.",
   "You take {n1}% less damage this round, CRITICAL damage included.": "Δέχεσαι {n1}% λιγότερη ζημιά αυτόν τον γύρο, μαζί και τη ζημιά CRITICAL.",
-  "Your CRITICAL deals {n1} damage to every DAMNED instead of {n2}% max-SOUL damage.": "Το CRITICAL σου κάνει {n1} ζημιά σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ αντί για ζημιά {n2}% της μέγιστης ΨΥΧΗΣ.",
+  "Your CRITICAL deals {n1} extra damage to every DAMNED.": "Το CRITICAL σου κάνει {n1} επιπλέον ζημιά σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
   "{n1}% of the damage a revealed DAMNED takes goes to the unrevealed DAMNED, split equally.": "Το {n1}% της ζημιάς που δέχεται ένας αποκαλυμμένος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ πηγαίνει στους μη αποκαλυμμένους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ, μοιρασμένο εξίσου.",
   // more SEAL / ARTIFACT texts (sentences with and, the Moon ARTIFACT texts)
   "+{n1} CRITICAL range this round, and your CRITICAL deals +{n2} damage ({seal}).": "+{n1} εύρος CRITICAL αυτόν τον γύρο, και το CRITICAL σου κάνει +{n2} ζημιά ({seal}).",

@@ -1920,7 +1920,7 @@ LOCALES["es"] = {
   "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price, x{n1}.": "Cada vez que usas un ARTEFACTO, cada CONDENADO recibe un daño igual al precio de ese ARTEFACTO, x{n1}.",
   "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price.": "Cada vez que usas un ARTEFACTO, cada CONDENADO recibe un daño igual al precio de ese ARTEFACTO.",
   "You take {n1}% less damage this round, CRITICAL damage included.": "Recibes un {n1}% menos de daño esta ronda, daño de CRITICAL incluido.",
-  "Your CRITICAL deals {n1} damage to every DAMNED instead of {n2}% max-SOUL damage.": "Tu CRITICAL inflige {n1} de daño a cada CONDENADO en vez de un {n2}% del ALMA máxima.",
+  "Your CRITICAL deals {n1} extra damage to every DAMNED.": "Tu CRITICAL inflige {n1} de daño extra a cada CONDENADO.",
   "{n1}% of the damage a revealed DAMNED takes goes to the unrevealed DAMNED, split equally.": "El {n1}% del daño que recibe un CONDENADO revelado va a los CONDENADOS no revelados, repartido por igual.",
   // more SEAL / ARTIFACT texts (sentences with and, the Moon ARTIFACT texts)
   "+{n1} CRITICAL range this round, and your CRITICAL deals +{n2} damage ({seal}).": "+{n1} de alcance de CRITICAL esta ronda, y tu CRITICAL inflige +{n2} de daño ({seal}).",

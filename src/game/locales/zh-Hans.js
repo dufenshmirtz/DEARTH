@@ -2013,7 +2013,7 @@ LOCALES["zh-Hans"] = {
   "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price, x{n1}.": "每当你使用法器时，每个罪人受到等同该法器价格x{n1}的伤害。",
   "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price.": "每当你使用法器时，每个罪人受到等同该法器价格的伤害。",
   "You take {n1}% less damage this round, CRITICAL damage included.": "本回合你受到的伤害减少{n1}%，包括CRITICAL伤害。",
-  "Your CRITICAL deals {n1} damage to every DAMNED instead of {n2}% max-SOUL damage.": "你的CRITICAL对每个罪人造成{n1}点伤害，而不是最大灵魂{n2}%的伤害。",
+  "Your CRITICAL deals {n1} extra damage to every DAMNED.": "你的CRITICAL对每个罪人额外造成{n1}点伤害。",
   "{n1}% of the damage a revealed DAMNED takes goes to the unrevealed DAMNED, split equally.": "已揭示罪人所受伤害的{n1}%平均转给未揭示的罪人。",
   // more SEAL / ARTIFACT texts (sentences with and, the Moon ARTIFACT texts)
   "+{n1} CRITICAL range this round, and your CRITICAL deals +{n2} damage ({seal}).": "本回合CRITICAL范围+{n1}，且你的CRITICAL伤害+{n2}（{seal}）。",

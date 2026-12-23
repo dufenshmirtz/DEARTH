@@ -200,7 +200,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Glasya-Labolas",
     price: 12,
-    description: "Your CRITICAL deals 15 damage to every DAMNED instead of 10% max-SOUL damage. ELITE: x1.5 damage per level, rounded up."
+    description: "Your CRITICAL deals 5 extra damage to every DAMNED. ELITE: x1.5 damage per level, rounded up."
   },
   p8: {
     id: "p8",

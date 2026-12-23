@@ -930,22 +930,30 @@ function critRound(passives, extra = "") {
   `;
 }
 
-test("Glasya-Labolas: your CRITICAL deals 15 damage to everyone else (ELITE x1.5, rounded up)", () => {
+test("Glasya-Labolas: your CRITICAL deals 5 flat damage on top of its 10% max SOUL (ELITE x1.5, rounded up)", () => {
   game()(`
-    assert.equal(pressureSpikeDamage({ id: "p7", stack: 1 }), 15);
-    assert.equal(pressureSpikeDamage({ id: "p7", stack: 2 }), 23);
-    assert.ok(ITEMS.p7.description.includes("deals 15 damage to every DAMNED instead of 10% max-SOUL damage"));
-    assert.ok(itemDescription({ ...ITEMS.p7, stack: 2 }).includes("deals 23 damage to every DAMNED instead of 10% max-SOUL damage"));
+    assert.equal(ITEMS.p7.description, "Your CRITICAL deals 5 extra damage to every DAMNED. ELITE: x1.5 damage per level, rounded up.");
+    assert.equal(itemDescription({ ...ITEMS.p7, stack: 2 }), "Your CRITICAL deals 8 extra damage to every DAMNED.");
   `);
-  const damage = (stack) => {
+  const damage = (passives) => {
     const run = game();
-    run(critRound(`[["p7", ${stack}]]`));
+    run(critRound(passives));
     return JSON.parse(run("JSON.stringify(state.bots.map(bot => bot.lastDamage))"));
   };
-  // every DAMNED takes 8 more from ELITE I than from the base SEAL (23 - 15)
-  const base = damage(1);
-  const elite = damage(2);
-  assert.deepEqual(elite.map((value, index) => value - base[index]), base.map(() => 8));
+  const without = damage("[]");
+  for (const [stack, extra] of [[1, 5], [2, 8], [3, 12]]) {
+    assert.deepEqual(damage(`[["p7", ${stack}]]`).map((value, index) => value - without[index]), without.map(() => extra));
+  }
+  // with a charged Eligos: 20% max SOUL, and the 5 once
+  game()(`
+    fixture([["p7"]], [10, 20, 30]);
+    const player = { key: "player", kind: "player" };
+    assert.equal(playerCriticalDamageTotal({ kind: "bot", bot: state.bots[0] }), 105);
+    assert.equal(criticalSummaryForHitter(player), "10% max SOUL + 5 damage");
+    state.roundState.exactGuessCritBoost = true;
+    assert.equal(playerCriticalDamageTotal({ kind: "bot", bot: state.bots[0] }), 205);
+    assert.equal(criticalSummaryForHitter(player), "20% max SOUL + 5 damage");
+  `);
 });
 
 test("Beleth: your CRITICAL hits the 2 DAMNED with the best guesses for 22 extra", () => {
@@ -6496,15 +6504,15 @@ test("Devil's Offerings: an ELITE upgrade offer describes the SEAL as it will be
     state.shop = [{ item: { ...ITEMS.p7 } }];
     let html = renderShopSlot(state.shop[0], 0);
     assert.ok(html.includes("elite-offer"));
-    assert.ok(html.includes("deals 23 damage to every DAMNED"), "ELITE I: 23 damage");
-    assert.ok(!html.includes("deals 15 damage"));
+    assert.ok(html.includes("deals 8 extra damage to every DAMNED"), "ELITE I: 8 damage");
+    assert.ok(!html.includes("deals 5 extra damage"));
     state.player.passives[0].stack = 2;
     html = renderShopSlot(state.shop[0], 0);
-    assert.ok(html.includes("deals 35 damage to every DAMNED"), "ELITE II: 35 damage");
+    assert.ok(html.includes("deals 12 extra damage to every DAMNED"), "ELITE II: 12 damage");
     // a SEAL you do not own still shows its first level
     state.player.passives = [];
     html = renderShopSlot(state.shop[0], 0);
-    assert.ok(html.includes("deals 15 damage to every DAMNED"));
+    assert.ok(html.includes("deals 5 extra damage to every DAMNED"));
   `);
 });
 
