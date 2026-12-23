@@ -167,7 +167,7 @@ Seal of Purson (13 SIN)
 When a DAMNED is eliminated, each other standing DAMNED with the same PERSONALITY takes 30 damage. ELITE: x1.5 damage per level, rounded up.
 
 Seal of Raum (16 SIN)
-Whenever a DAMNED's PERSONALITY changes, they gain +1 BOUNTY. ELITE: +30% BOUNTY per level, rounded up.
+Whenever a DAMNED's PERSONALITY changes, they gain +1 BOUNTY. ELITE: +1 BOUNTY per level.
 
 Seal of Ronove (11 SIN)
 At end of round, a DAMNED loses half their BOUNTY and you gain double that as SIN. ELITE: +1 DAMNED per level.

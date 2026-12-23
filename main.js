@@ -11540,7 +11540,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Raum",
     price: 16,
-    description: "Whenever a DAMNED's PERSONALITY changes, they gain +1 BOUNTY. ELITE: +30% BOUNTY per level, rounded up."
+    description: "Whenever a DAMNED's PERSONALITY changes, they gain +1 BOUNTY. ELITE: +1 BOUNTY per level."
   },
   p89: {
     id: "p89",
@@ -19010,9 +19010,9 @@ function applyPersonalityAlterationDamage(bot, source = "Personality alteration"
   });
 }
 
-// Seal of Raum: whoever changes PERSONALITY gains +1 BOUNTY (ELITE +30% per level, rounded up), a BOSS turning ARIES too
+// Seal of Raum: whoever changes PERSONALITY gains +1 BOUNTY (ELITE +1 per level), a BOSS turning ARIES too
 function raumBounty(entry) {
-  return passiveEntryScaledValue({ stack: entry?.stack || 1 }, 1, 0.3);
+  return 1 + passiveEntryEliteLevels(entry);
 }
 
 function applyRaumPersonalityBounty(bot) {

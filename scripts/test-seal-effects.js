@@ -2722,7 +2722,7 @@ test("Satan's Pact: 1 ARTIFACT costs SOUL or 3x its price in SIN, never ARTIFACT
   `);
 });
 
-test("Seal of Raum: a DAMNED that changes PERSONALITY gains +1 BOUNTY (ELITE +30%, rounded up); eliminations pay nothing extra", () => {
+test("Seal of Raum: a DAMNED that changes PERSONALITY gains +1 BOUNTY (ELITE +1 per level); eliminations pay nothing extra", () => {
   game()(`
     const setup = (stack) => {
       fixture([["p88", stack]], [50, 50, 50, 50, 50]);
@@ -2743,8 +2743,8 @@ test("Seal of Raum: a DAMNED that changes PERSONALITY gains +1 BOUNTY (ELITE +30
     applyEliminationPassives(bot);
     assert.equal(state.player.credits, sin);
     assert.ok(state.bots.slice(1).every((entry) => botSin(entry) === 4));
-    // ELITE: 1 x 1.3 rounds up to 2, ELITE IV (x2.2) gives 3, ELITE VII (x3.1) gives 4
-    assert.equal([1, 2, 3, 4, 5, 6, 7, 8].map((stack) => raumBounty({ stack })).join(), "1,2,2,2,3,3,3,4");
+    // ELITE: +1 more per level
+    assert.equal([1, 2, 3, 4, 5, 6, 7, 8].map((stack) => raumBounty({ stack })).join(), "1,2,3,4,5,6,7,8");
     setup(2);
     setBotPersonality(state.bots[0], "Stubborn", "test");
     assert.equal(botSin(state.bots[0]), 6);
