@@ -3555,21 +3555,28 @@ function updateSettingChoice(key, step) {
   render();
 }
 
+// "Reset to defaults" resets only the settings of the tab you are looking at: from Gameplay it brings the
+// animation speed back to x1 and leaves the cursor, the display and the volumes alone
 function resetSettings() {
-  const prefersReducedMotion = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-  state.sound.masterVolume = 1;
-  state.sound.musicVolume = SOUNDTRACK_VOLUME;
-  state.sound.sfxVolume = 1;
-  state.sound.muted = false;
-  state.sound.muteInBackground = true;
-  state.display.outlineBoil = prefersReducedMotion ? 0 : 2;
-  state.display.animSpeed = 1;
-  state.display.screenShake = prefersReducedMotion ? 0 : 2;
-  state.display.flashes = 1;
-  state.display.textSize = 0;
-  state.display.guideText = 1;
-  state.display.slotMachine = 0;
-  state.display.cursor = 0;
+  const tab = SETTINGS_TABS.some((entry) => entry.key === state.settingsTab) ? state.settingsTab : "audio";
+  if (tab === "audio") {
+    state.sound.masterVolume = 1;
+    state.sound.musicVolume = SOUNDTRACK_VOLUME;
+    state.sound.sfxVolume = 1;
+    state.sound.muted = false;
+    state.sound.muteInBackground = true;
+  } else if (tab === "display") {
+    const prefersReducedMotion = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+    state.display.outlineBoil = prefersReducedMotion ? 0 : 2;
+    state.display.screenShake = prefersReducedMotion ? 0 : 2;
+    state.display.flashes = 1;
+    state.display.textSize = 0;
+    state.display.guideText = 1;
+    state.display.slotMachine = 0;
+    state.display.cursor = 0;
+  } else {
+    state.display.animSpeed = 1;
+  }
   saveSoundSettings();
   applySoundSettings();
   saveDisplaySettings();

@@ -11,8 +11,8 @@
    Each key holds a list of lines said one after another.
 
    The rules and prices (decided Nov 2026, see the "Satan's Pact Prices" page):
-   - 1 ARTIFACT: SOUL = 0.5 x its Devil's Offerings price (at least 2), or 3 x that price in SIN, or
-     only 1 ARTIFACT use a round for 3 rounds; one of the three at random among the ones you can pay.
+   - 1 ARTIFACT: SOUL = 0.5 x its Devil's Offerings price (at least 2), or 3 x that price in SIN; one of
+     the two at random when you can pay both. If you can pay neither: Devil's Offerings closed for 1 round.
    - 2 to 4 copies: Devil's Offerings closed for (copies) rounds, or SOUL = 0.5 x all their prices.
    - ELITE (every SEAL slot open): the SEAL you name weighs 4, every other SEAL you own weighs 1. If it
      lands on yours: next BOSS +50% SOUL, or lose a random SEAL. If it lands on another: next BOSS +30%.
@@ -158,6 +158,7 @@ const SATAN_DEAL_PRICE_TEXT = {
   useCap: "all but one ARTIFACT use a round for the next {M} rounds",
   useCapZero: "every ARTIFACT use you get for the next {M} rounds",
   shopClosed: "{M} rounds without my Offerings",
+  shopClosedOne: "a round without my Offerings",
   bossHealth: "{N}% more SOUL for the next BOSS",
   bossBounty: "its BOSS BOUNTY",
   loseSeal: "your {SEAL}",
@@ -989,7 +990,7 @@ function satanPactPartText(part, t = SATAN_DEAL_PRICE_TEXT) {
     case "useCap":
       return satanPactFill(part.cap === 0 ? t.useCapZero : t.useCap, { M: part.rounds });
     case "shopClosed":
-      return satanPactFill(t.shopClosed, { M: part.rounds });
+      return part.rounds === 1 ? satanPactText(t.shopClosedOne) : satanPactFill(t.shopClosed, { M: part.rounds });
     case "bossHealth":
       return satanPactJoin(satanPactPartTexts(part, t));
     case "loseSeal":
@@ -1046,9 +1047,8 @@ function satanPactArtifactOffer(id, askedCount) {
     if (hp - hpCost >= 1) options.push([{ type: "hp", n: hpCost }]);
     const sinCost = Math.max(1, Math.round(3 * unit * satanPactRoll()));
     if (Math.ceil(state.player.credits || 0) >= sinCost) options.push([{ type: "sin", n: sinCost }]);
-    const rounds = Math.max(1, Math.round(3 * satanPactRoll()));
-    const cap = satanPactBaseUseLimitWithoutPact() > 1 ? 1 : 0;
-    options.push([{ type: "useCap", cap, from, to: from + rounds - 1, rounds }]);
+    // too poor for either: his Offerings close for a round, like the price of several copies
+    if (!options.length) options.push([{ type: "shopClosed", from, to: from, rounds: 1 }]);
   } else {
     const rounds = Math.max(1, Math.round(count * satanPactRoll()));
     options.push([{ type: "shopClosed", from, to: from + rounds - 1, rounds }]);

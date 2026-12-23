@@ -1469,6 +1469,7 @@ LOCALES["el"] = {
   "{DEMON} is a little busy trying to kill you right now.": "Ο {DEMON} είναι λίγο απασχολημένος προσπαθώντας να σε σκοτώσει αυτή τη στιγμή.",
   "{ITEM}?": "{ITEM};",
   "{M} rounds without my Offerings": "{M} γύροι χωρίς τις Προσφορές μου",
+  "a round without my Offerings": "έναν γύρο χωρίς τις Προσφορές μου",
   "{NAME}?": "{NAME};",
   "{N} SIN{SIN} is all you can afford.": "{N} ΑΜΑΡΤΙΑ{SIN} είναι ό,τι μπορείς να αντέξεις.",
   "{N} SIN{SIN}, sure can do.": "{N} ΑΜΑΡΤΙΑ{SIN}, φυσικά, γίνεται.",

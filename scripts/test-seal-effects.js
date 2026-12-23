@@ -2692,17 +2692,18 @@ test("Satan's Pact reads what you typed: typos, counts, numbers and kinds of req
   `);
 });
 
-test("Satan's Pact: 1 ARTIFACT costs SOUL, 3x its price in SIN, or a use cap, among the ones you can pay", () => {
+test("Satan's Pact: 1 ARTIFACT costs SOUL or 3x its price in SIN, never ARTIFACT uses; a round without Offerings if you can pay neither", () => {
   game()(`
     ${PACT_SETUP}
-    // low on SOUL and SIN: only the use cap is left
+    // low on SOUL and SIN: his Offerings close for one round
     state.player.hp = 2;
     state.player.credits = 0;
     const offer = satanPactArtifactOffer("a14", 1);
     assert.equal(offer.price.length, 1);
-    assert.equal(offer.price[0].type, "useCap");
-    assert.equal(offer.price[0].cap, 1);
+    assert.equal(offer.price[0].type, "shopClosed");
     assert.equal(offer.price[0].from, 3);
+    assert.equal(offer.price[0].to, 3);
+    assert.equal(satanPactPriceText(offer.price), "a round without my Offerings");
     // plenty of both: the SOUL option is half the Devil's Offerings price, at least 2
     state.player.hp = 80;
     state.player.credits = 100;
@@ -2712,10 +2713,29 @@ test("Satan's Pact: 1 ARTIFACT costs SOUL, 3x its price in SIN, or a use cap, am
     assert.equal(cheap.price[0].type, "hp");
     assert.ok(cheap.price[0].n >= 2);
     assert.ok(cheap.price[0].n <= Math.max(2, Math.round(0.5 * unit * 1.25)));
+    Math.random = () => 0.99;
+    assert.equal(satanPactArtifactOffer("a14", 1).price[0].type, "sin");
     Math.random = () => 0.5;
     const middle = satanPactArtifactOffer("a14", 1);
     assert.equal(middle.price[0].type, "sin");
     assert.equal(middle.price[0].n, Math.round(3 * unit * satanPactRoll()));
+  `);
+});
+
+test("Settings: Reset to defaults only touches the open tab, so the Gameplay one never changes the cursor", () => {
+  game()(`
+    globalThis.window = { localStorage };
+    globalThis.render = () => {};
+    globalThis.applySoundSettings = () => {};
+    globalThis.applyDisplaySettings = () => {};
+    const set = () => { state.sound.sfxVolume = 0.3; state.display.cursor = 2; state.display.textSize = 1; state.display.animSpeed = 4; };
+    const read = () => [state.sound.sfxVolume, state.display.cursor, state.display.textSize, state.display.animSpeed].join();
+    set(); state.settingsTab = "gameplay"; resetSettings();
+    assert.equal(read(), "0.3,2,1,1");
+    set(); state.settingsTab = "display"; resetSettings();
+    assert.equal(read(), "0.3,0,0,4");
+    set(); state.settingsTab = "audio"; resetSettings();
+    assert.equal(read(), "1,2,1,4");
   `);
 });
 

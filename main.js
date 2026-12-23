@@ -1760,6 +1760,7 @@ LOCALES["el"] = {
   "{DEMON} is a little busy trying to kill you right now.": "Ο {DEMON} είναι λίγο απασχολημένος προσπαθώντας να σε σκοτώσει αυτή τη στιγμή.",
   "{ITEM}?": "{ITEM};",
   "{M} rounds without my Offerings": "{M} γύροι χωρίς τις Προσφορές μου",
+  "a round without my Offerings": "έναν γύρο χωρίς τις Προσφορές μου",
   "{NAME}?": "{NAME};",
   "{N} SIN{SIN} is all you can afford.": "{N} ΑΜΑΡΤΙΑ{SIN} είναι ό,τι μπορείς να αντέξεις.",
   "{N} SIN{SIN}, sure can do.": "{N} ΑΜΑΡΤΙΑ{SIN}, φυσικά, γίνεται.",
@@ -3702,6 +3703,7 @@ LOCALES["de"] = {
   "{DEMON} is a little busy trying to kill you right now.": "{DEMON} ist gerade etwas damit beschäftigt, dich umzubringen.",
   "{ITEM}?": "{ITEM}?",
   "{M} rounds without my Offerings": "{M} Runden ohne meine Gaben",
+  "a round without my Offerings": "eine Runde ohne meine Gaben",
   "{NAME}?": "{NAME}?",
   "{N} SIN{SIN} is all you can afford.": "{N} SÜNDE{SIN} ist alles, was du dir leisten kannst.",
   "{N} SIN{SIN}, sure can do.": "{N} SÜNDE{SIN}, klar, kann ich machen.",
@@ -5645,6 +5647,7 @@ LOCALES["es"] = {
   "{DEMON} is a little busy trying to kill you right now.": "{DEMON} está un poco ocupado intentando matarte ahora mismo.",
   "{ITEM}?": "¿{ITEM}?",
   "{M} rounds without my Offerings": "{M} rondas sin mis Ofrendas",
+  "a round without my Offerings": "una ronda sin mis Ofrendas",
   "{NAME}?": "¿{NAME}?",
   "{N} SIN{SIN} is all you can afford.": "{N} de PECADO{SIN} es todo lo que te puedes permitir.",
   "{N} SIN{SIN}, sure can do.": "{N} de PECADO{SIN}, claro, hecho.",
@@ -7680,6 +7683,7 @@ LOCALES["zh-Hans"] = {
   "{DEMON} is a little busy trying to kill you right now.": "{DEMON}现在有点忙，正忙着杀你。",
   "{ITEM}?": "{ITEM}？",
   "{M} rounds without my Offerings": "{M}回合没有我的献礼",
+  "a round without my Offerings": "1回合没有我的献礼",
   "{NAME}?": "{NAME}？",
   "{N} SIN{SIN} is all you can afford.": "你只付得起{N}罪孽{SIN}。",
   "{N} SIN{SIN}, sure can do.": "{N}罪孽{SIN}，当然没问题。",
@@ -29925,21 +29929,28 @@ function updateSettingChoice(key, step) {
   render();
 }
 
+// "Reset to defaults" resets only the settings of the tab you are looking at: from Gameplay it brings the
+// animation speed back to x1 and leaves the cursor, the display and the volumes alone
 function resetSettings() {
-  const prefersReducedMotion = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-  state.sound.masterVolume = 1;
-  state.sound.musicVolume = SOUNDTRACK_VOLUME;
-  state.sound.sfxVolume = 1;
-  state.sound.muted = false;
-  state.sound.muteInBackground = true;
-  state.display.outlineBoil = prefersReducedMotion ? 0 : 2;
-  state.display.animSpeed = 1;
-  state.display.screenShake = prefersReducedMotion ? 0 : 2;
-  state.display.flashes = 1;
-  state.display.textSize = 0;
-  state.display.guideText = 1;
-  state.display.slotMachine = 0;
-  state.display.cursor = 0;
+  const tab = SETTINGS_TABS.some((entry) => entry.key === state.settingsTab) ? state.settingsTab : "audio";
+  if (tab === "audio") {
+    state.sound.masterVolume = 1;
+    state.sound.musicVolume = SOUNDTRACK_VOLUME;
+    state.sound.sfxVolume = 1;
+    state.sound.muted = false;
+    state.sound.muteInBackground = true;
+  } else if (tab === "display") {
+    const prefersReducedMotion = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+    state.display.outlineBoil = prefersReducedMotion ? 0 : 2;
+    state.display.screenShake = prefersReducedMotion ? 0 : 2;
+    state.display.flashes = 1;
+    state.display.textSize = 0;
+    state.display.guideText = 1;
+    state.display.slotMachine = 0;
+    state.display.cursor = 0;
+  } else {
+    state.display.animSpeed = 1;
+  }
   saveSoundSettings();
   applySoundSettings();
   saveDisplaySettings();
@@ -34634,8 +34645,8 @@ document.addEventListener("keydown", (event) => {
    Each key holds a list of lines said one after another.
 
    The rules and prices (decided Nov 2026, see the "Satan's Pact Prices" page):
-   - 1 ARTIFACT: SOUL = 0.5 x its Devil's Offerings price (at least 2), or 3 x that price in SIN, or
-     only 1 ARTIFACT use a round for 3 rounds; one of the three at random among the ones you can pay.
+   - 1 ARTIFACT: SOUL = 0.5 x its Devil's Offerings price (at least 2), or 3 x that price in SIN; one of
+     the two at random when you can pay both. If you can pay neither: Devil's Offerings closed for 1 round.
    - 2 to 4 copies: Devil's Offerings closed for (copies) rounds, or SOUL = 0.5 x all their prices.
    - ELITE (every SEAL slot open): the SEAL you name weighs 4, every other SEAL you own weighs 1. If it
      lands on yours: next BOSS +50% SOUL, or lose a random SEAL. If it lands on another: next BOSS +30%.
@@ -34781,6 +34792,7 @@ const SATAN_DEAL_PRICE_TEXT = {
   useCap: "all but one ARTIFACT use a round for the next {M} rounds",
   useCapZero: "every ARTIFACT use you get for the next {M} rounds",
   shopClosed: "{M} rounds without my Offerings",
+  shopClosedOne: "a round without my Offerings",
   bossHealth: "{N}% more SOUL for the next BOSS",
   bossBounty: "its BOSS BOUNTY",
   loseSeal: "your {SEAL}",
@@ -35612,7 +35624,7 @@ function satanPactPartText(part, t = SATAN_DEAL_PRICE_TEXT) {
     case "useCap":
       return satanPactFill(part.cap === 0 ? t.useCapZero : t.useCap, { M: part.rounds });
     case "shopClosed":
-      return satanPactFill(t.shopClosed, { M: part.rounds });
+      return part.rounds === 1 ? satanPactText(t.shopClosedOne) : satanPactFill(t.shopClosed, { M: part.rounds });
     case "bossHealth":
       return satanPactJoin(satanPactPartTexts(part, t));
     case "loseSeal":
@@ -35669,9 +35681,8 @@ function satanPactArtifactOffer(id, askedCount) {
     if (hp - hpCost >= 1) options.push([{ type: "hp", n: hpCost }]);
     const sinCost = Math.max(1, Math.round(3 * unit * satanPactRoll()));
     if (Math.ceil(state.player.credits || 0) >= sinCost) options.push([{ type: "sin", n: sinCost }]);
-    const rounds = Math.max(1, Math.round(3 * satanPactRoll()));
-    const cap = satanPactBaseUseLimitWithoutPact() > 1 ? 1 : 0;
-    options.push([{ type: "useCap", cap, from, to: from + rounds - 1, rounds }]);
+    // too poor for either: his Offerings close for a round, like the price of several copies
+    if (!options.length) options.push([{ type: "shopClosed", from, to: from, rounds: 1 }]);
   } else {
     const rounds = Math.max(1, Math.round(count * satanPactRoll()));
     options.push([{ type: "shopClosed", from, to: from + rounds - 1, rounds }]);

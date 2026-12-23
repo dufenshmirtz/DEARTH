@@ -1469,6 +1469,7 @@ LOCALES["zh-Hans"] = {
   "{DEMON} is a little busy trying to kill you right now.": "{DEMON}现在有点忙，正忙着杀你。",
   "{ITEM}?": "{ITEM}？",
   "{M} rounds without my Offerings": "{M}回合没有我的献礼",
+  "a round without my Offerings": "1回合没有我的献礼",
   "{NAME}?": "{NAME}？",
   "{N} SIN{SIN} is all you can afford.": "你只付得起{N}罪孽{SIN}。",
   "{N} SIN{SIN}, sure can do.": "{N}罪孽{SIN}，当然没问题。",

@@ -1376,6 +1376,7 @@ LOCALES["de"] = {
   "{DEMON} is a little busy trying to kill you right now.": "{DEMON} ist gerade etwas damit beschäftigt, dich umzubringen.",
   "{ITEM}?": "{ITEM}?",
   "{M} rounds without my Offerings": "{M} Runden ohne meine Gaben",
+  "a round without my Offerings": "eine Runde ohne meine Gaben",
   "{NAME}?": "{NAME}?",
   "{N} SIN{SIN} is all you can afford.": "{N} SÜNDE{SIN} ist alles, was du dir leisten kannst.",
   "{N} SIN{SIN}, sure can do.": "{N} SÜNDE{SIN}, klar, kann ich machen.",
