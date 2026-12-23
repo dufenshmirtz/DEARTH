@@ -1847,7 +1847,7 @@ LOCALES["zh-Hans"] = {
   "A round without CRITICAL resets it.": "一回合没有CRITICAL就会重置。",
   "After that, every ARTIFACT used deals its current damage to every DAMNED.": "此后，每使用一个法器，就对每个罪人造成此印记当前的伤害。",
   "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "改变性格的效果只改变{n2}种中的{n1}种。",
-  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "回合结束时，罪人每点记忆受到{n1}点伤害，BOSS每点记忆受到{n2}点。",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY if non-boss DAMNED have more than {n3} MEMORY in total.": "回合结束时，罪人每点记忆受到{n1}点伤害，若非BOSS罪人的记忆总和超过{n3}点，BOSS每点记忆受到{n2}点。",
   "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "回合结束时，拥有最常见性格的罪人，每有一个该性格的罪人就受到{n1}点伤害。",
   "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "回合结束时，一名罪人变为最常见的性格。",
   "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "回合结束时，若一名罪人两侧相邻的罪人性格相同，该罪人受到{n1}点伤害。",

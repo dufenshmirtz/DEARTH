@@ -1735,7 +1735,7 @@ function applyEndOfRoundPassiveDamageInOrder() {
     }
 
     if (entry.id === "p52") {
-      const targets = activeBots().filter((bot) => (bot.memory?.length || 0) > 0);
+      const targets = activeBots().filter((bot) => decarabiaMemoryExtraDamage(entry, bot) > 0);
       if (!targets.length) return;
       markPassiveEntryTriggered(entry);
       damageBots(

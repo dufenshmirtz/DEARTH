@@ -2153,7 +2153,7 @@ LOCALES["el"] = {
   "A round without CRITICAL resets it.": "Ένας γύρος χωρίς CRITICAL το μηδενίζει.",
   "After that, every ARTIFACT used deals its current damage to every DAMNED.": "Από εκεί και πέρα, κάθε ΚΕΙΜΗΛΙΟ που χρησιμοποιείται κάνει την τρέχουσα ζημιά της σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
   "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "Ένα εφέ που αλλάζει ΠΡΟΣΩΠΙΚΟΤΗΤΑ αλλάζει μόνο τη {n1} από τις {n2}.",
-  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "Στο τέλος του γύρου, οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται {n1} ζημιά ανά ΜΝΗΜΗ, τα BOSS {n2} ανά ΜΝΗΜΗ.",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY if non-boss DAMNED have more than {n3} MEMORY in total.": "Στο τέλος του γύρου, οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται {n1} ζημιά ανά ΜΝΗΜΗ, τα BOSS {n2} ανά ΜΝΗΜΗ αν οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ που δεν είναι BOSS έχουν συνολικά περισσότερη από {n3} ΜΝΗΜΗ.",
   "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "Στο τέλος του γύρου, οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ με την πιο συχνή ΠΡΟΣΩΠΙΚΟΤΗΤΑ δέχονται {n1} ζημιά για κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ με αυτή την ΠΡΟΣΩΠΙΚΟΤΗΤΑ.",
   "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "Στο τέλος του γύρου, ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ αλλάζει στην πιο συχνή ΠΡΟΣΩΠΙΚΟΤΗΤΑ.",
   "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "Στο τέλος του γύρου, ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται {n1} ζημιά αν και οι δύο διπλανοί ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ έχουν την ίδια ΠΡΟΣΩΠΙΚΟΤΗΤΑ.",
@@ -4110,7 +4110,7 @@ LOCALES["de"] = {
   "A round without CRITICAL resets it.": "Eine Runde ohne CRITICAL setzt es zurück.",
   "After that, every ARTIFACT used deals its current damage to every DAMNED.": "Danach fügt jedes benutzte ARTEFAKT jedem VERURTEILTEN seinen aktuellen Schaden zu.",
   "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "Ein Effekt, der eine PERSÖNLICHKEIT ändert, ändert nur {n1} der {n2}.",
-  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "Am Rundenende erleiden VERURTEILTE {n1} Schaden pro GEDÄCHTNIS, BOSSE {n2} pro GEDÄCHTNIS.",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY if non-boss DAMNED have more than {n3} MEMORY in total.": "Am Rundenende erleiden VERURTEILTE {n1} Schaden pro GEDÄCHTNIS, BOSSE {n2} pro GEDÄCHTNIS, wenn VERURTEILTE, die keine BOSSE sind, zusammen mehr als {n3} GEDÄCHTNIS haben.",
   "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "Am Rundenende erleiden VERURTEILTE mit der häufigsten PERSÖNLICHKEIT {n1} Schaden pro VERURTEILTEM mit dieser PERSÖNLICHKEIT.",
   "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "Am Rundenende wechselt ein VERURTEILTER zur häufigsten PERSÖNLICHKEIT.",
   "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "Am Rundenende erleidet ein VERURTEILTER {n1} Schaden, wenn beide benachbarten VERURTEILTEN dieselbe PERSÖNLICHKEIT haben.",
@@ -6068,7 +6068,7 @@ LOCALES["es"] = {
   "A round without CRITICAL resets it.": "Una ronda sin CRITICAL lo reinicia.",
   "After that, every ARTIFACT used deals its current damage to every DAMNED.": "A partir de ahí, cada ARTEFACTO usado inflige su daño actual a cada CONDENADO.",
   "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "Un efecto que cambia una PERSONALIDAD cambia solo {n1} de las {n2}.",
-  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "Al final de la ronda, los CONDENADOS reciben {n1} de daño por MEMORIA, los BOSS {n2} por MEMORIA.",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY if non-boss DAMNED have more than {n3} MEMORY in total.": "Al final de la ronda, los CONDENADOS reciben {n1} de daño por MEMORIA, los BOSS {n2} por MEMORIA si los CONDENADOS que no son BOSS tienen más de {n3} de MEMORIA en total.",
   "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "Al final de la ronda, los CONDENADOS con la PERSONALIDAD más común reciben {n1} de daño por cada CONDENADO con esa PERSONALIDAD.",
   "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "Al final de la ronda, un CONDENADO cambia a la PERSONALIDAD más común.",
   "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "Al final de la ronda, un CONDENADO recibe {n1} de daño si sus dos CONDENADOS adyacentes tienen la misma PERSONALIDAD.",
@@ -8119,7 +8119,7 @@ LOCALES["zh-Hans"] = {
   "A round without CRITICAL resets it.": "一回合没有CRITICAL就会重置。",
   "After that, every ARTIFACT used deals its current damage to every DAMNED.": "此后，每使用一个法器，就对每个罪人造成此印记当前的伤害。",
   "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "改变性格的效果只改变{n2}种中的{n1}种。",
-  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "回合结束时，罪人每点记忆受到{n1}点伤害，BOSS每点记忆受到{n2}点。",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY if non-boss DAMNED have more than {n3} MEMORY in total.": "回合结束时，罪人每点记忆受到{n1}点伤害，若非BOSS罪人的记忆总和超过{n3}点，BOSS每点记忆受到{n2}点。",
   "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "回合结束时，拥有最常见性格的罪人，每有一个该性格的罪人就受到{n1}点伤害。",
   "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "回合结束时，一名罪人变为最常见的性格。",
   "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "回合结束时，若一名罪人两侧相邻的罪人性格相同，该罪人受到{n1}点伤害。",
@@ -11395,7 +11395,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Decarabia",
     price: 12,
-    description: "At end of round, DAMNED take 3 damage per MEMORY, BOSSES 1 per MEMORY. ELITE: x1.5 damage per level, rounded up."
+    description: "At end of round, DAMNED take 3 damage per MEMORY, BOSSES 1 per MEMORY if non-boss DAMNED have more than 8 MEMORY in total. ELITE: x1.5 damage per level, rounded up."
   },
   p53: {
     id: "p53",
@@ -16372,9 +16372,19 @@ function vassagoBurstDamage(idOrItem) {
   return flatDamageValue(idOrItem, 10);
 }
 
+// Seal of Decarabia: BOSSES only take its damage while the non-boss DAMNED at the table (eliminated ones included,
+// like Dantalion's total) have more than this much MEMORY in total
+const DECARABIA_BOSS_MEMORY_THRESHOLD = 8;
+
+function decarabiaHitsBosses() {
+  const total = state.bots.reduce((sum, bot) => sum + (bot.isBoss ? 0 : bot.memory?.length || 0), 0);
+  return total > DECARABIA_BOSS_MEMORY_THRESHOLD;
+}
+
 function decarabiaMemoryExtraDamage(idOrItem, bot) {
   const memory = bot?.memory?.length || 0;
   if (!memory) return 0;
+  if (bot.isBoss && !decarabiaHitsBosses()) return 0;
   const perMemory = bot?.isBoss ? 1 : 3;
   return flatDamageValue(idOrItem, memory * perMemory);
 }
@@ -17098,7 +17108,7 @@ function itemDescription(item) {
   if (item.id === "p50") return `At end of round, 20% of the SIN earned this round spreads among the DAMNED, most BOUNTY first. They take ${agaresDamagePerSin(item)} damage per BOUNTY gained this way.`;
   if (item.id === "p51") return `Once each round per DAMNED, when that DAMNED has taken more than 30% max-SOUL damage, it gains +${scaledPassiveValueForItem(item, 4)} BOUNTY.`;
   if (item.id === "p52") {
-    return `At end of round, DAMNED take ${flatDamageValue(item, 3)} damage per MEMORY, BOSSES ${flatDamageValue(item, 1)} per MEMORY.`;
+    return `At end of round, DAMNED take ${flatDamageValue(item, 3)} damage per MEMORY, BOSSES ${flatDamageValue(item, 1)} per MEMORY if non-boss DAMNED have more than ${DECARABIA_BOSS_MEMORY_THRESHOLD} MEMORY in total.`;
   }
   if (item.id === "p53") return `When a non-boss DAMNED is eliminated, gain extra SIN equal to their MEMORY, x${Number(passivePower(item).toFixed(2))}.`;
   if (item.id === "p54") {
@@ -23613,7 +23623,7 @@ function applyEndOfRoundPassiveDamageInOrder() {
     }
 
     if (entry.id === "p52") {
-      const targets = activeBots().filter((bot) => (bot.memory?.length || 0) > 0);
+      const targets = activeBots().filter((bot) => decarabiaMemoryExtraDamage(entry, bot) > 0);
       if (!targets.length) return;
       markPassiveEntryTriggered(entry);
       damageBots(

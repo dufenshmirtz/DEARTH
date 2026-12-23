@@ -1846,7 +1846,7 @@ LOCALES["el"] = {
   "A round without CRITICAL resets it.": "Ένας γύρος χωρίς CRITICAL το μηδενίζει.",
   "After that, every ARTIFACT used deals its current damage to every DAMNED.": "Από εκεί και πέρα, κάθε ΚΕΙΜΗΛΙΟ που χρησιμοποιείται κάνει την τρέχουσα ζημιά της σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
   "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "Ένα εφέ που αλλάζει ΠΡΟΣΩΠΙΚΟΤΗΤΑ αλλάζει μόνο τη {n1} από τις {n2}.",
-  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "Στο τέλος του γύρου, οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται {n1} ζημιά ανά ΜΝΗΜΗ, τα BOSS {n2} ανά ΜΝΗΜΗ.",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY if non-boss DAMNED have more than {n3} MEMORY in total.": "Στο τέλος του γύρου, οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται {n1} ζημιά ανά ΜΝΗΜΗ, τα BOSS {n2} ανά ΜΝΗΜΗ αν οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ που δεν είναι BOSS έχουν συνολικά περισσότερη από {n3} ΜΝΗΜΗ.",
   "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "Στο τέλος του γύρου, οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ με την πιο συχνή ΠΡΟΣΩΠΙΚΟΤΗΤΑ δέχονται {n1} ζημιά για κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ με αυτή την ΠΡΟΣΩΠΙΚΟΤΗΤΑ.",
   "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "Στο τέλος του γύρου, ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ αλλάζει στην πιο συχνή ΠΡΟΣΩΠΙΚΟΤΗΤΑ.",
   "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "Στο τέλος του γύρου, ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται {n1} ζημιά αν και οι δύο διπλανοί ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ έχουν την ίδια ΠΡΟΣΩΠΙΚΟΤΗΤΑ.",
