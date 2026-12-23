@@ -156,7 +156,7 @@ function itemDescription(item) {
   }
   if (item.id === "p5") return `Whenever you take damage, all DAMNED take ${flatDamagePower(item)}x that damage as extra damage.`;
   if (item.id === "p6") return `If you did not hit CRITICAL last round, your CRITICAL triggers within ${criticalCalipersWindow(item)} of the TARGET. Hitting CRITICAL turns this off for the next round.`;
-  if (item.id === "p7") return `Your CRITICAL deals ${pressureSpikeDamage(item)} damage to every DAMNED instead of 10% max-SOUL damage.`;
+  if (item.id === "p7") return `Your CRITICAL deals ${pressureSpikeDamage(item)} extra damage to every DAMNED.`;
   if (item.id === "p8") return `At end of round, gain ${slowRepairSin(item)} SIN.`;
   if (item.id === "p9") return `Every elimination spreads ${passiveConvertedSin(item, 3)} SIN and 3 MEMORY randomly among the DAMNED of the next round.`;
   if (item.id === "p125") {
@@ -221,7 +221,7 @@ function itemDescription(item) {
   if (item.id === "p50") return `At end of round, 20% of the SIN earned this round spreads among the DAMNED, most BOUNTY first. They take ${agaresDamagePerSin(item)} damage per BOUNTY gained this way.`;
   if (item.id === "p51") return `Once each round per DAMNED, when that DAMNED has taken more than 30% max-SOUL damage, it gains +${scaledPassiveValueForItem(item, 4)} BOUNTY.`;
   if (item.id === "p52") {
-    return `At end of round, DAMNED take ${flatDamageValue(item, 3)} damage per MEMORY, BOSSES ${flatDamageValue(item, 1)} per MEMORY.`;
+    return `At end of round, DAMNED take ${flatDamageValue(item, 3)} damage per MEMORY, BOSSES ${flatDamageValue(item, 1)} per MEMORY if non-boss DAMNED have more than ${DECARABIA_BOSS_MEMORY_THRESHOLD} MEMORY in total.`;
   }
   if (item.id === "p53") return `When a non-boss DAMNED is eliminated, gain extra SIN equal to their MEMORY, x${Number(passivePower(item).toFixed(2))}.`;
   if (item.id === "p54") {

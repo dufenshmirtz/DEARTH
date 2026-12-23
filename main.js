@@ -594,6 +594,17 @@ LOCALES["el"] = {
   "Beat the game {n1} times (beat the {n2} bosses)": "Τερμάτισε το παιχνίδι {n1} φορές (νίκησε τα {n2} boss)",
   "Beat the game {n1} times (defeat the {n2} BOSSES)": "Τερμάτισε το παιχνίδι {n1} φορές (κατάβαλε τα {n2} BOSS)",
   "Beat the game {n1} times (defeat the {n2} bosses)": "Τερμάτισε το παιχνίδι {n1} φορές (κατάβαλε τα {n2} boss)",
+  // Records > Builds
+  "Builds": "Builds",
+  "Winrate": "Winrate",
+  "Hybrid": "Υβριδικό",
+  "Chaotic": "Χαοτικό",
+  "win": "νίκη",
+  "wins": "νίκες",
+  "run": "run",
+  "runs": "run",
+  "no runs yet": "κανένα run ακόμα",
+  "{wins} · {runs}": "{wins} · {runs}",
   "Best build": "Καλύτερο build",
   "Best round damage": "Μεγαλύτερη ζημιά σε γύρο",
   "Best run {name}": "Καλύτερο run: {name}",
@@ -2153,7 +2164,7 @@ LOCALES["el"] = {
   "A round without CRITICAL resets it.": "Ένας γύρος χωρίς CRITICAL το μηδενίζει.",
   "After that, every ARTIFACT used deals its current damage to every DAMNED.": "Από εκεί και πέρα, κάθε ΚΕΙΜΗΛΙΟ που χρησιμοποιείται κάνει την τρέχουσα ζημιά της σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
   "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "Ένα εφέ που αλλάζει ΠΡΟΣΩΠΙΚΟΤΗΤΑ αλλάζει μόνο τη {n1} από τις {n2}.",
-  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "Στο τέλος του γύρου, οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται {n1} ζημιά ανά ΜΝΗΜΗ, τα BOSS {n2} ανά ΜΝΗΜΗ.",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY if non-boss DAMNED have more than {n3} MEMORY in total.": "Στο τέλος του γύρου, οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται {n1} ζημιά ανά ΜΝΗΜΗ, τα BOSS {n2} ανά ΜΝΗΜΗ αν οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ που δεν είναι BOSS έχουν συνολικά περισσότερη από {n3} ΜΝΗΜΗ.",
   "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "Στο τέλος του γύρου, οι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ με την πιο συχνή ΠΡΟΣΩΠΙΚΟΤΗΤΑ δέχονται {n1} ζημιά για κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ με αυτή την ΠΡΟΣΩΠΙΚΟΤΗΤΑ.",
   "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "Στο τέλος του γύρου, ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ αλλάζει στην πιο συχνή ΠΡΟΣΩΠΙΚΟΤΗΤΑ.",
   "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "Στο τέλος του γύρου, ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται {n1} ζημιά αν και οι δύο διπλανοί ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ έχουν την ίδια ΠΡΟΣΩΠΙΚΟΤΗΤΑ.",
@@ -2308,7 +2319,7 @@ LOCALES["el"] = {
   "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price, x{n1}.": "Κάθε φορά που χρησιμοποιείς ΚΕΙΜΗΛΙΟ, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ζημιά ίση με την τιμή αυτού του ΚΕΙΜΗΛΙΟΥ, x{n1}.",
   "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price.": "Κάθε φορά που χρησιμοποιείς ΚΕΙΜΗΛΙΟ, κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ δέχεται ζημιά ίση με την τιμή αυτού του ΚΕΙΜΗΛΙΟΥ.",
   "You take {n1}% less damage this round, CRITICAL damage included.": "Δέχεσαι {n1}% λιγότερη ζημιά αυτόν τον γύρο, μαζί και τη ζημιά CRITICAL.",
-  "Your CRITICAL deals {n1} damage to every DAMNED instead of {n2}% max-SOUL damage.": "Το CRITICAL σου κάνει {n1} ζημιά σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ αντί για ζημιά {n2}% της μέγιστης ΨΥΧΗΣ.",
+  "Your CRITICAL deals {n1} extra damage to every DAMNED.": "Το CRITICAL σου κάνει {n1} επιπλέον ζημιά σε κάθε ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
   "{n1}% of the damage a revealed DAMNED takes goes to the unrevealed DAMNED, split equally.": "Το {n1}% της ζημιάς που δέχεται ένας αποκαλυμμένος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ πηγαίνει στους μη αποκαλυμμένους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ, μοιρασμένο εξίσου.",
   // more SEAL / ARTIFACT texts (sentences with and, the Moon ARTIFACT texts)
   "+{n1} CRITICAL range this round, and your CRITICAL deals +{n2} damage ({seal}).": "+{n1} εύρος CRITICAL αυτόν τον γύρο, και το CRITICAL σου κάνει +{n2} ζημιά ({seal}).",
@@ -2551,6 +2562,17 @@ LOCALES["de"] = {
   "Beat the game {n1} times (beat the {n2} bosses)": "Schlag das Spiel {n1}-mal (besiege die {n2} Bosse)",
   "Beat the game {n1} times (defeat the {n2} BOSSES)": "Schlag das Spiel {n1}-mal (bezwinge die {n2} BOSSE)",
   "Beat the game {n1} times (defeat the {n2} bosses)": "Schlag das Spiel {n1}-mal (bezwinge die {n2} Bosse)",
+  // Records > Builds
+  "Builds": "Builds",
+  "Winrate": "Siegquote",
+  "Hybrid": "Hybrid",
+  "Chaotic": "Chaotisch",
+  "win": "Sieg",
+  "wins": "Siege",
+  "run": "Run",
+  "runs": "Runs",
+  "no runs yet": "noch keine Runs",
+  "{wins} · {runs}": "{wins} · {runs}",
   "Best build": "Bester Build",
   "Best round damage": "Höchster Rundenschaden",
   "Best run {name}": "Bester Run: {name}",
@@ -4110,7 +4132,7 @@ LOCALES["de"] = {
   "A round without CRITICAL resets it.": "Eine Runde ohne CRITICAL setzt es zurück.",
   "After that, every ARTIFACT used deals its current damage to every DAMNED.": "Danach fügt jedes benutzte ARTEFAKT jedem VERURTEILTEN seinen aktuellen Schaden zu.",
   "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "Ein Effekt, der eine PERSÖNLICHKEIT ändert, ändert nur {n1} der {n2}.",
-  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "Am Rundenende erleiden VERURTEILTE {n1} Schaden pro GEDÄCHTNIS, BOSSE {n2} pro GEDÄCHTNIS.",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY if non-boss DAMNED have more than {n3} MEMORY in total.": "Am Rundenende erleiden VERURTEILTE {n1} Schaden pro GEDÄCHTNIS, BOSSE {n2} pro GEDÄCHTNIS, wenn VERURTEILTE, die keine BOSSE sind, zusammen mehr als {n3} GEDÄCHTNIS haben.",
   "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "Am Rundenende erleiden VERURTEILTE mit der häufigsten PERSÖNLICHKEIT {n1} Schaden pro VERURTEILTEM mit dieser PERSÖNLICHKEIT.",
   "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "Am Rundenende wechselt ein VERURTEILTER zur häufigsten PERSÖNLICHKEIT.",
   "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "Am Rundenende erleidet ein VERURTEILTER {n1} Schaden, wenn beide benachbarten VERURTEILTEN dieselbe PERSÖNLICHKEIT haben.",
@@ -4265,7 +4287,7 @@ LOCALES["de"] = {
   "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price, x{n1}.": "Jedes Mal, wenn du ein ARTEFAKT benutzt, erleidet jeder VERURTEILTE Schaden in Höhe des Preises dieses ARTEFAKTS, x{n1}.",
   "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price.": "Jedes Mal, wenn du ein ARTEFAKT benutzt, erleidet jeder VERURTEILTE Schaden in Höhe des Preises dieses ARTEFAKTS.",
   "You take {n1}% less damage this round, CRITICAL damage included.": "Du erleidest in dieser Runde {n1}% weniger Schaden, CRITICAL-Schaden eingeschlossen.",
-  "Your CRITICAL deals {n1} damage to every DAMNED instead of {n2}% max-SOUL damage.": "Dein CRITICAL fügt jedem VERURTEILTEN {n1} Schaden zu statt {n2}% der maximalen SEELE.",
+  "Your CRITICAL deals {n1} extra damage to every DAMNED.": "Dein CRITICAL fügt jedem VERURTEILTEN {n1} zusätzlichen Schaden zu.",
   "{n1}% of the damage a revealed DAMNED takes goes to the unrevealed DAMNED, split equally.": "{n1}% des Schadens, den ein aufgedeckter VERURTEILTER erleidet, geht gleichmäßig verteilt an die nicht aufgedeckten VERURTEILTEN.",
   // more SEAL / ARTIFACT texts (sentences with and, the Moon ARTIFACT texts)
   "+{n1} CRITICAL range this round, and your CRITICAL deals +{n2} damage ({seal}).": "+{n1} CRITICAL-Reichweite in dieser Runde, und dein CRITICAL verursacht +{n2} Schaden ({seal}).",
@@ -4509,6 +4531,17 @@ LOCALES["es"] = {
   "Beat the game {n1} times (beat the {n2} bosses)": "Supera el juego {n1} veces (vence a los {n2} bosses)",
   "Beat the game {n1} times (defeat the {n2} BOSSES)": "Supera el juego {n1} veces (derrota a los {n2} BOSS)",
   "Beat the game {n1} times (defeat the {n2} bosses)": "Supera el juego {n1} veces (derrota a los {n2} bosses)",
+  // Records > Builds
+  "Builds": "Builds",
+  "Winrate": "% de victorias",
+  "Hybrid": "Híbrida",
+  "Chaotic": "Caótica",
+  "win": "victoria",
+  "wins": "victorias",
+  "run": "partida",
+  "runs": "partidas",
+  "no runs yet": "aún sin partidas",
+  "{wins} · {runs}": "{wins} · {runs}",
   "Best build": "Mejor build",
   "Best round damage": "Mayor daño en una ronda",
   "Best run {name}": "Mejor partida: {name}",
@@ -6068,7 +6101,7 @@ LOCALES["es"] = {
   "A round without CRITICAL resets it.": "Una ronda sin CRITICAL lo reinicia.",
   "After that, every ARTIFACT used deals its current damage to every DAMNED.": "A partir de ahí, cada ARTEFACTO usado inflige su daño actual a cada CONDENADO.",
   "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "Un efecto que cambia una PERSONALIDAD cambia solo {n1} de las {n2}.",
-  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "Al final de la ronda, los CONDENADOS reciben {n1} de daño por MEMORIA, los BOSS {n2} por MEMORIA.",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY if non-boss DAMNED have more than {n3} MEMORY in total.": "Al final de la ronda, los CONDENADOS reciben {n1} de daño por MEMORIA, los BOSS {n2} por MEMORIA si los CONDENADOS que no son BOSS tienen más de {n3} de MEMORIA en total.",
   "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "Al final de la ronda, los CONDENADOS con la PERSONALIDAD más común reciben {n1} de daño por cada CONDENADO con esa PERSONALIDAD.",
   "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "Al final de la ronda, un CONDENADO cambia a la PERSONALIDAD más común.",
   "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "Al final de la ronda, un CONDENADO recibe {n1} de daño si sus dos CONDENADOS adyacentes tienen la misma PERSONALIDAD.",
@@ -6223,7 +6256,7 @@ LOCALES["es"] = {
   "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price, x{n1}.": "Cada vez que usas un ARTEFACTO, cada CONDENADO recibe un daño igual al precio de ese ARTEFACTO, x{n1}.",
   "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price.": "Cada vez que usas un ARTEFACTO, cada CONDENADO recibe un daño igual al precio de ese ARTEFACTO.",
   "You take {n1}% less damage this round, CRITICAL damage included.": "Recibes un {n1}% menos de daño esta ronda, daño de CRITICAL incluido.",
-  "Your CRITICAL deals {n1} damage to every DAMNED instead of {n2}% max-SOUL damage.": "Tu CRITICAL inflige {n1} de daño a cada CONDENADO en vez de un {n2}% del ALMA máxima.",
+  "Your CRITICAL deals {n1} extra damage to every DAMNED.": "Tu CRITICAL inflige {n1} de daño extra a cada CONDENADO.",
   "{n1}% of the damage a revealed DAMNED takes goes to the unrevealed DAMNED, split equally.": "El {n1}% del daño que recibe un CONDENADO revelado va a los CONDENADOS no revelados, repartido por igual.",
   // more SEAL / ARTIFACT texts (sentences with and, the Moon ARTIFACT texts)
   "+{n1} CRITICAL range this round, and your CRITICAL deals +{n2} damage ({seal}).": "+{n1} de alcance de CRITICAL esta ronda, y tu CRITICAL inflige +{n2} de daño ({seal}).",
@@ -6559,6 +6592,17 @@ LOCALES["zh-Hans"] = {
   "Beat the game {n1} times (beat the {n2} bosses)": "通关{n1}次（击败{n2}个boss）",
   "Beat the game {n1} times (defeat the {n2} BOSSES)": "通关{n1}次（打倒{n2}个BOSS）",
   "Beat the game {n1} times (defeat the {n2} bosses)": "通关{n1}次（打倒{n2}个boss）",
+  // Records > Builds
+  "Builds": "构筑",
+  "Winrate": "胜率",
+  "Hybrid": "混合",
+  "Chaotic": "混乱",
+  "win": "胜",
+  "wins": "胜",
+  "run": "局",
+  "runs": "局",
+  "no runs yet": "还没有对局",
+  "{wins} · {runs}": "{wins} · {runs}",
   "Best build": "最佳构筑",
   "Best round damage": "单回合最高伤害",
   "Best run {name}": "最佳对局：{name}",
@@ -8119,7 +8163,7 @@ LOCALES["zh-Hans"] = {
   "A round without CRITICAL resets it.": "一回合没有CRITICAL就会重置。",
   "After that, every ARTIFACT used deals its current damage to every DAMNED.": "此后，每使用一个法器，就对每个罪人造成此印记当前的伤害。",
   "An effect that changes a PERSONALITY changes only {n1} of the {n2}.": "改变性格的效果只改变{n2}种中的{n1}种。",
-  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY.": "回合结束时，罪人每点记忆受到{n1}点伤害，BOSS每点记忆受到{n2}点。",
+  "At end of round, DAMNED take {n1} damage per MEMORY, BOSSES {n2} per MEMORY if non-boss DAMNED have more than {n3} MEMORY in total.": "回合结束时，罪人每点记忆受到{n1}点伤害，若非BOSS罪人的记忆总和超过{n3}点，BOSS每点记忆受到{n2}点。",
   "At end of round, DAMNED with the most prevalent PERSONALITY take {n1} damage per DAMNED with that PERSONALITY.": "回合结束时，拥有最常见性格的罪人，每有一个该性格的罪人就受到{n1}点伤害。",
   "At end of round, a DAMNED changes to the most prevalent PERSONALITY.": "回合结束时，一名罪人变为最常见的性格。",
   "At end of round, a DAMNED takes {n1} damage if both adjacent DAMNED have the same PERSONALITY.": "回合结束时，若一名罪人两侧相邻的罪人性格相同，该罪人受到{n1}点伤害。",
@@ -8274,7 +8318,7 @@ LOCALES["zh-Hans"] = {
   "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price, x{n1}.": "每当你使用法器时，每个罪人受到等同该法器价格x{n1}的伤害。",
   "Whenever you use an ARTIFACT, every DAMNED takes damage equal to that ARTIFACT's price.": "每当你使用法器时，每个罪人受到等同该法器价格的伤害。",
   "You take {n1}% less damage this round, CRITICAL damage included.": "本回合你受到的伤害减少{n1}%，包括CRITICAL伤害。",
-  "Your CRITICAL deals {n1} damage to every DAMNED instead of {n2}% max-SOUL damage.": "你的CRITICAL对每个罪人造成{n1}点伤害，而不是最大灵魂{n2}%的伤害。",
+  "Your CRITICAL deals {n1} extra damage to every DAMNED.": "你的CRITICAL对每个罪人额外造成{n1}点伤害。",
   "{n1}% of the damage a revealed DAMNED takes goes to the unrevealed DAMNED, split equally.": "已揭示罪人所受伤害的{n1}%平均转给未揭示的罪人。",
   // more SEAL / ARTIFACT texts (sentences with and, the Moon ARTIFACT texts)
   "+{n1} CRITICAL range this round, and your CRITICAL deals +{n2} damage ({seal}).": "本回合CRITICAL范围+{n1}，且你的CRITICAL伤害+{n2}（{seal}）。",
@@ -11080,7 +11124,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Glasya-Labolas",
     price: 12,
-    description: "Your CRITICAL deals 15 damage to every DAMNED instead of 10% max-SOUL damage. ELITE: x1.5 damage per level, rounded up."
+    description: "Your CRITICAL deals 5 extra damage to every DAMNED. ELITE: x1.5 damage per level, rounded up."
   },
   p8: {
     id: "p8",
@@ -11395,7 +11439,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Decarabia",
     price: 12,
-    description: "At end of round, DAMNED take 3 damage per MEMORY, BOSSES 1 per MEMORY. ELITE: x1.5 damage per level, rounded up."
+    description: "At end of round, DAMNED take 3 damage per MEMORY, BOSSES 1 per MEMORY if non-boss DAMNED have more than 8 MEMORY in total. ELITE: x1.5 damage per level, rounded up."
   },
   p53: {
     id: "p53",
@@ -14677,7 +14721,10 @@ function defaultRunStats() {
     sealPlays: {},
     artifactPlays: {},
     // SEALS that have been in a slot this run (each counts once per run for Most played SEAL)
-    sealsSeen: {}
+    sealsSeen: {},
+    // the 8 BOSSES were beaten, and the build held at that moment (Records > Builds)
+    won: false,
+    wonBuild: ""
   };
 }
 
@@ -14710,7 +14757,9 @@ function normalizeRunStats(stats) {
         : base.highestEliteLevel,
     sealPlays: object(source.sealPlays),
     artifactPlays: object(source.artifactPlays),
-    sealsSeen: object(source.sealsSeen)
+    sealsSeen: object(source.sealsSeen),
+    won: Boolean(source.won),
+    wonBuild: typeof source.wonBuild === "string" ? source.wonBuild : ""
   };
 }
 
@@ -15069,7 +15118,11 @@ function defaultLifetimeRecords() {
     // runs each SEAL was in a slot (once per run), uses of each ARTIFACT
     sealRuns: {},
     artifactUses: {},
-    // by build key (SEAL_BUILDS): { runs, depth } where depth is the deepest of those runs
+    // runs since the winrate is kept (Dec 23 2026), and how many of them beat the 8 BOSSES
+    rated: 0,
+    wins: 0,
+    // by build key (runBuilds): { runs, depth, rated, wins }; depth is the deepest of those runs, runs also
+    // holds the ones from before the winrate, so the winrate is wins / rated
     builds: {},
     // who was on the table when you fell: { key: { count, name, image } }
     deaths: {},
@@ -15086,7 +15139,7 @@ function loadLifetimeRecords() {
     const saved = raw ? JSON.parse(raw) : null;
     if (saved && typeof saved === "object") {
       const count = (value) => Math.max(0, Math.floor(Number(value) || 0));
-      ["guessSum", "guessRounds", "firstGuessSum", "firstGuessRounds", "runs", "sinEarned", "pacts"].forEach((key) => { records[key] = count(saved[key]); });
+      ["guessSum", "guessRounds", "firstGuessSum", "firstGuessRounds", "runs", "rated", "wins", "sinEarned", "pacts"].forEach((key) => { records[key] = count(saved[key]); });
       ["recentGuesses", "recentFirstGuesses"].forEach((key) => {
         if (Array.isArray(saved[key])) records[key] = saved[key].map((score) => Math.max(0, Math.min(100, count(score)))).slice(-GUESS_QUALITY_RECENT);
       });
@@ -15095,8 +15148,11 @@ function loadLifetimeRecords() {
         Object.entries(source).forEach(([id, value]) => { if (ITEMS[id] && count(value) > 0) records[group][id] = count(value); });
       });
       if (saved.builds && typeof saved.builds === "object") {
+        // a build that no longer exists (Poison) is dropped
+        const known = new Set(runBuilds().map((build) => build.key));
         Object.entries(saved.builds).forEach(([key, value]) => {
-          if (value && typeof value === "object" && count(value.runs) > 0) records.builds[key] = { runs: count(value.runs), depth: count(value.depth) };
+          if (!known.has(key) || !value || typeof value !== "object" || !(count(value.runs) > 0 || count(value.rated) > 0)) return;
+          records.builds[key] = { runs: count(value.runs), depth: count(value.depth), rated: count(value.rated), wins: Math.min(count(value.wins), count(value.rated)) };
         });
       }
       if (saved.deaths && typeof saved.deaths === "object") {
@@ -15154,24 +15210,80 @@ function recordPactSigned() {
   saveLifetimeRecords();
 }
 
-// the build a run was played as: the build tag most SEALS in your slots share ("general" only when
-// nothing else is there); a tie goes to the build with more ELITE levels, then to SEAL_BUILDS order
+/* The build a run counts for (Records > Builds; the owner's rules, Dec 23 2026). General SEALS are neutral:
+     general  more than half of the SEALS are General (4 of 6)
+     then, looking only at the SEALS that are not General:
+     hybrid   two builds cover all of them, with 2 or more each: 3 + 3, 4 + 2, 3 + 2 + 1 General, 2 + 2 + 2 General
+     a build  more than half of them are of it: 5 + 1, 4 + 1 + 1, 3 + 3 General
+     chaotic  nothing above fits: 3 + 2 + 1, 2 + 2 + 2, 6 SEALS of 6 builds
+   A run with fewer than RUN_BUILD_MIN_SEALS is no build: "".
+   A SEAL of two builds helps the bigger one: the main build takes every SEAL it can, the second counts the rest.
+   The Trinity SEALS share a slot, so they count as one SEAL. */
+const RUN_BUILD_MIN_SEALS = 3;
+const RUN_BUILD_EXTRA = [
+  { key: "hybrid", label: "Hybrid" },
+  { key: "chaotic", label: "Chaotic" }
+];
+
+// every build a run can count for, in the order Records shows them
+function runBuilds() {
+  return [...SEAL_BUILDS, ...RUN_BUILD_EXTRA];
+}
+
 function runBuildKey(passives = state.player?.passives || []) {
-  const counts = {};
-  const elites = {};
-  passives.forEach((item) => {
-    if (!item?.id) return;
-    const tags = typeof sealBuilds === "function" ? sealBuilds(item.id) : ["general"];
-    tags.forEach((tag) => {
-      counts[tag] = (counts[tag] || 0) + 1;
-      elites[tag] = (elites[tag] || 0) + Math.max(0, (item.stack || 1) - 1);
-    });
+  let trinityCounted = false;
+  const seals = passives.filter((item) => {
+    if (!item?.id) return false;
+    if (!TRINITY_SEAL_IDS.has(item.id)) return true;
+    if (trinityCounted) return false;
+    trinityCounted = true;
+    return true;
   });
-  const order = (typeof SEAL_BUILDS !== "undefined" ? SEAL_BUILDS : []).map((build) => build.key);
-  const candidates = Object.keys(counts).filter((key) => key !== "general");
-  if (!candidates.length) return counts.general ? "general" : "";
-  candidates.sort((a, b) => counts[b] - counts[a] || elites[b] - elites[a] || order.indexOf(a) - order.indexOf(b));
-  return candidates[0];
+  const total = seals.length;
+  if (total < RUN_BUILD_MIN_SEALS) return "";
+  if (seals.filter((item) => sealBuilds(item.id).includes("general")).length > total / 2) return "general";
+  const order = SEAL_BUILDS.map((build) => build.key).filter((key) => key !== "general");
+  const eliteLevels = (list) => list.reduce((sum, item) => sum + Math.max(0, (item.stack || 1) - 1), 0);
+  // the build most of these SEALS share; a tie goes to more ELITE levels, then to SEAL_BUILDS order
+  const strongest = (list) =>
+    order
+      .map((key) => ({ key, seals: list.filter((item) => sealBuilds(item.id).includes(key)) }))
+      .sort((a, b) => b.seals.length - a.seals.length || eliteLevels(b.seals) - eliteLevels(a.seals))[0];
+  const main = strongest(seals);
+  const rest = seals.filter((item) => !main.seals.includes(item));
+  const second = strongest(rest);
+  const colored = rest.filter((item) => !sealBuilds(item.id).includes("general"));
+  if (main.seals.length >= 2 && second.seals.length >= 2 && colored.every((item) => second.seals.includes(item))) return "hybrid";
+  return main.seals.length > colored.length ? main.key : "chaotic";
+}
+
+function lifetimeBuildEntry(key) {
+  const builds = loadLifetimeRecords().builds;
+  builds[key] = builds[key] || { runs: 0, depth: 0, rated: 0, wins: 0 };
+  return builds[key];
+}
+
+// the 8 BOSSES are down: the run is a win for the build held right now, whatever it becomes later
+function recordRunWon() {
+  if (!lifetimeRecordsCount()) return;
+  const stats = ensureRunStats();
+  if (stats.won) return;
+  stats.won = true;
+  stats.wonBuild = runBuildKey();
+  const lifetime = loadLifetimeRecords();
+  [lifetime, stats.wonBuild ? lifetimeBuildEntry(stats.wonBuild) : null].forEach((entry) => {
+    if (!entry) return;
+    entry.rated += 1;
+    entry.wins += 1;
+  });
+  saveLifetimeRecords();
+}
+
+// "40%", or "--" before the first run. 100% only if every run was won, 0% only if none was.
+function winrateText(wins, rated) {
+  if (!(rated > 0)) return "--";
+  const percent = Math.round((100 * wins) / rated);
+  return `${wins > 0 && wins < rated ? clamp(percent, 1, 99) : percent}%`;
 }
 
 // who was on the table when you fell: the newest BOSS still standing, or the DAMNED
@@ -15190,13 +15302,16 @@ function recordRunEnded() {
   if (!lifetimeRecordsCount()) return;
   const lifetime = loadLifetimeRecords();
   lifetime.runs += 1;
-  const depth = deepestDescentDepth();
-  const build = runBuildKey();
+  // a run saved after its win by a version without winrates
+  if (state.collectionRun?.beaten) recordRunWon();
+  const stats = ensureRunStats();
+  const build = stats.won ? stats.wonBuild : runBuildKey();
+  if (!stats.won) lifetime.rated += 1;
   if (build) {
-    const entry = lifetime.builds[build] || { runs: 0, depth: 0 };
+    const entry = lifetimeBuildEntry(build);
     entry.runs += 1;
-    entry.depth = Math.max(entry.depth || 0, depth);
-    lifetime.builds[build] = entry;
+    entry.depth = Math.max(entry.depth, deepestDescentDepth());
+    if (!stats.won) entry.rated += 1;
   }
   const nemesis = runNemesis();
   const death = lifetime.deaths[nemesis.key] || { count: 0, name: nemesis.name, image: nemesis.image };
@@ -16273,8 +16388,9 @@ function criticalCalipersWindow(idOrItem) {
   return stack > 0 ? stack + 1 : 0;
 }
 
+// Seal of Glasya-Labolas: flat damage on top of your CRITICAL's max-SOUL damage
 function pressureSpikeDamage(idOrItem) {
-  return flatDamageValue(idOrItem, 15);
+  return flatDamageValue(idOrItem, 5);
 }
 
 function gaapDamage(idOrItem) {
@@ -16372,9 +16488,19 @@ function vassagoBurstDamage(idOrItem) {
   return flatDamageValue(idOrItem, 10);
 }
 
+// Seal of Decarabia: BOSSES only take its damage while the non-boss DAMNED at the table (eliminated ones included,
+// like Dantalion's total) have more than this much MEMORY in total
+const DECARABIA_BOSS_MEMORY_THRESHOLD = 8;
+
+function decarabiaHitsBosses() {
+  const total = state.bots.reduce((sum, bot) => sum + (bot.isBoss ? 0 : bot.memory?.length || 0), 0);
+  return total > DECARABIA_BOSS_MEMORY_THRESHOLD;
+}
+
 function decarabiaMemoryExtraDamage(idOrItem, bot) {
   const memory = bot?.memory?.length || 0;
   if (!memory) return 0;
+  if (bot.isBoss && !decarabiaHitsBosses()) return 0;
   const perMemory = bot?.isBoss ? 1 : 3;
   return flatDamageValue(idOrItem, memory * perMemory);
 }
@@ -17033,7 +17159,7 @@ function itemDescription(item) {
   }
   if (item.id === "p5") return `Whenever you take damage, all DAMNED take ${flatDamagePower(item)}x that damage as extra damage.`;
   if (item.id === "p6") return `If you did not hit CRITICAL last round, your CRITICAL triggers within ${criticalCalipersWindow(item)} of the TARGET. Hitting CRITICAL turns this off for the next round.`;
-  if (item.id === "p7") return `Your CRITICAL deals ${pressureSpikeDamage(item)} damage to every DAMNED instead of 10% max-SOUL damage.`;
+  if (item.id === "p7") return `Your CRITICAL deals ${pressureSpikeDamage(item)} extra damage to every DAMNED.`;
   if (item.id === "p8") return `At end of round, gain ${slowRepairSin(item)} SIN.`;
   if (item.id === "p9") return `Every elimination spreads ${passiveConvertedSin(item, 3)} SIN and 3 MEMORY randomly among the DAMNED of the next round.`;
   if (item.id === "p125") {
@@ -17098,7 +17224,7 @@ function itemDescription(item) {
   if (item.id === "p50") return `At end of round, 20% of the SIN earned this round spreads among the DAMNED, most BOUNTY first. They take ${agaresDamagePerSin(item)} damage per BOUNTY gained this way.`;
   if (item.id === "p51") return `Once each round per DAMNED, when that DAMNED has taken more than 30% max-SOUL damage, it gains +${scaledPassiveValueForItem(item, 4)} BOUNTY.`;
   if (item.id === "p52") {
-    return `At end of round, DAMNED take ${flatDamageValue(item, 3)} damage per MEMORY, BOSSES ${flatDamageValue(item, 1)} per MEMORY.`;
+    return `At end of round, DAMNED take ${flatDamageValue(item, 3)} damage per MEMORY, BOSSES ${flatDamageValue(item, 1)} per MEMORY if non-boss DAMNED have more than ${DECARABIA_BOSS_MEMORY_THRESHOLD} MEMORY in total.`;
   }
   if (item.id === "p53") return `When a non-boss DAMNED is eliminated, gain extra SIN equal to their MEMORY, x${Number(passivePower(item).toFixed(2))}.`;
   if (item.id === "p54") {
@@ -22536,7 +22662,8 @@ function maxHealthCriticalDamageForVictim(victim) {
 }
 
 function playerCriticalFlatBonus() {
-  return ascendingCritDamageBonus() + Math.max(0, Math.ceil(state.roundState?.selfStackingCriticalDamage || 0)) + chaliceCriticalBonus();
+  const glasya = passiveStack("p7") ? pressureSpikeDamage("p7") : 0;
+  return glasya + ascendingCritDamageBonus() + Math.max(0, Math.ceil(state.roundState?.selfStackingCriticalDamage || 0)) + chaliceCriticalBonus();
 }
 
 // Fourth Pentacle of the Moon: flat damage added to your CRITICAL by the Cursed Chalices used this round
@@ -22545,7 +22672,7 @@ function chaliceCriticalBonus() {
 }
 
 function playerCriticalDamageTotal(victim) {
-  const base = passiveStack("p7") ? pressureSpikeDamage("p7") : maxHealthCriticalDamageForVictim(victim);
+  const base = maxHealthCriticalDamageForVictim(victim);
   // Seal of Eligos: a charged CRITICAL deals 20% max SOUL instead of 10% (another 10% on top)
   const eligos = state.roundState?.exactGuessCritBoost ? maxHealthCriticalDamageForVictim(victim) : 0;
   return base + eligos + playerCriticalFlatBonus();
@@ -22612,10 +22739,6 @@ function criticalSummaryForHitter(hitter) {
   if (hitter.key !== "player") return "10% max SOUL";
   const flatBonus = playerCriticalFlatBonus();
   const percent = state.roundState?.exactGuessCritBoost ? 20 : 10;
-  if (passiveStack("p7")) {
-    const extraPercent = state.roundState?.exactGuessCritBoost ? 10 : 0;
-    return extraPercent ? `${pressureSpikeDamage("p7") + flatBonus} damage + ${extraPercent}% max SOUL` : `${pressureSpikeDamage("p7") + flatBonus} damage`;
-  }
   return flatBonus > 0 ? `${percent}% max SOUL + ${flatBonus} damage` : `${percent}% max SOUL`;
 }
 
@@ -23613,7 +23736,7 @@ function applyEndOfRoundPassiveDamageInOrder() {
     }
 
     if (entry.id === "p52") {
-      const targets = activeBots().filter((bot) => (bot.memory?.length || 0) > 0);
+      const targets = activeBots().filter((bot) => decarabiaMemoryExtraDamage(entry, bot) > 0);
       if (!targets.length) return;
       markPassiveEntryTriggered(entry);
       damageBots(
@@ -27033,6 +27156,7 @@ const RECORDS_TABS = [
   { key: "descent", label: "Descent" },
   { key: "eliminations", label: "Eliminations" },
   { key: "seals", label: "Seals" },
+  { key: "builds", label: "Builds" },
   { key: "sin", label: "SIN" },
   { key: "challenges", label: "Challenges" }
 ];
@@ -27201,7 +27325,7 @@ function renderRecordsMenu() {
     const topSeal = topEntry(known(lifetime.sealRuns));
     const topArtifact = topEntry(known(lifetime.artifactUses));
     const topBuild = topEntry(Object.fromEntries(Object.entries(lifetime.builds).map(([key, entry]) => [key, entry.runs])));
-    const buildLabel = (key) => t(SEAL_BUILDS.find((entry) => entry.key === key)?.label || key);
+    const buildLabel = (key) => t(runBuilds().find((entry) => entry.key === key)?.label || key);
     const topBuildDepth = topBuild ? lifetime.builds[topBuild.key].depth || 0 : 0;
     plaques = [
       renderRecordPlaque({
@@ -27238,6 +27362,24 @@ function renderRecordsMenu() {
       runPlaque("mostOverallSealDamage", "SEAL damage in one run"),
       runPlaque("mostRoundSealDamage", "SEAL damage in one round"),
       runPlaque("highestEliteLevel", "Highest ELITE")
+    ].join("");
+  } else if (tab === "builds") {
+    // winrate = runs that beat the 8 BOSSES / runs counted since winrates are kept (runBuildKey says which build a run is)
+    const winratePlaque = (label, entry, options = {}) => {
+      const rated = entry?.rated || 0;
+      const wins = entry?.wins || 0;
+      return renderRecordPlaque({
+        label: t(label),
+        value: winrateText(wins, rated),
+        sub: rated ? t("{wins} · {runs}", { wins: recordCountText(wins, "win", "wins"), runs: recordCountText(rated, "run", "runs") }) : t("no runs yet"),
+        empty: !rated,
+        ...options
+      });
+    };
+    plaques = [
+      // two columns wide: so it and the 9 builds fit in three rows
+      winratePlaque("Winrate", lifetime, { size: "wide" }),
+      ...runBuilds().map((build) => winratePlaque(build.label, lifetime.builds[build.key]))
     ].join("");
   } else if (tab === "challenges") {
     // every SEAL's achievement, without the SEAL: progress for counted ones (like the Collection),
@@ -33604,7 +33746,6 @@ const SEAL_BUILDS = [
   { key: "critical", label: "Critical" },
   { key: "personality", label: "Personality" },
   { key: "artifact", label: "Artifact" },
-  { key: "poison", label: "Poison" },
   { key: "general", label: "General" }
 ];
 
@@ -33728,14 +33869,14 @@ const SEAL_BUILD_TAGS = {
   p137: ["artifact", "critical"], // 4th: Cursed Chalice adds CRITICAL damage
   p138: ["artifact", "reveal"], // 5th: Mummified Lamb hits revealed DAMNED
   p139: ["artifact", "personality"], // 6th: Vial of Blood makes STUBBORN
-  // Poison SEALS (Pentacles of Mars)
-  p140: ["poison"], // 1st: POISON by max SOUL
-  p141: ["poison", "memory"], // 2nd: POISON by MEMORY
-  p142: ["poison", "critical"], // 3rd: CRITICAL poisons everyone, POISON spreads on death
-  p143: ["poison", "reveal"], // 4th: revealed DAMNED get POISON
-  p144: ["poison", "bounty"], // 5th: BOUNTY gains give POISON
-  p145: ["poison", "personality"], // 6th: STUBBORN DAMNED get POISON
-  p146: ["poison"] // 7th: the most POISONED take damage and spread it
+  // Poison SEALS (Pentacles of Mars): POISON is not a build, each goes with what feeds it
+  p140: ["general"], // 1st: POISON by max SOUL
+  p141: ["memory"], // 2nd: POISON by MEMORY
+  p142: ["critical"], // 3rd: CRITICAL poisons everyone, POISON spreads on death
+  p143: ["reveal"], // 4th: revealed DAMNED get POISON
+  p144: ["bounty"], // 5th: BOUNTY gains give POISON
+  p145: ["personality"], // 6th: STUBBORN DAMNED get POISON
+  p146: ["general"] // 7th: the most POISONED take damage and spread it
 };
 
 function sealBuilds(id) {
@@ -34165,6 +34306,7 @@ function collectionNoteElimination(bot) {
       run.beatenRound = state.round;
       collectionBump("gamesBeaten");
       collectionNoteSealWins();
+      recordRunWon();
       if (state.round < 30) collectionFlag("beatUnder30");
       if (run.fromStart !== false) {
         if (!run.sealsBought) collectionFlag("beatNoSealBought");

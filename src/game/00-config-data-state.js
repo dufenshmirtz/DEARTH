@@ -200,7 +200,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Glasya-Labolas",
     price: 12,
-    description: "Your CRITICAL deals 15 damage to every DAMNED instead of 10% max-SOUL damage. ELITE: x1.5 damage per level, rounded up."
+    description: "Your CRITICAL deals 5 extra damage to every DAMNED. ELITE: x1.5 damage per level, rounded up."
   },
   p8: {
     id: "p8",
@@ -515,7 +515,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Decarabia",
     price: 12,
-    description: "At end of round, DAMNED take 3 damage per MEMORY, BOSSES 1 per MEMORY. ELITE: x1.5 damage per level, rounded up."
+    description: "At end of round, DAMNED take 3 damage per MEMORY, BOSSES 1 per MEMORY if non-boss DAMNED have more than 8 MEMORY in total. ELITE: x1.5 damage per level, rounded up."
   },
   p53: {
     id: "p53",

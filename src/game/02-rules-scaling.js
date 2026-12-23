@@ -1051,8 +1051,9 @@ function criticalCalipersWindow(idOrItem) {
   return stack > 0 ? stack + 1 : 0;
 }
 
+// Seal of Glasya-Labolas: flat damage on top of your CRITICAL's max-SOUL damage
 function pressureSpikeDamage(idOrItem) {
-  return flatDamageValue(idOrItem, 15);
+  return flatDamageValue(idOrItem, 5);
 }
 
 function gaapDamage(idOrItem) {
@@ -1150,9 +1151,19 @@ function vassagoBurstDamage(idOrItem) {
   return flatDamageValue(idOrItem, 10);
 }
 
+// Seal of Decarabia: BOSSES only take its damage while the non-boss DAMNED at the table (eliminated ones included,
+// like Dantalion's total) have more than this much MEMORY in total
+const DECARABIA_BOSS_MEMORY_THRESHOLD = 8;
+
+function decarabiaHitsBosses() {
+  const total = state.bots.reduce((sum, bot) => sum + (bot.isBoss ? 0 : bot.memory?.length || 0), 0);
+  return total > DECARABIA_BOSS_MEMORY_THRESHOLD;
+}
+
 function decarabiaMemoryExtraDamage(idOrItem, bot) {
   const memory = bot?.memory?.length || 0;
   if (!memory) return 0;
+  if (bot.isBoss && !decarabiaHitsBosses()) return 0;
   const perMemory = bot?.isBoss ? 1 : 3;
   return flatDamageValue(idOrItem, memory * perMemory);
 }

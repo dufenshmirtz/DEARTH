@@ -930,22 +930,30 @@ function critRound(passives, extra = "") {
   `;
 }
 
-test("Glasya-Labolas: your CRITICAL deals 15 damage to everyone else (ELITE x1.5, rounded up)", () => {
+test("Glasya-Labolas: your CRITICAL deals 5 flat damage on top of its 10% max SOUL (ELITE x1.5, rounded up)", () => {
   game()(`
-    assert.equal(pressureSpikeDamage({ id: "p7", stack: 1 }), 15);
-    assert.equal(pressureSpikeDamage({ id: "p7", stack: 2 }), 23);
-    assert.ok(ITEMS.p7.description.includes("deals 15 damage to every DAMNED instead of 10% max-SOUL damage"));
-    assert.ok(itemDescription({ ...ITEMS.p7, stack: 2 }).includes("deals 23 damage to every DAMNED instead of 10% max-SOUL damage"));
+    assert.equal(ITEMS.p7.description, "Your CRITICAL deals 5 extra damage to every DAMNED. ELITE: x1.5 damage per level, rounded up.");
+    assert.equal(itemDescription({ ...ITEMS.p7, stack: 2 }), "Your CRITICAL deals 8 extra damage to every DAMNED.");
   `);
-  const damage = (stack) => {
+  const damage = (passives) => {
     const run = game();
-    run(critRound(`[["p7", ${stack}]]`));
+    run(critRound(passives));
     return JSON.parse(run("JSON.stringify(state.bots.map(bot => bot.lastDamage))"));
   };
-  // every DAMNED takes 8 more from ELITE I than from the base SEAL (23 - 15)
-  const base = damage(1);
-  const elite = damage(2);
-  assert.deepEqual(elite.map((value, index) => value - base[index]), base.map(() => 8));
+  const without = damage("[]");
+  for (const [stack, extra] of [[1, 5], [2, 8], [3, 12]]) {
+    assert.deepEqual(damage(`[["p7", ${stack}]]`).map((value, index) => value - without[index]), without.map(() => extra));
+  }
+  // with a charged Eligos: 20% max SOUL, and the 5 once
+  game()(`
+    fixture([["p7"]], [10, 20, 30]);
+    const player = { key: "player", kind: "player" };
+    assert.equal(playerCriticalDamageTotal({ kind: "bot", bot: state.bots[0] }), 105);
+    assert.equal(criticalSummaryForHitter(player), "10% max SOUL + 5 damage");
+    state.roundState.exactGuessCritBoost = true;
+    assert.equal(playerCriticalDamageTotal({ kind: "bot", bot: state.bots[0] }), 205);
+    assert.equal(criticalSummaryForHitter(player), "20% max SOUL + 5 damage");
+  `);
 });
 
 test("Beleth: your CRITICAL hits the 2 DAMNED with the best guesses for 22 extra", () => {
@@ -3011,9 +3019,8 @@ test("Records: most played SEAL counts runs, build of a run, nemesis, NEW marks,
     state.runStats = defaultRunStats();
     recordsNoteSlots();
     assert.equal(lifetime.sealRuns.p2, 2);
-    // the build most SEALS share: Paimon and Orias are Critical, Marbas Bounty + Memory
+    // Paimon and Orias are Critical, Marbas Bounty + Memory
     assert.equal(runBuildKey(), "critical");
-    assert.equal(runBuildKey([{ ...ITEMS.p12 }]), "general");
     assert.equal(runBuildKey([]), "");
     // ARTIFACT uses, pacts, SIN earned (sales do not count)
     recordPlayedArtifact("a6");
@@ -3069,6 +3076,87 @@ test("Records: most played SEAL counts runs, build of a run, nemesis, NEW marks,
     // what is saved reads back the same
     lifetimeRecordsCache = null;
     assert.equal(typeof loadLifetimeRecords().runs, "number");
+  `);
+});
+
+test("the build of a run: General from 4 of 6, General SEALS neutral, Hybrid when two builds cover the rest, Chaotic when nothing fits", () => {
+  game()(`
+    // one SEAL of a single build each
+    const pool = { m: ["p1", "p15", "p17", "p42", "p52", "p53"], c: ["p2", "p6", "p7"], s: ["p14", "p85", "p87"], g: ["p12", "p16", "p19", "p30", "p45"], r: ["p46"], b: ["p23", "p31"], a: ["p11"] };
+    const build = (text) => {
+      const used = {};
+      return runBuildKey([...text].map((key) => ({ ...ITEMS[pool[key][(used[key] = (used[key] || 0) + 1) - 1]], stack: 1 })));
+    };
+    const expected = {
+      mmmmmm: "memory", mmmmms: "memory", mmmggg: "memory", mmmmgg: "memory", mmmmcs: "memory", mmmcsg: "memory", gggmmc: "memory",
+      mmmsss: "hybrid", mmmmss: "hybrid", mmmssg: "hybrid", mmccgg: "hybrid",
+      gggggg: "general", ggggmm: "general", ggggmc: "general",
+      mcsrba: "chaotic", mmccss: "chaotic", mmmssc: "chaotic", mmccsg: "chaotic", mmmcsr: "chaotic", gggmcs: "chaotic",
+      // fewer SEALS: the same rules
+      mmmss: "hybrid", mmmsc: "memory", mmccs: "chaotic", gggmm: "general", mmcc: "hybrid", mmcs: "chaotic", mmc: "memory", mcs: "chaotic", ggm: "general",
+      mm: "", g: "", "": ""
+    };
+    pool.g.push("p58");
+    for (const [text, key] of Object.entries(expected)) assert.equal(build(text), key, text);
+    // a SEAL of two builds goes with the bigger one: 3 Memory + 3 Bounty-and-Memory is Memory
+    assert.equal(runBuildKey(["p1", "p15", "p17", "p9", "p57", "p68"].map((id) => ITEMS[id])), "memory");
+    // the Trinity shares one slot: 3 Memory + the Trinity is 4 SEALS, not 6
+    assert.equal(runBuildKey(["p1", "p15", "p131", "p132", "p133"].map((id) => ITEMS[id])), "memory");
+  `);
+});
+
+test("Records > Builds: a win counts at the 8th BOSS for the build held then, a loss at game over, old runs stay out of the winrate", () => {
+  game()(`
+    globalThis.window = globalThis;
+    // saved by the version before: runs without wins, and the Poison build that is gone
+    localStorage.setItem(RECORDS_LIFETIME_STORAGE_KEY, JSON.stringify({ runs: 9, builds: { memory: { runs: 4, depth: 3 }, poison: { runs: 2, depth: 1 } } }));
+    fixture([["p1"], ["p15"], ["p17"]], [10, 20, 30, 40, 50]);
+    const lifetime = loadLifetimeRecords();
+    assert.equal(JSON.stringify(lifetime.builds), JSON.stringify({ memory: { runs: 4, depth: 3, rated: 0, wins: 0 } }));
+    // a loss
+    finishGameOverRound();
+    assert.equal(lifetime.builds.memory.runs, 5);
+    assert.equal(lifetime.builds.memory.rated, 1);
+    assert.equal(lifetime.builds.memory.wins, 0);
+    // a win with Memory; the SEALS change afterwards and the run ends later
+    const beat = () => {
+      resetCollectionRun();
+      collectionRun().uniqueKills = [...UNIQUE_BOSS_KEYS];
+      collectionNoteElimination({ isBoss: true, uniqueKey: "pavlos", name: "Pavlos" });
+    };
+    const newRun = (ids) => {
+      state.gameOver = false;
+      state.stage = "guess";
+      state.runStats = defaultRunStats();
+      resetCollectionRun();
+      state.player.passives = ids.map((id) => ({ ...ITEMS[id], stack: 1 }));
+    };
+    newRun(["p1", "p15", "p17"]);
+    beat();
+    assert.equal(lifetime.builds.memory.wins, 1);
+    assert.equal(lifetime.builds.memory.rated, 2);
+    state.player.passives = ["p2", "p6", "p7"].map((id) => ({ ...ITEMS[id], stack: 1 }));
+    state.runStats = JSON.parse(JSON.stringify(state.runStats)); // saved and loaded
+    finishGameOverRound();
+    assert.equal(lifetime.builds.memory.rated, 2, "the same run is not counted twice");
+    assert.equal(lifetime.builds.memory.runs, 6);
+    assert.ok(!lifetime.builds.critical);
+    // too few SEALS: in the overall winrate only
+    newRun(["p2"]);
+    finishGameOverRound();
+    assert.equal(lifetime.rated, 3);
+    assert.equal(lifetime.wins, 1);
+    assert.deepEqual(Object.keys(lifetime.builds), ["memory"]);
+    // what is saved reads back, and the tab shows it
+    lifetimeRecordsCache = null;
+    assert.equal(JSON.stringify(loadLifetimeRecords().builds.memory), JSON.stringify(lifetime.builds.memory));
+    state.mode = "menu";
+    state.menuScreen = "records";
+    state.recordsTab = "builds";
+    const html = renderRecordsMenu();
+    for (const text of ["33%", "50%", "1 win · 2 runs", "Hybrid", "Chaotic", "no runs yet"]) assert.ok(html.includes(text), text);
+    assert.ok(!html.includes("Poison"));
+    assert.deepEqual([winrateText(0, 0), winrateText(0, 5), winrateText(1, 300), winrateText(299, 300), winrateText(4, 4)], ["--", "0%", "1%", "99%", "100%"]);
   `);
 });
 
@@ -3868,7 +3956,7 @@ test("the Poison SEALS are in the collection, catalog and art, and POISON shows 
   const catalog = fs.readFileSync(path.join(root, "ITEMS.txt"), "utf8").replace(/\r\n/g, "\n");
   run(`
     assert.deepEqual(Array.from(collectionSections().find((section) => section.key === "poison").ids), POISON_SEAL_IDS);
-    assert.ok(SEAL_BUILDS.some((build) => build.key === "poison"));
+    assert.ok(!SEAL_BUILDS.some((build) => build.key === "poison"), "POISON is not a build");
     ${poisonRound("[]")}
     state.bots[0].poisonCounters = 3;
     globalThis.performance = globalThis.performance || { now: () => 0 };
@@ -3888,7 +3976,7 @@ test("the Poison SEALS are in the collection, catalog and art, and POISON shows 
     assert.ok(run(`splitEliteDescription(ITEMS.${id}.description).elite`).length, id);
     assert.ok(run(`itemDescription({ ...ITEMS.${id}, stack: 3 })`).includes("POISON"), id);
     assert.ok(fs.existsSync(path.join(root, run(`sealSigilPath("${id}")`))), id);
-    assert.ok(run(`sealBuilds("${id}").includes("poison") && collectibleSealIds().includes("${id}") && isSealLocked("${id}") && sealUnlockProgress("${id}") !== null`), id); // locked, with an achievement (or a gift)
+    assert.ok(run(`sealBuilds("${id}").length === 1 && collectibleSealIds().includes("${id}") && isSealLocked("${id}") && sealUnlockProgress("${id}") !== null`), id); // locked, with an achievement (or a gift)
   }
 });
 
@@ -6416,15 +6504,15 @@ test("Devil's Offerings: an ELITE upgrade offer describes the SEAL as it will be
     state.shop = [{ item: { ...ITEMS.p7 } }];
     let html = renderShopSlot(state.shop[0], 0);
     assert.ok(html.includes("elite-offer"));
-    assert.ok(html.includes("deals 23 damage to every DAMNED"), "ELITE I: 23 damage");
-    assert.ok(!html.includes("deals 15 damage"));
+    assert.ok(html.includes("deals 8 extra damage to every DAMNED"), "ELITE I: 8 damage");
+    assert.ok(!html.includes("deals 5 extra damage"));
     state.player.passives[0].stack = 2;
     html = renderShopSlot(state.shop[0], 0);
-    assert.ok(html.includes("deals 35 damage to every DAMNED"), "ELITE II: 35 damage");
+    assert.ok(html.includes("deals 12 extra damage to every DAMNED"), "ELITE II: 12 damage");
     // a SEAL you do not own still shows its first level
     state.player.passives = [];
     html = renderShopSlot(state.shop[0], 0);
-    assert.ok(html.includes("deals 15 damage to every DAMNED"));
+    assert.ok(html.includes("deals 5 extra damage to every DAMNED"));
   `);
 });
 
@@ -6516,5 +6604,28 @@ test("Seal of Valefor: every elimination gives 1-2 ARTIFACTS with 0 sell value, 
     assert.equal(state.player.actives.length, activeInventoryLimit());
     assert.equal(ITEMS.p11.description, "Every elimination gives you 1-2 ARTIFACTS that sell for 0 SIN. ELITE: +2 sell value per level.");
     assert.equal(itemDescription({ ...ITEMS.p11, stack: 3 }), "Every elimination gives you 1-2 ARTIFACTS that sell for 4 SIN.");
+  `);
+});
+
+test("Seal of Decarabia: 3 damage per MEMORY to DAMNED; BOSSES take 1 per MEMORY only while non-boss DAMNED have more than 8 MEMORY in total", () => {
+  const run = (stack, memories, eliminated = -1) => game()(`
+    fixture([["p52", ${stack}]], [10, 20, 30]);
+    state.bots[0].isBoss = true;
+    ${JSON.stringify(memories)}.forEach((count, index) => {
+      state.bots[index].memory = Array.from({ length: count }, () => ({}));
+      state.bots[index].lastDamage = 0;
+    });
+    if (${eliminated} >= 0) state.bots[${eliminated}].eliminated = true;
+    state.roundState.triggeredPassiveIds.clear();
+    applyEndOfRoundPassiveDamageInOrder();
+    JSON.stringify([state.bots.map((bot) => bot.lastDamage), state.roundState.triggeredPassiveIds.has("p52")]);
+  `);
+  assert.equal(run(1, [10, 4, 4]), "[[0,12,12],true]"); // exactly 8: the BOSS takes nothing, its own MEMORY never counts
+  assert.equal(run(1, [10, 4, 5]), "[[10,12,15],true]"); // 9: it does
+  assert.equal(run(2, [10, 4, 5]), "[[15,18,23],true]"); // ELITE x1.5, rounded up
+  assert.equal(run(1, [10, 4, 5], 2), "[[10,12,0],true]"); // one eliminated this round still counts
+  assert.equal(run(1, [10, 0, 0]), "[[0,0,0],false]"); // nobody to hit: it does not trigger
+  game()(`
+    assert.equal(itemDescription({ ...ITEMS.p52, stack: 2 }), "At end of round, DAMNED take 5 damage per MEMORY, BOSSES 2 per MEMORY if non-boss DAMNED have more than 8 MEMORY in total.");
   `);
 });
