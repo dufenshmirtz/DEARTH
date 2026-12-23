@@ -13,6 +13,8 @@
 //   "guess": "near:4",                    near:N = the fair-target guess plus a random miss of up to N (fast; N is the skill)
 //                                         bot = the balance bot's own guess (sees only the screen; slow)
 //   "artifacts": ["a15", "a15"],          topped up to this list at the start of every round (an assumption: see chargeArtifacts)
+//   "supply": "shop",                     buy the "artifacts" list from the real shop with real rerolls instead of the free
+//                                         top-up. USE THIS for any verdict: the top-up makes ARTIFACT builds look far too good
 //   "chargeArtifacts": true,              every topped-up ARTIFACT costs its list price; not given when you can't pay
 //   "use": "spam:boss",                   none | bot (picks the best use by look-ahead, slow) |
 //                                         spam:boss | spam:rich (most BOUNTY) | spam:weak (least SOUL) | spam:any
@@ -59,6 +61,12 @@ function playScenario(sc, seed) {
     state.eliminations = Math.min(spawned, ${UNIQUES}) * 10 + demons * 6;
     state.round = 1 + Math.min(spawned, ${UNIQUES}) * 7 + demons * 4;
     resetBossKillInterval();
+    // a BOSS remembers every round of the run: give it the past it would have at this depth
+    for (let i = 1; i < state.round; i += 1) {
+      const average = 45 + randomInt(-10, 10);
+      const target = Math.ceil(average * 0.8);
+      state.gameMemory.push({ playerGuess: target, target, targetModifier: 0.8, targetOffset: 0, tableAverage: average, botAverage: average });
+    }
     state.player.passives = [];
     state.player.actives = [];
     const spec = takeNextBossSpec();
@@ -106,8 +114,24 @@ function playScenario(sc, seed) {
         if (cost > 0 && s.player.hp <= 0) break;
       }
     }
+    if (sc.supply === "shop") {
+      for (let i = 0; i < 10; i += 1) {
+        for (let k = 0; k < s.shop.length; k += 1) {
+          const slot = s.shop[k];
+          if (!slot || slot.sold || slot.item.type === "passive" || !(sc.artifacts || []).includes(slot.item.id)) continue;
+          if (s.player.actives.length >= g.run("activeInventoryLimit()") || g.api.shopPrice(slot.item) > s.player.credits) continue;
+          const before = s.player.credits;
+          g.api.buy(k);
+          out.artifactSin += before - s.player.credits;
+        }
+        const cost = g.api.rerollCost();
+        if (s.player.actives.length >= g.run("activeInventoryLimit()") || cost > 8 || cost + 3 > s.player.credits) break;
+        g.api.reroll();
+        if (s.gameOver || s.player.hp <= 0) break;
+      }
+    }
     const have = s.player.actives.map((item) => item.id);
-    for (const id of sc.artifacts || []) {
+    for (const id of sc.supply === "shop" ? [] : sc.artifacts || []) {
       const at = have.indexOf(id);
       if (at >= 0) {
         have.splice(at, 1);
