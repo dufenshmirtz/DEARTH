@@ -3071,7 +3071,7 @@ test("Records: most played SEAL counts runs, build of a run, nemesis, NEW marks,
   `);
 });
 
-test("the build of a run: General from 4 of 6, Hybrid at 3 + 3 and 4 + 2, General SEALS neutral, Chaotic when nothing fits", () => {
+test("the build of a run: General from 4 of 6, General SEALS neutral, Hybrid when two builds cover the rest, Chaotic when nothing fits", () => {
   game()(`
     // one SEAL of a single build each
     const pool = { m: ["p1", "p15", "p17", "p42", "p52", "p53"], c: ["p2", "p6", "p7"], s: ["p14", "p85", "p87"], g: ["p12", "p16", "p19", "p30", "p45"], r: ["p46"], b: ["p23", "p31"], a: ["p11"] };
@@ -3080,12 +3080,12 @@ test("the build of a run: General from 4 of 6, Hybrid at 3 + 3 and 4 + 2, Genera
       return runBuildKey([...text].map((key) => ({ ...ITEMS[pool[key][(used[key] = (used[key] || 0) + 1) - 1]], stack: 1 })));
     };
     const expected = {
-      mmmmmm: "memory", mmmmms: "memory", mmmggg: "memory", mmmmgg: "memory", mmmmcs: "memory", mmmcsg: "memory", mmmcsr: "memory",
-      mmmsss: "hybrid", mmmmss: "hybrid", mmmssg: "hybrid", mmmssc: "hybrid",
+      mmmmmm: "memory", mmmmms: "memory", mmmggg: "memory", mmmmgg: "memory", mmmmcs: "memory", mmmcsg: "memory", gggmmc: "memory",
+      mmmsss: "hybrid", mmmmss: "hybrid", mmmssg: "hybrid", mmccgg: "hybrid",
       gggggg: "general", ggggmm: "general", ggggmc: "general",
-      mcsrba: "chaotic", mmccss: "chaotic", mmccgg: "chaotic", gggmmc: "chaotic", gggmcs: "chaotic",
-      // fewer SEALS: the same shares
-      mmmss: "hybrid", mmmsc: "memory", mmccs: "chaotic", gggmm: "general", mmcc: "hybrid", mmcs: "memory", mmc: "memory", mcs: "chaotic", ggm: "general",
+      mcsrba: "chaotic", mmccss: "chaotic", mmmssc: "chaotic", mmccsg: "chaotic", mmmcsr: "chaotic", gggmcs: "chaotic",
+      // fewer SEALS: the same rules
+      mmmss: "hybrid", mmmsc: "memory", mmccs: "chaotic", gggmm: "general", mmcc: "hybrid", mmcs: "chaotic", mmc: "memory", mcs: "chaotic", ggm: "general",
       mm: "", g: "", "": ""
     };
     pool.g.push("p58");

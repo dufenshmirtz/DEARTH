@@ -535,12 +535,13 @@ function recordPactSigned() {
   saveLifetimeRecords();
 }
 
-/* The build a run counts for (Records > Builds; the owner's rules, Dec 23 2026). With 6 SEALS:
-     general  4 or more General SEALS
-     hybrid   3 + 3 or 4 + 2 of two builds (General SEALS are neutral here)
-     a build  3 or more of it, and no second build with 2: 5 + 1 is that build, and so is 3 + 3 General
-     chaotic  nothing above fits, like 6 SEALS of 6 builds
-   With 3 to 5 SEALS the same shares apply (RUN_BUILD_MIN_SEALS). Fewer is no build: "".
+/* The build a run counts for (Records > Builds; the owner's rules, Dec 23 2026). General SEALS are neutral:
+     general  more than half of the SEALS are General (4 of 6)
+     then, looking only at the SEALS that are not General:
+     hybrid   two builds cover all of them, with 2 or more each: 3 + 3, 4 + 2, 3 + 2 + 1 General, 2 + 2 + 2 General
+     a build  more than half of them are of it: 5 + 1, 4 + 1 + 1, 3 + 3 General
+     chaotic  nothing above fits: 3 + 2 + 1, 2 + 2 + 2, 6 SEALS of 6 builds
+   A run with fewer than RUN_BUILD_MIN_SEALS is no build: "".
    A SEAL of two builds helps the bigger one: the main build takes every SEAL it can, the second counts the rest.
    The Trinity SEALS share a slot, so they count as one SEAL. */
 const RUN_BUILD_MIN_SEALS = 3;
@@ -574,9 +575,11 @@ function runBuildKey(passives = state.player?.passives || []) {
       .map((key) => ({ key, seals: list.filter((item) => sealBuilds(item.id).includes(key)) }))
       .sort((a, b) => b.seals.length - a.seals.length || eliteLevels(b.seals) - eliteLevels(a.seals))[0];
   const main = strongest(seals);
-  if (main.seals.length < total / 2) return "chaotic";
-  const second = strongest(seals.filter((item) => !main.seals.includes(item)));
-  return second.seals.length >= 2 ? "hybrid" : main.key;
+  const rest = seals.filter((item) => !main.seals.includes(item));
+  const second = strongest(rest);
+  const colored = rest.filter((item) => !sealBuilds(item.id).includes("general"));
+  if (main.seals.length >= 2 && second.seals.length >= 2 && colored.every((item) => second.seals.includes(item))) return "hybrid";
+  return main.seals.length > colored.length ? main.key : "chaotic";
 }
 
 function lifetimeBuildEntry(key) {
