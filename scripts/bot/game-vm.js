@@ -88,6 +88,8 @@ class GameVM {
       __rng: () => this.rng()
     };
     sandbox.window = sandbox;
+    sandbox.addEventListener = () => {};
+    sandbox.removeEventListener = () => {};
     sandbox.innerWidth = 1600;
     sandbox.innerHeight = 900;
     sandbox.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });

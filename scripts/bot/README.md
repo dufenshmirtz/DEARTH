@@ -39,6 +39,14 @@ never mix runs played under different rules. Only the number of workers may chan
 A/B test a change: run `--seeds ab1 --tag before`, change the game, run `--seeds ab1 --tag after`,
 then open one batch in Bot Lab > Compare and pick the other.
 
+## Exploit rig
+
+`node scripts/bot/rig.js scenarios.json --seeds 30 --out result.json` hands the player a finished build (SEALS with their
+ELITE levels, an ARTIFACT supply, SIN) and puts it straight in front of BOSS n of the main game or Goetic demon n, then
+measures damage, kills, BOSS lifetime, SIN and survival. The scenario format is at the top of `rig.js`. About 10 runs a
+second with the fast guess (`near:4`: the fair TARGET plus a random miss of up to 4). It shows what a build does once you
+have it, not how likely you are to get it: check that with the bot or by counting shop offers.
+
 ## How it plays
 
 - **Sees only the screen** (`observe.js`): cards, revealed guesses, past rounds, its SEALS/ARTIFACTS, the shop.

@@ -24,6 +24,9 @@ if (typeof playOneShot === "function") playOneShot = function () {};
 if (typeof playClonedOneShot === "function") playClonedOneShot = function () {};
 if (typeof playRoundRevealStepSfx === "function") playRoundRevealStepSfx = function () {};
 state.sound.muted = true;
+// the DEAL and the slot machine are already open, as for anyone who has played a few runs: no scene interrupts the bot
+if (typeof unlockSatanDeal === "function") unlockSatanDeal();
+if (typeof unlockSlotMachine === "function") unlockSlotMachine();
 
 const __bot = (() => {
   // deep copy that keeps shared objects shared (a SEAL entry referenced twice stays one object)
@@ -130,8 +133,21 @@ const __bot = (() => {
       state.satanVictoryDue = false;
       state.satanVictoryPlayed = true;
     }
+    if (state.satanDealIntroDue) state.satanDealIntroDue = false;
+    if (state.judgementTalkDue) {
+      state.judgementTalkDue = false;
+      state.judgementTalkPlayed = true;
+    }
+    // Satan's offer at 1500 SIN: always answer NO (keep the SIN; the next reroll costs all of it)
+    if (state.satanTightwadDue) {
+      state.satanTightwadDue = false;
+      state.satanTightwadOffers = (state.satanTightwadOffers || 0) + 1;
+      state.satanRerollToll = true;
+    }
+    const roundBefore = state.round;
     advanceAfterSummary();
     finishAnimation();
+    if (!state.gameOver && state.round === roundBefore) throw new Error(`stuck: the game did not move on from round ${roundBefore} (scene "${introState.phase}")`);
   }
 
   return {
