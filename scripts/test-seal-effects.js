@@ -2722,6 +2722,41 @@ test("Satan's Pact: 1 ARTIFACT costs SOUL or 3x its price in SIN, never ARTIFACT
   `);
 });
 
+test("Seal of Raum: a DAMNED that changes PERSONALITY gains +1 BOUNTY (ELITE +20%, rounded up); eliminations pay nothing extra", () => {
+  game()(`
+    const setup = (stack) => {
+      fixture([["p88", stack]], [50, 50, 50, 50, 50]);
+      state.bots.forEach((bot) => { bot.type = "Anchor"; bot.reward = 4; });
+    };
+    setup(1);
+    const [bot, other] = state.bots;
+    assert.equal(setBotPersonality(bot, "Stubborn", "test"), true);
+    assert.equal(botSin(bot), 5);
+    assert.equal(botSin(other), 4);
+    // staying what it already is changes nothing; changing again pays again
+    assert.equal(setBotPersonality(bot, "Stubborn", "test"), false);
+    assert.equal(botSin(bot), 5);
+    setBotPersonality(bot, "Drifter", "test");
+    assert.equal(botSin(bot), 6);
+    // an elimination no longer feeds the others or pays you
+    const sin = state.player.credits;
+    applyEliminationPassives(bot);
+    assert.equal(state.player.credits, sin);
+    assert.ok(state.bots.slice(1).every((entry) => botSin(entry) === 4));
+    // ELITE: 1 x 1.2 rounds up to 2
+    setup(2);
+    setBotPersonality(state.bots[0], "Stubborn", "test");
+    assert.equal(botSin(state.bots[0]), 6);
+    assert.ok(itemDescription({ ...ITEMS.p88, stack: 2 }).includes("+2 BOUNTY"));
+    // without the SEAL nothing happens
+    fixture([], [50, 50, 50, 50, 50]);
+    state.bots[0].type = "Anchor";
+    const before = botSin(state.bots[0]);
+    setBotPersonality(state.bots[0], "Stubborn", "test");
+    assert.equal(botSin(state.bots[0]), before);
+  `);
+});
+
 test("PERSONALITIES are shown as the zodiac sign of their symbol, in every language, old saved texts included", () => {
   game()(`
     const names = { Stubborn: "Aries", Anchor: "Taurus", Follower: "Gemini", Caller: "Cancer", Analyst: "Sagittarius", Drifter: "Aquarius" };

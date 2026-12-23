@@ -4939,25 +4939,25 @@
   },
   "p88": {
    "name": "Seal of Raum",
-   "description": "When a DAMNED is eliminated, half their BOUNTY is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY. ELITE: +20% added BOUNTY and gained SIN per level.",
-   "text1": "When a DAMNED is eliminated, half their BOUNTY is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY. ELITE: +20% added BOUNTY and gained SIN per level.",
+   "description": "Whenever a DAMNED's PERSONALITY changes, they gain +1 BOUNTY. ELITE: +20% BOUNTY per level, rounded up.",
+   "text1": "Whenever a DAMNED's PERSONALITY changes, they gain +1 BOUNTY. ELITE: +20% BOUNTY per level, rounded up.",
    "display1": "Seal of Raum",
-   "tooltip1": "\n    <div class=\"tooltip-heading\">\n      <div class=\"tooltip-title\">Seal of Raum</div>\n      <div class=\"tooltip-shift-hint seal-shift-hint\">press shift for more</div>\n      <button type=\"button\" class=\"tooltip-more-button\" data-tooltip-more><span class=\"more-label\">More</span><span class=\"less-label\">Less</span></button>\n    </div>\n    <div class=\"tooltip-body\">When a <span class=\"tooltip-keyword\">DAMNED</span> is eliminated, half their <span class=\"tooltip-keyword\">BOUNTY</span> is added to each other standing <span class=\"tooltip-keyword\">DAMNED</span> with the same PERSONALITY, and you gain <span class=\"tooltip-keyword\">SIN</span> equal to their <span class=\"tooltip-keyword\">BOUNTY</span>.</div>\n    <div class=\"tooltip-elite-line\"><span class=\"tooltip-keyword\">ELITE</span>: +20% added <span class=\"tooltip-keyword\">BOUNTY</span> and gained <span class=\"tooltip-keyword\">SIN</span> per level.</div>\n    <div class=\"tooltip-stat-line\">This run:<br>No tracked effect yet.</div>\n    <div class=\"seal-tooltip-footer\">\n      <span></span>\n      <span>Sell null<span class=\"sin-mark\" role=\"img\" aria-label=\"SIN\"></span></span>\n    </div>\n  ",
-   "text2": "When a DAMNED is eliminated, half their BOUNTY, x1.2, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x1.2.",
+   "tooltip1": "\n    <div class=\"tooltip-heading\">\n      <div class=\"tooltip-title\">Seal of Raum</div>\n      <div class=\"tooltip-shift-hint seal-shift-hint\">press shift for more</div>\n      <button type=\"button\" class=\"tooltip-more-button\" data-tooltip-more><span class=\"more-label\">More</span><span class=\"less-label\">Less</span></button>\n    </div>\n    <div class=\"tooltip-body\">Whenever a <span class=\"tooltip-keyword\">DAMNED</span>&#39;s PERSONALITY changes, they gain +1 <span class=\"tooltip-keyword\">BOUNTY</span>.</div>\n    <div class=\"tooltip-elite-line\"><span class=\"tooltip-keyword\">ELITE</span>: +20% <span class=\"tooltip-keyword\">BOUNTY</span> per level, rounded up.</div>\n    <div class=\"tooltip-stat-line\">This run:<br>No tracked effect yet.</div>\n    <div class=\"seal-tooltip-footer\">\n      <span></span>\n      <span>Sell null<span class=\"sin-mark\" role=\"img\" aria-label=\"SIN\"></span></span>\n    </div>\n  ",
+   "text2": "Whenever a DAMNED's PERSONALITY changes, they gain +2 BOUNTY.",
    "display2": "ELITE I Seal of Raum",
-   "tooltip2": "\n    <div class=\"tooltip-heading\">\n      <div class=\"tooltip-title\">ELITE I Seal of Raum</div>\n      <div class=\"tooltip-shift-hint seal-shift-hint\">press shift for more</div>\n      <button type=\"button\" class=\"tooltip-more-button\" data-tooltip-more><span class=\"more-label\">More</span><span class=\"less-label\">Less</span></button>\n    </div>\n    <div class=\"tooltip-body\">When a <span class=\"tooltip-keyword\">DAMNED</span> is eliminated, half their <span class=\"tooltip-keyword\">BOUNTY</span>, x1.2, is added to each other standing <span class=\"tooltip-keyword\">DAMNED</span> with the same PERSONALITY, and you gain <span class=\"tooltip-keyword\">SIN</span> equal to their <span class=\"tooltip-keyword\">BOUNTY</span>, x1.2.</div>\n    <div class=\"tooltip-elite-line\"><span class=\"tooltip-keyword\">ELITE</span>: +20% added <span class=\"tooltip-keyword\">BOUNTY</span> and gained <span class=\"tooltip-keyword\">SIN</span> per level.</div>\n    <div class=\"tooltip-stat-line\">This run:<br>No tracked effect yet.</div>\n    <div class=\"seal-tooltip-footer\">\n      <span></span>\n      <span>Sell null<span class=\"sin-mark\" role=\"img\" aria-label=\"SIN\"></span></span>\n    </div>\n  ",
-   "text3": "When a DAMNED is eliminated, half their BOUNTY, x1.4, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x1.4.",
+   "tooltip2": "\n    <div class=\"tooltip-heading\">\n      <div class=\"tooltip-title\">ELITE I Seal of Raum</div>\n      <div class=\"tooltip-shift-hint seal-shift-hint\">press shift for more</div>\n      <button type=\"button\" class=\"tooltip-more-button\" data-tooltip-more><span class=\"more-label\">More</span><span class=\"less-label\">Less</span></button>\n    </div>\n    <div class=\"tooltip-body\">Whenever a <span class=\"tooltip-keyword\">DAMNED</span>&#39;s PERSONALITY changes, they gain +2 <span class=\"tooltip-keyword\">BOUNTY</span>.</div>\n    <div class=\"tooltip-elite-line\"><span class=\"tooltip-keyword\">ELITE</span>: +20% <span class=\"tooltip-keyword\">BOUNTY</span> per level, rounded up.</div>\n    <div class=\"tooltip-stat-line\">This run:<br>No tracked effect yet.</div>\n    <div class=\"seal-tooltip-footer\">\n      <span></span>\n      <span>Sell null<span class=\"sin-mark\" role=\"img\" aria-label=\"SIN\"></span></span>\n    </div>\n  ",
+   "text3": "Whenever a DAMNED's PERSONALITY changes, they gain +2 BOUNTY.",
    "display3": "ELITE II Seal of Raum",
-   "tooltip3": "\n    <div class=\"tooltip-heading\">\n      <div class=\"tooltip-title\">ELITE II Seal of Raum</div>\n      <div class=\"tooltip-shift-hint seal-shift-hint\">press shift for more</div>\n      <button type=\"button\" class=\"tooltip-more-button\" data-tooltip-more><span class=\"more-label\">More</span><span class=\"less-label\">Less</span></button>\n    </div>\n    <div class=\"tooltip-body\">When a <span class=\"tooltip-keyword\">DAMNED</span> is eliminated, half their <span class=\"tooltip-keyword\">BOUNTY</span>, x1.4, is added to each other standing <span class=\"tooltip-keyword\">DAMNED</span> with the same PERSONALITY, and you gain <span class=\"tooltip-keyword\">SIN</span> equal to their <span class=\"tooltip-keyword\">BOUNTY</span>, x1.4.</div>\n    <div class=\"tooltip-elite-line\"><span class=\"tooltip-keyword\">ELITE</span>: +20% added <span class=\"tooltip-keyword\">BOUNTY</span> and gained <span class=\"tooltip-keyword\">SIN</span> per level.</div>\n    <div class=\"tooltip-stat-line\">This run:<br>No tracked effect yet.</div>\n    <div class=\"seal-tooltip-footer\">\n      <span></span>\n      <span>Sell null<span class=\"sin-mark\" role=\"img\" aria-label=\"SIN\"></span></span>\n    </div>\n  ",
-   "text4": "When a DAMNED is eliminated, half their BOUNTY, x1.6, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x1.6.",
+   "tooltip3": "\n    <div class=\"tooltip-heading\">\n      <div class=\"tooltip-title\">ELITE II Seal of Raum</div>\n      <div class=\"tooltip-shift-hint seal-shift-hint\">press shift for more</div>\n      <button type=\"button\" class=\"tooltip-more-button\" data-tooltip-more><span class=\"more-label\">More</span><span class=\"less-label\">Less</span></button>\n    </div>\n    <div class=\"tooltip-body\">Whenever a <span class=\"tooltip-keyword\">DAMNED</span>&#39;s PERSONALITY changes, they gain +2 <span class=\"tooltip-keyword\">BOUNTY</span>.</div>\n    <div class=\"tooltip-elite-line\"><span class=\"tooltip-keyword\">ELITE</span>: +20% <span class=\"tooltip-keyword\">BOUNTY</span> per level, rounded up.</div>\n    <div class=\"tooltip-stat-line\">This run:<br>No tracked effect yet.</div>\n    <div class=\"seal-tooltip-footer\">\n      <span></span>\n      <span>Sell null<span class=\"sin-mark\" role=\"img\" aria-label=\"SIN\"></span></span>\n    </div>\n  ",
+   "text4": "Whenever a DAMNED's PERSONALITY changes, they gain +2 BOUNTY.",
    "display4": "ELITE III Seal of Raum",
-   "tooltip4": "\n    <div class=\"tooltip-heading\">\n      <div class=\"tooltip-title\">ELITE III Seal of Raum</div>\n      <div class=\"tooltip-shift-hint seal-shift-hint\">press shift for more</div>\n      <button type=\"button\" class=\"tooltip-more-button\" data-tooltip-more><span class=\"more-label\">More</span><span class=\"less-label\">Less</span></button>\n    </div>\n    <div class=\"tooltip-body\">When a <span class=\"tooltip-keyword\">DAMNED</span> is eliminated, half their <span class=\"tooltip-keyword\">BOUNTY</span>, x1.6, is added to each other standing <span class=\"tooltip-keyword\">DAMNED</span> with the same PERSONALITY, and you gain <span class=\"tooltip-keyword\">SIN</span> equal to their <span class=\"tooltip-keyword\">BOUNTY</span>, x1.6.</div>\n    <div class=\"tooltip-elite-line\"><span class=\"tooltip-keyword\">ELITE</span>: +20% added <span class=\"tooltip-keyword\">BOUNTY</span> and gained <span class=\"tooltip-keyword\">SIN</span> per level.</div>\n    <div class=\"tooltip-stat-line\">This run:<br>No tracked effect yet.</div>\n    <div class=\"seal-tooltip-footer\">\n      <span></span>\n      <span>Sell null<span class=\"sin-mark\" role=\"img\" aria-label=\"SIN\"></span></span>\n    </div>\n  ",
-   "text5": "When a DAMNED is eliminated, half their BOUNTY, x1.8, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x1.8.",
+   "tooltip4": "\n    <div class=\"tooltip-heading\">\n      <div class=\"tooltip-title\">ELITE III Seal of Raum</div>\n      <div class=\"tooltip-shift-hint seal-shift-hint\">press shift for more</div>\n      <button type=\"button\" class=\"tooltip-more-button\" data-tooltip-more><span class=\"more-label\">More</span><span class=\"less-label\">Less</span></button>\n    </div>\n    <div class=\"tooltip-body\">Whenever a <span class=\"tooltip-keyword\">DAMNED</span>&#39;s PERSONALITY changes, they gain +2 <span class=\"tooltip-keyword\">BOUNTY</span>.</div>\n    <div class=\"tooltip-elite-line\"><span class=\"tooltip-keyword\">ELITE</span>: +20% <span class=\"tooltip-keyword\">BOUNTY</span> per level, rounded up.</div>\n    <div class=\"tooltip-stat-line\">This run:<br>No tracked effect yet.</div>\n    <div class=\"seal-tooltip-footer\">\n      <span></span>\n      <span>Sell null<span class=\"sin-mark\" role=\"img\" aria-label=\"SIN\"></span></span>\n    </div>\n  ",
+   "text5": "Whenever a DAMNED's PERSONALITY changes, they gain +2 BOUNTY.",
    "display5": "ELITE IV Seal of Raum",
-   "tooltip5": "\n    <div class=\"tooltip-heading\">\n      <div class=\"tooltip-title\">ELITE IV Seal of Raum</div>\n      <div class=\"tooltip-shift-hint seal-shift-hint\">press shift for more</div>\n      <button type=\"button\" class=\"tooltip-more-button\" data-tooltip-more><span class=\"more-label\">More</span><span class=\"less-label\">Less</span></button>\n    </div>\n    <div class=\"tooltip-body\">When a <span class=\"tooltip-keyword\">DAMNED</span> is eliminated, half their <span class=\"tooltip-keyword\">BOUNTY</span>, x1.8, is added to each other standing <span class=\"tooltip-keyword\">DAMNED</span> with the same PERSONALITY, and you gain <span class=\"tooltip-keyword\">SIN</span> equal to their <span class=\"tooltip-keyword\">BOUNTY</span>, x1.8.</div>\n    <div class=\"tooltip-elite-line\"><span class=\"tooltip-keyword\">ELITE</span>: +20% added <span class=\"tooltip-keyword\">BOUNTY</span> and gained <span class=\"tooltip-keyword\">SIN</span> per level.</div>\n    <div class=\"tooltip-stat-line\">This run:<br>No tracked effect yet.</div>\n    <div class=\"seal-tooltip-footer\">\n      <span></span>\n      <span>Sell null<span class=\"sin-mark\" role=\"img\" aria-label=\"SIN\"></span></span>\n    </div>\n  ",
-   "text6": "When a DAMNED is eliminated, half their BOUNTY, x2, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x2.",
+   "tooltip5": "\n    <div class=\"tooltip-heading\">\n      <div class=\"tooltip-title\">ELITE IV Seal of Raum</div>\n      <div class=\"tooltip-shift-hint seal-shift-hint\">press shift for more</div>\n      <button type=\"button\" class=\"tooltip-more-button\" data-tooltip-more><span class=\"more-label\">More</span><span class=\"less-label\">Less</span></button>\n    </div>\n    <div class=\"tooltip-body\">Whenever a <span class=\"tooltip-keyword\">DAMNED</span>&#39;s PERSONALITY changes, they gain +2 <span class=\"tooltip-keyword\">BOUNTY</span>.</div>\n    <div class=\"tooltip-elite-line\"><span class=\"tooltip-keyword\">ELITE</span>: +20% <span class=\"tooltip-keyword\">BOUNTY</span> per level, rounded up.</div>\n    <div class=\"tooltip-stat-line\">This run:<br>No tracked effect yet.</div>\n    <div class=\"seal-tooltip-footer\">\n      <span></span>\n      <span>Sell null<span class=\"sin-mark\" role=\"img\" aria-label=\"SIN\"></span></span>\n    </div>\n  ",
+   "text6": "Whenever a DAMNED's PERSONALITY changes, they gain +2 BOUNTY.",
    "display6": "ELITE V Seal of Raum",
-   "tooltip6": "\n    <div class=\"tooltip-heading\">\n      <div class=\"tooltip-title\">ELITE V Seal of Raum</div>\n      <div class=\"tooltip-shift-hint seal-shift-hint\">press shift for more</div>\n      <button type=\"button\" class=\"tooltip-more-button\" data-tooltip-more><span class=\"more-label\">More</span><span class=\"less-label\">Less</span></button>\n    </div>\n    <div class=\"tooltip-body\">When a <span class=\"tooltip-keyword\">DAMNED</span> is eliminated, half their <span class=\"tooltip-keyword\">BOUNTY</span>, x2, is added to each other standing <span class=\"tooltip-keyword\">DAMNED</span> with the same PERSONALITY, and you gain <span class=\"tooltip-keyword\">SIN</span> equal to their <span class=\"tooltip-keyword\">BOUNTY</span>, x2.</div>\n    <div class=\"tooltip-elite-line\"><span class=\"tooltip-keyword\">ELITE</span>: +20% added <span class=\"tooltip-keyword\">BOUNTY</span> and gained <span class=\"tooltip-keyword\">SIN</span> per level.</div>\n    <div class=\"tooltip-stat-line\">This run:<br>No tracked effect yet.</div>\n    <div class=\"seal-tooltip-footer\">\n      <span></span>\n      <span>Sell null<span class=\"sin-mark\" role=\"img\" aria-label=\"SIN\"></span></span>\n    </div>\n  "
+   "tooltip6": "\n    <div class=\"tooltip-heading\">\n      <div class=\"tooltip-title\">ELITE V Seal of Raum</div>\n      <div class=\"tooltip-shift-hint seal-shift-hint\">press shift for more</div>\n      <button type=\"button\" class=\"tooltip-more-button\" data-tooltip-more><span class=\"more-label\">More</span><span class=\"less-label\">Less</span></button>\n    </div>\n    <div class=\"tooltip-body\">Whenever a <span class=\"tooltip-keyword\">DAMNED</span>&#39;s PERSONALITY changes, they gain +2 <span class=\"tooltip-keyword\">BOUNTY</span>.</div>\n    <div class=\"tooltip-elite-line\"><span class=\"tooltip-keyword\">ELITE</span>: +20% <span class=\"tooltip-keyword\">BOUNTY</span> per level, rounded up.</div>\n    <div class=\"tooltip-stat-line\">This run:<br>No tracked effect yet.</div>\n    <div class=\"seal-tooltip-footer\">\n      <span></span>\n      <span>Sell null<span class=\"sin-mark\" role=\"img\" aria-label=\"SIN\"></span></span>\n    </div>\n  "
   },
   "p89": {
    "name": "Seal of Marax",
@@ -35552,12 +35552,12 @@
     "Bought Funeral Coin.",
     "Target revealed at 38. CRITICAL integer: 38.",
     "Penalties applied. Advance when ready.",
-    "SEAL slots are full.",
+    "Not enough SIN.",
     "Bought Cursed Chalice.",
     "Bought Engraved Skull.",
     "Target revealed at 44. CRITICAL integer: 44.",
     "Penalties applied. Advance when ready.",
-    "SEAL slots are full.",
+    "Not enough SIN.",
     "Bought Spirit Board.",
     "Target revealed at 31. CRITICAL integer: 31.",
     "Penalties applied. Advance when ready.",
@@ -35656,11 +35656,8 @@
       "SEAL of Purson dealt 30 damage to Julien-47.",
       "Aiko-19 was eliminated. +2 SIN.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 2 SIN.",
       "Julien-47 was eliminated. +2 SIN.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 2 SIN.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 5 SIN.",
       "You took 1 damage.",
       "Wei-27 took 12 damage.",
       "Ayla-32 took 6 damage.",
@@ -35668,8 +35665,7 @@
       "Wei-27 took 6 damage.",
       "Ayla-32 took 3 damage.",
       "Wei-27 was eliminated. +1 SIN.",
-      "DAMNED kill healed you for 1.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 1 SIN."
+      "DAMNED kill healed you for 1."
      ]
     },
     {
@@ -35685,7 +35681,6 @@
       "Martina-65 took 9 damage.",
       "Ayla-32 was eliminated. +4 SIN.",
       "DAMNED kill healed you for 1.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 4 SIN.",
       "SEAL of Berith dealt 10 damage to Javier-78.",
       "SEAL of Berith dealt 10 damage to Martina-65."
      ]
@@ -35703,24 +35698,20 @@
       "Martina-65 took 31 damage.",
       "Javier-78 was eliminated. +5 SIN.",
       "DAMNED kill healed you for 1.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 5 SIN.",
       "Seal of Haures prepared Javier-78's replacement to inherit their identity.",
       "Martina-65 was eliminated. +1 SIN.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 1 SIN.",
       "SEAL of Berith dealt 10 damage to Martina-62.",
       "SEAL of Berith dealt 10 damage to Ines-10.",
       "Martina-62 was eliminated. +3 SIN.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
       "SEAL of Purson dealt 30 damage to Ines-10.",
-      "Seal of Raum added 2 BOUNTY to matching DAMNED and paid 3 SIN.",
       "Seal of Haures prepared Martina-62's replacement to inherit their identity.",
       "Seal of Silence in Heaven: 3 DAMNED fell, so the rest took x1.50 of this round's damage.",
       "Yannis-78 took 3 damage.",
       "Ines-10 took 24 damage.",
-      "Ines-10 was eliminated. +3 SIN.",
-      "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 3 SIN."
+      "Ines-10 was eliminated. +1 SIN.",
+      "DAMNED kill tried to heal you, but no SOUL was recovered."
      ]
     },
     {
@@ -35738,7 +35729,6 @@
       "SEAL of Astaroth dealt 10 damage to Ana-80.",
       "Martina-62 was eliminated. +5 SIN.",
       "DAMNED kill healed you for 1.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 5 SIN.",
       "Seal of Astaroth echoed 10 TARGET-difference damage from Yannis-78 to adjacent DAMNED."
      ]
     },
@@ -35760,23 +35750,19 @@
       "Javier-64 took 5 damage.",
       "Javier-78 was eliminated. +2 SIN.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 2 SIN.",
       "Ana-80 was eliminated. +1 SIN.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 1 SIN.",
       "SEAL of Astaroth dealt 4 damage to Yannis-78.",
       "Yannis-78 was eliminated. +5 SIN.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
       "SEAL of Purson dealt 30 damage to Linnea-86.",
-      "Seal of Raum added 3 BOUNTY to matching DAMNED and paid 5 SIN.",
       "Seal of Haures prepared Yannis-78's replacement to inherit their identity.",
       "Seal of Astaroth echoed 4 TARGET-difference damage from Linnea-86 to adjacent DAMNED.",
       "Seal of Silence in Heaven: 3 DAMNED fell, so the rest took x1.50 of this round's damage.",
       "Linnea-86 took 20 damage.",
       "Javier-64 took 6 damage.",
-      "Linnea-86 was eliminated. +8 SIN.",
+      "Linnea-86 was eliminated. +5 SIN.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 8 SIN.",
       "Seal of Haures prepared Linnea-86's replacement to inherit their identity."
      ]
     },
@@ -35795,7 +35781,6 @@
       "Dantre dealt damage for the elimination.",
       "Dantre dealt 2 damage for the elimination.",
       "DAMNED kill healed you for 1.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 4 SIN.",
       "SEAL of Berith dealt 10 damage to Linnea-86.",
       "SEAL of Berith dealt 10 damage to Yannis-78."
      ]
@@ -35815,7 +35800,6 @@
       "Dantre dealt damage for the elimination.",
       "Dantre dealt 2 damage for the elimination.",
       "DAMNED kill healed you for 1.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 3 SIN.",
       "SEAL of Astaroth dealt 10 damage to Linnea-86.",
       "SEAL of Astaroth dealt 10 damage to Dantre.",
       "Seal of Astaroth echoed 10 TARGET-difference damage from Yannis-78 to adjacent DAMNED.",
@@ -35830,9 +35814,7 @@
       "Dantre dealt damage for the elimination.",
       "Dantre dealt 2 damage for the elimination.",
       "DAMNED kill healed you for 1.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 3 SIN.",
       "Seal of Haures prepared Yannis-78's replacement to inherit their identity.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 2 SIN.",
       "Seal of Haures prepared Linnea-86's replacement to inherit their identity.",
       "Seal of Silence in Heaven: 3 DAMNED fell, so the rest took x1.50 of this round's damage.",
       "Dantre took 8 damage.",
@@ -35865,8 +35847,6 @@
       "Dantre dealt damage for the elimination.",
       "Dantre dealt 2 damage for the elimination.",
       "DAMNED kill healed you for 1.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 5 SIN.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 4 SIN.",
       "Seal of Silence in Heaven: 2 DAMNED fell, so the rest took x1.50 of this round's damage.",
       "Valeria-89 took 22 damage.",
       "Dantre took 4 damage.",
@@ -35875,12 +35855,10 @@
       "Dantre dealt damage for the elimination.",
       "Dantre dealt 2 damage for the elimination.",
       "DAMNED kill healed you for 1.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 4 SIN.",
       "Javier-64 was eliminated. +2 SIN.",
       "Dantre dealt damage for the elimination.",
       "Dantre dealt 2 damage for the elimination.",
       "DAMNED kill healed you for 1.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 2 SIN.",
       "Seal of Haures prepared Javier-64's replacement to inherit their identity."
      ]
     },
@@ -35899,7 +35877,6 @@
       "Dantre dealt damage for the elimination.",
       "Dantre dealt 2 damage for the elimination.",
       "DAMNED kill healed you for 1.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 4 SIN.",
       "Seal of Haures prepared Arjun-32's replacement to inherit their identity.",
       "SEAL of Astaroth dealt 31 damage to Dantre.",
       "Seal of Astaroth echoed 31 TARGET-difference damage from Joao-95 to adjacent DAMNED.",
@@ -35914,15 +35891,12 @@
       "Dantre dealt damage for the elimination.",
       "Dantre dealt 2 damage for the elimination.",
       "DAMNED kill healed you for 1.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 4 SIN.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 4 SIN.",
       "Seal of Haures prepared Joao-95's replacement to inherit their identity.",
       "Seal of Silence in Heaven: 3 DAMNED fell, so the rest took x1.50 of this round's damage.",
       "Dantre took 17 damage.",
       "Javier-64 took 3 damage.",
       "Dantre was eliminated. +23 SIN.",
-      "BOSS kill healed you for 6.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 3 SIN."
+      "BOSS kill healed you for 6."
      ]
     },
     {
@@ -35961,11 +35935,9 @@
       "Arjun-32 was eliminated. +3 SIN.",
       "Padma prevented DAMNED kill from healing you.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 3 SIN.",
       "Erik-81 was eliminated. +2 SIN.",
       "Padma prevented DAMNED kill from healing you.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 2 SIN.",
       "Seal of Haures prepared Erik-81's replacement to inherit their identity.",
       "Seal of Silence in Heaven: 2 DAMNED fell, so the rest took x1.50 of this round's damage.",
       "Padma took 1 damage.",
@@ -36013,7 +35985,6 @@
       "Luiza-98 was eliminated. +2 SIN.",
       "Padma prevented DAMNED kill from healing you.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 2 SIN.",
       "Seal of Haures prepared Luiza-98's replacement to inherit their identity.",
       "SEAL of Astaroth dealt 8 damage to Erik-81.",
       "Seal of Astaroth echoed 8 TARGET-difference damage from Joao-95 to adjacent DAMNED."
@@ -36058,12 +36029,10 @@
       "Luiza-98 was eliminated. +1 SIN.",
       "Padma prevented DAMNED kill from healing you.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 1 SIN.",
       "Seal of Haures prepared Luiza-98's replacement to inherit their identity.",
       "Joao-95 was eliminated. +3 SIN.",
       "Padma prevented DAMNED kill from healing you.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 3 SIN.",
       "Seal of Haures prepared Joao-95's replacement to inherit their identity.",
       "Seal of Silence in Heaven: 2 DAMNED fell, so the rest took x1.50 of this round's damage.",
       "Padma took 2 damage.",
@@ -36088,7 +36057,6 @@
       "Luiza-98 was eliminated. +2 SIN.",
       "Padma prevented DAMNED kill from healing you.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 2 SIN.",
       "SEAL of Astaroth dealt 1 damage to Erik-81.",
       "Seal of Astaroth echoed 1 TARGET-difference damage from Joao-95 to adjacent DAMNED."
      ]
@@ -36114,7 +36082,6 @@
       "Nour-12 was eliminated. +4 SIN.",
       "Padma prevented DAMNED kill from healing you.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 4 SIN.",
       "SEAL of Astaroth dealt 5 damage to Joao-95.",
       "SEAL of Astaroth dealt 5 damage to Javier-64.",
       "Seal of Astaroth echoed 5 TARGET-difference damage from Erik-81 to adjacent DAMNED."
@@ -36164,11 +36131,9 @@
       "Kateryna-92 was eliminated. +4 SIN.",
       "Padma prevented DAMNED kill from healing you.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 4 SIN.",
       "Javier-64 was eliminated. +2 SIN.",
       "Padma prevented DAMNED kill from healing you.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 2 SIN.",
       "Seal of Haures prepared Javier-64's replacement to inherit their identity.",
       "Seal of Silence in Heaven: 2 DAMNED fell, so the rest took x1.50 of this round's damage.",
       "Padma took 3 damage.",
@@ -36214,7 +36179,6 @@
       "Erik-81 was eliminated. +4 SIN.",
       "Padma prevented DAMNED kill from healing you.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 4 SIN.",
       "Seal of Astaroth echoed 16 TARGET-difference damage from Joao-95 to adjacent DAMNED."
      ]
     },
@@ -36259,7 +36223,6 @@
       "Minjun-62 was eliminated. +4 SIN.",
       "Padma prevented DAMNED kill from healing you.",
       "DAMNED kill tried to heal you, but no SOUL was recovered.",
-      "Seal of Raum added 0 BOUNTY to matching DAMNED and paid 4 SIN.",
       "Seal of Astaroth echoed 9 TARGET-difference damage from Javier-64 to adjacent DAMNED."
      ]
     }
@@ -36300,18 +36263,6 @@
      "personality": 0,
      "poisonDamage": 0,
      "triggers": 6
-    },
-    "p88": {
-     "damage": 0,
-     "healing": 0,
-     "credits": 120,
-     "saved": 0,
-     "memory": 0,
-     "bounty": 5,
-     "bountyRemoved": 0,
-     "personality": 0,
-     "poisonDamage": 0,
-     "triggers": 37
     },
     "p80": {
      "damage": 163,

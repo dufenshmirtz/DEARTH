@@ -1343,7 +1343,7 @@ function applyEliminationPassives(bot) {
   if (bot?.sitriHost) ensureSitriHost();
   applySelfStackingRevealedDeath(bot);
   applySelfStackingStubbornDeath(bot);
-  orderedPassiveEffectEntries(["p9", "p11", "p19", "p30", "p32", "p33", "p34", "p38", "p42", "p53", "p87", "p88", "p108", "p117", "p142"]).forEach((entry) => {
+  orderedPassiveEffectEntries(["p9", "p11", "p19", "p30", "p32", "p33", "p34", "p38", "p42", "p53", "p87", "p108", "p117", "p142"]).forEach((entry) => {
     // Third Pentacle of Mars: half the dead DAMNED's POISON (rounded down) spreads one at a time, BOSSES first
     if (entry.id === "p142") {
       const amount = Math.floor(botPoison(bot) / 2);
@@ -1484,24 +1484,6 @@ function applyEliminationPassives(bot) {
       markPassiveEntryTriggered(entry);
       const name = passiveName("p87", "Seal of Purson");
       damageBots(targets, damage, (target, dealt) => `${name} dealt ${dealt} damage to ${target.name}.`, name);
-      return;
-    }
-
-    if (entry.id === "p88") {
-      const bounty = botRegularBounty(bot);
-      if (bounty <= 0) return;
-      const half = passiveEntryScaledValue(entry, Math.ceil(bounty / 2));
-      const bonusGain = passiveEntryScaledValue(entry, bounty);
-      const targets = samePersonalityBots(bot).filter((target) => !target.immortal);
-      let changed = 0;
-      targets.forEach((target) => {
-        const result = changeBotSin(target, half, "", { triggerLossDamage: false, source: passiveName("p88", "Seal of Raum") });
-        changed += result.gained;
-      });
-      const name = passiveName("p88", "Seal of Raum");
-      const gained = gainEliminationCredits(bonusGain, true, name);
-      markPassiveEntryTriggered(entry);
-      state.roundState.roundEvents.push(`${name} added ${changed} BOUNTY to matching DAMNED and paid ${gained} SIN.`);
       return;
     }
 

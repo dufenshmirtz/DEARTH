@@ -323,7 +323,7 @@ function itemDescription(item) {
     return `When a DAMNED is eliminated, each other standing DAMNED with the same PERSONALITY takes ${flatDamageValue(item, 30)} damage.`;
   }
   if (item.id === "p88") {
-    return `When a DAMNED is eliminated, half their BOUNTY, x${Number(passivePower(item).toFixed(2))}, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x${Number(passivePower(item).toFixed(2))}.`;
+    return `Whenever a DAMNED's PERSONALITY changes, they gain +${Math.ceil(passivePower(item))} BOUNTY.`;
   }
   if (item.id === "p89") {
     return `DAMNED can only be SAGITTARIUS or ARIES. At end of round, a DAMNED takes ${flatDamageValue(item, 5)} damage if both adjacent DAMNED have the same PERSONALITY.`;

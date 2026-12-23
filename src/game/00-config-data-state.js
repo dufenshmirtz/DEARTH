@@ -764,7 +764,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Raum",
     price: 16,
-    description: "When a DAMNED is eliminated, half their BOUNTY is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY. ELITE: +20% added BOUNTY and gained SIN per level."
+    description: "Whenever a DAMNED's PERSONALITY changes, they gain +1 BOUNTY. ELITE: +20% BOUNTY per level, rounded up."
   },
   p89: {
     id: "p89",

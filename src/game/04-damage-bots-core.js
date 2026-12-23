@@ -849,6 +849,18 @@ function applyPersonalityAlterationDamage(bot, source = "Personality alteration"
   });
 }
 
+// Seal of Raum: whoever changes PERSONALITY gains +1 BOUNTY (ELITE +20% per level, rounded up), a BOSS turning ARIES too
+function applyRaumPersonalityBounty(bot) {
+  if (!bot || bot.eliminated) return;
+  orderedPassiveEffectEntries("p88").forEach((entry) => {
+    const name = passiveName("p88", "Seal of Raum");
+    const { gained } = changeBotSin(bot, passiveEntryScaledValue(entry, 1), "", { triggerLossDamage: false, source: name });
+    if (gained <= 0) return;
+    markPassiveEntryTriggered(entry);
+    addRoundEvent(`${name} gave ${bot.name} +${gained} BOUNTY for changing PERSONALITY.`);
+  });
+}
+
 // With Seal of Padma a change alters only ONE of the two personalities: the first one that would actually
 // change (Analyst + Stubborn told to become Stubborn turns Analyst into Stubborn). `slot` forces a part.
 function setBotPersonality(bot, type, source = "", { triggerAlterationDamage = true, markEntry = null, slot = null } = {}) {
@@ -886,6 +898,7 @@ function setBotPersonality(bot, type, source = "", { triggerAlterationDamage = t
   const sealId = markEntry ? markEntry.sourceId || markEntry.id : sealIdFromStatSource(source);
   if (sealId) recordSealStat(sealId, "personality", 1);
   if (source) addRoundEvent(`${source} changed ${bot.name}'s personality to ${personalityName(archetype.type)}.`);
+  applyRaumPersonalityBounty(bot);
   if (triggerAlterationDamage) applyPersonalityAlterationDamage(bot, source || "a SEAL");
   return true;
 }
@@ -902,6 +915,7 @@ function makeBossStubborn(bot, type, source, { triggerAlterationDamage = true, m
   const sealId = markEntry ? markEntry.sourceId || markEntry.id : sealIdFromStatSource(source);
   if (sealId) recordSealStat(sealId, "personality", 1);
   if (source) addRoundEvent(`${source} made ${bot.name} an ARIES BOSS.`);
+  applyRaumPersonalityBounty(bot);
   if (triggerAlterationDamage) applyPersonalityAlterationDamage(bot, source || "a SEAL");
   return true;
 }

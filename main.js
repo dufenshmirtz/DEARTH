@@ -2295,7 +2295,6 @@ LOCALES["el"] = {
   "At end of round, revealed DAMNED take damage equal to the difference between their guess and yours, x{n1}.": "Στο τέλος του γύρου, οι αποκαλυμμένοι ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ δέχονται ζημιά ίση με τη διαφορά της μαντεψιάς τους από τη δική σου, x{n1}.",
   "At end of round, the {n1} DAMNED with the most POISON take {n2} damage, lose {n3} POISON and give {n4} POISON to each adjacent DAMNED.": "Στο τέλος του γύρου, οι {n1} ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ με το περισσότερο ΔΗΛΗΤΗΡΙΟ δέχονται {n2} ζημιά, χάνουν {n3} ΔΗΛΗΤΗΡΙΟ και δίνουν {n4} ΔΗΛΗΤΗΡΙΟ σε κάθε διπλανό ΚΑΤΑΔΙΚΑΣΜΕΝΟ.",
   "At end of round, {n1} DAMNED lose half their BOUNTY and you gain double that as SIN.": "Στο τέλος του γύρου, {n1} ΚΑΤΑΔΙΚΑΣΜΕΝΟΙ χάνουν το μισό ΦΟΡΤΙΟ τους και εσύ κερδίζεις τα διπλά σε ΑΜΑΡΤΙΑ.",
-  "ELITE: +{n1}% added BOUNTY and gained SIN per level.": "ΕΛΙΤ: +{n1}% στο ΦΟΡΤΙΟ που προστίθεται και στην ΑΜΑΡΤΙΑ που κερδίζεις ανά επίπεδο.",
   "Every elimination spreads {n1} SIN and {n2} MEMORY randomly among the DAMNED of the next round.": "Κάθε εξόντωση μοιράζει τυχαία {n1} ΑΜΑΡΤΙΑ και {n2} ΜΝΗΜΗ στους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ του επόμενου γύρου.",
   "Funeral Coin no longer pays you SIN: instead it spreads {n1} to {n2} BOUNTY randomly among the DAMNED, and appears twice as often in Devil's Offerings.": "Το Νόμισμα της Κηδείας δεν σου δίνει πια ΑΜΑΡΤΙΑ: αντί γι' αυτό μοιράζει τυχαία {n1} έως {n2} ΦΟΡΤΙΟ στους ΚΑΤΑΔΙΚΑΣΜΕΝΟΥΣ, και εμφανίζεται διπλάσια συχνά στις Προσφορές του Διαβόλου.",
   "Half of the MEMORY a DAMNED gains becomes BOUNTY, and half of the BOUNTY they gain becomes MEMORY, rounded down.": "Η μισή ΜΝΗΜΗ που παίρνει ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ γίνεται ΦΟΡΤΙΟ, και το μισό ΦΟΡΤΙΟ που παίρνει γίνεται ΜΝΗΜΗ, με στρογγυλοποίηση προς τα κάτω.",
@@ -2311,8 +2310,7 @@ LOCALES["el"] = {
   "They gain {n1} MEMORY, then their guess is pushed away from the final TARGET by {n2} per MEMORY ({seal}).": "Παίρνει {n1} ΜΝΗΜΗ και μετά η μαντεψιά του σπρώχνεται μακριά από τον τελικό ΣΤΟΧΟ κατά {n2} ανά ΜΝΗΜΗ ({seal}).",
   "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left and becomes ARIES instead of copying their PERSONALITY.": "Το Φιαλίδιο Αίματος εξοντώνει αντί γι' αυτό τον πρώτο ΚΑΤΑΔΙΚΑΣΜΕΝΟ· ο δεύτερος θεραπεύεται πέρα από το όριο κατά την ΨΥΧΗ που είχε μείνει στον πρώτο και γίνεται ΚΡΙΟΣ αντί να αντιγράψει την ΠΡΟΣΩΠΙΚΟΤΗΤΑ του.",
   "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left, becomes ARIES instead of copying their PERSONALITY, and gains {n1} BOUNTY.": "Το Φιαλίδιο Αίματος εξοντώνει αντί γι' αυτό τον πρώτο ΚΑΤΑΔΙΚΑΣΜΕΝΟ· ο δεύτερος θεραπεύεται πέρα από το όριο κατά την ΨΥΧΗ που είχε μείνει στον πρώτο, γίνεται ΚΡΙΟΣ αντί να αντιγράψει την ΠΡΟΣΩΠΙΚΟΤΗΤΑ του και παίρνει {n1} ΦΟΡΤΙΟ.",
-  "When a DAMNED is eliminated, half their BOUNTY is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY.": "Όταν εξοντώνεται ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, το μισό ΦΟΡΤΙΟ του προστίθεται σε κάθε άλλο όρθιο ΚΑΤΑΔΙΚΑΣΜΕΝΟ με την ίδια ΠΡΟΣΩΠΙΚΟΤΗΤΑ, και εσύ κερδίζεις ΑΜΑΡΤΙΑ ίση με το ΦΟΡΤΙΟ του.",
-  "When a DAMNED is eliminated, half their BOUNTY, x{n1}, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x{n2}.": "Όταν εξοντώνεται ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, το μισό ΦΟΡΤΙΟ του, x{n1}, προστίθεται σε κάθε άλλο όρθιο ΚΑΤΑΔΙΚΑΣΜΕΝΟ με την ίδια ΠΡΟΣΩΠΙΚΟΤΗΤΑ, και εσύ κερδίζεις ΑΜΑΡΤΙΑ ίση με το ΦΟΡΤΙΟ του, x{n2}.",
+  "Whenever a DAMNED's PERSONALITY changes, they gain +{n1} BOUNTY.": "Κάθε φορά που αλλάζει η ΠΡΟΣΩΠΙΚΟΤΗΤΑ ενός ΚΑΤΑΔΙΚΑΣΜΕΝΟΥ, αυτός παίρνει +{n1} ΦΟΡΤΙΟ.",
   "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number, and you gain {n2} SIN.": "Όταν εξοντώνεται ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, {n1}% πιθανότητα ο αντικαταστάτης του να κληρονομήσει την ΠΡΟΣΩΠΙΚΟΤΗΤΑ, τη ΜΝΗΜΗ, το όνομα και τον αριθμό του, και εσύ κερδίζεις {n2} ΑΜΑΡΤΙΑ.",
   "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number.": "Όταν εξοντώνεται ένας ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ, {n1}% πιθανότητα ο αντικαταστάτης του να κληρονομήσει την ΠΡΟΣΩΠΙΚΟΤΗΤΑ, τη ΜΝΗΜΗ, το όνομα και τον αριθμό του.",
   "When you press READY, a random DAMNED becomes ARIES and takes {n1} damage.": "Όταν πατάς ΕΤΟΙΜΟΣ, ένας τυχαίος ΚΑΤΑΔΙΚΑΣΜΕΝΟΣ γίνεται ΚΡΙΟΣ και δέχεται {n1} ζημιά.",
@@ -4238,7 +4236,6 @@ LOCALES["de"] = {
   "At end of round, revealed DAMNED take damage equal to the difference between their guess and yours, x{n1}.": "Am Rundenende erleiden aufgedeckte VERURTEILTE Schaden in Höhe des Abstands zwischen ihrem Tipp und deinem, x{n1}.",
   "At end of round, the {n1} DAMNED with the most POISON take {n2} damage, lose {n3} POISON and give {n4} POISON to each adjacent DAMNED.": "Am Rundenende erleiden die {n1} VERURTEILTEN mit dem meisten GIFT {n2} Schaden, verlieren {n3} GIFT und geben jedem benachbarten VERURTEILTEN {n4} GIFT.",
   "At end of round, {n1} DAMNED lose half their BOUNTY and you gain double that as SIN.": "Am Rundenende verlieren {n1} VERURTEILTE die Hälfte ihrer LADUNG, und du erhältst das Doppelte davon als SÜNDE.",
-  "ELITE: +{n1}% added BOUNTY and gained SIN per level.": "ELITE: +{n1}% zugefügte LADUNG und erhaltene SÜNDE pro Stufe.",
   "Every elimination spreads {n1} SIN and {n2} MEMORY randomly among the DAMNED of the next round.": "Jedes Ausscheiden verteilt {n1} SÜNDE und {n2} GEDÄCHTNIS zufällig auf die VERURTEILTEN der nächsten Runde.",
   "Funeral Coin no longer pays you SIN: instead it spreads {n1} to {n2} BOUNTY randomly among the DAMNED, and appears twice as often in Devil's Offerings.": "Die Totenmünze zahlt dir keine SÜNDE mehr: Stattdessen verteilt sie {n1} bis {n2} LADUNG zufällig auf die VERURTEILTEN und erscheint in den Teufelsgaben doppelt so oft.",
   "Half of the MEMORY a DAMNED gains becomes BOUNTY, and half of the BOUNTY they gain becomes MEMORY, rounded down.": "Die Hälfte des GEDÄCHTNISSES, das ein VERURTEILTER erhält, wird zu LADUNG, und die Hälfte der LADUNG, die er erhält, wird zu GEDÄCHTNIS, abgerundet.",
@@ -4254,8 +4251,7 @@ LOCALES["de"] = {
   "They gain {n1} MEMORY, then their guess is pushed away from the final TARGET by {n2} per MEMORY ({seal}).": "Er erhält {n1} GEDÄCHTNIS, dann wird sein Tipp um {n2} pro GEDÄCHTNIS vom endgültigen ZIEL weggeschoben ({seal}).",
   "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left and becomes ARIES instead of copying their PERSONALITY.": "Die Blutphiole lässt stattdessen den ersten VERURTEILTEN ausscheiden; der zweite wird um die SEELE, die der erste noch hatte, überheilt und wird WIDDER, statt dessen PERSÖNLICHKEIT zu kopieren.",
   "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left, becomes ARIES instead of copying their PERSONALITY, and gains {n1} BOUNTY.": "Die Blutphiole lässt stattdessen den ersten VERURTEILTEN ausscheiden; der zweite wird um die SEELE, die der erste noch hatte, überheilt, wird WIDDER, statt dessen PERSÖNLICHKEIT zu kopieren, und erhält {n1} LADUNG.",
-  "When a DAMNED is eliminated, half their BOUNTY is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY.": "Scheidet ein VERURTEILTER aus, wird die Hälfte seiner LADUNG jedem anderen verbleibenden VERURTEILTEN mit derselben PERSÖNLICHKEIT zugefügt, und du erhältst SÜNDE in Höhe seiner LADUNG.",
-  "When a DAMNED is eliminated, half their BOUNTY, x{n1}, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x{n2}.": "Scheidet ein VERURTEILTER aus, wird die Hälfte seiner LADUNG, x{n1}, jedem anderen verbleibenden VERURTEILTEN mit derselben PERSÖNLICHKEIT zugefügt, und du erhältst SÜNDE in Höhe seiner LADUNG, x{n2}.",
+  "Whenever a DAMNED's PERSONALITY changes, they gain +{n1} BOUNTY.": "Jedes Mal, wenn sich die PERSÖNLICHKEIT eines VERURTEILTEN ändert, erhält er +{n1} LADUNG.",
   "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number, and you gain {n2} SIN.": "Scheidet ein VERURTEILTER aus, {n1}% Chance, dass sein Nachfolger seine PERSÖNLICHKEIT, sein GEDÄCHTNIS, seinen Namen und seine Nummer erbt, und du erhältst {n2} SÜNDE.",
   "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number.": "Scheidet ein VERURTEILTER aus, {n1}% Chance, dass sein Nachfolger seine PERSÖNLICHKEIT, sein GEDÄCHTNIS, seinen Namen und seine Nummer erbt.",
   "When you press READY, a random DAMNED becomes ARIES and takes {n1} damage.": "Wenn du BEREIT drückst, wird ein zufälliger VERURTEILTER WIDDER und erleidet {n1} Schaden.",
@@ -6182,7 +6178,6 @@ LOCALES["es"] = {
   "At end of round, revealed DAMNED take damage equal to the difference between their guess and yours, x{n1}.": "Al final de la ronda, los CONDENADOS revelados reciben un daño igual a la diferencia entre su intento y el tuyo, x{n1}.",
   "At end of round, the {n1} DAMNED with the most POISON take {n2} damage, lose {n3} POISON and give {n4} POISON to each adjacent DAMNED.": "Al final de la ronda, los {n1} CONDENADOS con más VENENO reciben {n2} de daño, pierden {n3} de VENENO y dan {n4} de VENENO a cada CONDENADO adyacente.",
   "At end of round, {n1} DAMNED lose half their BOUNTY and you gain double that as SIN.": "Al final de la ronda, {n1} CONDENADOS pierden la mitad de su CARGA y tú ganas el doble en PECADO.",
-  "ELITE: +{n1}% added BOUNTY and gained SIN per level.": "ÉLITE: +{n1}% a la CARGA añadida y al PECADO ganado por nivel.",
   "Every elimination spreads {n1} SIN and {n2} MEMORY randomly among the DAMNED of the next round.": "Cada eliminación reparte al azar {n1} de PECADO y {n2} de MEMORIA entre los CONDENADOS de la ronda siguiente.",
   "Funeral Coin no longer pays you SIN: instead it spreads {n1} to {n2} BOUNTY randomly among the DAMNED, and appears twice as often in Devil's Offerings.": "La Moneda Funeraria ya no te paga PECADO: en su lugar reparte al azar de {n1} a {n2} de CARGA entre los CONDENADOS, y aparece el doble de veces en las Ofrendas del Diablo.",
   "Half of the MEMORY a DAMNED gains becomes BOUNTY, and half of the BOUNTY they gain becomes MEMORY, rounded down.": "La mitad de la MEMORIA que gana un CONDENADO se convierte en CARGA, y la mitad de la CARGA que gana se convierte en MEMORIA, redondeando hacia abajo.",
@@ -6198,8 +6193,7 @@ LOCALES["es"] = {
   "They gain {n1} MEMORY, then their guess is pushed away from the final TARGET by {n2} per MEMORY ({seal}).": "Gana {n1} de MEMORIA y luego su intento se aleja del OBJETIVO final en {n2} por cada MEMORIA ({seal}).",
   "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left and becomes ARIES instead of copying their PERSONALITY.": "El Vial de Sangre elimina en su lugar al primer CONDENADO; el segundo se sobrecura con el ALMA que le quedaba al primero y se vuelve ARIES en vez de copiar su PERSONALIDAD.",
   "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left, becomes ARIES instead of copying their PERSONALITY, and gains {n1} BOUNTY.": "El Vial de Sangre elimina en su lugar al primer CONDENADO; el segundo se sobrecura con el ALMA que le quedaba al primero, se vuelve ARIES en vez de copiar su PERSONALIDAD y gana {n1} de CARGA.",
-  "When a DAMNED is eliminated, half their BOUNTY is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY.": "Cuando un CONDENADO es eliminado, la mitad de su CARGA se añade a cada otro CONDENADO en pie con la misma PERSONALIDAD, y tú ganas PECADO igual a su CARGA.",
-  "When a DAMNED is eliminated, half their BOUNTY, x{n1}, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x{n2}.": "Cuando un CONDENADO es eliminado, la mitad de su CARGA, x{n1}, se añade a cada otro CONDENADO en pie con la misma PERSONALIDAD, y tú ganas PECADO igual a su CARGA, x{n2}.",
+  "Whenever a DAMNED's PERSONALITY changes, they gain +{n1} BOUNTY.": "Cada vez que cambia la PERSONALIDAD de un CONDENADO, este gana +{n1} de CARGA.",
   "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number, and you gain {n2} SIN.": "Cuando un CONDENADO es eliminado, {n1}% de probabilidad de que su sustituto herede su PERSONALIDAD, MEMORIA, nombre y número, y tú ganas {n2} de PECADO.",
   "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number.": "Cuando un CONDENADO es eliminado, {n1}% de probabilidad de que su sustituto herede su PERSONALIDAD, MEMORIA, nombre y número.",
   "When you press READY, a random DAMNED becomes ARIES and takes {n1} damage.": "Cuando pulsas LISTO, un CONDENADO al azar se vuelve ARIES y recibe {n1} de daño.",
@@ -8219,7 +8213,6 @@ LOCALES["zh-Hans"] = {
   "At end of round, revealed DAMNED take damage equal to the difference between their guess and yours, x{n1}.": "回合结束时，已揭示罪人受到等同其猜测与你猜测之差x{n1}的伤害。",
   "At end of round, the {n1} DAMNED with the most POISON take {n2} damage, lose {n3} POISON and give {n4} POISON to each adjacent DAMNED.": "回合结束时，毒素最多的{n1}名罪人受到{n2}点伤害，失去{n3}毒素，并给每个相邻罪人{n4}毒素。",
   "At end of round, {n1} DAMNED lose half their BOUNTY and you gain double that as SIN.": "回合结束时，{n1}名罪人失去一半负担，你获得其两倍的罪孽。",
-  "ELITE: +{n1}% added BOUNTY and gained SIN per level.": "精英：每级增加的负担和获得的罪孽+{n1}%。",
   "Every elimination spreads {n1} SIN and {n2} MEMORY randomly among the DAMNED of the next round.": "每次淘汰将{n1}罪孽和{n2}记忆随机分给下回合的罪人。",
   "Funeral Coin no longer pays you SIN: instead it spreads {n1} to {n2} BOUNTY randomly among the DAMNED, and appears twice as often in Devil's Offerings.": "葬礼硬币不再给你罪孽，而是将{n1}到{n2}负担随机分给罪人，且在恶魔献礼中出现的频率翻倍。",
   "Half of the MEMORY a DAMNED gains becomes BOUNTY, and half of the BOUNTY they gain becomes MEMORY, rounded down.": "罪人获得的记忆有一半变为负担，获得的负担有一半变为记忆，向下取整。",
@@ -8235,8 +8228,7 @@ LOCALES["zh-Hans"] = {
   "They gain {n1} MEMORY, then their guess is pushed away from the final TARGET by {n2} per MEMORY ({seal}).": "其获得{n1}记忆，然后其猜测因每点记忆被推离最终目标{n2}（{seal}）。",
   "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left and becomes ARIES instead of copying their PERSONALITY.": "血之小瓶改为淘汰第一名罪人；第二名获得第一名剩余灵魂的超额治疗，并变为白羊座，而不是复制其性格。",
   "Vial of Blood eliminates the first DAMNED instead; the second overheals by the SOUL the first had left, becomes ARIES instead of copying their PERSONALITY, and gains {n1} BOUNTY.": "血之小瓶改为淘汰第一名罪人；第二名获得第一名剩余灵魂的超额治疗，变为白羊座而不是复制其性格，并获得{n1}负担。",
-  "When a DAMNED is eliminated, half their BOUNTY is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY.": "当罪人被淘汰时，其一半负担加给其他每个同性格的在场罪人，你获得等同其负担的罪孽。",
-  "When a DAMNED is eliminated, half their BOUNTY, x{n1}, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x{n2}.": "当罪人被淘汰时，其一半负担x{n1}加给其他每个同性格的在场罪人，你获得等同其负担x{n2}的罪孽。",
+  "Whenever a DAMNED's PERSONALITY changes, they gain +{n1} BOUNTY.": "每当罪人的性格改变时，其获得+{n1}负担。",
   "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number, and you gain {n2} SIN.": "当罪人被淘汰时，有{n1}%概率其替补继承其性格、记忆、名字和编号，且你获得{n2}罪孽。",
   "When a DAMNED is eliminated, {n1}% chance their replacement inherits their PERSONALITY, MEMORY, name and number.": "当罪人被淘汰时，有{n1}%概率其替补继承其性格、记忆、名字和编号。",
   "When you press READY, a random DAMNED becomes ARIES and takes {n1} damage.": "当你按下“就绪”时，一名随机罪人变为白羊座，并受到{n1}点伤害。",
@@ -11548,7 +11540,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Raum",
     price: 16,
-    description: "When a DAMNED is eliminated, half their BOUNTY is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY. ELITE: +20% added BOUNTY and gained SIN per level."
+    description: "Whenever a DAMNED's PERSONALITY changes, they gain +1 BOUNTY. ELITE: +20% BOUNTY per level, rounded up."
   },
   p89: {
     id: "p89",
@@ -16973,7 +16965,7 @@ function itemDescription(item) {
     return `When a DAMNED is eliminated, each other standing DAMNED with the same PERSONALITY takes ${flatDamageValue(item, 30)} damage.`;
   }
   if (item.id === "p88") {
-    return `When a DAMNED is eliminated, half their BOUNTY, x${Number(passivePower(item).toFixed(2))}, is added to each other standing DAMNED with the same PERSONALITY, and you gain SIN equal to their BOUNTY, x${Number(passivePower(item).toFixed(2))}.`;
+    return `Whenever a DAMNED's PERSONALITY changes, they gain +${Math.ceil(passivePower(item))} BOUNTY.`;
   }
   if (item.id === "p89") {
     return `DAMNED can only be SAGITTARIUS or ARIES. At end of round, a DAMNED takes ${flatDamageValue(item, 5)} damage if both adjacent DAMNED have the same PERSONALITY.`;
@@ -19018,6 +19010,18 @@ function applyPersonalityAlterationDamage(bot, source = "Personality alteration"
   });
 }
 
+// Seal of Raum: whoever changes PERSONALITY gains +1 BOUNTY (ELITE +20% per level, rounded up), a BOSS turning ARIES too
+function applyRaumPersonalityBounty(bot) {
+  if (!bot || bot.eliminated) return;
+  orderedPassiveEffectEntries("p88").forEach((entry) => {
+    const name = passiveName("p88", "Seal of Raum");
+    const { gained } = changeBotSin(bot, passiveEntryScaledValue(entry, 1), "", { triggerLossDamage: false, source: name });
+    if (gained <= 0) return;
+    markPassiveEntryTriggered(entry);
+    addRoundEvent(`${name} gave ${bot.name} +${gained} BOUNTY for changing PERSONALITY.`);
+  });
+}
+
 // With Seal of Padma a change alters only ONE of the two personalities: the first one that would actually
 // change (Analyst + Stubborn told to become Stubborn turns Analyst into Stubborn). `slot` forces a part.
 function setBotPersonality(bot, type, source = "", { triggerAlterationDamage = true, markEntry = null, slot = null } = {}) {
@@ -19055,6 +19059,7 @@ function setBotPersonality(bot, type, source = "", { triggerAlterationDamage = t
   const sealId = markEntry ? markEntry.sourceId || markEntry.id : sealIdFromStatSource(source);
   if (sealId) recordSealStat(sealId, "personality", 1);
   if (source) addRoundEvent(`${source} changed ${bot.name}'s personality to ${personalityName(archetype.type)}.`);
+  applyRaumPersonalityBounty(bot);
   if (triggerAlterationDamage) applyPersonalityAlterationDamage(bot, source || "a SEAL");
   return true;
 }
@@ -19071,6 +19076,7 @@ function makeBossStubborn(bot, type, source, { triggerAlterationDamage = true, m
   const sealId = markEntry ? markEntry.sourceId || markEntry.id : sealIdFromStatSource(source);
   if (sealId) recordSealStat(sealId, "personality", 1);
   if (source) addRoundEvent(`${source} made ${bot.name} an ARIES BOSS.`);
+  applyRaumPersonalityBounty(bot);
   if (triggerAlterationDamage) applyPersonalityAlterationDamage(bot, source || "a SEAL");
   return true;
 }
@@ -23004,7 +23010,7 @@ function applyEliminationPassives(bot) {
   if (bot?.sitriHost) ensureSitriHost();
   applySelfStackingRevealedDeath(bot);
   applySelfStackingStubbornDeath(bot);
-  orderedPassiveEffectEntries(["p9", "p11", "p19", "p30", "p32", "p33", "p34", "p38", "p42", "p53", "p87", "p88", "p108", "p117", "p142"]).forEach((entry) => {
+  orderedPassiveEffectEntries(["p9", "p11", "p19", "p30", "p32", "p33", "p34", "p38", "p42", "p53", "p87", "p108", "p117", "p142"]).forEach((entry) => {
     // Third Pentacle of Mars: half the dead DAMNED's POISON (rounded down) spreads one at a time, BOSSES first
     if (entry.id === "p142") {
       const amount = Math.floor(botPoison(bot) / 2);
@@ -23145,24 +23151,6 @@ function applyEliminationPassives(bot) {
       markPassiveEntryTriggered(entry);
       const name = passiveName("p87", "Seal of Purson");
       damageBots(targets, damage, (target, dealt) => `${name} dealt ${dealt} damage to ${target.name}.`, name);
-      return;
-    }
-
-    if (entry.id === "p88") {
-      const bounty = botRegularBounty(bot);
-      if (bounty <= 0) return;
-      const half = passiveEntryScaledValue(entry, Math.ceil(bounty / 2));
-      const bonusGain = passiveEntryScaledValue(entry, bounty);
-      const targets = samePersonalityBots(bot).filter((target) => !target.immortal);
-      let changed = 0;
-      targets.forEach((target) => {
-        const result = changeBotSin(target, half, "", { triggerLossDamage: false, source: passiveName("p88", "Seal of Raum") });
-        changed += result.gained;
-      });
-      const name = passiveName("p88", "Seal of Raum");
-      const gained = gainEliminationCredits(bonusGain, true, name);
-      markPassiveEntryTriggered(entry);
-      state.roundState.roundEvents.push(`${name} added ${changed} BOUNTY to matching DAMNED and paid ${gained} SIN.`);
       return;
     }
 
