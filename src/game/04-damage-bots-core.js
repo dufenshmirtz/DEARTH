@@ -849,12 +849,16 @@ function applyPersonalityAlterationDamage(bot, source = "Personality alteration"
   });
 }
 
-// Seal of Raum: whoever changes PERSONALITY gains +1 BOUNTY (ELITE +20% per level, rounded up), a BOSS turning ARIES too
+// Seal of Raum: whoever changes PERSONALITY gains +1 BOUNTY (ELITE +30% per level, rounded up), a BOSS turning ARIES too
+function raumBounty(entry) {
+  return passiveEntryScaledValue({ stack: entry?.stack || 1 }, 1, 0.3);
+}
+
 function applyRaumPersonalityBounty(bot) {
   if (!bot || bot.eliminated) return;
   orderedPassiveEffectEntries("p88").forEach((entry) => {
     const name = passiveName("p88", "Seal of Raum");
-    const { gained } = changeBotSin(bot, passiveEntryScaledValue(entry, 1), "", { triggerLossDamage: false, source: name });
+    const { gained } = changeBotSin(bot, raumBounty(entry), "", { triggerLossDamage: false, source: name });
     if (gained <= 0) return;
     markPassiveEntryTriggered(entry);
     addRoundEvent(`${name} gave ${bot.name} +${gained} BOUNTY for changing PERSONALITY.`);

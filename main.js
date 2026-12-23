@@ -11540,7 +11540,7 @@ const ITEMS = {
     type: "passive",
     name: "Seal of Raum",
     price: 16,
-    description: "Whenever a DAMNED's PERSONALITY changes, they gain +1 BOUNTY. ELITE: +20% BOUNTY per level, rounded up."
+    description: "Whenever a DAMNED's PERSONALITY changes, they gain +1 BOUNTY. ELITE: +30% BOUNTY per level, rounded up."
   },
   p89: {
     id: "p89",
@@ -16965,7 +16965,7 @@ function itemDescription(item) {
     return `When a DAMNED is eliminated, each other standing DAMNED with the same PERSONALITY takes ${flatDamageValue(item, 30)} damage.`;
   }
   if (item.id === "p88") {
-    return `Whenever a DAMNED's PERSONALITY changes, they gain +${Math.ceil(passivePower(item))} BOUNTY.`;
+    return `Whenever a DAMNED's PERSONALITY changes, they gain +${raumBounty(item)} BOUNTY.`;
   }
   if (item.id === "p89") {
     return `DAMNED can only be SAGITTARIUS or ARIES. At end of round, a DAMNED takes ${flatDamageValue(item, 5)} damage if both adjacent DAMNED have the same PERSONALITY.`;
@@ -19010,12 +19010,16 @@ function applyPersonalityAlterationDamage(bot, source = "Personality alteration"
   });
 }
 
-// Seal of Raum: whoever changes PERSONALITY gains +1 BOUNTY (ELITE +20% per level, rounded up), a BOSS turning ARIES too
+// Seal of Raum: whoever changes PERSONALITY gains +1 BOUNTY (ELITE +30% per level, rounded up), a BOSS turning ARIES too
+function raumBounty(entry) {
+  return passiveEntryScaledValue({ stack: entry?.stack || 1 }, 1, 0.3);
+}
+
 function applyRaumPersonalityBounty(bot) {
   if (!bot || bot.eliminated) return;
   orderedPassiveEffectEntries("p88").forEach((entry) => {
     const name = passiveName("p88", "Seal of Raum");
-    const { gained } = changeBotSin(bot, passiveEntryScaledValue(entry, 1), "", { triggerLossDamage: false, source: name });
+    const { gained } = changeBotSin(bot, raumBounty(entry), "", { triggerLossDamage: false, source: name });
     if (gained <= 0) return;
     markPassiveEntryTriggered(entry);
     addRoundEvent(`${name} gave ${bot.name} +${gained} BOUNTY for changing PERSONALITY.`);
