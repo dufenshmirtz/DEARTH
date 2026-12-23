@@ -13079,6 +13079,32 @@ body.native-arcade .center-console .guess-corruption s {
 .bot-title .bot-glyph + .bot-glyph {
   margin-left: 2px;
 }
+/* The name stands in the middle of the card, over its zodiac name, and the sign hangs to its left: an empty
+   space as wide as the signs balances them on the right. A long name takes that space first, before it is cut. */
+#app .bot-title:has(> .bot-glyph)::after {
+  content: "";
+  flex: 0 1000 var(--sign-space, 24px);
+  min-width: 0;
+}
+#app .bot-title:has(> .bot-glyph + .bot-glyph)::after {
+  --sign-space: 56px;
+}
+#app .bot-title:has(> .bot-glyph + .bot-glyph + .bot-glyph)::after {
+  --sign-space: 88px;
+}
+body.native-arcade #app .bot-title:has(> .bot-glyph)::after {
+  --sign-space: 16px;
+}
+body.native-arcade #app .bot-title:has(> .bot-glyph + .bot-glyph)::after {
+  --sign-space: 38px;
+}
+body.native-arcade #app .bot-title:has(> .bot-glyph + .bot-glyph + .bot-glyph)::after {
+  --sign-space: 60px;
+}
+/* the phone web page already keeps room on the right of this row for the BOUNTY */
+body.mobile-arcade:not(.native-arcade) #app .bot-title:has(> .bot-glyph)::after {
+  content: none;
+}
 
 /* ---------- PICK buttons under the DAMNED cards: the same border-kit frame as the other buttons ---------- */
 #app .pick-button {
