@@ -46,7 +46,10 @@ function defaultRunStats() {
     sealPlays: {},
     artifactPlays: {},
     // SEALS that have been in a slot this run (each counts once per run for Most played SEAL)
-    sealsSeen: {}
+    sealsSeen: {},
+    // the 8 BOSSES were beaten, and the build held at that moment (Records > Builds)
+    won: false,
+    wonBuild: ""
   };
 }
 
@@ -79,7 +82,9 @@ function normalizeRunStats(stats) {
         : base.highestEliteLevel,
     sealPlays: object(source.sealPlays),
     artifactPlays: object(source.artifactPlays),
-    sealsSeen: object(source.sealsSeen)
+    sealsSeen: object(source.sealsSeen),
+    won: Boolean(source.won),
+    wonBuild: typeof source.wonBuild === "string" ? source.wonBuild : ""
   };
 }
 
@@ -438,7 +443,11 @@ function defaultLifetimeRecords() {
     // runs each SEAL was in a slot (once per run), uses of each ARTIFACT
     sealRuns: {},
     artifactUses: {},
-    // by build key (SEAL_BUILDS): { runs, depth } where depth is the deepest of those runs
+    // runs since the winrate is kept (Dec 23 2026), and how many of them beat the 8 BOSSES
+    rated: 0,
+    wins: 0,
+    // by build key (runBuilds): { runs, depth, rated, wins }; depth is the deepest of those runs, runs also
+    // holds the ones from before the winrate, so the winrate is wins / rated
     builds: {},
     // who was on the table when you fell: { key: { count, name, image } }
     deaths: {},
@@ -455,7 +464,7 @@ function loadLifetimeRecords() {
     const saved = raw ? JSON.parse(raw) : null;
     if (saved && typeof saved === "object") {
       const count = (value) => Math.max(0, Math.floor(Number(value) || 0));
-      ["guessSum", "guessRounds", "firstGuessSum", "firstGuessRounds", "runs", "sinEarned", "pacts"].forEach((key) => { records[key] = count(saved[key]); });
+      ["guessSum", "guessRounds", "firstGuessSum", "firstGuessRounds", "runs", "rated", "wins", "sinEarned", "pacts"].forEach((key) => { records[key] = count(saved[key]); });
       ["recentGuesses", "recentFirstGuesses"].forEach((key) => {
         if (Array.isArray(saved[key])) records[key] = saved[key].map((score) => Math.max(0, Math.min(100, count(score)))).slice(-GUESS_QUALITY_RECENT);
       });
@@ -464,8 +473,11 @@ function loadLifetimeRecords() {
         Object.entries(source).forEach(([id, value]) => { if (ITEMS[id] && count(value) > 0) records[group][id] = count(value); });
       });
       if (saved.builds && typeof saved.builds === "object") {
+        // a build that no longer exists (Poison) is dropped
+        const known = new Set(runBuilds().map((build) => build.key));
         Object.entries(saved.builds).forEach(([key, value]) => {
-          if (value && typeof value === "object" && count(value.runs) > 0) records.builds[key] = { runs: count(value.runs), depth: count(value.depth) };
+          if (!known.has(key) || !value || typeof value !== "object" || !(count(value.runs) > 0 || count(value.rated) > 0)) return;
+          records.builds[key] = { runs: count(value.runs), depth: count(value.depth), rated: count(value.rated), wins: Math.min(count(value.wins), count(value.rated)) };
         });
       }
       if (saved.deaths && typeof saved.deaths === "object") {
@@ -523,24 +535,77 @@ function recordPactSigned() {
   saveLifetimeRecords();
 }
 
-// the build a run was played as: the build tag most SEALS in your slots share ("general" only when
-// nothing else is there); a tie goes to the build with more ELITE levels, then to SEAL_BUILDS order
+/* The build a run counts for (Records > Builds; the owner's rules, Dec 23 2026). With 6 SEALS:
+     general  4 or more General SEALS
+     hybrid   3 + 3 or 4 + 2 of two builds (General SEALS are neutral here)
+     a build  3 or more of it, and no second build with 2: 5 + 1 is that build, and so is 3 + 3 General
+     chaotic  nothing above fits, like 6 SEALS of 6 builds
+   With 3 to 5 SEALS the same shares apply (RUN_BUILD_MIN_SEALS). Fewer is no build: "".
+   A SEAL of two builds helps the bigger one: the main build takes every SEAL it can, the second counts the rest.
+   The Trinity SEALS share a slot, so they count as one SEAL. */
+const RUN_BUILD_MIN_SEALS = 3;
+const RUN_BUILD_EXTRA = [
+  { key: "hybrid", label: "Hybrid" },
+  { key: "chaotic", label: "Chaotic" }
+];
+
+// every build a run can count for, in the order Records shows them
+function runBuilds() {
+  return [...SEAL_BUILDS, ...RUN_BUILD_EXTRA];
+}
+
 function runBuildKey(passives = state.player?.passives || []) {
-  const counts = {};
-  const elites = {};
-  passives.forEach((item) => {
-    if (!item?.id) return;
-    const tags = typeof sealBuilds === "function" ? sealBuilds(item.id) : ["general"];
-    tags.forEach((tag) => {
-      counts[tag] = (counts[tag] || 0) + 1;
-      elites[tag] = (elites[tag] || 0) + Math.max(0, (item.stack || 1) - 1);
-    });
+  let trinityCounted = false;
+  const seals = passives.filter((item) => {
+    if (!item?.id) return false;
+    if (!TRINITY_SEAL_IDS.has(item.id)) return true;
+    if (trinityCounted) return false;
+    trinityCounted = true;
+    return true;
   });
-  const order = (typeof SEAL_BUILDS !== "undefined" ? SEAL_BUILDS : []).map((build) => build.key);
-  const candidates = Object.keys(counts).filter((key) => key !== "general");
-  if (!candidates.length) return counts.general ? "general" : "";
-  candidates.sort((a, b) => counts[b] - counts[a] || elites[b] - elites[a] || order.indexOf(a) - order.indexOf(b));
-  return candidates[0];
+  const total = seals.length;
+  if (total < RUN_BUILD_MIN_SEALS) return "";
+  if (seals.filter((item) => sealBuilds(item.id).includes("general")).length > total / 2) return "general";
+  const order = SEAL_BUILDS.map((build) => build.key).filter((key) => key !== "general");
+  const eliteLevels = (list) => list.reduce((sum, item) => sum + Math.max(0, (item.stack || 1) - 1), 0);
+  // the build most of these SEALS share; a tie goes to more ELITE levels, then to SEAL_BUILDS order
+  const strongest = (list) =>
+    order
+      .map((key) => ({ key, seals: list.filter((item) => sealBuilds(item.id).includes(key)) }))
+      .sort((a, b) => b.seals.length - a.seals.length || eliteLevels(b.seals) - eliteLevels(a.seals))[0];
+  const main = strongest(seals);
+  if (main.seals.length < total / 2) return "chaotic";
+  const second = strongest(seals.filter((item) => !main.seals.includes(item)));
+  return second.seals.length >= 2 ? "hybrid" : main.key;
+}
+
+function lifetimeBuildEntry(key) {
+  const builds = loadLifetimeRecords().builds;
+  builds[key] = builds[key] || { runs: 0, depth: 0, rated: 0, wins: 0 };
+  return builds[key];
+}
+
+// the 8 BOSSES are down: the run is a win for the build held right now, whatever it becomes later
+function recordRunWon() {
+  if (!lifetimeRecordsCount()) return;
+  const stats = ensureRunStats();
+  if (stats.won) return;
+  stats.won = true;
+  stats.wonBuild = runBuildKey();
+  const lifetime = loadLifetimeRecords();
+  [lifetime, stats.wonBuild ? lifetimeBuildEntry(stats.wonBuild) : null].forEach((entry) => {
+    if (!entry) return;
+    entry.rated += 1;
+    entry.wins += 1;
+  });
+  saveLifetimeRecords();
+}
+
+// "40%", or "--" before the first run. 100% only if every run was won, 0% only if none was.
+function winrateText(wins, rated) {
+  if (!(rated > 0)) return "--";
+  const percent = Math.round((100 * wins) / rated);
+  return `${wins > 0 && wins < rated ? clamp(percent, 1, 99) : percent}%`;
 }
 
 // who was on the table when you fell: the newest BOSS still standing, or the DAMNED
@@ -559,13 +624,16 @@ function recordRunEnded() {
   if (!lifetimeRecordsCount()) return;
   const lifetime = loadLifetimeRecords();
   lifetime.runs += 1;
-  const depth = deepestDescentDepth();
-  const build = runBuildKey();
+  // a run saved after its win by a version without winrates
+  if (state.collectionRun?.beaten) recordRunWon();
+  const stats = ensureRunStats();
+  const build = stats.won ? stats.wonBuild : runBuildKey();
+  if (!stats.won) lifetime.rated += 1;
   if (build) {
-    const entry = lifetime.builds[build] || { runs: 0, depth: 0 };
+    const entry = lifetimeBuildEntry(build);
     entry.runs += 1;
-    entry.depth = Math.max(entry.depth || 0, depth);
-    lifetime.builds[build] = entry;
+    entry.depth = Math.max(entry.depth, deepestDescentDepth());
+    if (!stats.won) entry.rated += 1;
   }
   const nemesis = runNemesis();
   const death = lifetime.deaths[nemesis.key] || { count: 0, name: nemesis.name, image: nemesis.image };

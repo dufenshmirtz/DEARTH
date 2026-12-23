@@ -3011,9 +3011,8 @@ test("Records: most played SEAL counts runs, build of a run, nemesis, NEW marks,
     state.runStats = defaultRunStats();
     recordsNoteSlots();
     assert.equal(lifetime.sealRuns.p2, 2);
-    // the build most SEALS share: Paimon and Orias are Critical, Marbas Bounty + Memory
+    // Paimon and Orias are Critical, Marbas Bounty + Memory
     assert.equal(runBuildKey(), "critical");
-    assert.equal(runBuildKey([{ ...ITEMS.p12 }]), "general");
     assert.equal(runBuildKey([]), "");
     // ARTIFACT uses, pacts, SIN earned (sales do not count)
     recordPlayedArtifact("a6");
@@ -3069,6 +3068,87 @@ test("Records: most played SEAL counts runs, build of a run, nemesis, NEW marks,
     // what is saved reads back the same
     lifetimeRecordsCache = null;
     assert.equal(typeof loadLifetimeRecords().runs, "number");
+  `);
+});
+
+test("the build of a run: General from 4 of 6, Hybrid at 3 + 3 and 4 + 2, General SEALS neutral, Chaotic when nothing fits", () => {
+  game()(`
+    // one SEAL of a single build each
+    const pool = { m: ["p1", "p15", "p17", "p42", "p52", "p53"], c: ["p2", "p6", "p7"], s: ["p14", "p85", "p87"], g: ["p12", "p16", "p19", "p30", "p45"], r: ["p46"], b: ["p23", "p31"], a: ["p11"] };
+    const build = (text) => {
+      const used = {};
+      return runBuildKey([...text].map((key) => ({ ...ITEMS[pool[key][(used[key] = (used[key] || 0) + 1) - 1]], stack: 1 })));
+    };
+    const expected = {
+      mmmmmm: "memory", mmmmms: "memory", mmmggg: "memory", mmmmgg: "memory", mmmmcs: "memory", mmmcsg: "memory", mmmcsr: "memory",
+      mmmsss: "hybrid", mmmmss: "hybrid", mmmssg: "hybrid", mmmssc: "hybrid",
+      gggggg: "general", ggggmm: "general", ggggmc: "general",
+      mcsrba: "chaotic", mmccss: "chaotic", mmccgg: "chaotic", gggmmc: "chaotic", gggmcs: "chaotic",
+      // fewer SEALS: the same shares
+      mmmss: "hybrid", mmmsc: "memory", mmccs: "chaotic", gggmm: "general", mmcc: "hybrid", mmcs: "memory", mmc: "memory", mcs: "chaotic", ggm: "general",
+      mm: "", g: "", "": ""
+    };
+    pool.g.push("p58");
+    for (const [text, key] of Object.entries(expected)) assert.equal(build(text), key, text);
+    // a SEAL of two builds goes with the bigger one: 3 Memory + 3 Bounty-and-Memory is Memory
+    assert.equal(runBuildKey(["p1", "p15", "p17", "p9", "p57", "p68"].map((id) => ITEMS[id])), "memory");
+    // the Trinity shares one slot: 3 Memory + the Trinity is 4 SEALS, not 6
+    assert.equal(runBuildKey(["p1", "p15", "p131", "p132", "p133"].map((id) => ITEMS[id])), "memory");
+  `);
+});
+
+test("Records > Builds: a win counts at the 8th BOSS for the build held then, a loss at game over, old runs stay out of the winrate", () => {
+  game()(`
+    globalThis.window = globalThis;
+    // saved by the version before: runs without wins, and the Poison build that is gone
+    localStorage.setItem(RECORDS_LIFETIME_STORAGE_KEY, JSON.stringify({ runs: 9, builds: { memory: { runs: 4, depth: 3 }, poison: { runs: 2, depth: 1 } } }));
+    fixture([["p1"], ["p15"], ["p17"]], [10, 20, 30, 40, 50]);
+    const lifetime = loadLifetimeRecords();
+    assert.equal(JSON.stringify(lifetime.builds), JSON.stringify({ memory: { runs: 4, depth: 3, rated: 0, wins: 0 } }));
+    // a loss
+    finishGameOverRound();
+    assert.equal(lifetime.builds.memory.runs, 5);
+    assert.equal(lifetime.builds.memory.rated, 1);
+    assert.equal(lifetime.builds.memory.wins, 0);
+    // a win with Memory; the SEALS change afterwards and the run ends later
+    const beat = () => {
+      resetCollectionRun();
+      collectionRun().uniqueKills = [...UNIQUE_BOSS_KEYS];
+      collectionNoteElimination({ isBoss: true, uniqueKey: "pavlos", name: "Pavlos" });
+    };
+    const newRun = (ids) => {
+      state.gameOver = false;
+      state.stage = "guess";
+      state.runStats = defaultRunStats();
+      resetCollectionRun();
+      state.player.passives = ids.map((id) => ({ ...ITEMS[id], stack: 1 }));
+    };
+    newRun(["p1", "p15", "p17"]);
+    beat();
+    assert.equal(lifetime.builds.memory.wins, 1);
+    assert.equal(lifetime.builds.memory.rated, 2);
+    state.player.passives = ["p2", "p6", "p7"].map((id) => ({ ...ITEMS[id], stack: 1 }));
+    state.runStats = JSON.parse(JSON.stringify(state.runStats)); // saved and loaded
+    finishGameOverRound();
+    assert.equal(lifetime.builds.memory.rated, 2, "the same run is not counted twice");
+    assert.equal(lifetime.builds.memory.runs, 6);
+    assert.ok(!lifetime.builds.critical);
+    // too few SEALS: in the overall winrate only
+    newRun(["p2"]);
+    finishGameOverRound();
+    assert.equal(lifetime.rated, 3);
+    assert.equal(lifetime.wins, 1);
+    assert.deepEqual(Object.keys(lifetime.builds), ["memory"]);
+    // what is saved reads back, and the tab shows it
+    lifetimeRecordsCache = null;
+    assert.equal(JSON.stringify(loadLifetimeRecords().builds.memory), JSON.stringify(lifetime.builds.memory));
+    state.mode = "menu";
+    state.menuScreen = "records";
+    state.recordsTab = "builds";
+    const html = renderRecordsMenu();
+    for (const text of ["33%", "50%", "1 win · 2 runs", "Hybrid", "Chaotic", "no runs yet"]) assert.ok(html.includes(text), text);
+    assert.ok(!html.includes("Poison"));
+    assert.deepEqual([winrateText(0, 0), winrateText(0, 5), winrateText(1, 300), winrateText(299, 300), winrateText(4, 4)], ["--", "0%", "1%", "99%", "100%"]);
   `);
 });
 
@@ -3868,7 +3948,7 @@ test("the Poison SEALS are in the collection, catalog and art, and POISON shows 
   const catalog = fs.readFileSync(path.join(root, "ITEMS.txt"), "utf8").replace(/\r\n/g, "\n");
   run(`
     assert.deepEqual(Array.from(collectionSections().find((section) => section.key === "poison").ids), POISON_SEAL_IDS);
-    assert.ok(SEAL_BUILDS.some((build) => build.key === "poison"));
+    assert.ok(!SEAL_BUILDS.some((build) => build.key === "poison"), "POISON is not a build");
     ${poisonRound("[]")}
     state.bots[0].poisonCounters = 3;
     globalThis.performance = globalThis.performance || { now: () => 0 };
@@ -3888,7 +3968,7 @@ test("the Poison SEALS are in the collection, catalog and art, and POISON shows 
     assert.ok(run(`splitEliteDescription(ITEMS.${id}.description).elite`).length, id);
     assert.ok(run(`itemDescription({ ...ITEMS.${id}, stack: 3 })`).includes("POISON"), id);
     assert.ok(fs.existsSync(path.join(root, run(`sealSigilPath("${id}")`))), id);
-    assert.ok(run(`sealBuilds("${id}").includes("poison") && collectibleSealIds().includes("${id}") && isSealLocked("${id}") && sealUnlockProgress("${id}") !== null`), id); // locked, with an achievement (or a gift)
+    assert.ok(run(`sealBuilds("${id}").length === 1 && collectibleSealIds().includes("${id}") && isSealLocked("${id}") && sealUnlockProgress("${id}") !== null`), id); // locked, with an achievement (or a gift)
   }
 });
 

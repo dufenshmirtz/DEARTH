@@ -152,7 +152,6 @@ const SEAL_BUILDS = [
   { key: "critical", label: "Critical" },
   { key: "personality", label: "Personality" },
   { key: "artifact", label: "Artifact" },
-  { key: "poison", label: "Poison" },
   { key: "general", label: "General" }
 ];
 
@@ -276,14 +275,14 @@ const SEAL_BUILD_TAGS = {
   p137: ["artifact", "critical"], // 4th: Cursed Chalice adds CRITICAL damage
   p138: ["artifact", "reveal"], // 5th: Mummified Lamb hits revealed DAMNED
   p139: ["artifact", "personality"], // 6th: Vial of Blood makes STUBBORN
-  // Poison SEALS (Pentacles of Mars)
-  p140: ["poison"], // 1st: POISON by max SOUL
-  p141: ["poison", "memory"], // 2nd: POISON by MEMORY
-  p142: ["poison", "critical"], // 3rd: CRITICAL poisons everyone, POISON spreads on death
-  p143: ["poison", "reveal"], // 4th: revealed DAMNED get POISON
-  p144: ["poison", "bounty"], // 5th: BOUNTY gains give POISON
-  p145: ["poison", "personality"], // 6th: STUBBORN DAMNED get POISON
-  p146: ["poison"] // 7th: the most POISONED take damage and spread it
+  // Poison SEALS (Pentacles of Mars): POISON is not a build, each goes with what feeds it
+  p140: ["general"], // 1st: POISON by max SOUL
+  p141: ["memory"], // 2nd: POISON by MEMORY
+  p142: ["critical"], // 3rd: CRITICAL poisons everyone, POISON spreads on death
+  p143: ["reveal"], // 4th: revealed DAMNED get POISON
+  p144: ["bounty"], // 5th: BOUNTY gains give POISON
+  p145: ["personality"], // 6th: STUBBORN DAMNED get POISON
+  p146: ["general"] // 7th: the most POISONED take damage and spread it
 };
 
 function sealBuilds(id) {
@@ -713,6 +712,7 @@ function collectionNoteElimination(bot) {
       run.beatenRound = state.round;
       collectionBump("gamesBeaten");
       collectionNoteSealWins();
+      recordRunWon();
       if (state.round < 30) collectionFlag("beatUnder30");
       if (run.fromStart !== false) {
         if (!run.sealsBought) collectionFlag("beatNoSealBought");

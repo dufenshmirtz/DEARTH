@@ -423,6 +423,7 @@ const RECORDS_TABS = [
   { key: "descent", label: "Descent" },
   { key: "eliminations", label: "Eliminations" },
   { key: "seals", label: "Seals" },
+  { key: "builds", label: "Builds" },
   { key: "sin", label: "SIN" },
   { key: "challenges", label: "Challenges" }
 ];
@@ -591,7 +592,7 @@ function renderRecordsMenu() {
     const topSeal = topEntry(known(lifetime.sealRuns));
     const topArtifact = topEntry(known(lifetime.artifactUses));
     const topBuild = topEntry(Object.fromEntries(Object.entries(lifetime.builds).map(([key, entry]) => [key, entry.runs])));
-    const buildLabel = (key) => t(SEAL_BUILDS.find((entry) => entry.key === key)?.label || key);
+    const buildLabel = (key) => t(runBuilds().find((entry) => entry.key === key)?.label || key);
     const topBuildDepth = topBuild ? lifetime.builds[topBuild.key].depth || 0 : 0;
     plaques = [
       renderRecordPlaque({
@@ -628,6 +629,24 @@ function renderRecordsMenu() {
       runPlaque("mostOverallSealDamage", "SEAL damage in one run"),
       runPlaque("mostRoundSealDamage", "SEAL damage in one round"),
       runPlaque("highestEliteLevel", "Highest ELITE")
+    ].join("");
+  } else if (tab === "builds") {
+    // winrate = runs that beat the 8 BOSSES / runs counted since winrates are kept (runBuildKey says which build a run is)
+    const winratePlaque = (label, entry, options = {}) => {
+      const rated = entry?.rated || 0;
+      const wins = entry?.wins || 0;
+      return renderRecordPlaque({
+        label: t(label),
+        value: winrateText(wins, rated),
+        sub: rated ? t("{wins} · {runs}", { wins: recordCountText(wins, "win", "wins"), runs: recordCountText(rated, "run", "runs") }) : t("no runs yet"),
+        empty: !rated,
+        ...options
+      });
+    };
+    plaques = [
+      // two columns wide: so it and the 9 builds fit in three rows
+      winratePlaque("Winrate", lifetime, { size: "wide" }),
+      ...runBuilds().map((build) => winratePlaque(build.label, lifetime.builds[build.key]))
     ].join("");
   } else if (tab === "challenges") {
     // every SEAL's achievement, without the SEAL: progress for counted ones (like the Collection),
