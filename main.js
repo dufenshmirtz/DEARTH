@@ -29084,11 +29084,18 @@ function layoutPyrosMarks() {
     const type = card.querySelector(".bot-type");
     const typeAt = type && pyrosOffsetIn(type, card);
     if (count > 1 && size < maxSize * 0.8 && typeAt && type.textContent.trim()) {
-      const range = document.createRange();
-      range.selectNodeContents(type);
       const cardBox = card.getBoundingClientRect();
       const scale = cardBox.width / card.offsetWidth || 1;
-      const typeTextLeft = (range.getBoundingClientRect().left - cardBox.left) / scale - card.clientLeft;
+      const textLeft = (el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return (range.getBoundingClientRect().left - cardBox.left) / scale - card.clientLeft;
+      };
+      // on desktop the name is under the sign too, so the second row keeps clear of it as well
+      const name = title.querySelector(".bot-name");
+      const nameAt = name && pyrosOffsetIn(name, card);
+      const nameBelow = nameAt && nameAt.y >= signAt.y + sign.offsetHeight - 1;
+      const typeTextLeft = nameBelow ? Math.min(textLeft(type), textLeft(name)) : textLeft(type);
       const right2 = Math.min(right, typeTextLeft - lineGap);
       const cols2 = Math.ceil(count / 2);
       const bottom = typeAt.y + type.offsetHeight;

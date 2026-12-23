@@ -13106,6 +13106,26 @@ body.mobile-arcade:not(.native-arcade) #app .bot-title:has(> .bot-glyph)::after 
   content: none;
 }
 
+/* Desktop: the sign (two with Padma, or a BOSS's pentagram) stands centred on its own row above the name, and the
+   figure's empty space makes room for it. The phones have no height to spare and keep the sign beside the name. */
+body:not(.mobile-arcade) #app .bot-card:has(.bot-title > .bot-glyph) .bot-face {
+  margin-top: -4px;
+  margin-bottom: 1px !important;
+}
+body:not(.mobile-arcade) #app .bot-title:has(> .bot-glyph) {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+body:not(.mobile-arcade) #app .bot-title:has(> .bot-glyph)::after {
+  content: none;
+}
+body:not(.mobile-arcade) #app .bot-title > .bot-glyph {
+  margin: 0;
+}
+body:not(.mobile-arcade) #app .bot-title:has(> .bot-glyph) > .bot-name {
+  flex: 0 0 100%;
+}
+
 /* ---------- PICK buttons under the DAMNED cards: the same border-kit frame as the other buttons ---------- */
 #app .pick-button {
   position: relative;
