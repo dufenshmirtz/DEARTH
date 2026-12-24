@@ -27617,9 +27617,10 @@ function renderPauseMenu() {
     </div>
   `;
   }
+  const devOpen = state.pauseDevOpen && state.mode === "arcade";
   return `
     <div class="overlay visible pause-overlay">
-      <section class="end-card pause-card">
+      <section class="end-card pause-card${devOpen ? " with-dev" : ""}">
         ${state.mode === "arcade" ? `<button class="small-button pause-dev-button" data-pause-action="dev">${t("DEV")}</button>` : ""}
         ${state.mode === "arcade" ? `<button class="small-button pause-unlock-button ${state.devUnlockAllSeals ? "active" : ""}" data-pause-action="unlock-all" ${state.devUnlockAllSeals ? "disabled" : ""} data-tooltip="${t("Testing: every locked SEAL can be offered for the rest of this run")}">${state.devUnlockAllSeals ? t("Unlocked") : t("Unlock")}</button>` : ""}
         <h1 class="end-title">${t("Paused")}</h1>
@@ -27632,8 +27633,7 @@ function renderPauseMenu() {
           ${state.mode === "arcade" && isNativeArcadeApp() ? renderPauseBoundPlate("in-actions") : ""}
         </div>
         ${state.mode === "arcade" && !isNativeArcadeApp() ? renderPauseBoundPlate() : ""}
-        ${state.pauseDevOpen && state.mode === "arcade" ? renderSelfStackingDevPanel() : ""}
-        ${state.pauseDevOpen && state.mode === "arcade" ? renderDevSealGrant() : ""}
+        ${devOpen ? `<div class="pause-dev-side">${renderSelfStackingDevPanel()}${renderDevSealGrant()}</div>` : ""}
       </section>
     </div>
   `;
@@ -27738,8 +27738,10 @@ function renderSelfStackingDevPanel() {
         <button class="small-button${codexDevWhole() ? " active" : ""}" data-pause-action="codex-whole" data-tooltip="${codexDevWhole() ? "On: the Codex tab shows every page. Click to go back to the pages really found" : "Show the Codex tab in the Collection with every page, found or not (kept on this device until turned off)"}">Whole Codex${codexDevWhole() ? ": on" : ""}</button>
       </div>
       <h2>${t("Self-stacking conditions this game")}</h2>
-      ${rows}
-      <div class="dev-counter-row muted"><span>${t("Total ARTIFACTS used")}</span><strong>${Math.max(0, Math.floor(state.totalArtifactsUsed || 0))}</strong></div>
+      <div class="dev-counters">
+        ${rows}
+        <div class="dev-counter-row muted"><span>${t("Total ARTIFACTS used")}</span><strong>${Math.max(0, Math.floor(state.totalArtifactsUsed || 0))}</strong></div>
+      </div>
       <h2>${t("Summon an Archangel (testing)")}</h2>
       <div class="dev-summon-row">
         ${ARCHANGEL_BOSS_SPECS.map((spec) => `<button class="small-button" data-pause-action="summon:${spec.key}">${escapeHtml(spec.name)}</button>`).join("")}

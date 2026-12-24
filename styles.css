@@ -11841,6 +11841,64 @@ body:is(.mobile-arcade, .native-arcade) .collection-screen .codex-cover .codex-n
 }
 
 
+.pause-dev-panel .dev-counters {
+  display: grid;
+  gap: 7px;
+}
+
+/* Desktop: DEV opens beside the Pause menu instead of under it, so everything fits the screen with nothing to
+   scroll. The SEAL search is on top, so its suggestions drop over the panel. Phones keep it under the menu. */
+@media (min-width: 860px) {
+  body:not(.mobile-arcade) #app .pause-card.with-dev {
+    display: grid;
+    grid-template-columns: minmax(0, 372px) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 34px;
+    width: min(960px, 94vw) !important;
+  }
+
+  body:not(.mobile-arcade) #app .pause-card.with-dev > .end-title,
+  body:not(.mobile-arcade) #app .pause-card.with-dev > .pause-actions,
+  body:not(.mobile-arcade) #app .pause-card.with-dev > .pause-bound {
+    grid-column: 1;
+  }
+
+  body:not(.mobile-arcade) #app .pause-card.with-dev > .pause-dev-side {
+    display: flex;
+    flex-direction: column;
+    grid-column: 2;
+    grid-row: 1 / 4;
+    min-width: 0;
+    margin-top: 14px;
+    padding-left: 34px;
+    border-left: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  body:not(.mobile-arcade) #app .pause-dev-side > .dev-seal-grant {
+    order: -1;
+    margin-top: 12px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  body:not(.mobile-arcade) #app .pause-dev-side > .pause-dev-panel {
+    max-height: none;
+    margin-top: 0;
+    padding: 0;
+    overflow: visible;
+    border-top: 0;
+  }
+
+  body:not(.mobile-arcade) #app .pause-dev-side .pause-dev-panel h2:not(:first-child) {
+    margin-top: 10px;
+  }
+
+  body:not(.mobile-arcade) #app .pause-dev-side .dev-counters {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 28px;
+  }
+}
+
 /* pause: the test-only Unlock button, top-left corner (DEV is top-right) */
 #app .pause-card > .pause-unlock-button {
   position: absolute !important;
