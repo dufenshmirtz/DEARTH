@@ -35,12 +35,21 @@ function levelVolume(srcs, tier, trimDb = 0) {
 
 // Two soundtracks: the main menu plays Sarasate's Zigeunerweisen (Feret recording, CC BY-SA 4.0, looped by us);
 // a run and PvP play the game track. The earlier menu track, Zingaresca (1910), is still in assets/audio/.
-// Game track = PLACEHOLDER for the vibe (Tricky, "Hell Is Round the Corner" instrumental): not licensed, replace before release.
+// Game track = Stephen Yee's piece for DEARTH (Dec 30 2026), main theme and BOSS theme in one file (SCORE, 01-soundtrack-score.js).
 // Each one is levelled on its own, so both sit at the "music" loudness at the same Music slider.
 const SOUNDTRACK_VOLUME = 0.55; // default position of the Music slider
 const SOUNDTRACKS = {
   menu: { src: "assets/audio/music/zigeunerweisen-menu-loop.mp3" },
-  game: { src: "assets/audio/music/hell-is-round-the-corner-placeholder.mp3" }
+  game: { src: "assets/audio/music/dearth-theme.mp3" }
+};
+// The parts of the game track in bars (110 BPM, 4/4; the composer's points 01:09.818, 02:19.636, 03:29.454, 04:39.272 are
+// bars 32, 64, 96, 128). main: from the top, then its loop; boss: from its start, then its loop; out: BOSS theme back to the main loop.
+const SCORE = {
+  barSeconds: 240 / 110,
+  main: { start: 0, loopStart: 32, loopEnd: 64 },
+  boss: { start: 64, loopStart: 96, loopEnd: 128 },
+  out: { start: 128, end: 160 },
+  fileSrc: "assets/audio/music/dearth-theme.file.js" // the same piece for index.html opened from the disk
 };
 Object.values(SOUNDTRACKS).forEach((track) => {
   track.level = levelVolume(track.src, "music") / SOUNDTRACK_VOLUME;

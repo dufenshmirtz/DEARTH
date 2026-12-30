@@ -21,6 +21,7 @@ const SOURCE_FILES = [
   "00-audio-sfx-config.js",
   "00-config-data-state.js",
   "01-persistence-audio.js",
+  "01-soundtrack-score.js",
   "02-run-records.js",
   "02-rules-scaling.js",
   "03-descriptions-ui-stats.js",

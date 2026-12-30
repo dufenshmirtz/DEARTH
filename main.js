@@ -10691,7 +10691,7 @@ const AUDIO_LOUDNESS = {
   "assets/audio/intro/intro-pencil-4.mp3": { m: -24.9, i: -24.9 },
   "assets/audio/intro/intro-pencil-5.mp3": { m: -25.5, i: -25.5 },
   "assets/audio/intro/intro-thunder.mp3": { m: -4.5, i: -12.2 },
-  "assets/audio/music/hell-is-round-the-corner-placeholder.mp3": { m: -11.1, i: -15 },
+  "assets/audio/music/dearth-theme.mp3": { m: -11.2, i: -13.9 },
   "assets/audio/music/zigeunerweisen-menu-loop.mp3": { m: -9.3, i: -20.9 },
   "assets/audio/nextroundSound.mp3": { m: -5.1, i: -7.2 },
   "assets/audio/sfx/artifact-buy.mp3": { m: -17, i: -19.9 },
@@ -10778,12 +10778,21 @@ function levelVolume(srcs, tier, trimDb = 0) {
 
 // Two soundtracks: the main menu plays Sarasate's Zigeunerweisen (Feret recording, CC BY-SA 4.0, looped by us);
 // a run and PvP play the game track. The earlier menu track, Zingaresca (1910), is still in assets/audio/.
-// Game track = PLACEHOLDER for the vibe (Tricky, "Hell Is Round the Corner" instrumental): not licensed, replace before release.
+// Game track = Stephen Yee's piece for DEARTH (Dec 30 2026), main theme and BOSS theme in one file (SCORE, 01-soundtrack-score.js).
 // Each one is levelled on its own, so both sit at the "music" loudness at the same Music slider.
 const SOUNDTRACK_VOLUME = 0.55; // default position of the Music slider
 const SOUNDTRACKS = {
   menu: { src: "assets/audio/music/zigeunerweisen-menu-loop.mp3" },
-  game: { src: "assets/audio/music/hell-is-round-the-corner-placeholder.mp3" }
+  game: { src: "assets/audio/music/dearth-theme.mp3" }
+};
+// The parts of the game track in bars (110 BPM, 4/4; the composer's points 01:09.818, 02:19.636, 03:29.454, 04:39.272 are
+// bars 32, 64, 96, 128). main: from the top, then its loop; boss: from its start, then its loop; out: BOSS theme back to the main loop.
+const SCORE = {
+  barSeconds: 240 / 110,
+  main: { start: 0, loopStart: 32, loopEnd: 64 },
+  boss: { start: 64, loopStart: 96, loopEnd: 128 },
+  out: { start: 128, end: 160 },
+  fileSrc: "assets/audio/music/dearth-theme.file.js" // the same piece for index.html opened from the disk
 };
 Object.values(SOUNDTRACKS).forEach((track) => {
   track.level = levelVolume(track.src, "music") / SOUNDTRACK_VOLUME;
@@ -13271,7 +13280,7 @@ let soundtrackTrackKey = null;
 const soundtrackTracks = {};
 const soundtrackFadeTimers = new Map();
 let musicMuffled = false; // Pause is open: the music plays muffled (01-persistence-audio.js, syncMusicMuffle)
-let pageMusicBus = null; // desktop / Android / web: the Web Audio chain the music runs through once Pause has opened
+let pageMusicBus = null; // desktop / Android / web: the Web Audio chain the game music runs through, muffled by Pause
 let sealPurchaseSfx = null;
 let guessSfx = null;
 let readySfx = null;
@@ -13635,6 +13644,7 @@ function setupIosAudio() {
         playing.push(el);
       }
     });
+    soundtrackTracks.game?.hold?.();
     ctx = fresh;
     musicEls.forEach((el) => {
       el.__iosGain = null;
@@ -13646,6 +13656,7 @@ function setupIosAudio() {
       el.__iosMusic.wanted = true;
       startMusic(el);
     });
+    soundtrackTracks.game?.release?.();
   }
 
   // Telling that the app was away is unreliable on iPhone (page events don't always fire), so
@@ -13695,6 +13706,8 @@ function setupIosAudio() {
     get musicBus() {
       return musicBus && musicBus.ctx === ctx ? musicBus : null;
     },
+    // the context and the way in for the game track (01-soundtrack-score.js)
+    musicInput: () => ({ ctx, input: musicBusInput() }),
     suspend: () => {
       needsRebuild = true;
       ctx.suspend().catch(() => {});
@@ -14171,14 +14184,15 @@ function loadAudioElement(audio) {
 
 function ensureSoundtrackTrack(key) {
   if (soundtrackTracks[key]) return soundtrackTracks[key];
-  const audio = new Audio(SOUNDTRACKS[key].src);
-  audio.loop = true;
-  audio.preload = "auto";
+  const score = key === "game" && scoreSupported();
+  const audio = score ? createScoreTrack() : new Audio(SOUNDTRACKS[key].src);
+  if (!score) {
+    audio.loop = true;
+    audio.preload = "auto";
+  }
   audio.volume = musicVolume(key);
   soundtrackTracks[key] = audio;
   loadAudioElement(audio);
-  // once Pause has muffled the music, a track made later joins the same chain
-  routeSoundtracksIntoMuffle();
   return audio;
 }
 
@@ -14233,7 +14247,10 @@ function syncSoundtrackToMode() {
   syncMusicMuffle();
   if (!soundtrackAudio) return;
   const key = soundtrackKeyForMode();
-  if (key === soundtrackTrackKey) return;
+  if (key === soundtrackTrackKey) {
+    soundtrackAudio.sync?.(); // main theme or BOSS theme
+    return;
+  }
   const previous = soundtrackAudio;
   const wasPlaying = !previous.paused;
   clearTimeout(musicDuckTimer);
@@ -14264,12 +14281,8 @@ function playSoundtrack() {
 
 // ---------- Pause: the music sounds muffled, as if through water or from far away ----------
 // While Pause is open in a run or PvP the soundtrack's high end glides away and it drops a little
-// (PAUSE_MUFFLE_* in 00-audio-sfx-config.js); closing Pause glides it back. iPhone already plays the
-// music through Web Audio (iosAudio's music bus). Elsewhere the <audio> elements are routed into Web
-// Audio the first time Pause opens (a click, so the context is allowed to run) and stay routed; they
-// are only routed once the context runs, so a context that cannot start never silences the music.
-// Opened as a file (index.html from disk) the browser would make a routed track silent, so there the
-// music just plays on unfiltered.
+// (PAUSE_MUFFLE_* in 00-audio-sfx-config.js); closing Pause glides it back. The game track always plays through this
+// chain (01-soundtrack-score.js): on iPhone the one of iosAudio, elsewhere pageMusicBus. The menu's track has no Pause.
 function createMusicMuffleBus(ctx, startMuffled = musicMuffled) {
   const openHz = Math.min(PAUSE_MUFFLE_OPEN_HZ, ctx.sampleRate / 2 - 100);
   const filters = [ctx.createBiquadFilter(), ctx.createBiquadFilter()];
@@ -14286,43 +14299,16 @@ function createMusicMuffleBus(ctx, startMuffled = musicMuffled) {
   return { ctx, input: filters[0], filters, gain, openHz };
 }
 
-function musicMuffleSupported() {
-  if (iosAudio) return true;
-  if (typeof window === "undefined" || typeof location === "undefined" || location.protocol === "file:") return false;
-  return Boolean(window.AudioContext || window.webkitAudioContext);
-}
-
-function routeSoundtracksIntoMuffle() {
-  if (!pageMusicBus || pageMusicBus.ctx.state !== "running") return;
-  Object.values(soundtrackTracks).forEach((audio) => {
-    if (!audio || audio.__muffleSource) return;
-    try {
-      audio.__muffleSource = pageMusicBus.ctx.createMediaElementSource(audio);
-      audio.__muffleSource.connect(pageMusicBus.input);
-    } catch (error) {}
-  });
-}
-
 function ensurePageMusicBus() {
-  if (iosAudio || !musicMuffleSupported()) return null;
-  if (!pageMusicBus) {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    try {
-      // starts open, so the first Pause glides down like every other
-      pageMusicBus = createMusicMuffleBus(new AudioCtx(), false);
-    } catch (error) {
-      return null;
-    }
+  if (iosAudio || pageMusicBus) return pageMusicBus;
+  const AudioCtx = typeof window === "undefined" ? null : window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  try {
+    // starts open, so the first Pause glides down like every other
+    pageMusicBus = createMusicMuffleBus(new AudioCtx(), false);
+  } catch (error) {
+    return null;
   }
-  if (pageMusicBus.ctx.state === "running") routeSoundtracksIntoMuffle();
-  else
-    pageMusicBus.ctx
-      .resume()
-      .then(() => {
-        routeSoundtracksIntoMuffle();
-        rampMusicMuffle();
-      })
-      .catch(() => {});
   return pageMusicBus;
 }
 
@@ -14675,6 +14661,306 @@ function installSoundtrack() {
   document.addEventListener("keydown", unlockSoundtrack);
 }
 
+// ---------- the in-game music: one piece by Stephen Yee with a main theme and a BOSS theme ----------
+// SCORE (00-audio-sfx-config.js) says where its parts are, in bars. A run plays the main theme from the start and
+// loops it; while a BOSS is on the table the BOSS theme plays and loops; when the last one is down the written
+// transition leads back into the main loop. Every change waits for the next bar (2.2 s at most), so it stays in time.
+// It is one decoded buffer in Web Audio, because <audio> can neither loop nor jump without a gap. The object below
+// answers to the same names as an <audio> (play, pause, paused, volume, currentTime), so the fades, the ducking and
+// the pausing in 01-persistence-audio.js treat it like any other track. It plays through the music bus Pause muffles.
+
+// where a stretch of music really is, `seconds` after it started at `from` in this part: { part, at } in seconds
+function scorePosition(part, from, seconds) {
+  const bar = SCORE.barSeconds;
+  const main = SCORE.main, boss = SCORE.boss, out = SCORE.out;
+  let at = from + Math.max(0, seconds);
+  if (part === "out") {
+    if (at < out.end * bar) return { part, at };
+    at = main.loopStart * bar + (at - out.end * bar);
+    part = "main";
+  }
+  const loop = part === "boss" ? boss : main;
+  const start = loop.loopStart * bar, end = loop.loopEnd * bar;
+  if (at >= end) at = start + ((at - start) % (end - start));
+  return { part, at };
+}
+
+// the part to go to from `part` when a BOSS is (not) on the table; null = stay
+function scoreNextPart(part, bossOnTable) {
+  if (bossOnTable) return part === "boss" ? null : "boss";
+  return part === "boss" ? "out" : null;
+}
+
+// a BOSS on the table, as the screen shows it: one that fell keeps its theme until the READY animation is over
+function scoreBossOnTable() {
+  if (state.mode !== "arcade") return false;
+  return state.bots.some((bot) => bot.isBoss && !bot.eliminated && bot.hp > 0);
+}
+
+function createScoreTrack() {
+  const FADE = 0.012; // the seam of a change, just before the bar
+  const track = { isScore: true };
+  let buffer = null;
+  let loading = null;
+  let fallback = null; // a plain looping <audio>, if the piece cannot be decoded
+  let wanted = false;
+  let volume = 1;
+  let part = "main";
+  let from = 0; // where in the piece this stretch started...
+  let startedAt = 0; // ...and when, on the context's clock
+  let jump = null; // a change already scheduled: { at, part, from }
+  let ctx = null;
+  let output = null; // the track's own volume
+  let voices = []; // { source, gain } playing or scheduled
+
+  // the part and place at a time of the context's clock, a scheduled change included
+  const positionAt = (time) =>
+    jump && time >= jump.at ? scorePosition(jump.part, jump.from, time - jump.at) : scorePosition(part, from, time - startedAt);
+
+  function connect() {
+    const bus = scoreMusicBus();
+    if (!bus) return false;
+    if (bus.ctx !== ctx || !output) {
+      ctx = bus.ctx;
+      output = ctx.createGain();
+      output.gain.value = volume;
+      output.connect(bus.input);
+    }
+    return true;
+  }
+
+  function voice(offset, when, loop, stopAt) {
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    source.buffer = buffer;
+    if (loop) {
+      source.loop = true;
+      source.loopStart = loop.loopStart * SCORE.barSeconds;
+      source.loopEnd = loop.loopEnd * SCORE.barSeconds;
+    }
+    source.connect(gain);
+    gain.connect(output);
+    // in over the last FADE seconds before `when`, so the bar's first beat is whole
+    const lead = Math.min(FADE, offset, Math.max(0, when - ctx.currentTime));
+    if (lead > 0) {
+      gain.gain.setValueAtTime(0, when - lead);
+      gain.gain.linearRampToValueAtTime(1, when);
+    }
+    source.start(when - lead, offset - lead);
+    const entry = { source, gain, startsAt: when - lead };
+    source.onended = () => {
+      voices = voices.filter((other) => other !== entry);
+      try {
+        source.disconnect();
+        gain.disconnect();
+      } catch (error) {}
+    };
+    voices.push(entry);
+    if (stopAt) endVoice(entry, stopAt);
+    return entry;
+  }
+
+  function endVoice(entry, when) {
+    try {
+      if (entry.startsAt >= when - FADE) {
+        entry.source.stop();
+        return;
+      }
+      entry.gain.gain.setValueAtTime(1, Math.max(ctx.currentTime, when - FADE));
+      entry.gain.gain.linearRampToValueAtTime(0, when);
+      entry.source.stop(when);
+    } catch (error) {}
+  }
+
+  // schedule a part from `at` (seconds into the piece) at the time `when`
+  function schedule(which, at, when) {
+    if (which !== "out") {
+      voice(at, when, SCORE[which]);
+      return;
+    }
+    const back = when + SCORE.out.end * SCORE.barSeconds - at;
+    voice(at, when, null, back);
+    voice(SCORE.main.loopStart * SCORE.barSeconds, back, SCORE.main);
+  }
+
+  function settleJump() {
+    if (!jump || !ctx || ctx.currentTime < jump.at) return;
+    part = jump.part;
+    from = jump.from;
+    startedAt = jump.at;
+    jump = null;
+  }
+
+  function start() {
+    if (!wanted || !buffer || voices.length || !connect()) return;
+    // a run opened with a BOSS already on the table goes straight to its theme
+    if (part === "main" && from === 0 && scoreBossOnTable()) {
+      part = "boss";
+      from = SCORE.boss.start * SCORE.barSeconds;
+    }
+    startedAt = ctx.currentTime + 0.02;
+    jump = null;
+    schedule(part, from, startedAt);
+  }
+
+  function stop() {
+    if (!voices.length) return;
+    const now = positionAt(ctx.currentTime);
+    part = now.part;
+    from = now.at;
+    jump = null;
+    voices.forEach(({ source }) => {
+      try {
+        source.stop();
+      } catch (error) {}
+    });
+    voices = [];
+  }
+
+  track.load = () => {
+    if (loading) return loading;
+    loading = loadScoreData()
+      .then((data) => decodeScore(data))
+      .then((decoded) => {
+        buffer = decoded;
+        start();
+      })
+      .catch(() => {
+        fallback = new Audio(SOUNDTRACKS.game.src);
+        fallback.loop = true;
+        fallback.volume = volume;
+        if (wanted) fallback.play().catch(() => {});
+      });
+    return loading;
+  };
+
+  track.play = () => {
+    wanted = true;
+    track.load();
+    if (fallback) return fallback.play();
+    const bus = scoreMusicBus();
+    if (bus && bus.ctx.state === "suspended") bus.ctx.resume().catch(() => {});
+    start();
+    return Promise.resolve();
+  };
+
+  track.pause = () => {
+    wanted = false;
+    if (fallback) fallback.pause();
+    stop();
+  };
+
+  // called on every render: goes to the BOSS theme or back at the next bar
+  track.sync = () => {
+    if (!voices.length || !ctx) return;
+    settleJump();
+    const bossOnTable = scoreBossOnTable();
+    if (!bossOnTable && roundRevealAnimationActive()) return;
+    const heading = jump ? jump.part : positionAt(ctx.currentTime).part;
+    const next = scoreNextPart(heading, bossOnTable);
+    if (!next) return;
+    const bar = SCORE.barSeconds;
+    const soon = ctx.currentTime + 0.06;
+    // the parts all start on a bar, so the bars stay on one grid through every loop and change
+    const grid = startedAt - (from % bar);
+    const at = grid + Math.ceil((soon - grid) / bar) * bar;
+    const now = positionAt(ctx.currentTime);
+    if (jump) {
+      // a change that has not come yet is called off: the voices it scheduled never start
+      voices.filter((entry) => entry.startsAt > ctx.currentTime).forEach((entry) => entry.source.stop());
+      jump = null;
+      if (next !== "boss" && now.part !== "boss") {
+        // the BOSS came and went within the bar: the main theme just goes on
+        stop();
+        start();
+        return;
+      }
+      if (next === "boss" && now.part === "boss") {
+        stop();
+        start();
+        return;
+      }
+    }
+    voices.slice().forEach((entry) => endVoice(entry, at));
+    const target = SCORE[next].start * bar;
+    schedule(next, target, at);
+    jump = { at, part: next, from: target };
+  };
+
+  // iPhone makes a fresh audio context after the app was away (setupIosAudio): stop before, carry on after
+  track.hold = () => stop();
+  track.release = () => start();
+
+  Object.defineProperties(track, {
+    paused: { get: () => !wanted },
+    loop: { get: () => true },
+    volume: {
+      get: () => volume,
+      set: (value) => {
+        volume = Math.min(1, Math.max(0, Number(value) || 0));
+        if (fallback) fallback.volume = volume;
+        // glides between the steps of a fade, so they are not heard
+        if (output) output.gain.setTargetAtTime(volume, ctx.currentTime, 0.015);
+      }
+    },
+    currentTime: {
+      get: () => (voices.length ? positionAt(ctx.currentTime).at : from),
+      // only ever set to 0: a new run starts the piece again
+      set: () => {
+        const playing = voices.length > 0;
+        stop();
+        part = "main";
+        from = 0;
+        if (playing) start();
+      }
+    },
+    part: { get: () => (voices.length ? positionAt(ctx.currentTime).part : part) }
+  });
+  return track;
+}
+
+// the encoded piece. fetch() is not allowed when index.html is opened straight from the disk, so there it comes
+// as a script that holds it (desktop and phone builds leave that file out)
+function loadScoreData() {
+  if (location.protocol !== "file:") return fetch(SOUNDTRACKS.game.src).then((response) => {
+    if (!response.ok) throw new Error("soundtrack");
+    return response.arrayBuffer();
+  });
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = SCORE.fileSrc;
+    script.onload = () => {
+      const text = atob(window.DEARTH_THEME_BASE64 || "");
+      delete window.DEARTH_THEME_BASE64;
+      script.remove();
+      resolve(Uint8Array.from(text, (letter) => letter.charCodeAt(0)).buffer);
+    };
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
+// phones decode it at a lower rate, to take less memory (as the menu's music on iPhone)
+function decodeScore(data) {
+  const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const phone = typeof isNativeArcadeApp === "function" && isNativeArcadeApp();
+  const decoder = new OfflineCtx(2, 1, phone ? 32000 : 44100);
+  return new Promise((resolve, reject) => decoder.decodeAudioData(data, resolve, reject));
+}
+
+function scoreMusicBus() {
+  return iosAudio ? iosAudio.musicInput() : ensurePageMusicBus();
+}
+
+function scoreSupported() {
+  return (
+    typeof window !== "undefined" &&
+    typeof location !== "undefined" &&
+    typeof fetch === "function" &&
+    Boolean(window.AudioContext || window.webkitAudioContext) &&
+    Boolean(window.OfflineAudioContext || window.webkitOfflineAudioContext)
+  );
+}
 "use strict";
 
 /* ---------- Records ----------

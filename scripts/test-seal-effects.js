@@ -6629,3 +6629,36 @@ test("Seal of Decarabia: 3 damage per MEMORY to DAMNED; BOSSES take 1 per MEMORY
     assert.equal(itemDescription({ ...ITEMS.p52, stack: 2 }), "At end of round, DAMNED take 5 damage per MEMORY, BOSSES 2 per MEMORY if non-boss DAMNED have more than 8 MEMORY in total.");
   `);
 });
+
+test("In-game music: the parts loop where the composer said, a BOSS brings its theme, the transition leads back to the main loop", () => {
+  game()(`
+    const close = (a, b) => assert.ok(Math.abs(a - b) < 0.002, a + " vs " + b);
+    const bar = SCORE.barSeconds;
+    // the composer's points, in seconds
+    close(SCORE.main.loopStart * bar, 69.818);
+    close(SCORE.main.loopEnd * bar, 139.636);
+    close(SCORE.boss.start * bar, 139.636);
+    close(SCORE.boss.loopStart * bar, 209.454);
+    close(SCORE.boss.loopEnd * bar, 279.272);
+    close(SCORE.out.start * bar, 279.272);
+    const at = (part, from, seconds) => scorePosition(part, from, seconds);
+    close(at("main", 0, 100).at, 100);
+    close(at("main", 0, 139.636 + 5).at, 69.818 + 5);
+    close(at("boss", 64 * bar, 32 * bar + 1).at, 96 * bar + 1);
+    close(at("boss", 64 * bar, 64 * bar + 1).at, 96 * bar + 1);
+    assert.equal(at("out", 128 * bar, 10).part, "out");
+    assert.equal(at("out", 128 * bar, 32 * bar + 1).part, "main");
+    close(at("out", 128 * bar, 32 * bar + 1).at, 32 * bar + 1);
+    assert.equal(scoreNextPart("main", true), "boss");
+    assert.equal(scoreNextPart("out", true), "boss");
+    assert.equal(scoreNextPart("boss", true), null);
+    assert.equal(scoreNextPart("boss", false), "out");
+    assert.equal(scoreNextPart("main", false), null);
+    fixture([], [10, 20]);
+    assert.equal(scoreBossOnTable(), false);
+    state.bots[0].isBoss = true;
+    assert.equal(scoreBossOnTable(), true);
+    state.bots[0].eliminated = true;
+    assert.equal(scoreBossOnTable(), false);
+  `);
+});

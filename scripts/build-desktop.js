@@ -21,6 +21,8 @@ function copyDir(from, to) {
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
     const src = path.join(from, entry.name);
     const dest = path.join(to, entry.name);
+    // the soundtrack as a script is only for index.html opened straight from the disk
+    if (entry.name.endsWith(".file.js")) continue;
     if (entry.isDirectory()) {
       copyDir(src, dest);
     } else if (entry.isFile()) {
