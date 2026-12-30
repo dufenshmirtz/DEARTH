@@ -9,17 +9,23 @@
 //    shows it at once too. The timings follow Settings > Gameplay > Animation speed (gameMs, SPEED_SCALED_ANIMATIONS).
 // 2. The worst guess of the round (the one the 10% penalty falls on, the player's too) is shown in a dull dried-blood
 //    colour, unlike the faint colour of a number being typed.
-// 3. SIN won from a fallen DAMNED (the BOUNTY) flies from its card into your SIN; spending SIN has no animation.
+// 3. SIN you gain flies into your SIN as small SIN coins (the coin with the inverted cross, spinning as they fly) from
+//    where it came from: a fallen DAMNED's card, a SEAL slot, an ARTIFACT, the slot machine, the DEAL button, a sold
+//    slot (owner, Dec 13 2026: first only the BOUNTY, then every way; red balls for a while, the coins again Dec 23); spending SIN
+//    has no animation.
 // 4. A buy you cannot pay: the offering shakes "no" and your SIN flashes.
-// 5. A new run deals the DAMNED onto the table; a new DAMNED taking a fallen one's seat flips the dead card over.
+// 5. A new run deals the DAMNED onto the table. A DAMNED that falls: a red sulphur sigil is stamped on its stick figure
+//    where the X was and the card turns dark red; when a new DAMNED takes the seat the card burns away and the new
+//    DAMNED materializes there (Omagkas's skar_anim-menu; its Default, the only one kept, Dec 30 2026).
 // 6. BOSS cards pulse with a red glow (CSS only, styles.css "Table effects").
 
 // owner, Dec 13 2026: what Animation speed x2 gave is now x1 (x2 is twice as fast again); before that the timings were
-// 1200 / 960 / 950 / 1500, and once 600 / 480 / 1900 / 750
+// 1200 / 960 / 950 / 1500, and once 600 / 480 / 1900 / 750. Then 1.5x faster (skar_anim-menu): 600 / 480 / 480 until then,
+// and each number's boom (guess-boom in styles.css) 187 ms, was 280; the TARGET's boom and the hold after it are as they were
 const GUESS_REVEAL_TIMING = {
-  you: 600, // your number's boom, before the first DAMNED
-  each: 480, // between two DAMNED
-  beforeTarget: 480, // the TARGET comes on its own after the last DAMNED, at the same distance as between two DAMNED (owner)
+  you: 400, // your number's boom, before the first DAMNED
+  each: 320, // between two DAMNED
+  beforeTarget: 320, // the TARGET comes on its own after the last DAMNED, at the same distance as between two DAMNED (owner)
   hold: 750 // the TARGET's boom plays out before the round goes on (Skip, READY, ARTIFACTS)
 };
 
@@ -182,7 +188,7 @@ function worstGuessKeys() {
   return new Set(shown.filter((entry) => entry.distance === worst).map((entry) => entry.key));
 }
 
-// ---------- SIN from a fallen DAMNED flies into your SIN ----------
+// ---------- SIN you gain flies into your SIN as small SIN coins, from where it came from ----------
 function sinCoinLayer() {
   let layer = document.querySelector("#sinCoinLayer");
   if (!layer) {
@@ -193,25 +199,99 @@ function sinCoinLayer() {
   return layer;
 }
 
-// from each fallen card's BOUNTY to the SIN counter; the counter gives a small knock as each coin lands
-function flySinFromCards(botIds, amount, delay = 0) {
-  if (motionReduced() || !botIds.length || !(amount > 0)) return;
+// Every SIN you gain flies into your SIN as small SIN coins from where it came from (owner, Dec 13 2026: first the
+// BOUNTY of fallen DAMNED, then every other way too): a DAMNED's BOUNTY from its card's BOUNTY (once its KO is on
+// screen), a SEAL's SIN from its SEAL slot, an ARTIFACT's from its card, the slot machine's from the machine, Satan's
+// Pact from the DEAL button, a sale from the slot or card that was sold; anything else (the MASSACRE, a SEAL no longer
+// owned) from a card that just fell, or else from the middle of the table. watchMoments calls flySinFromSources when
+// the SIN on screen goes up, with the SIN sources on screen (state.playerCreditSources, or what the round's reveal
+// has shown of them); each source entry flies once (sinFlownEntries). Spending SIN has no animation.
+const sinFlownEntries = new WeakSet();
+let sinLastSlotRect = null; // the SEAL slot or ARTIFACT card last sold or used, for a source that is gone from the screen
+
+// a source entry seen without a flight (the first frame of a run, a loaded save): it never flies later
+function noteSinSourcesSeen(entries) {
+  (entries || []).forEach((entry) => { if (entry && typeof entry === "object") sinFlownEntries.add(entry); });
+}
+
+function sinRectCentre(element) {
+  const rect = element?.getBoundingClientRect?.();
+  return rect && rect.width ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : null;
+}
+
+// where one source entry's SIN comes from on screen; "wait" for a BOUNTY whose KO is not on screen yet
+function sinSourcePoint(entry, shownDownIds) {
+  const source = String(entry?.source || "");
+  const bounty = source.match(/^(.*?) (?:boss )?bounty$/);
+  if (bounty) {
+    const bot = state.bots.find((candidate) => candidate.name === bounty[1]);
+    if (bot) {
+      if (!shownDownIds.includes(String(bot.id))) return "wait";
+      const card = document.querySelector(`#app .bot-card[data-bot-id="${CSS.escape(String(bot.id))}"]`);
+      return sinRectCentre(card?.querySelector(".bot-reward") || card);
+    }
+  }
+  if (typeof SLOT_SOURCE !== "undefined" && source === SLOT_SOURCE) return sinRectCentre(document.querySelector("#app .slot-machine .slot-reels") || document.querySelector("#app .slot-machine"));
+  if (typeof SATAN_DEAL_SOURCE !== "undefined" && source === SATAN_DEAL_SOURCE) return sinRectCentre(document.querySelector("#dealButton"));
+  if (source.startsWith("Sold ")) return sinLastSlotRect && performance.now() - sinLastSlotRect.at < 4000 ? sinLastSlotRect.point : null;
+  const sealId = sealIdFromStatSource(source);
+  if (sealId) {
+    const slot = document.querySelector(`#app .passive-slot[data-seal-ids~="${CSS.escape(sealId)}"]`);
+    if (slot) return sinRectCentre(slot.querySelector(".equipped-seal-sigil") || slot);
+  }
+  const artifact = Array.from(document.querySelectorAll("#app .item-card.active[data-artifact-name]")).find((card) => card.dataset.artifactName === source);
+  if (artifact) return sinRectCentre(artifact);
+  if (sinLastSlotRect && performance.now() - sinLastSlotRect.at < 10000 && sinLastSlotRect.name === source) return sinLastSlotRect.point;
+  return null;
+}
+
+// remember the SEAL slot or ARTIFACT card a Sell or Use button belongs to: its SIN may come once it is gone
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  document.addEventListener("pointerdown", (event) => {
+    const button = event.target?.closest?.("#app [data-sell-passive], #app [data-sell-active], #app [data-use-active]");
+    const holder = button?.closest(".passive-slot, .item-card");
+    const point = sinRectCentre(holder?.querySelector(".equipped-seal-sigil") || holder);
+    if (point) sinLastSlotRect = { point, at: performance.now(), name: holder.dataset.artifactName || "" };
+  }, true);
+}
+
+// entries: the SIN sources on screen; gain: how much the SIN on screen went up; shownDownIds: the DAMNED shown fallen
+function flySinFromSources(entries, gain, newDowns, shownDownIds, delay = 0) {
+  if (motionReduced() || !(gain > 0)) return;
   const counter = document.querySelector("#app .credit-wrap .stat-value") || document.querySelector("#app .credit-wrap");
-  const to = counter?.getBoundingClientRect();
-  if (!to || !to.width) return;
-  const end = { x: to.left + to.width / 2, y: to.top + to.height / 2 };
-  const sources = botIds
-    .map((id) => {
-      const card = document.querySelector(`#app .bot-card[data-bot-id="${CSS.escape(String(id))}"]`);
-      const rect = (card?.querySelector(".bot-reward") || card)?.getBoundingClientRect();
-      return rect && rect.width ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : null;
-    })
-    .filter(Boolean);
-  if (!sources.length) return;
-  const coins = Math.max(1, Math.min(14, Math.round(amount)));
+  const end = sinRectCentre(counter);
+  if (!end) return;
+  const flights = [];
+  (entries || []).forEach((entry) => {
+    if (!entry || typeof entry !== "object" || sinFlownEntries.has(entry) || !(Number(entry.amount) > 0)) return;
+    const point = sinSourcePoint(entry, shownDownIds);
+    if (point === "wait") return;
+    sinFlownEntries.add(entry);
+    flights.push({ point, amount: Number(entry.amount) });
+  });
+  // a source with no place on screen: a card that just fell, or the middle of the table
+  const fallback = () => {
+    const card = newDowns.length ? document.querySelector(`#app .bot-card[data-bot-id="${CSS.escape(String(newDowns[0]))}"]`) : null;
+    return sinRectCentre(card?.querySelector(".bot-reward") || card) || sinRectCentre(document.querySelector("#app .bot-grid")) || { x: end.x, y: end.y + 160 };
+  };
+  if (!flights.length) flights.push({ point: null, amount: gain });
+  flights.forEach((flight) => { if (!flight.point) flight.point = fallback(); });
+  // one coin per SIN, 14 at most, shared out by the sources' amounts (each source at least one)
+  const total = flights.reduce((sum, flight) => sum + flight.amount, 0);
+  const coins = Math.max(1, Math.min(14, Math.round(gain)));
+  const starts = [];
+  flights.forEach((flight) => {
+    const count = Math.max(1, Math.round((coins * flight.amount) / total));
+    for (let index = 0; index < count; index += 1) starts.push(flight.point);
+  });
+  flySinCoins(starts, end, delay);
+}
+
+// the coins themselves, from each start to the SIN counter, turning as they go (as on the first day of this branch,
+// owner Dec 23 2026); the counter gives a small knock as each one lands
+function flySinCoins(starts, end, delay = 0) {
   const layer = sinCoinLayer();
-  for (let index = 0; index < coins; index += 1) {
-    const from = sources[index % sources.length];
+  starts.forEach((from, index) => {
     const coin = document.createElement("span");
     coin.className = "sin-coin-fly";
     layer.appendChild(coin);
@@ -223,7 +303,8 @@ function flySinFromCards(botIds, amount, delay = 0) {
       const t = step / 16, u = 1 - t;
       const x = u * u * start.x + 2 * u * t * bend.x + t * t * end.x;
       const y = u * u * start.y + 2 * u * t * bend.y + t * t * end.y;
-      frames.push({ transform: `translate(${x - 9}px, ${y - 9}px) rotate(${spin * t}deg) scale(${1.25 - 0.45 * t})`, opacity: t > 0.94 ? 0.5 : 1 });
+      // a coin of 18px (9 is its middle), turning, a little smaller as it lands
+      frames.push({ transform: `translate(${x - 9}px, ${y - 9}px) rotate(${(spin * t).toFixed(1)}deg) scale(${(1.25 - 0.45 * t).toFixed(3)})`, opacity: t > 0.94 ? 0.5 : 1 });
     }
     const flight = coin.animate(frames, {
       duration: gameMs(560 + Math.random() * 160),
@@ -237,7 +318,7 @@ function flySinFromCards(botIds, amount, delay = 0) {
       live?.animate?.([{ transform: "scale(1)" }, { transform: "scale(1.22)" }, { transform: "scale(1)" }], { duration: gameMs(200), easing: "ease-out" });
     };
     flight.finished.then(land, land);
-  }
+  });
 }
 
 // ---------- a buy you cannot pay ----------
@@ -263,9 +344,46 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
   }, true);
 }
 
-// ---------- dealing the table, flipping a seat ----------
+// ---------- dealing the table; a fallen DAMNED's card burns, its successor materializes ----------
+/* How a DAMNED dies (from Omagkas's skar_anim-menu; picked by Fotis, Dec 30 2026: only its Default, the branch's Card flip
+   and Fancy were left out, with their setting). At the KO a bright red sulphur sigil is stamped on its stick figure where
+   the X was, the figure gone the moment it hits, no red KO text (assets/ui/death/ko-sigil.webp; styles.css "How a DAMNED
+   dies"), and the whole card turns one dark red. When a new DAMNED takes the seat (Next Round) the card burns like the
+   panels after Satan's pact in the tutorial (introDrawBurn: a ragged glowing edge from a point low on the card, the card
+   blackening just ahead of it and gone behind it, with the pact's burn sound), and then the new card materializes: it
+   gathers out of a fine grain from its middle outwards, with a white light at the forming edge, bright and soft at first.
+   The burn and the forming run on copies of the cards outside the render cycle (data-morph-keep) masked by a small canvas
+   every frame, with a second canvas for the fire / light. Under reduced motion the new DAMNED just takes the seat. */
 let tableDealPending = false;
 let tableSeats = [];
+const CARD_BURN = { ms: 1500 }; // the burn of a fallen card when a new DAMNED takes its seat
+const CARD_FORM_MS = 950;
+
+// a fallen DAMNED's whole card (its hand-drawn edge, its texts, the sulphur sigil) turns one dark red until it
+// burns (owner, Dec 23 2026): an SVG filter in the page (#dead-card-red, styles.css) makes every light part of the card
+// that red and keeps the black black. One shade, deadCardRed; setDeadCardRed tries another.
+let deadCardRed = "#380609"; // the owner's pick, shade 6 of 6, the darkest (Dec 23 2026; was shade 5, #4a080c)
+function deadCardRedMatrix(hex) {
+  const n = parseInt(String(hex).replace("#", ""), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => (v / 255).toFixed(4));
+  return `${r} 0 0 0 0  0 ${g} 0 0 0  0 0 ${b} 0 0  0 0 0 1 0`;
+}
+
+function ensureDeadCardFilter() {
+  if (document.getElementById("dead-card-red") || !document.body) return;
+  // first every light part to full (r + g + b, clipped at 1: white lines, grey texts and the red sigil alike), then that red
+  document.body.insertAdjacentHTML("beforeend", `<svg class="dead-card-filter" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="dead-card-red" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 1 1 0 0  1 1 1 0 0  1 1 1 0 0  0 0 0 1 0" />
+      <feColorMatrix class="dead-card-red-tint" type="matrix" values="${deadCardRedMatrix(deadCardRed)}" />
+    </filter></svg>`);
+}
+
+function setDeadCardRed(hex) {
+  deadCardRed = hex;
+  ensureDeadCardFilter();
+  document.querySelector("#dead-card-red .dead-card-red-tint")?.setAttribute("values", deadCardRedMatrix(hex));
+}
 
 function requestTableDeal() {
   tableDealPending = true;
@@ -276,9 +394,10 @@ function tableSeatCards() {
   return Array.from(document.querySelectorAll("#app .bot-grid > .bot-card[data-bot-id]"));
 }
 
-// after every arcade render: deal a new run's table once, flip a fallen card over to its successor, and remember
-// each seat (a fallen card is kept as a copy, it is what turns over)
+// after every arcade render: deal a new run's table once, hand a fallen DAMNED's seat over to its successor, and
+// remember who sits where (with a copy of each fallen card, for its last moments once the seat is taken)
 function tableFxAfterRender() {
+  ensureDeadCardFilter();
   if (state.mode !== "arcade") {
     tableSeats = [];
     return;
@@ -298,42 +417,252 @@ function tableFxAfterRender() {
       });
     }
   } else if (motion && tableSeats.length === cards.length) {
-    let flips = 0;
+    let handovers = 0;
     cards.forEach((card, index) => {
       const seat = tableSeats[index];
-      if (!seat || seat.id === card.dataset.botId || !seat.copy) return;
-      playSeatFlip(card, seat.copy, flips * 130);
-      flips += 1;
+      if (!seat || seat.id === card.dataset.botId || !seat.fallen) return;
+      handOverSeat(card, seat.copy, handovers * 140);
+      handovers += 1;
     });
   }
-  tableSeats = cards.map((card) => ({
-    id: card.dataset.botId,
-    copy: card.classList.contains("eliminated") && !card.classList.contains("awaiting-ready") ? card.cloneNode(true) : null
-  }));
+  tableSeats = cards.map((card) => {
+    const fallen = card.classList.contains("eliminated");
+    return { id: card.dataset.botId, fallen, copy: fallen ? card.cloneNode(true) : null };
+  });
 }
 
-// the fallen card turns away on its vertical axis and the new DAMNED's card comes round from behind it
-function playSeatFlip(card, copy, delay = 0) {
-  const rect = card.getBoundingClientRect();
-  if (!rect.width || !card.parentElement) return;
-  const half = gameMs(240);
-  copy.setAttribute("data-morph-keep", "");
+// a new DAMNED takes a fallen one's seat: the fallen card comes back over the seat and burns away, and only then does
+// the new card materialize
+function handOverSeat(card, oldCard, delay = 0) {
+  if (!oldCard || !card.parentElement) {
+    materializeCard(card, delay);
+    return;
+  }
+  const copy = placeSeatCopy(oldCard, card);
+  const burnMs = gameMs(CARD_BURN.ms);
+  const wait = gameMs(delay);
+  // the new card waits unseen until it materializes
+  const hide = card.animate?.([{ opacity: 0 }, { opacity: 0 }], { duration: wait + burnMs + 600, fill: "both" });
+  const reveal = () => {
+    hide?.cancel();
+    materializeCard(card, 0);
+  };
+  setTimeout(() => {
+    const fx = copy.isConnected ? makeCardFx(copy, "burn") : null;
+    copy.remove();
+    if (!fx) {
+      reveal();
+      return;
+    }
+    momentSfx("cardBurn");
+    runCardFx(fx, 0, burnMs, reveal);
+  }, wait);
+}
+
+// a copy of a card put over a seat outside the render cycle: not a seat of its own (no
+// data-bot-id, no tooltips, no hit shake), kept by the morph, at the seat's place even while the table moves
+function placeSeatCopy(copy, card, rect = cardLayoutRect(card)) {
   copy.removeAttribute("data-bot-id");
-  copy.classList.add("seat-flip-old");
+  Array.from(copy.attributes).forEach((attr) => { if (attr.name.startsWith("data-tooltip")) copy.removeAttribute(attr.name); });
+  copy.setAttribute("data-morph-keep", "");
+  copy.setAttribute("aria-hidden", "true");
+  copy.classList.remove("hit-shake", "hit-big", "hit-mid", "hit-small", "pickable");
+  copy.querySelectorAll(".hit-flash").forEach((node) => node.remove());
+  copy.classList.add("card-fx-copy");
   Object.assign(copy.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
   card.parentElement.appendChild(copy);
-  const out = copy.animate(
-    [{ transform: "perspective(900px) rotateY(0deg)" }, { transform: "perspective(900px) rotateY(90deg)" }],
-    { duration: half, delay: gameMs(delay), easing: "cubic-bezier(0.55, 0, 0.9, 0.5)", fill: "both" }
-  );
-  const done = () => copy.remove();
-  out.finished.then(done, done);
-  card.animate(
-    [
-      { transform: "perspective(900px) rotateY(-90deg)", opacity: 0 },
-      { transform: "perspective(900px) rotateY(-90deg)", opacity: 1, offset: 0.01 },
-      { transform: "perspective(900px) rotateY(0deg)", opacity: 1 }
-    ],
-    { duration: gameMs(300), delay: gameMs(delay) + half, easing: "cubic-bezier(0.1, 0.5, 0.45, 1)", fill: "backwards" }
-  );
+  const placed = copy.getBoundingClientRect();
+  if (Math.abs(placed.left - rect.left) > 0.5 || Math.abs(placed.top - rect.top) > 0.5) {
+    Object.assign(copy.style, { left: `${2 * rect.left - placed.left}px`, top: `${2 * rect.top - placed.top}px` });
+  }
+  return copy;
+}
+
+function materializeCard(card, delay = 0) {
+  const fx = makeCardFx(card, "form");
+  if (!fx) return;
+  const wait = gameMs(delay), duration = gameMs(CARD_FORM_MS);
+  // the real card waits unseen under the copy; it takes over when the copy is done
+  const hide = card.animate?.([{ opacity: 0 }, { opacity: 0 }], { duration: wait + duration + 500, fill: "both" });
+  drawCardFx(fx, 0, performance.now());
+  runCardFx(fx, wait, duration, () => hide?.cancel());
+}
+
+// value noise (as introNoise), with the cell sizes and weights given
+function cardFxNoise(width, height, octaves) {
+  let seed = 1 + Math.floor(Math.random() * 2147483000);
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const field = new Float32Array(width * height);
+  octaves.forEach(([cell, weight]) => {
+    const gw = Math.ceil(width / cell) + 2;
+    const grid = Array.from({ length: gw * (Math.ceil(height / cell) + 2) }, rand);
+    for (let y = 0; y < height; y += 1) {
+      const gy = y / cell, y0 = Math.floor(gy), fy = gy - y0, sy = fy * fy * (3 - 2 * fy);
+      for (let x = 0; x < width; x += 1) {
+        const gx = x / cell, x0 = Math.floor(gx), fx = gx - x0, sx = fx * fx * (3 - 2 * fx);
+        const a = grid[y0 * gw + x0], b = grid[y0 * gw + x0 + 1], c = grid[(y0 + 1) * gw + x0], d = grid[(y0 + 1) * gw + x0 + 1];
+        field[y * width + x] += weight * (a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy);
+      }
+    }
+  });
+  return field;
+}
+
+// where the card sits, without its own running transforms (the KO's shake and pop would offset the copy)
+function cardLayoutRect(card) {
+  const holder = card.offsetParent;
+  if (!holder || !card.offsetWidth) return card.getBoundingClientRect();
+  const base = holder.getBoundingClientRect();
+  return {
+    left: base.left + holder.clientLeft + card.offsetLeft - holder.scrollLeft,
+    top: base.top + holder.clientTop + card.offsetTop - holder.scrollTop,
+    width: card.offsetWidth,
+    height: card.offsetHeight
+  };
+}
+
+// the copy of the card, the mask that eats or builds it, and the canvas over it for the fire or the light
+function makeCardFx(card, kind) {
+  const rect = cardLayoutRect(card);
+  const parent = card.parentElement;
+  if (!rect.width || !rect.height || !parent) return null;
+  const copy = card.cloneNode(true);
+  copy.removeAttribute("data-bot-id");
+  Array.from(copy.attributes).forEach((attr) => { if (attr.name.startsWith("data-tooltip")) copy.removeAttribute(attr.name); });
+  copy.setAttribute("data-morph-keep", "");
+  copy.setAttribute("aria-hidden", "true");
+  copy.classList.remove("hit-shake", "hit-big", "hit-mid", "hit-small", "pickable");
+  copy.querySelectorAll(".hit-flash").forEach((node) => node.remove());
+  copy.classList.add("card-fx-copy");
+  const glow = document.createElement("canvas");
+  glow.className = "card-fx-glow";
+  glow.setAttribute("data-morph-keep", "");
+  [copy, glow].forEach((node) => {
+    Object.assign(node.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
+    parent.appendChild(node);
+  });
+  // a fixed box inside a transformed or contained parent is placed from that parent: put it back over the card
+  const placed = cardLayoutRect(copy);
+  const dx = rect.left - placed.left, dy = rect.top - placed.top;
+  if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+    [copy, glow].forEach((node) => Object.assign(node.style, { left: `${rect.left + dx}px`, top: `${rect.top + dy}px` }));
+  }
+  const width = Math.max(4, Math.round(rect.width / 2));
+  const height = Math.max(4, Math.round(rect.height / 2));
+  const mask = document.createElement("canvas");
+  mask.width = glow.width = width;
+  mask.height = glow.height = height;
+  const maskCtx = mask.getContext("2d");
+  const glowCtx = glow.getContext("2d");
+  if (!maskCtx || !glowCtx) {
+    copy.remove();
+    glow.remove();
+    return null;
+  }
+  const field = new Float32Array(width * height);
+  if (kind === "burn") {
+    // as the pact's burn: from a point low on the card, ragged
+    const noise = cardFxNoise(width, height, [[3, 0.18], [8, 0.32], [20, 0.32], [46, 0.18]]);
+    const ox = width * (0.3 + Math.random() * 0.4), oy = height * (0.62 + Math.random() * 0.3);
+    const far = Math.max(Math.hypot(ox, oy), Math.hypot(width - ox, oy), Math.hypot(ox, height - oy), Math.hypot(width - ox, height - oy));
+    for (let i = 0; i < field.length; i += 1) field[i] = 0.6 * (Math.hypot((i % width) - ox, Math.floor(i / width) - oy) / far) + 0.4 * noise[i];
+  } else {
+    // a fine grain, gathering from the middle outwards
+    const noise = cardFxNoise(width, height, [[2, 0.45], [5, 0.35], [14, 0.2]]);
+    const cx = width / 2, cy = height / 2, far = Math.hypot(cx, cy);
+    for (let i = 0; i < field.length; i += 1) field[i] = 0.3 * (Math.hypot((i % width) - cx, Math.floor(i / width) - cy) / far) + 0.7 * noise[i];
+  }
+  return { kind, copy, glow, mask, maskCtx, glowCtx, maskImage: maskCtx.createImageData(width, height), glowImage: glowCtx.createImageData(width, height), field };
+}
+
+function drawCardFx(fx, progress, now) {
+  const { field } = fx;
+  const m = fx.maskImage.data;
+  const g = fx.glowImage.data;
+  if (fx.kind === "burn") {
+    // u: <0 burnt away, 0..0.22 the hottest rim (the table shows through it), ..1 the glowing edge, then the card
+    // blackening just ahead of it (CHAR wide), then the card as it was
+    const band = 0.03, CHAR = 1.6;
+    const front = -band + Math.pow(progress, 1.2) * (1.06 + band * 2);
+    const flicker = 0.85 + 0.15 * Math.sin(now / 37);
+    for (let i = 0; i < field.length; i += 1) {
+      const u = (field[i] - front) / band;
+      const p = i * 4;
+      let keep = 255, r = 0, gr = 0, b = 0, a = 0;
+      if (u < 0) keep = 0;
+      else if (u < 0.22) {
+        const k = u / 0.22;
+        keep = 255 * k;
+        r = 255; gr = 236 - 70 * k; b = 170 - 120 * k; a = 0.55 + 0.45 * k;
+      } else if (u < 1) {
+        const k = (u - 0.22) / 0.78;
+        r = 255 - 130 * k; gr = 166 - 150 * k; b = 50 - 45 * k; a = 1;
+      } else if (u < 1 + CHAR) {
+        const k = (u - 1) / CHAR;
+        r = 125 * (1 - k) + 10 * k; gr = 16 * (1 - k) + 5 * k; b = 5 * (1 - k) + 3 * k; a = 0.95 * Math.pow(1 - k, 1.4);
+      }
+      m[p + 3] = keep;
+      g[p] = r * flicker;
+      g[p + 1] = gr * flicker;
+      g[p + 2] = b;
+      g[p + 3] = 255 * a;
+    }
+  } else {
+    // u: <0 formed, 0..1 forming (half there, lit white; owner, Dec 13 2026: white, not red), >1 not there yet
+    const band = 0.09;
+    const eased = 1 - Math.pow(1 - progress, 1.5);
+    const front = -band + eased * (1 + band * 2.2);
+    for (let i = 0; i < field.length; i += 1) {
+      const u = (field[i] - front) / band;
+      const p = i * 4;
+      let keep = 0, a = 0, k = 0;
+      if (u < 0) keep = 255;
+      else if (u < 1) {
+        k = 1 - u;
+        keep = 255 * k * 0.8;
+        a = 0.85 * Math.sin(Math.PI * k);
+      }
+      m[p + 3] = keep;
+      g[p] = 255;
+      g[p + 1] = 255;
+      g[p + 2] = 255;
+      g[p + 3] = 255 * a;
+    }
+    // bright and soft at first, settling as it forms
+    fx.copy.style.filter = progress < 1 ? `brightness(${(1 + 0.9 * (1 - eased)).toFixed(3)}) blur(${(2.2 * (1 - eased)).toFixed(2)}px)` : "";
+  }
+  fx.maskCtx.putImageData(fx.maskImage, 0, 0);
+  fx.glowCtx.putImageData(fx.glowImage, 0, 0);
+  const url = `url(${fx.mask.toDataURL()})`;
+  fx.copy.style.webkitMaskImage = url;
+  fx.copy.style.maskImage = url;
+}
+
+// waits, then plays the effect over its duration; ends (copy gone) when done or when a render has removed the copy
+function runCardFx(fx, wait, duration, onEnd) {
+  const begin = performance.now() + wait;
+  const end = () => {
+    fx.copy.remove();
+    fx.glow.remove();
+    if (typeof onEnd === "function") onEnd();
+  };
+  const frame = (now) => {
+    if (!fx.copy.isConnected) {
+      end();
+      return;
+    }
+    if (now >= begin) {
+      const progress = Math.min(1, (now - begin) / Math.max(1, duration));
+      drawCardFx(fx, progress, now);
+      if (progress >= 1) {
+        end();
+        return;
+      }
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
 }

@@ -2190,10 +2190,13 @@ function readMomentSnapshot() {
     anyCritical: Boolean(round?.criticalHitKeys?.size),
     bosses: state.bots.filter((bot) => bot.isBoss && !bot.eliminated && bot.hp > 0).map((bot) => ({ id: bot.id, name: bot.name, twinOrder: bot.uniqueKey === "pavlos" ? 1 : 0 })),
     finals: Boolean(state.finalBossPhase),
-    downIds: Array.from(document.querySelectorAll(".bot-card.eliminated:not(.awaiting-ready)")).map((card) => card.dataset.botId),
-    downBossIds: Array.from(document.querySelectorAll(".bot-card.boss.eliminated:not(.awaiting-ready)")).map((card) => card.dataset.botId),
+    // [data-bot-id]: the copies a burning or materializing card leaves for a moment (09-table-fx.js) do not count
+    downIds: Array.from(document.querySelectorAll(".bot-card[data-bot-id].eliminated:not(.awaiting-ready)")).map((card) => card.dataset.botId),
+    downBossIds: Array.from(document.querySelectorAll(".bot-card[data-bot-id].boss.eliminated:not(.awaiting-ready)")).map((card) => card.dataset.botId),
     hp: Number(shown.hp) || 0,
     credits: Number(shown.credits) || 0,
+    // where the SIN on screen came from (each entry flies into your SIN once, 09-table-fx.js)
+    creditSources: shown.creditSources || [],
     pentakill: Boolean(round?.pentakillPopup) && !revealing,
     gameOver: Boolean(state.gameOver) && !revealing,
     sealed: shopDisabledBySatan(),
@@ -2208,7 +2211,10 @@ function watchMoments() {
   const hitTier = renderHitTier;
   renderHitTier = 0;
   // first frame of a run (new game, loaded save): just remember what is on screen
-  if (!before || now.round < before.round || now.eliminations < before.eliminations) return;
+  if (!before || now.round < before.round || now.eliminations < before.eliminations) {
+    noteSinSourcesSeen(now.creditSources);
+    return;
+  }
 
   // sounds in the same frame are spaced out: TARGET first, then the hits, the KO, the SIN
   let beat = 0;
@@ -2276,8 +2282,8 @@ function watchMoments() {
   // the shown SOUL reaches 0: the SOUL box turns red (soul-gone) and the bell rings, right then
   if (state.mode === "arcade" && before.hp > 0 && now.hp <= 0) ringDeathBell();
   if (now.credits > before.credits) momentSfx("sinGain", tier || newDowns.length ? beat + 380 : beat);
-  // the BOUNTY of the DAMNED that fell flies into your SIN (09-table-fx.js); other SIN has no flight
-  if (now.credits > before.credits && newDowns.length) flySinFromCards(newDowns, now.credits - before.credits, beat + 120);
+  // the SIN gained flies into your SIN from where it came from (09-table-fx.js): a fallen card, a SEAL, the slot machine...
+  if (now.credits > before.credits) flySinFromSources(now.creditSources, now.credits - before.credits, newDowns, now.downIds, beat + 120);
 
   if (!before.pentakill && now.pentakill) {
     startMoment("pentakill", "Massacre");
@@ -2945,8 +2951,10 @@ function renderBot(bot, pendingPick) {
     bot.sitriHost && !isDown
       ? `<span class="poison-stack-label sitri-host-label ${damageBadge && !poisonStackBadge ? "has-damage-badge" : ""}" data-tooltip="${escapeAttr(`${ITEMS.p120.name}'s host: double SOUL, gains MEMORY every round.`)}">${t("Host x2")}</span>`
       : "";
+  // the red death text at the top ("<name> -<damage> KO", SATAN, DRAINED...) is shown only for a contract death, not with
+  // the sulphur sigil
   const deathBadgeClass = bot.deathCause === "contract" ? "contract-badge" : "";
-  const deathBadge = isDown && !deathAwaitsReady && bot.deathNotice ? `<div class="death-badge ${deathBadgeClass}">${bot.deathNotice}</div>` : "";
+  const deathBadge = isDown && !deathAwaitsReady && bot.deathNotice && bot.deathCause === "contract" ? `<div class="death-badge ${deathBadgeClass}">${bot.deathNotice}</div>` : "";
   const markBadge = bot.markedByPlayer && !isDown ? `<div class="mark-badge">${t("MARKED")}</div>` : "";
   const rewardLabel = botSinDisplay(bot);
   const flagHtml = bot.isBoss ? bossGlyphHtml(bot) : `${hasVisiblePassive ? giftGlyphHtml(bot) : ""}${displayedBotTypes(bot).map((type) => personalityGlyphHtml(type)).join("")}`;
@@ -2964,20 +2972,23 @@ function renderBot(bot, pendingPick) {
   const hit = bot.immortal
     ? hitShakeAttrs(`bot-${bot.id}`, displayDamageTaken, Math.max(100, displayMaxHp || 100), true)
     : hitShakeAttrs(`bot-${bot.id}`, displayHp, safeDisplayMaxHp);
+  // a fallen DAMNED: where the X was, a bright red sulphur sigil stamped on its stick figure, which is gone the moment the
+  // stamp hits (09-table-fx.js)
+  const koSigil = isDown && bot.deathCause !== "contract";
   const faceInner = isDown
     ? bot.deathCause === "contract"
       ? `<span class="contract-mark">${t("PC")}</span>`
-      : `<span class="ko-x">X</span>`
+      : `<img class="bot-image ko-figure" src="${escapeAttr(botImagePath(bot))}" alt="" loading="lazy" /><img class="ko-sigil" src="assets/ui/death/ko-sigil.webp" alt="" />`
     : `<img class="bot-image" src="${escapeAttr(botImagePath(bot))}" alt="" loading="lazy" />`;
 
   return `
-    <article class="bot-card ${pickClass} ${freshClass} ${bossClass} ${diffMarkedClass} ${downClass} ${deathCauseClass} ${hit.className}" data-bot-id="${bot.id}" style="--bot-color: ${bot.color}${hit.style}"${tooltipAttr}>
+    <article class="bot-card ${pickClass} ${freshClass} ${bossClass} ${diffMarkedClass} ${downClass} ${deathCauseClass} ${koSigil ? "has-ko-sigil" : ""} ${hit.className}" data-bot-id="${bot.id}" style="--bot-color: ${bot.color}${hit.style}"${tooltipAttr}>
       ${hit.flash}
       ${deathBadge}
       ${markBadge}
       ${isDown ? "" : pyrosMarksHtml(bot)}
       ${bot.isBoss && !isDown ? bossStolenTagHtml(bot) : ""}
-      <div class="bot-face ${faceClass}">${faceInner}</div>
+      <div class="bot-face ${faceClass} ${koSigil ? "has-sigil" : ""}">${faceInner}</div>
       <div class="bot-title">
         ${flagHtml}
         <div class="bot-name" title="${escapeAttr(normalizeGameText(`${bot.name} (${t(bot.country)})`))}">${bot.name}</div>
@@ -3326,7 +3337,7 @@ function renderActiveItem(item, index) {
   const memoryLine =
     item.id === "a18" ? `<div class="artifact-memory-line">Last: ${escapeHtml(lastUsedArtifactName())}</div>` : "";
   return `
-    <article class="item-card active ${itemImage ? "has-item-icon has-artifact-icon" : ""} ${pendingHere ? "artifact-pending" : artifactStateClass(index, actionLocked)}" data-tooltip="${escapeAttr(description)}">
+    <article class="item-card active ${itemImage ? "has-item-icon has-artifact-icon" : ""} ${pendingHere ? "artifact-pending" : artifactStateClass(index, actionLocked)}" data-artifact-name="${escapeAttr(item.name)}" data-tooltip="${escapeAttr(description)}">
       ${itemImage}
       <div class="item-top">
         <div>
@@ -3398,7 +3409,7 @@ function renderPassives() {
     const trinityClass = trinityHost ? `trinity-seal-slot trinity-count-${pieces.length}` : "";
     const summon = trinityHost ? trinitySummonAttrs(pieceIds) : sealSummonAttrs(item.id);
     slots.push(`
-      <article class="passive-slot ${wideClass} ${trinityClass} ${triggeredClass} ${revealClass} ${suppressedClass} ${summon.className}"${summon.style} data-tooltip-html="${escapeAttr(tooltip)}">
+      <article class="passive-slot ${wideClass} ${trinityClass} ${triggeredClass} ${revealClass} ${suppressedClass} ${summon.className}"${summon.style} data-seal-ids="${pieceIds.join(" ")}" data-tooltip-html="${escapeAttr(tooltip)}">
         ${sealImage}
         ${counterBadge}
         <button class="small-button sell-button seal-sell-button" data-sell-passive="${index}" aria-label="Sell ${escapeAttr(displayName)}" ${sellDisabled}>${t("Sell")}</button>

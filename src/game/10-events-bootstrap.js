@@ -525,12 +525,14 @@ function cursorKindOf(element) {
 // The cross (owner's design, Dec 2026): a white gothic cross. The click point is where its bars cross. Over anything clickable it turns upside down and red
 // in CROSS_CURSOR_TURN_MS and comes back twice as fast. Once it is fully upside down, it comes back by turning
 // on clockwise, all the way round; a turn left unfinished (a short pass over a button, or going back onto one
-// on the way round) turns back the way it came. Grey with a stop mark on locked buttons, an eye where hovering shows info, plain on text
+// on the way round) turns back the way it came. A click (left button held) turns it fully over at once, anywhere. Grey with a stop mark on locked buttons, an eye where hovering shows info, plain on text
 // fields. Under reduced motion it only changes colour. Mouse only: touch and pens keep the system cursors.
 // The quill and the ink arrow are pictures (assets/ui/cursor/, clicking with their tip): over anything clickable
 // their red picture fades in over PICTURE_CURSOR_FADE_MS and out twice as fast; the eye, the locked one and
 // the writing nib on text simply take their place.
 const CROSS_CURSOR_TURN_MS = 540; // 3x the first 180 ms on the owner's ask; back in half that
+// while the mouse button is held the cross is fully upside down and red (owner, Dec 13 2026), getting there this fast
+const CROSS_CURSOR_PRESS_MS = 110;
 const CROSS_CURSOR_SCALE = 0.2935; // the drawing is 102.2 units tall: 30 px on screen
 const CROSS_CURSOR_COLORS = { white: [255, 255, 255], red: [220, 42, 47], grey: [141, 135, 124] };
 const PICTURE_CURSOR_FADE_MS = 260; // a bit gradual on the owner's ask, instead of an instant swap
@@ -636,6 +638,7 @@ function installGameCursor() {
   let under = null;
   let turn = 0; // 0 upright / white .. 1 upside down / red
   let fullTurn = false; // the cross reached upside down: the way back goes on clockwise (180 to 360 degrees)
+  let pressed = false; // the mouse button is down: the cross turns fully over (the pictures do not)
   let frame = 0;
   let lastTime = 0;
   const style = () => root.dataset.cursor || "cross";
@@ -665,8 +668,9 @@ function installGameCursor() {
   const step = (now) => {
     frame = 0;
     const elapsed = lastTime ? Math.min(64, now - lastTime) : 16;
-    const inMs = style() === "cross" ? CROSS_CURSOR_TURN_MS : PICTURE_CURSOR_FADE_MS;
-    const goal = kind === "pointer" ? 1 : 0;
+    const pressing = pressed && style() === "cross";
+    const inMs = style() === "cross" ? (pressing ? CROSS_CURSOR_PRESS_MS : CROSS_CURSOR_TURN_MS) : PICTURE_CURSOR_FADE_MS;
+    const goal = kind === "pointer" || pressing ? 1 : 0;
     if (turn < goal) turn = Math.min(goal, turn + elapsed / inMs);
     else if (turn > goal) turn = Math.max(goal, turn - (2 * elapsed) / inMs);
     if (turn === 1) fullTurn = true;
@@ -712,6 +716,24 @@ function installGameCursor() {
     },
     { capture: true, passive: true }
   );
+  // a click turns the cross fully over while the button is held; letting go, it comes back as from a button
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      pressed = true;
+      wake();
+    },
+    { capture: true, passive: true }
+  );
+  const release = () => {
+    if (!pressed) return;
+    pressed = false;
+    wake();
+  };
+  document.addEventListener("pointerup", release, { capture: true, passive: true });
+  document.addEventListener("pointercancel", release, { capture: true, passive: true });
+  window.addEventListener("blur", release);
   // leaving the window
   document.addEventListener("mouseout", (event) => {
     if (!event.relatedTarget) hide();

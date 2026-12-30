@@ -17596,8 +17596,9 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
   display: inline-block;
 }
 
+/* 187 ms: 1.5x faster than the 280 ms it was (owner, Dec 13 2026, with GUESS_REVEAL_TIMING) */
 #app .guess-boom {
-  animation: guess-boom 280ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation: guess-boom 187ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
 
 @keyframes guess-boom {
@@ -17649,7 +17650,9 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
   -webkit-text-fill-color: #7a4446;
 }
 
-/* the BOUNTY of a fallen DAMNED flying into your SIN */
+/* SIN you gain flying into your SIN: small SIN coins, the coin with the inverted cross in the SIN colour (owner, Dec 23
+   2026: back to the coins of the branch's first day, after red balls; the picture is inline, so it shows when the game
+   is opened from a file too) */
 #sinCoinLayer {
   position: fixed;
   inset: 0;
@@ -17669,11 +17672,130 @@ body.reduce-flashes.last-breath-fall .last-breath-black {
   will-change: transform, opacity;
 }
 
-/* a fallen card turning over to its successor (the copy that turns away) */
-#app .bot-card.seat-flip-old {
+/* ---------- How a DAMNED dies (09-table-fx.js; from skar_anim-menu, its Default) ----------
+   Where the X was, the sulphur sigil (assets/ui/death/ko-sigil.webp, already in its red #ff2e36: a picture, not a CSS
+   mask, since a game opened from a file on the computer gets no url() mask pictures) is stamped on the DAMNED's stick
+   figure: straight down out of the air, lands hard and settles, and the figure under it is gone the moment it hits. In
+   place of the dimming of a fallen card (opacity 0.72), the whole card, its hand-drawn edge, its texts and the sigil, is
+   one dark red until it burns (the SVG filter #dead-card-red from 09-table-fx.js, deadCardRed). */
+#app .bot-card.eliminated.has-ko-sigil {
+  opacity: 1;
+  filter: url("#dead-card-red");
+}
+
+.dead-card-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#app .bot-card.eliminated .bot-face.has-sigil,
+body.mobile-arcade #app .bot-card.eliminated .bot-face.has-sigil {
+  filter: none;
+  opacity: 1;
+}
+
+#app .bot-face.has-sigil .ko-figure {
+  opacity: 0;
+  animation: ko-figure-stamped 640ms linear both;
+}
+
+/* over the whole figure (no KO text at the top any more): a quarter bigger than the face's 80% and then 8% smaller
+   (owner, Dec 23 2026), 92% of the face wide, centred */
+#app .bot-card.eliminated .bot-face.has-sigil {
+  overflow: visible;
+}
+
+#app .bot-face .ko-sigil {
+  position: absolute;
+  left: 4%;
+  top: -0.6%;
+  width: 92%;
+  height: 101.2%;
+  object-fit: contain;
+  opacity: 0.96;
+  animation: ko-stamp 640ms both;
+  pointer-events: none;
+}
+
+/* down fast out of the air (bigger: nearer the eye), the hit at 45%, a small rebound, still */
+@keyframes ko-stamp {
+  0% {
+    opacity: 0;
+    transform: translateY(-10%) scale(1.9);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.6);
+  }
+  12% {
+    opacity: 0.55;
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0) scale(0.92);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  62% {
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0.96;
+    transform: none;
+  }
+}
+
+/* the figure is still there, greying, until the stamp comes down on it (45%), then it is gone */
+@keyframes ko-figure-stamped {
+  0% {
+    opacity: 0.75;
+    filter: grayscale(0.3) brightness(0.9);
+    transform: scale(1);
+  }
+  43% {
+    opacity: 0.6;
+    filter: grayscale(0.8) brightness(0.8);
+    transform: scale(1);
+  }
+  47% {
+    opacity: 0;
+    filter: grayscale(1) brightness(0.6);
+    transform: scale(0.94) translateY(2%);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* the copy that burns at Next Round is a fresh clone: the stamp stays as it ended, it does not come down again */
+#app .bot-card.card-fx-copy .ko-sigil,
+#app .bot-card.card-fx-copy .ko-figure {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app .bot-face .ko-sigil,
+  #app .bot-face.has-sigil .ko-figure {
+    animation: none;
+  }
+}
+
+/* the burn of the fallen card and the materializing of the new one run on copies over the seat, masked by a canvas every
+   frame, with the fire / light drawn on a second canvas over the copy */
+#app .bot-card.card-fx-copy {
   position: fixed;
   margin: 0;
   z-index: 4;
+  pointer-events: none;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+#app .card-fx-glow {
+  position: fixed;
+  margin: 0;
+  z-index: 5;
   pointer-events: none;
 }
 

@@ -4448,7 +4448,7 @@ test("a DAMNED that falls before READY shows dead at once; its KO notice waits f
     globalThis.performance = globalThis.performance || { now: () => 0 };
     const html = renderBot(bot, false);
     assert.ok(html.includes("eliminated awaiting-ready"), "grey card, kept out of the KO watch");
-    assert.ok(html.includes("ko-x"), "the X shows");
+    assert.ok(html.includes("ko-sigil"), "the sulphur sigil shows");
     assert.ok(!html.includes("death-badge"), "no KO notice yet");
   `);
 });
