@@ -820,6 +820,7 @@ function startGame(options = {}) {
   resetRoundRevealAnimation();
   resetGuessReveal();
   requestTableDeal();
+  resetInkFx();
   resumeSoundtrack();
   pvpClearAutoTimer();
   pvpStopHostPolling();

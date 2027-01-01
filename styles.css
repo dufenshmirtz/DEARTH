@@ -8276,16 +8276,79 @@ body.mobile-arcade #app .end-stat span {
   place-items: center;
   pointer-events: none;
   overflow: hidden;
-  --moment-ms: 1600ms;
-  animation: moment-veil var(--moment-ms) ease-out both;
-  background: radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.82) 72%);
+  --moment-ms: 2600ms; /* renderMoment sets each kind's own (MOMENT_DURATIONS_MS) */
 }
 
-#app .moment-card.moment-critical { --moment-ms: 1500ms; }
-#app .moment-card.moment-boss { --moment-ms: 2000ms; }
-#app .moment-card.moment-pentakill { --moment-ms: 1900ms; }
-#app .moment-card.moment-finals { --moment-ms: 3400ms; }
-#app .moment-card.moment-jackpot { --moment-ms: 1700ms; }
+/* the dark behind the title: it lifts while the title is still there, so the table is seen again */
+#app .moment-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.66);
+  animation: moment-veil var(--moment-ms) linear both;
+}
+
+#app .moment-card.moment-finals::before {
+  animation-name: moment-veil-finals;
+}
+
+/* another moment takes its place: a quick cross-fade instead of a cut */
+#app .moment-card.moment-leaving {
+  opacity: 0;
+  transition: opacity 260ms ease-out;
+}
+
+/* Pause opened while a title is still up: out of its way */
+#app:has(.pause-overlay) .moment-card {
+  visibility: hidden;
+}
+
+/* JACKPOT: the winning symbol is stamped huge behind the word (slotJackpotMoment); the word comes after it */
+#app .moment-stamp {
+  position: absolute;
+  left: var(--moment-cx, 50%);
+  top: var(--moment-cy, 50%);
+  width: min(300px, 40vh);
+  height: min(300px, 40vh);
+  translate: -50% -50%;
+  animation: moment-stamp var(--moment-ms) linear both;
+}
+
+#app .moment-stamp svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--bone, #e9e3d6);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#app .moment-stamp.slot-icon-damage svg {
+  stroke: var(--blood-bright, #dc2a2f);
+}
+
+#app .moment-stamp .slot-glyph-mask {
+  width: 100%;
+  height: 100%;
+}
+
+#app .moment-card.moment-jackpot .moment-text,
+#app .moment-card.moment-jackpot .moment-text::after {
+  animation-delay: var(--moment-title-at, 0ms);
+  animation-duration: calc(var(--moment-ms) - var(--moment-title-at, 0ms));
+}
+
+@keyframes moment-stamp {
+  0% { opacity: 0; transform: scale(2); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  1% { opacity: 1; }
+  4% { transform: scale(1); }
+  17% { opacity: 1; }
+  23% { opacity: 0.42; }
+  84% { opacity: 0.42; }
+  100% { opacity: 0; transform: scale(1); }
+}
 
 /* centred on the DAMNED row (--moment-cx / --moment-cy from momentAnchor), else on the screen */
 #app .moment-text {
@@ -8378,24 +8441,32 @@ body.mobile-arcade #app .end-stat span {
 
 @keyframes moment-veil {
   0% { opacity: 0; }
-  10% { opacity: 1; }
+  5% { opacity: 1; }
+  45% { opacity: 1; }
+  88% { opacity: 0.35; }
+  100% { opacity: 0; }
+}
+
+@keyframes moment-veil-finals {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
   78% { opacity: 1; }
   100% { opacity: 0; }
 }
 
 /* the text slams in sharp and stays sharp: its blur-out runs on the title and line underneath (moment-blur-out),
-   starting --moment-blur-at into the beat (0.5 s after the slam, set by renderMoment), so it is read before it goes */
+   starting --moment-blur-at into the beat (set by renderMoment), about its last second, so it is read before it goes */
 @keyframes moment-text {
-  0% { opacity: 0; transform: scale(1.4); filter: blur(8px); }
-  11% { opacity: 1; transform: scale(0.97); filter: blur(0); }
-  16% { transform: scale(1); }
-  78% { opacity: 1; transform: scale(1.03); filter: blur(0); }
-  100% { opacity: 0; transform: scale(1.07); filter: blur(0); }
+  0% { opacity: 0; transform: scale(1.45); filter: blur(8px); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  6.5% { opacity: 1; transform: scale(0.96); filter: blur(0); }
+  10.5% { transform: scale(1); animation-timing-function: linear; }
+  84% { opacity: 1; transform: scale(1.04); filter: blur(0); animation-timing-function: linear; }
+  100% { opacity: 0; transform: scale(1.05); filter: blur(0); }
 }
 
 @keyframes moment-blur-out {
   from { filter: blur(0); }
-  to { filter: blur(3px); }
+  to { filter: blur(4.5px); }
 }
 
 @keyframes moment-rule {
@@ -15962,6 +16033,47 @@ body.native-arcade #app .native-slot-band .mission-text {
   }
 }
 
+/* ---- two of a kind: the last reel takes its time (slotPlanTension), the pair beats, its frame goes red ----
+   (both looks: it is how the spin plays, not how the machine is drawn) */
+#app .slot-reel.tension .slot-strip {
+  display: grid;
+  /* from the speed of the free spin to a crawl */
+  animation: slot-crawl 3200ms cubic-bezier(0.25, 0.58, 0.4, 1) both;
+}
+
+#app .slot-reel.tension .slot-strip-back {
+  animation-name: slot-back;
+  animation-timing-function: linear;
+}
+
+@keyframes slot-crawl {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(var(--slot-tension-cells) * var(--slot-cell) * -1)); }
+}
+
+/* past its symbol by most of a cell, a shiver there, then back onto it */
+@keyframes slot-back {
+  0% { transform: translateY(0); animation-timing-function: cubic-bezier(0.27, 0.6, 0.4, 1); }
+  55% { transform: translateY(calc((var(--slot-tension-cells) + 0.86) * var(--slot-cell) * -1)); }
+  60%, 68%, 76% { transform: translateY(calc((var(--slot-tension-cells) + 0.89) * var(--slot-cell) * -1)); }
+  64%, 72% { transform: translateY(calc((var(--slot-tension-cells) + 0.84) * var(--slot-cell) * -1)); }
+  80% { transform: translateY(calc((var(--slot-tension-cells) + 0.86) * var(--slot-cell) * -1)); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.6); }
+  100% { transform: translateY(calc(var(--slot-tension-cells) * var(--slot-cell) * -1)); }
+}
+
+#app .slot-machine.slot-tension .slot-reel:not(.tension) .slot-icon {
+  animation: slot-pair-beat 570ms ease-in-out infinite;
+}
+
+@keyframes slot-pair-beat {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.22); }
+}
+
+#app .slot-machine.slot-tension .slot-reel.tension::after {
+  filter: brightness(0) saturate(100%) invert(14%) sepia(87%) saturate(5200%) hue-rotate(353deg) brightness(95%);
+}
+
 /* ==========================================================================
    Slot machine, Fancy look (Settings > Display > Slot machine; picked on the "Slot Machine Looks" page):
    an old machine. A double frame on each reel, a rivet in each corner, FAVOR on a three-digit counter and a
@@ -17853,4 +17965,35 @@ body.mobile-arcade #app .bot-card.eliminated .bot-face.has-sigil {
   #app .bot-card.boss:not(.eliminated) .bot-image {
     animation: none;
   }
+}
+
+/* ==========================================================================
+   Ink effects (09-ink-fx.js; owner's picks, Jan 1 2027)
+   ========================================================================== */
+#app > #inkFx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* your CRITICAL burns: the canvas draws the number, in front of its flames */
+body.ink-burning #app .guess-input.critical-guess {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* FAVOR on its way from a won bet to the slot machine (flyFavor) */
+.favor-fly {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  background: var(--blood-bright, #dc2a2f);
+  -webkit-mask: var(--favor-horns) center / contain no-repeat;
+  mask: var(--favor-horns) center / contain no-repeat;
+  will-change: transform;
 }

@@ -2043,7 +2043,10 @@ function syncSealRings() {
 // player actually sees, including the step-by-step reveal) and the matching
 // sound, title card, hit-stop and screen shake are fired once.
 // ==========================================================================
-const MOMENT_DURATIONS_MS = { critical: 1500, boss: 2000, finals: 3400, pentakill: 1900, jackpot: 1700 };
+// owner, Jan 1 2027: they came and went too abruptly, so the titles stay 2.6 s (CRITICAL was 1.5, a BOSS 2, MASSACRE 1.9)
+// and still leave with the blur; the JACKPOT's word comes after its stamp (JACKPOT_TITLE_AT_MS)
+const JACKPOT_TITLE_AT_MS = 470;
+const MOMENT_DURATIONS_MS = { critical: 2600, boss: 2600, finals: 3400, pentakill: 2600, jackpot: 2600 + JACKPOT_TITLE_AT_MS };
 let momentWatch = null;
 let activeMoment = null;
 let momentSeq = 0;
@@ -2069,32 +2072,67 @@ function motionReduced() {
   return Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 }
 
-function startMoment(kind, title, sub = "") {
+// onShow: the moment's own sound, hit stop and shake, fired when its card really comes on screen. options.symbol: the
+// slot machine symbol stamped under the word (JACKPOT).
+// A moment that comes while another is still being read waits for it (a CRITICAL that ends in a MASSACRE used to be
+// wiped off in the same frame), then the two cross-fade.
+const MOMENT_READ_SHARE = 0.55; // of its time on screen, before another moment may take its place
+let momentQueue = [];
+
+function startMoment(kind, title, sub = "", onShow = null, options = {}) {
+  const now = performance.now();
+  const readUntil = activeMoment ? activeMoment.until - activeMoment.duration * (1 - MOMENT_READ_SHARE) : 0;
+  if (activeMoment && activeMoment.until > now && (momentQueue.length || readUntil > now)) {
+    momentQueue.push([kind, title, sub, onShow, options]);
+    if (momentQueue.length === 1) setTimeout(showQueuedMoment, Math.max(0, readUntil - now));
+    return;
+  }
+  showMoment(kind, title, sub, onShow, options);
+}
+
+function showQueuedMoment() {
+  const next = momentQueue.shift();
+  // the run was left meanwhile
+  if (!next || state.mode !== "arcade") {
+    momentQueue = [];
+    return;
+  }
+  showMoment(...next);
+  if (momentQueue.length) setTimeout(showQueuedMoment, activeMoment.duration * MOMENT_READ_SHARE);
+}
+
+function showMoment(kind, title, sub, onShow, options = {}) {
   momentSeq += 1;
   // big moments speed up at most x2, so they can still be read
-  const duration = Math.round((MOMENT_DURATIONS_MS[kind] || 1600) / Math.min(animSpeed(), 2));
-  activeMoment = { id: momentSeq, kind, title, sub, duration, until: performance.now() + duration };
+  const speed = Math.min(animSpeed(), 2);
+  const moment = { id: momentSeq, kind, title, sub, symbol: options.symbol || "", duration: Math.round((MOMENT_DURATIONS_MS[kind] || 2600) / speed), titleAt: options.symbol ? Math.round(JACKPOT_TITLE_AT_MS / speed) : 0 };
+  moment.until = performance.now() + moment.duration;
+  activeMoment = moment;
   // the card is put on screen straight away and lives outside the render cycle (data-morph-keep),
   // so later renders never rebuild it and its animation plays exactly once
   const app = document.querySelector("#app");
   if (app) {
-    app.querySelectorAll(".moment-card").forEach((element) => element.remove());
+    app.querySelectorAll(".moment-card").forEach((element) => {
+      element.classList.add("moment-leaving");
+      setTimeout(() => element.remove(), 280);
+    });
     app.insertAdjacentHTML("beforeend", renderMoment());
     // the text stands over the middle of the DAMNED row (set before the first paint, so it never jumps)
-    const card = app.querySelector(".moment-card");
+    const card = app.querySelector(`.moment-card[data-morph-key="moment-${moment.id}"]`);
     const text = card?.querySelector(".moment-text");
     const anchor = text ? momentAnchor(text.offsetWidth, text.offsetHeight) : null;
     if (anchor) {
-      activeMoment.anchor = anchor;
+      moment.anchor = anchor;
       card.style.setProperty("--moment-cx", `${anchor.x}px`);
       card.style.setProperty("--moment-cy", `${anchor.y}px`);
     }
   }
+  if (onShow) onShow();
   clearTimeout(momentClearTimer);
   momentClearTimer = setTimeout(() => {
     activeMoment = null;
     document.querySelectorAll(".moment-card").forEach((element) => element.remove());
-  }, duration);
+  }, moment.duration);
 }
 
 // where a big moment's text is centred: on the centre of the DAMNED row (so over the middle card), as when the table
@@ -2117,12 +2155,13 @@ function renderMoment() {
     moment.kind === "finals"
       ? `<img class="moment-figure moment-figure-left" src="${FINAL_BOSS_JESUS_SRC}" alt="" /><img class="moment-figure moment-figure-right" src="${FINAL_BOSS_SATAN_SRC}" alt="" />`
       : "";
-  const duration = moment.duration || MOMENT_DURATIONS_MS[moment.kind] || 1600;
-  // the text stays sharp for 0.5 s after it has slammed in (at 11% of the beat), then blurs out; a short beat waits 30% of its length
-  const blurAt = Math.round(duration * 0.11 + Math.min(500, duration * 0.3));
+  const duration = moment.duration || MOMENT_DURATIONS_MS[moment.kind] || 2600;
+  const titleAt = moment.titleAt || 0;
+  // the text stays sharp, then blurs out over the last 36% of its time (about the last second) while it fades
+  const blurAt = Math.round(titleAt + (duration - titleAt) * 0.64);
   return `
-    <div class="moment-card moment-${moment.kind}" style="--moment-ms: ${duration}ms; --moment-blur-at: ${blurAt}ms${moment.anchor ? `; --moment-cx: ${moment.anchor.x}px; --moment-cy: ${moment.anchor.y}px` : ""}" data-morph-keep data-morph-key="moment-${moment.id}" role="status" aria-live="assertive">
-      ${figures}
+    <div class="moment-card moment-${moment.kind}" style="--moment-ms: ${duration}ms; --moment-blur-at: ${blurAt}ms${titleAt ? `; --moment-title-at: ${titleAt}ms` : ""}${moment.anchor ? `; --moment-cx: ${moment.anchor.x}px; --moment-cy: ${moment.anchor.y}px` : ""}" data-morph-keep data-morph-key="moment-${moment.id}" role="status" aria-live="assertive">
+      ${figures}${moment.symbol ? `<div class="moment-stamp slot-icon-${moment.symbol}" aria-hidden="true">${slotGlyphHtml(moment.symbol)}</div>` : ""}
       <div class="moment-text">
         <div class="moment-title">${escapeHtml(moment.title)}</div>
         ${moment.sub ? `<div class="moment-sub">${escapeHtml(moment.sub)}</div>` : ""}
@@ -2231,11 +2270,13 @@ function watchMoments() {
   // CRITICAL is decided when READY is pressed (the TARGET is already on screen by then)
   if (now.playerCritical && !before.playerCritical) {
     beat = Math.max(beat, 260);
-    momentSfx("critical");
-    momentSfx("criticalBell");
-    startMoment("critical", "Critical");
-    hitStop(80);
-    screenShake(9, 420);
+    startMoment("critical", "Critical", "", () => {
+      momentSfx("critical");
+      momentSfx("criticalBell");
+      hitStop(80);
+      screenShake(9, 420);
+      criticalWave();
+    });
   } else if (now.anyCritical && !before.anyCritical) {
     beat = Math.max(beat, 260);
     momentSfx("critical");
@@ -2288,28 +2329,31 @@ function watchMoments() {
   if (now.credits > before.credits) flySinFromSources(now.creditSources, now.credits - before.credits, newDowns, now.downIds, beat + 120);
 
   if (!before.pentakill && now.pentakill) {
-    startMoment("pentakill", "Massacre");
-    playPentakillSfx();
-    hitStop(80);
-    screenShake(10, 460);
+    startMoment("pentakill", "Massacre", "", () => {
+      playPentakillSfx();
+      hitStop(80);
+      screenShake(10, 460);
+    });
   }
 
   if (!before.finals && now.finals) {
-    momentSfx("finalBosses");
-    if (now.sealed) momentSfx("shopSealed", 1500);
-    startMoment("finals", "Judgement");
-    screenShake(5, 600);
+    startMoment("finals", "Judgement", "", () => {
+      momentSfx("finalBosses");
+      if (now.sealed) momentSfx("shopSealed", 1500);
+      screenShake(5, 600);
+    });
   } else if (!now.finals) {
     // bosses that come together (Petros and Pavlos) arrive in one card
     const arrived = now.bosses
       .filter((boss) => !before.bosses.some((old) => old.id === boss.id))
       .sort((left, right) => (left.twinOrder || 0) - (right.twinOrder || 0));
     if (arrived.length) {
-      momentSfx("bossArrive");
       const names = arrived.map((boss) => boss.name);
       const title = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
-      startMoment("boss", title);
-      screenShake(4, 500);
+      startMoment("boss", title, "", () => {
+        momentSfx("bossArrive");
+        screenShake(4, 500);
+      });
     }
   }
 
@@ -2469,6 +2513,7 @@ function afterRenderEffects() {
   if (state.mode !== "arcade") {
     lastEquippedSealIds = null;
     momentWatch = null;
+    resetInkFx();
     return;
   }
   syncSealRings();
@@ -2476,6 +2521,7 @@ function afterRenderEffects() {
   pyrosMarksAfterRender();
   watchSealTrigger();
   watchMoments();
+  inkFxAfterRender();
   introAfterRender();
   collectionAfterRender();
 }

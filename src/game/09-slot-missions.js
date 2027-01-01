@@ -36,6 +36,13 @@ const SLOT_PAYOUTS = {
 // reels stop one after the other (ms after the spin, before the animation speed setting)
 const SLOT_REEL_STOP_MS = [700, 1050, 1400];
 const SLOT_RESOLVE_DELAY_MS = 220;
+// Two of a kind on the first two reels (owner, Jan 1 2027): the last reel takes this much longer, in one of two ways picked
+// at random each time (spin.tension.way): "crawl", it slows down symbol by symbol; "back", it slides past its symbol, hangs
+// there and turns back. The pair beats and a heartbeat rises meanwhile. Only the showing changes: the three symbols are
+// drawn before the reels turn, with the same odds. All of it follows Animation speed.
+const SLOT_TENSION_MS = 3200;
+const SLOT_TENSION_CELLS = { crawl: 15, back: 12 }; // symbols the last reel still passes before its own
+const SLOT_TENSION_HEARTS_MS = [0, 680, 1280, 1800, 2240, 2600]; // after the second reel has stopped
 const SLOT_SOURCE = "Slot machine";
 
 // sounds only where the game can play them (not in the logic tests)
@@ -654,6 +661,7 @@ function missionsComplete(current, mission) {
   addLog(`Satan's bet won: ${text} (+${current.value} FAVOR).`);
   if (state.roundState) addRoundEvent(`Satan's bet won: +${current.value} FAVOR.`);
   slotSfx("bountyUp");
+  noteBetWon(current.value);
 }
 
 /* ---- hooks ---- */
@@ -817,25 +825,56 @@ function slotSpin() {
     slotResolve();
     return true;
   }
-  SLOT_REEL_STOP_MS.forEach((ms, index) => {
+  const spin = missions.spin;
+  if (spin.icons[0] === spin.icons[1] && !motionReduced()) slotPlanTension(spin);
+  SLOT_REEL_STOP_MS.forEach((_, index) => {
     setTimeout(() => {
       slotSfx("uiHover");
-      if (index < SLOT_REEL_STOP_MS.length - 1) render();
-    }, gameMs(ms));
+      if (index < SLOT_REEL_STOP_MS.length - 1 || spin.tension) render();
+    }, gameMs(slotReelStopMs(spin, index)));
   });
   setTimeout(() => {
     slotResolve();
     render();
-  }, gameMs(SLOT_REEL_STOP_MS[SLOT_REEL_STOP_MS.length - 1] + SLOT_RESOLVE_DELAY_MS));
+  }, gameMs(slotReelStopMs(spin, SLOT_REEL_STOP_MS.length - 1) + SLOT_RESOLVE_DELAY_MS));
   render();
   return true;
+}
+
+// when reel `index` of a spin stops, from the start of the spin
+function slotReelStopMs(spin, index) {
+  const last = SLOT_REEL_STOP_MS.length - 1;
+  return index === last && spin?.tension ? SLOT_REEL_STOP_MS[last - 1] + SLOT_TENSION_MS : SLOT_REEL_STOP_MS[index];
+}
+
+// what the last reel shows on its way: `strip` ends on its own symbol, with one more behind it for "back". A miss lets the
+// pair's symbol by next to it (just before, or just behind it); a JACKPOT has another one there, so it is not given away
+function slotPlanTension(spin) {
+  const way = Math.random() < 0.5 ? "crawl" : "back";
+  const keys = SLOT_ICONS.map((icon) => icon.key);
+  const [pair, , end] = spin.icons;
+  const tease = end === pair ? randomFrom(keys.filter((key) => key !== pair)) : pair;
+  const from = Math.floor(Math.random() * keys.length);
+  const strip = Array.from({ length: SLOT_TENSION_CELLS[way] }, (_, index) => keys[(from + index) % keys.length]);
+  if (way === "crawl") strip[strip.length - 1] = tease;
+  spin.tension = { way, strip: way === "crawl" ? [...strip, end] : [...strip, end, tease], cells: SLOT_TENSION_CELLS[way] };
+  SLOT_TENSION_HEARTS_MS.forEach((ms, step) => {
+    setTimeout(() => {
+      if (state.missions?.spin === spin && !spin.resolved && state.mode === "arcade") playRevealHeart(step);
+    }, gameMs(SLOT_REEL_STOP_MS[1] + ms));
+  });
+}
+
+// the last reel is the only one still turning, with a pair on the other two
+function slotTensionNow(spin = state.missions?.spin) {
+  return Boolean(spin?.tension && !spin.resolved && slotReelStopped(1) && !slotReelStopped(2));
 }
 
 // has reel `index` of the current spin stopped?
 function slotReelStopped(index) {
   const spin = state.missions?.spin;
   if (!spin || spin.resolved) return true;
-  return Date.now() - spin.at >= gameMs(SLOT_REEL_STOP_MS[index]);
+  return Date.now() - spin.at >= gameMs(slotReelStopMs(spin, index));
 }
 
 function slotResolve() {
@@ -849,7 +888,7 @@ function slotResolve() {
   const parts = [];
   if (reward.triple) {
     missions.triples += 1;
-    slotJackpotMoment();
+    slotJackpotMoment(reward.triple);
   }
   if (reward.sin > 0) {
     const gained = gainCredits(reward.sin, false, SLOT_SOURCE);
@@ -901,13 +940,31 @@ function slotResolve() {
   missionsCheck("event");
 }
 
-// three of a kind: the JACKPOT card, a big moment like CRITICAL (startMoment in 09-rendering.js), with a cash register
-function slotJackpotMoment() {
-  slotSfx("jackpot");
-  if (typeof document === "undefined" || typeof document.querySelector !== "function" || typeof startMoment !== "function") return;
-  startMoment("jackpot", t("Jackpot"));
-  hitStop(80);
-  screenShake(7, 420);
+// three of a kind: the JACKPOT card, a big moment like CRITICAL (startMoment in 09-rendering.js): the symbol that
+// came up three times is stamped huge on the middle of the table, then the word slams over it with a cash register
+function slotJackpotMoment(symbol = "") {
+  if (typeof document === "undefined" || typeof document.querySelector !== "function" || typeof startMoment !== "function") {
+    slotSfx("jackpot");
+    return;
+  }
+  // both hits land a moment after their start (the fall); the word follows the titles' own speed (x2 at most)
+  const hit = (ms, sound, px) => setTimeout(() => {
+    slotSfx(sound);
+    screenShake(px, 420);
+    slotTableHop();
+  }, ms / Math.min(animSpeed(), 2));
+  startMoment("jackpot", t("Jackpot"), "", () => {
+    hit(110, "sealSlam", 9);
+    hit(JACKPOT_TITLE_AT_MS + 130, "jackpot", 11);
+  }, { symbol });
+}
+
+// the DAMNED's cards jump off the table when something heavy lands on it
+function slotTableHop() {
+  if (motionReduced()) return;
+  document.querySelectorAll("#app .bot-grid > .bot-card[data-bot-id]").forEach((card) => {
+    card.animate?.([{ transform: "translateY(0)" }, { transform: "translateY(-10px)", easing: "ease-in" }, { transform: "translateY(0)" }], { duration: gameMs(250), easing: "ease-out", composite: "add" });
+  });
 }
 
 // SOUL from the slot machine: nothing blocks it (no BOSS ability, no Padma), it only stops at max SOUL
@@ -999,6 +1056,10 @@ function slotMachineHtml() {
   const icons = spin ? spin.icons : missions.lastIcons;
   const reels = [0, 1, 2]
     .map((index) => {
+      if (spin && index === 2 && slotTensionNow(spin)) {
+        const { way, strip, cells } = spin.tension;
+        return `<div class="slot-reel tension"><div class="slot-window"><div class="slot-strip slot-strip-${way}" style="--slot-tension-cells: ${cells}; animation-duration: ${gameMs(SLOT_TENSION_MS)}ms">${strip.map((key) => slotIconHtml(key)).join("")}</div></div></div>`;
+      }
       if (spin && !slotReelStopped(index)) {
         const strip = [...SLOT_ICONS, ...SLOT_ICONS].map((icon) => slotIconHtml(icon.key)).join("");
         return `<div class="slot-reel rolling"><div class="slot-window"><div class="slot-strip" style="animation-delay: -${index * 130}ms">${strip}</div></div></div>`;
@@ -1019,7 +1080,7 @@ function slotMachineHtml() {
   const result = spin ? "" : missions.lastRound === state.round ? missions.lastText : pendingText || missions.lastText;
   const disabled = slotCanSpin() ? "" : "disabled";
   const tooltip = `${slotPaytableHtml()}`;
-  const tripleClass = triple && missions.lastText ? " slot-triple" : "";
+  const tripleClass = `${triple && missions.lastText ? " slot-triple" : ""}${slotTensionNow(spin) ? " slot-tension" : ""}`;
   const resultHtml = `<div class="slot-result${result ? "" : " guide-text"}">${escapeHtml(t(result || "Satan's bets pay FAVOR."))}</div>`;
   // Settings > Display > Slot machine: Default (the framed box with SPIN) or Fancy (the old machine below)
   if (!slotMachineFancy()) {

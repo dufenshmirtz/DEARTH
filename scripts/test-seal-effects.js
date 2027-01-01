@@ -6529,24 +6529,71 @@ test("The SEAL unlocked toast names the challenge that opened it, under the SEAL
   `);
 });
 
-test("Big moments (CRITICAL, a BOSS, MASSACRE): the text stays sharp 0.5 s after it slams in, then blurs out, in the same total time", () => {
+test("Big moments (CRITICAL, a BOSS, MASSACRE): the text stays sharp and blurs out only at the end", () => {
   game()(`
     globalThis.performance = globalThis.performance || { now: () => 0 };
     const card = (kind, duration) => {
       activeMoment = { id: 1, kind, title: "X", sub: "", duration, until: Infinity };
       return renderMoment();
     };
-    assert.ok(card("critical", 1500).includes("--moment-ms: 1500ms; --moment-blur-at: 615ms"));
-    assert.ok(card("boss", 2000).includes("--moment-ms: 2000ms; --moment-blur-at: 720ms"));
-    assert.ok(card("pentakill", 1900).includes("--moment-ms: 1900ms; --moment-blur-at: 709ms"));
-    // at x2 speed the beat is half as long and the blur waits 30% of it
-    assert.ok(card("critical", 750).includes("--moment-ms: 750ms; --moment-blur-at: 308ms"));
+    assert.ok(card("critical", 2600).includes("--moment-ms: 2600ms; --moment-blur-at: 1664ms"));
+    assert.ok(card("boss", 2600).includes("--moment-ms: 2600ms; --moment-blur-at: 1664ms"));
+    // at x2 speed everything is half as long
+    assert.ok(card("critical", 1300).includes("--moment-ms: 1300ms; --moment-blur-at: 832ms"));
     activeMoment = null;
   `);
   const css = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "styles.css"), "utf8");
   const textKeys = css.match(/@keyframes moment-text \{[\s\S]*?\n\}/)[0];
-  assert.ok(!/blur\([1-9]/.test(textKeys.split("11%")[1]), "the text itself no longer blurs after it lands");
+  assert.ok(!/blur\([1-9]/.test(textKeys.split("6.5%")[1]), "the text itself no longer blurs after it lands");
   assert.ok(/animation: moment-blur-out calc\(var\(--moment-ms\) - var\(--moment-blur-at, 0ms\)\) ease-in var\(--moment-blur-at, 0ms\) both;/.test(css));
+});
+
+test("Slot machine: a pair on the first two reels makes the last one take longer, on its way to the symbol already drawn", () => {
+  game()(`
+    globalThis.setTimeout = () => 0;
+    const ways = new Set();
+    for (let n = 0; n < 200; n += 1) {
+      const end = SLOT_ICONS[n % SLOT_ICONS.length].key;
+      const spin = { icons: ["sin", "sin", end], at: 0, resolved: false };
+      assert.equal(slotReelStopMs(spin, 2), SLOT_REEL_STOP_MS[2]);
+      slotPlanTension(spin);
+      const { way, strip, cells } = spin.tension;
+      ways.add(way);
+      assert.deepEqual(spin.icons, ["sin", "sin", end]);
+      assert.equal(strip[cells], end);
+      // the pair's symbol stands next to a miss; a JACKPOT has another one there
+      const beside = way === "crawl" ? strip[cells - 1] : strip[cells + 1];
+      assert.equal(beside === "sin", end !== "sin");
+      assert.equal(slotReelStopMs(spin, 1), SLOT_REEL_STOP_MS[1]);
+      assert.equal(slotReelStopMs(spin, 2), SLOT_REEL_STOP_MS[1] + SLOT_TENSION_MS);
+    }
+    assert.equal(ways.size, 2);
+  `);
+});
+
+test("The tally beside the guess bar: one mark per CRITICAL in a row, gone with the first round without one", () => {
+  game()(`
+    fixture([], [50, 50]);
+    const resolve = (round, critical) => {
+      state.round = round;
+      state.roundState = { penaltiesApplied: true, criticalHitKeys: new Set(critical ? ["player"] : ["bot-1"]) };
+      return countCritTally();
+    };
+    resolve(1, true);
+    resolve(1, true); // the same round counts once, whatever the renders
+    assert.equal(state.player.critTally.count, 1);
+    resolve(2, true);
+    resolve(3, true);
+    assert.equal(state.player.critTally.count, 3);
+    state.round = 4;
+    state.roundState = { penaltiesApplied: false, criticalHitKeys: new Set() };
+    countCritTally(); // before READY nothing changes
+    assert.equal(state.player.critTally.count, 3);
+    assert.equal(resolve(4, false), 3);
+    assert.equal(state.player.critTally.count, 0);
+    assert.equal(JSON.stringify(critTallyBundles(3)), JSON.stringify([{ first: 0, marks: 3 }]));
+    assert.equal(JSON.stringify(critTallyBundles(13)), JSON.stringify([{ first: 5, marks: 5 }, { first: 10, marks: 3 }]));
+  `);
 });
 
 test("Devil's Offerings: an ELITE upgrade offer describes the SEAL as it will be after buying, not its first level", () => {
