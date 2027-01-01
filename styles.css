@@ -8994,6 +8994,32 @@ body:has(#app .guess-input.critical-guess) #app #mainAction::after {
     seal-grow-slam 1000ms linear both !important;
 }
 
+/* Saturn, Moon, Mars: the same slam, the lines turning red from the outside in (owner, Jan 1 2027; 09-seal-triggers.js) */
+#app .passive-slot.round-reveal-active.seal-fill-in:not(.suppressed) .seal-fill-sigil.seal-fill-sigil {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--seal-fill) - 7%), #000 var(--seal-fill));
+  mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--seal-fill) - 7%), #000 var(--seal-fill));
+  animation:
+    seal-blood-fill-in 620ms cubic-bezier(0.35, 0, 0.75, 0.75) both,
+    seal-grow-slam 1000ms linear both !important;
+}
+
+@keyframes seal-blood-fill-in {
+  from { --seal-fill: 74%; }
+  to { --seal-fill: 0%; }
+}
+
+/* Apocalypse, Boss, Archangel, Trinity, Satan: drawn on a canvas over the slot, the sigil under it hidden meanwhile */
+#app .passive-slot.round-reveal-active.seal-fx:not(.suppressed) .equipped-seal-sigil.equipped-seal-sigil.equipped-seal-sigil {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+.seal-fx-canvas {
+  position: fixed;
+  z-index: 30010;
+  pointer-events: none;
+}
+
 @keyframes seal-grow-slam {
   0% { scale: 1; animation-timing-function: cubic-bezier(0.4, 0, 0.75, 0.6); }
   62% { scale: 1.3; animation-timing-function: ease-out; }

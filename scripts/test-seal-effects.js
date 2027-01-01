@@ -6662,3 +6662,46 @@ test("In-game music: the parts loop where the composer said, a BOSS brings its t
     assert.equal(scoreBossOnTable(), false);
   `);
 });
+
+test("SEAL triggers: every Collection section has its own; the Trinity SEALS that cast together share one step", () => {
+  game()(`
+    const kinds = { p16: "slam", p74: "trumpets", p121: "heart", p99: "stack", p111: "satan", p131: "trinity", p97: "inward", p70: "inward", p140: "inward" };
+    for (const id of Object.keys(kinds)) assert.equal(sealTriggerKind(id), kinds[id], id);
+    fixture([["p131"], ["p132"], ["p133"], ["p112"]], [45, 50, 55]);
+    const before = captureRoundRevealSnapshot();
+    ["p131", "p132", "p133", "p112"].forEach(id => state.roundState.triggeredPassiveIds.add(id));
+    state.roundState.trinity = { father: "difference" };
+    let sequence = buildRoundRevealSequence(before);
+    assert.equal(JSON.stringify(sequence.map(step => step.ids)), JSON.stringify([["p131", "p132", "p133"], ["p112"]]));
+    assert.equal(sequence[0].name, trinitySlotName());
+    state.roundRevealAnimation = { active: true, phase: "effect", stepIndex: 0, sequence, before };
+    assert.deepEqual([...roundRevealVisibleSealIds()].sort(), ["p131", "p132", "p133"]);
+    // the Father's double blessing multiplies, so it still comes last, on its own
+    state.roundState.trinity = { father: "double" };
+    sequence = buildRoundRevealSequence(before);
+    assert.equal(JSON.stringify(sequence.map(step => step.ids)), JSON.stringify([["p132", "p133"], ["p112"], ["p131"]]));
+  `);
+});
+
+test("Seal of Satan trigger: each symbol shows its damage on one DAMNED, in table order", () => {
+  game()(`
+    fixture([["p111"]], [10, 20, 30, 40, 50]);
+    state.bots[1].eliminated = true;
+    const before = captureRoundRevealSnapshot();
+    damageBots(activeBots(), 18, () => "", ITEMS.p111.name, true, { unmultiplied: true });
+    state.roundState.triggeredPassiveIds.add("p111");
+    globalThis.render = () => {};
+    const sequence = buildRoundRevealSequence(before);
+    state.roundRevealAnimation = { active: true, phase: "seal", stepIndex: 0, sequence, before };
+    const shown = () => JSON.stringify(state.bots.map(bot => roundRevealBotDisplay(bot).lastDamage));
+    assert.equal(shown(), "[0,0,0,0,0]");
+    satanSealBeat(0);
+    assert.equal(shown(), "[18,0,0,0,0]");
+    satanSealBeat(1);
+    assert.equal(shown(), "[18,0,18,0,0]");
+    [2, 3, 4].forEach(satanSealBeat);
+    assert.equal(shown(), "[18,0,18,18,18]");
+    state.roundRevealAnimation.phase = "effect";
+    assert.equal(shown(), "[18,0,18,18,18]");
+  `);
+});

@@ -2139,7 +2139,16 @@ function roundRevealAnimationActive() {
   return Boolean(state.roundRevealAnimation?.active);
 }
 
+let satanSealTimers = [];
+
+// the SEALS a step of the READY animation stands for (the Trinity SEALS can share one)
+function roundRevealStepIds(step) {
+  return step?.ids || (step?.id ? [step.id] : []);
+}
+
 function clearRoundRevealTimer() {
+  satanSealTimers.forEach((timer) => clearTimeout(timer));
+  satanSealTimers = [];
   if (!roundRevealTimer) return;
   clearTimeout(roundRevealTimer);
   roundRevealTimer = null;
@@ -2196,20 +2205,29 @@ function buildRoundRevealSequence(beforeSnapshot, onlyIds = null) {
   const ids = Array.from(round.triggeredPassiveIds || []).filter(
     (id) => PASSIVE_IDS.includes(id) && !animated.has(id) && (!onlyIds || onlyIds.has(id))
   );
-  return [...ids.filter((id) => !isDamageMultiplierSealStep(id)), ...ids.filter((id) => isDamageMultiplierSealStep(id))].map(
-    (id) => ({
-      id,
-      name: roundRevealSealName(id),
-      events: finalEvents.filter((event) => roundRevealEventMatchesSeal(id, event))
-    })
-  );
+  const ordered = [...ids.filter((id) => !isDamageMultiplierSealStep(id)), ...ids.filter((id) => isDamageMultiplierSealStep(id))];
+  const steps = [];
+  ordered.forEach((id) => {
+    const events = finalEvents.filter((event) => roundRevealEventMatchesSeal(id, event));
+    // the Trinity SEALS share one slot and cast together: one step for those that follow one another (the Father's
+    // double blessing is a multiplier, so it keeps its own step at the end)
+    const previous = steps[steps.length - 1];
+    if (previous && TRINITY_SEAL_IDS.has(id) && TRINITY_SEAL_IDS.has(previous.id) && isDamageMultiplierSealStep(id) === isDamageMultiplierSealStep(previous.id)) {
+      previous.ids.push(id);
+      previous.events.push(...events);
+      previous.name = trinitySlotName();
+      return;
+    }
+    steps.push({ id, ids: [id], name: roundRevealSealName(id), events });
+  });
+  return steps;
 }
 
 // a SEAL that acted before the snapshot is already counted in the snapshot's SOUL and SIN;
 // put those amounts back so its step shows them happening, like any other SEAL
 function rebaseRoundRevealSnapshot(beforeSnapshot, sequence) {
   if (!beforeSnapshot || !sequence.length) return;
-  const ids = new Set(sequence.map((step) => step.id));
+  const ids = new Set(sequence.flatMap(roundRevealStepIds));
   const fromSequence = (sources) => (sources || []).filter((entry) => ids.has(sealIdFromStatSource(entry?.source)));
   const total = (sources, options) =>
     fromSequence(sources).reduce((sum, entry) => {
@@ -2240,14 +2258,20 @@ function playRoundRevealStepSfx() {
 function scheduleRoundRevealAnimation() {
   clearRoundRevealTimer();
   if (!roundRevealAnimationActive()) return;
-  roundRevealTimer = setTimeout(advanceRoundRevealAnimation, gameMs(1000));
+  const animation = state.roundRevealAnimation;
+  const satan = currentRoundRevealStep()?.id === "p111";
+  // the Seal of Satan shows its damage while it casts, one DAMNED per symbol (09-seal-triggers.js)
+  if (satan && animation.phase === "seal") {
+    satanSealTimers = SATAN_SEAL_BEATS.map((at, index) => setTimeout(() => satanSealBeat(index), gameMs(at * 1000)));
+  }
+  roundRevealTimer = setTimeout(advanceRoundRevealAnimation, gameMs(satan ? SATAN_SEAL_STEP_MS[animation.phase] : 1000));
 }
 
 function startRoundRevealAnimation(beforeSnapshot, options = {}) {
   const sequence = buildRoundRevealSequence(beforeSnapshot, options.onlyIds || null);
   if (!sequence.length) return false;
   rebaseRoundRevealSnapshot(beforeSnapshot, sequence);
-  sequence.forEach((step) => state.roundState?.animatedPassiveIds?.add(step.id));
+  sequence.flatMap(roundRevealStepIds).forEach((id) => state.roundState?.animatedPassiveIds?.add(id));
   clearRoundRevealTimer();
   state.roundRevealAnimation = {
     active: true,

@@ -1062,8 +1062,8 @@ function roundRevealCastSealIds() {
   const animation = state.roundRevealAnimation;
   if (!animation?.active) return new Set();
   const sequence = animation.sequence || [];
-  const cast = new Set(sequence.slice(0, Math.max(0, animation.stepIndex)).map((step) => step.id));
-  const inThisPass = new Set(sequence.map((step) => step.id));
+  const cast = new Set(sequence.slice(0, Math.max(0, animation.stepIndex)).flatMap(roundRevealStepIds));
+  const inThisPass = new Set(sequence.flatMap(roundRevealStepIds));
   const round = state.roundState;
   (round?.animatedPassiveIds || new Set()).forEach((id) => {
     if (!inThisPass.has(id) && round?.triggeredPassiveIds?.has(id)) cast.add(id);
@@ -1075,11 +1075,13 @@ function roundRevealVisibleSealIds() {
   const animation = state.roundRevealAnimation;
   if (!animation?.active) return null;
   const visibleCount = Math.max(0, animation.stepIndex + (animation.phase === "effect" ? 1 : 0));
-  return new Set((animation.sequence || []).slice(0, visibleCount).map((step) => step.id));
+  return new Set((animation.sequence || []).slice(0, visibleCount).flatMap(roundRevealStepIds));
 }
 
-function roundRevealFilterSources(sources) {
+// bot: whose sources these are; a DAMNED the Seal of Satan has just hit shows its damage before the step is over
+function roundRevealFilterSources(sources, bot = null) {
   const visibleSealIds = roundRevealVisibleSealIds();
+  if (visibleSealIds && bot && state.roundRevealAnimation.satanHitIds?.includes(bot.id)) visibleSealIds.add("p111");
   if (!visibleSealIds) return sources || [];
   if (!visibleSealIds.size) return [];
   return (sources || []).filter((entry) => visibleSealIds.has(sealIdFromStatSource(entry?.source)));
@@ -1102,10 +1104,10 @@ function roundRevealBotSnapshot(bot) {
 function roundRevealBotDisplay(bot) {
   if (!roundRevealAnimationActive()) return null;
   const before = roundRevealBotSnapshot(bot);
-  const damageSources = roundRevealFilterSources(bot.damageSources);
-  const healSources = roundRevealFilterSources(bot.healSources);
-  const sinSources = roundRevealFilterSources(bot.sinSources);
-  const memorySources = roundRevealFilterSources(bot.memorySources);
+  const damageSources = roundRevealFilterSources(bot.damageSources, bot);
+  const healSources = roundRevealFilterSources(bot.healSources, bot);
+  const sinSources = roundRevealFilterSources(bot.sinSources, bot);
+  const memorySources = roundRevealFilterSources(bot.memorySources, bot);
   const damage = roundRevealSourceTotal(damageSources, { damage: true });
   const healing = roundRevealSourceTotal(healSources);
   const sin = roundRevealSourceTotal(sinSources, { signed: true });
@@ -2446,12 +2448,17 @@ function sealSlamEffects(slot) {
   setTimeout(() => fx.remove(), gameMs(800));
 }
 
+function sealTriggerKey(animation) {
+  return `${state.round}:${animation.stepIndex}:${currentRoundRevealStep()?.id || ""}`;
+}
+
 function watchSealTrigger() {
   const animation = state.roundRevealAnimation;
   if (!animation?.active || animation.phase !== "seal") return;
-  const key = `${state.round}:${animation.stepIndex}:${currentRoundRevealStep()?.id || ""}`;
+  const key = sealTriggerKey(animation);
   if (key === lastSealSlamKey) return;
   lastSealSlamKey = key;
+  if (playSealTriggerFx(key)) return; // the sections with a trigger of their own (09-seal-triggers.js)
   setTimeout(() => {
     const slot = document.querySelector(".passive-slot.round-reveal-active:not(.suppressed)");
     if (slot) sealSlamEffects(slot);
@@ -3384,7 +3391,7 @@ function renderPassives() {
       : renderSealTooltipHtml(item, displayName, itemDescription(item), sealSuppressionNotice(item.id), sale);
     const revealStep = currentRoundRevealStep();
     const revealClass =
-      pieceIds.includes(revealStep?.id) ? (roundRevealEffectActive() ? "round-reveal-effect" : "round-reveal-active") : "";
+      pieceIds.includes(revealStep?.id) ? (roundRevealEffectActive() ? "round-reveal-effect" : `round-reveal-active ${sealTriggerClass(revealStep.id)}`) : "";
     // a SEAL lights up only once its trigger has been shown, which is after READY
     // (or in the reveal-time Dev SEAL animation); after READY anything new lights up straight away
     // during the animation a SEAL stays lit once its step has played (or it cast in an earlier pass)

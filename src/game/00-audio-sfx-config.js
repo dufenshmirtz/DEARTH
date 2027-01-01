@@ -125,6 +125,8 @@ const GAME_SFX = {
   ko: { srcs: ["assets/audio/sfx/ko.mp3"], tier: "big", pitch: 0.03 },
   sealCharge: { srcs: ["assets/audio/sfx/seal-charge.mp3"], tier: "big", pitch: 0.03 },
   sealSlam: { srcs: ["assets/audio/sfx/seal-slam.mp3"], tier: "stinger", pitch: 0.04 },
+  // the beats before the slam in the triggers that have some (09-seal-triggers.js): the same knock, well under it
+  sealBeat: { srcs: ["assets/audio/sfx/seal-slam.mp3"], tier: "quiet", pitch: 0.05 },
   critical: { srcs: ["assets/audio/sfx/critical.mp3"], tier: "stinger", duck: 900 },
   criticalBell: { srcs: ["assets/audio/sfx/critical-bell.mp3"], tier: "stinger" }, // plays together with `critical` when YOU score a CRITICAL
   jackpot: { srcs: ["assets/audio/sfx/jackpot-cash.mp3"], tier: "stinger", duck: 1200 }, // three of a kind on the slot machine: a cash register (synthesised placeholder)
