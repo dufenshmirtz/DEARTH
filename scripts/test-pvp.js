@@ -209,3 +209,19 @@ test("the first phone at the table is the Archdemon: its commands run the table,
   run(`state.pvp.slots[state.pvp.slots.findIndex((p) => p?.remoteId === "phone-a")] = null;`);
   assert.equal(run("pvpArchdemon().remoteId"), "phone-b");
 });
+
+test("PvP: an empty seat's DAMNED guesses within reason for the modifier, from round 1", () => {
+  const run = table([50, 50], { stopAtCritical: true });
+  run(`
+    for (const modifier of [0.7, 1, 1.2]) {
+      for (const previousAverage of [null, 8, 40]) {
+        state.pvp = { modifier, previousAverage, previousTarget: null };
+        const sense = previousAverage === null ? 50 * modifier : previousAverage * modifier;
+        for (let i = 0; i < 1000; i += 1) {
+          const guess = pvpBotGuess({});
+          if (!(Math.abs(guess - sense) <= 20 && guess <= 100 * modifier)) throw new Error(modifier + " " + previousAverage + " " + guess);
+        }
+      }
+    }
+  `);
+});

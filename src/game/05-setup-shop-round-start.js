@@ -1655,64 +1655,95 @@ function planBotGuess(bot) {
   return Math.ceil(clamp(clampFixedWillGuess(bot, guess), 0, 100));
 }
 
-// DRIFTER: hard to predict, but never trolling. It always guesses within DRIFTER_MAX_DRIFT of where it
-// aims (what it remembers of the TARGET and the table, or its anchor before it remembers anything), its
-// swings are small, and its wild guesses are a big drift instead of 0 or 100.
-const DRIFTER_MAX_DRIFT = 22;
+// ---- how far a PERSONALITY may pull a guess (owner, Jan 1 2027) ----
+// A DAMNED never plays a number that makes no sense for the round's modifier: 90 at x0.5, 80 at x0.9 after a
+// TARGET of 30, 0 at x1.3. Its PERSONALITY still decides where it leans, but only inside a lane around the
+// sensible guess: the last table's average x this round's modifier, or 50 x the modifier with no MEMORY.
+// The lane is this many points each way (guessLane); tighter under x0.7, where every TARGET is low.
+const PERSONALITY_LANE = { Analyst: 13, Follower: 18, Caller: 18, Anchor: 20, Drifter: 22, Stubborn: 26 };
+const DEFAULT_PERSONALITY_LANE = 16;
+
+const DRIFTER_MAX_DRIFT = PERSONALITY_LANE.Drifter;
 const DRIFTER_NOISE_SCALE = 1.2; // x its noise either way (was 2)
 const DRIFTER_SWING = [4, 10]; // the aggression swing (others 5-16)
-const DRIFTER_WILD_DRIFT = [14, DRIFTER_MAX_DRIFT]; // a wild guess: this far from its aim
+const WILD_GUESS_DRIFT = [0.65, 1]; // a wild guess: this share of its lane away from the sensible guess
+
+// the sensible guess this round, and the lowest and highest this PERSONALITY may play
+function guessLane(type, sense, modifier, offset = 0) {
+  const scale = clamp(modifier / 0.7, 0.8, 1);
+  const width = Math.round((PERSONALITY_LANE[type] ?? DEFAULT_PERSONALITY_LANE) * scale);
+  // the TARGET cannot pass this even if everyone guesses 100
+  const ceiling = clamp(Math.ceil(100 * modifier + offset), 0, 100);
+  // above x1 the TARGET climbs over the table's average, so very low guesses never pay (x1.2: 10, x1.3: 15)
+  const floor = clamp(Math.ceil(50 * (modifier - 1)), 0, ceiling);
+  // above x1 a table that keeps climbing pushes the TARGET past 100, where nobody can guess it: the DAMNED
+  // stop climbing where the TARGET would be about 90
+  const center = clamp(sense, floor, modifier > 1 ? Math.max(floor, (90 - offset) / modifier) : ceiling);
+  return { center, width, low: Math.max(floor, center - width), high: Math.min(ceiling, center + width) };
+}
+
+// a guess past the edge of its lane lands a few points inside it, so the edge itself is not a tell
+function keepInLane(guess, lane) {
+  const give = Math.min(5, Math.floor((lane.high - lane.low) / 4));
+  if (guess > lane.high) return lane.high - randomInt(0, give);
+  if (guess < lane.low) return lane.low + randomInt(0, give);
+  return guess;
+}
 
 // one personality's guess (before the STUBBORN clamp and rounding)
 function planPersonaGuess(bot, persona) {
   const memory = bot.memory;
   const currentModifier = state.roundState?.targetModifier ?? currentTargetModifier();
+  const offset = state.roundState?.targetOffset ?? 0;
   const drifter = persona.type === "Drifter";
+  // a favourite number is a favourite at x0.8: it moves with the modifier, though not all the way
+  const anchor = persona.anchor * Math.sqrt(currentModifier / BASE_TARGET_MODIFIER);
+  const noise = () => randomInt(-persona.noise, persona.noise);
   let guess;
-  let aim = persona.anchor;
+  let sense = 50 * currentModifier + offset;
 
   if (!memory.length) {
-    guess = persona.anchor + randomInt(-12, 12);
+    guess = anchor + randomInt(-12, 12);
   } else {
     const last = memory[memory.length - 1];
     const prev = memory[memory.length - 2] || last;
     const lastTarget = projectedMemoryTarget(last, currentModifier) ?? last.target;
     const prevTarget = projectedMemoryTarget(prev, currentModifier) ?? prev.target ?? lastTarget;
     const trend = lastTarget - prevTarget;
-    const tablePull = Number.isFinite(last.tableAverage) ? last.tableAverage * currentModifier : lastTarget;
+    // guesses it saw last round were made for last round's modifier: read them at this round's
+    const shift = last.targetModifier > 0 ? currentModifier / last.targetModifier : 1;
+    sense = lastTarget;
 
     if (persona.type === "Analyst") {
-      guess = lastTarget + trend * 0.45 + randomInt(-persona.noise, persona.noise);
+      guess = lastTarget + trend * 0.45 + noise();
     } else if (persona.type === "Follower") {
-      guess = last.playerGuess * 0.52 + lastTarget * 0.48 + randomInt(-persona.noise, persona.noise);
+      guess = last.playerGuess * shift * 0.52 + lastTarget * 0.48 + noise();
     } else if (persona.type === "Stubborn") {
-      guess = persona.anchor * 0.72 + lastTarget * 0.28 + randomInt(-persona.noise, persona.noise);
+      guess = anchor * 0.72 + lastTarget * 0.28 + noise();
     } else if (drifter) {
-      aim = lastTarget * 0.56 + tablePull * 0.44;
       const spread = Math.round(persona.noise * DRIFTER_NOISE_SCALE);
-      guess = aim + randomInt(-spread, spread);
+      guess = lastTarget + randomInt(-spread, spread);
     } else if (persona.type === "Caller") {
-      guess = last.botAverage * 0.62 + lastTarget * 0.38 + randomInt(-persona.noise, persona.noise);
+      guess = last.botAverage * shift * 0.62 + lastTarget * 0.38 + noise();
     } else {
-      guess = persona.anchor * 0.42 + lastTarget * 0.58 + randomInt(-persona.noise, persona.noise);
+      guess = anchor * 0.42 + lastTarget * 0.58 + noise();
     }
-
-    if (bot.isBoss) guess = guess * 0.82 + lastTarget * 0.18;
   }
+
+  const lane = guessLane(persona.type, sense, currentModifier, offset);
 
   if (Math.random() < persona.aggression * 0.62) {
     const direction = Math.random() < 0.5 ? -1 : 1;
     guess += direction * (drifter ? randomInt(DRIFTER_SWING[0], DRIFTER_SWING[1]) : randomInt(5, 16));
   }
 
+  // a wild guess goes near the edge of its lane (it used to be 0, 100 or any number)
   if (Math.random() < persona.aggression * 0.09) {
-    guess = drifter
-      ? aim + (Math.random() < 0.5 ? -1 : 1) * randomInt(DRIFTER_WILD_DRIFT[0], DRIFTER_WILD_DRIFT[1])
-      : randomFrom([0, 100, randomInt(8, 22), randomInt(78, 92), 50 + randomInt(-12, 12)]);
+    const drift = randomInt(Math.round(lane.width * WILD_GUESS_DRIFT[0]), Math.round(lane.width * WILD_GUESS_DRIFT[1]));
+    guess = lane.center + (Math.random() < 0.5 ? -1 : 1) * drift;
   }
 
-  if (drifter) guess = clamp(guess, aim - DRIFTER_MAX_DRIFT, aim + DRIFTER_MAX_DRIFT);
-  return guess;
+  return keepInLane(guess, lane);
 }
 
 // BOSS guesses stay hidden unless something reveals them on purpose (owner, Dec 6 2026): the Seal of Naberius

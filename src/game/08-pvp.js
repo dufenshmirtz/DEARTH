@@ -555,11 +555,11 @@ function pvpProjectedPreviousTarget() {
   return Number.isFinite(pvp.previousTarget) ? pvp.previousTarget : null;
 }
 
+// a DAMNED seat guesses around the last table's average x this round's modifier (50 x the modifier in round 1)
 function pvpBotGuess(participant) {
   const projected = pvpProjectedPreviousTarget();
-  const anchor = projected === null ? randomInt(24, 76) : projected;
-  const jitter = projected === null ? randomInt(-18, 18) : randomInt(-12, 12);
-  return Math.ceil(clamp(anchor + jitter, 0, 100));
+  const lane = guessLane("", projected ?? 50 * state.pvp.modifier, state.pvp.modifier);
+  return Math.ceil(keepInLane(lane.center + randomInt(-lane.width, lane.width), lane));
 }
 
 function pvpAllGuessesReady() {

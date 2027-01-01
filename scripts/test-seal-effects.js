@@ -4069,6 +4069,58 @@ test("DRIFTER: hard to predict but never trolling: always within 22 of where it 
   `);
 });
 
+test("no DAMNED plays a guess that makes no sense for the modifier: PERSONALITIES only lean inside their lane", () => {
+  game()(`
+    fixture([], [10, 20, 30, 40, 50]);
+    let seed = 7;
+    Math.random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const remember = (average, modifier, others = average, player = average) => [{
+      target: Math.ceil(average * modifier), targetModifier: modifier, targetOffset: 0, tableAverage: average, playerGuess: player, botAverage: others
+    }];
+    const range = (type, modifier, memory) => {
+      const archetype = BOT_ARCHETYPES.find((entry) => entry.type === type);
+      state.roundState.targetModifier = modifier;
+      state.roundState.targetOffset = 0;
+      let low = 100;
+      let high = 0;
+      let sum = 0;
+      for (let i = 0; i < 3000; i += 1) {
+        const guess = planBotGuess({ ...archetype, anchor: archetype.anchor + randomInt(-8, 8), memory });
+        low = Math.min(low, guess);
+        high = Math.max(high, guess);
+        sum += guess;
+      }
+      return { low, high, mean: sum / 3000 };
+    };
+    const types = BOT_ARCHETYPES.map((entry) => entry.type);
+    types.forEach((type) => {
+      for (const modifier of [0.5, 0.6, 0.666, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5]) {
+        for (const memory of [[], remember(5, 0.8), remember(40, 0.8), remember(95, 1.3)]) {
+          const { low, high } = range(type, modifier, memory);
+          // never above the highest TARGET there can be, never near 0 when the modifier is above 1
+          assert.ok(high <= Math.ceil(100 * modifier), type + " x" + modifier + " high " + high);
+          assert.ok(low >= Math.ceil(50 * (modifier - 1)), type + " x" + modifier + " low " + low);
+        }
+      }
+      // the owner's examples: 90 at x0.5, 80 at x0.9 after a TARGET of 30, 0 at x1.5 with no MEMORY
+      assert.ok(range(type, 0.5, []).high <= 46, type);
+      assert.ok(range(type, 0.9, remember(33, 0.9)).high <= 56, type);
+      assert.ok(range(type, 1.5, []).low >= 30, type);
+      // a table that went to 90 under x1.3 does not drag anyone up there once the modifier is x0.5
+      assert.ok(range(type, 0.5, remember(90, 1.3)).high <= 50, type);
+    });
+    // one DAMNED's wild number does not pull the CALLER up after it
+    assert.ok(range("Caller", 0.8, remember(38, 0.8, 80)).high <= 49);
+    // the PERSONALITIES still show: STUBBORN and ANCHOR pull up, the ANALYST stays on the TARGET, in that order
+    const calm = remember(40, 0.8);
+    const mean = Object.fromEntries(types.map((type) => [type, range(type, 0.8, calm).mean]));
+    assert.ok(mean.Stubborn > mean.Anchor + 5, JSON.stringify(mean));
+    assert.ok(mean.Anchor > mean.Analyst + 5, JSON.stringify(mean));
+    assert.ok(Math.abs(mean.Analyst - 32) < 2, JSON.stringify(mean));
+    assert.ok(mean.Caller > mean.Analyst + 2, JSON.stringify(mean));
+  `);
+});
+
 test("POISON damage is credited to the SEAL that gave the POISON, by its share of the stacks (Shift on the SEAL)", () => {
   game()(`
     ${poisonRound('[["p140"], ["p141"]]')}
